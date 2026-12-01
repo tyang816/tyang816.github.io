@@ -13,6 +13,14 @@ roles:
     zh: "报道"
 
 items:
+  - date: "2026.11"
+    role: feature
+    title_zh: "天鹜科技：中国AI蛋白质设计的突围丨科创“申”态圈"
+    title_en: "Tianwu Tech: China’s Breakthrough in AI Protein Design"
+    url: "https://mp.weixin.qq.com/s/VxfhekdQ_5-tBv3T-Os9Pw"
+    outlet_zh: "上海国投公司"
+    outlet_en: "Shanghai Guotou"
+
   - date: "2026.09"
     role: interview
     title_zh: "AI直接下场砍价！智能体Muse爆火，给出哪些新启示？"
