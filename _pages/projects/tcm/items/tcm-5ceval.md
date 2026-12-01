@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "TCM-5CEval — TCM LLM resource in Awesome-TCM-LLM. Five-dimension deep evaluation extending TCM-3CEval with materia medica and non-drug therapies."
-seo_description: "TCM-5CEval — TCM LLM resource in Awesome-TCM-LLM. Five-dimension deep evaluation extending TCM-3CEval with materia medica and non-drug therapies."
+description: "TCM-5CEval — TCM LLM resource in Awesome-TCM-LLM. Five-dimension TCM evaluation with 2,260 questions from 30 courses; cyclic option rotations test sensitivity to answer position."
+seo_description: "TCM-5CEval — TCM LLM resource in Awesome-TCM-LLM. Five-dimension TCM evaluation with 2,260 questions from 30 courses; cyclic option rotations test sensitivity to answer position."
 keywords:
 - "TCM LLM"
 - "Traditional Chinese Medicine"

@@ -14,7 +14,7 @@
   {% assign empty_msg = "没有匹配的资源。" %}
   {% assign blurb_all_title = "全部资源" %}
   {% assign blurb_all = "中医大模型相关新闻、论文、综述、数据集、开源权重与专利，按类型与年份筛选。" %}
-  {% assign type_labels = "news:新闻,resource:资源,survey:综述,dataset:数据集,model_hf:模型,tool:工具,kg:知识图谱,product:产品,patent:专利,benchmark:评测" | split: "," %}
+  {% assign type_labels = "news:新闻,resource:资源,survey:综述,dataset:数据集,model_hf:模型,tool:工具,kg:知识图谱,product:产品,patent:专利,benchmark:评测,person:导师" | split: "," %}
 {% else %}
   {% assign all_label = "All" %}
   {% assign type_aria = "Resource type" %}
@@ -27,7 +27,7 @@
   {% assign empty_msg = "No matching resources." %}
   {% assign blurb_all_title = "All resources" %}
   {% assign blurb_all = "TCM LLM news, papers, surveys, datasets, open weights, and patents — filter by type and year." %}
-  {% assign type_labels = "news:news,resource:resource,survey:survey,dataset:dataset,model_hf:model,tool:tool,kg:kg,product:product,patent:patent,benchmark:benchmark" | split: "," %}
+  {% assign type_labels = "news:news,resource:resource,survey:survey,dataset:dataset,model_hf:model,tool:tool,kg:kg,product:product,patent:patent,benchmark:benchmark,person:mentor" | split: "," %}
 {% endif %}
 
 {% assign catalog = site.data.tcm_catalog %}
@@ -46,7 +46,7 @@
 {% assign year_list = year_list | uniq | sort | reverse %}
 {% assign type_present = type_present | uniq %}
 
-{% assign type_order = "news,resource,survey,dataset,model_hf,tool,kg,product,patent,benchmark" | split: "," %}
+{% assign type_order = "news,resource,survey,dataset,model_hf,tool,kg,product,patent,benchmark,person" | split: "," %}
 
 <div class="tcm-hub project-hub" data-tcm-hub data-locale="{% if is_zh %}zh{% else %}en{% endif %}">
   <div class="hub-title-row">

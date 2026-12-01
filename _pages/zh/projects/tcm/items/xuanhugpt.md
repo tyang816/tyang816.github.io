@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "悬壶 (XuanHuGPT)｜中医大模型（TCM LLM）资源。基于参数高效微调（PEFT）的中医领域大模型"
-seo_description: "悬壶 (XuanHuGPT)｜中医大模型（TCM LLM）资源。基于参数高效微调（PEFT）的中医领域大模型"
+description: "悬壶 (XuanHuGPT)｜中医大模型（TCM LLM）资源。基于 ChatGLM2-6B，采用 LoRA 与 P-Tuning v2 进行中医领域参数高效微调。"
+seo_description: "悬壶 (XuanHuGPT)｜中医大模型（TCM LLM）资源。基于 ChatGLM2-6B，采用 LoRA 与 P-Tuning v2 进行中医领域参数高效微调。"
 keywords:
 - "中医大模型"
 - "TCM LLM"

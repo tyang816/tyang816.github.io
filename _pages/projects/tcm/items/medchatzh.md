@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "MedChatZH — TCM LLM resource in Awesome-TCM-LLM. MedChatZH: a fine-tuned LLM for TCM consultation dialogues, released with open dataset and weights (Comput. Biol. Med. 2024)."
-seo_description: "MedChatZH — TCM LLM resource in Awesome-TCM-LLM. MedChatZH: a fine-tuned LLM for TCM consultation dialogues, released with open dataset and weights (Comput. Biol. Med. 2024)."
+description: "MedChatZH — TCM LLM resource in Awesome-TCM-LLM. Baichuan-7B adapted for TCM consultation dialogues, with released consultation data and model weights (Computers in Biology and …"
+seo_description: "MedChatZH — TCM LLM resource in Awesome-TCM-LLM. Baichuan-7B adapted for TCM consultation dialogues, with released consultation data and model weights (Computers in Biology and …"
 keywords:
 - "TCM LLM"
 - "Traditional Chinese Medicine"

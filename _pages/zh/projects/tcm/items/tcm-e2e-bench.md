@@ -1,6 +1,6 @@
 ---
 permalink: /zh/projects/tcm/items/tcm-e2e-bench/
-title: "中医端到端临床支持基准 | 中医大模型"
+title: "DCB（中医动态临床基准） | 中医大模型"
 layout: default
 project: tcm
 section: item
@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "中医端到端临床支持基准｜中医大模型（TCM LLM）资源。面向端到端临床支持全链路的中医LLM评测基准"
-seo_description: "中医端到端临床支持基准｜中医大模型（TCM LLM）资源。面向端到端临床支持全链路的中医LLM评测基准"
+description: "DCB（中医动态临床基准）｜中医大模型（TCM LLM）资源。从 205 个临床病例构建医患对话，加入误导性症状或诊断信息，评测问诊、辨证、处方与分析任务。"
+seo_description: "DCB（中医动态临床基准）｜中医大模型（TCM LLM）资源。从 205 个临床病例构建医患对话，加入误导性症状或诊断信息，评测问诊、辨证、处方与分析任务。"
 keywords:
 - "中医大模型"
 - "TCM LLM"
@@ -23,7 +23,7 @@ keywords:
 - "资源"
 - "benchmark"
 - "evaluation"
-- "中医端到端临床支持基准"
+- "DCB（中医动态临床基准）"
 tcm_type: "resource"
 tcm_type_label: "资源"
 tcm_date: "2026"

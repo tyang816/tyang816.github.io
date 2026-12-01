@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "Pediatric influenza Chinese patent-medicine recommender (KG + LLM) — TCM LLM resource in Awesome-TCM-LLM. Knowledge graph of Chinese patent medicines for pediatric influenza bui…"
-seo_description: "Pediatric influenza Chinese patent-medicine recommender (KG + LLM) — TCM LLM resource in Awesome-TCM-LLM. Knowledge graph of Chinese patent medicines for pediatric influenza bui…"
+description: "Pediatric influenza Chinese patent-medicine recommender (KG + LLM) — TCM LLM resource in Awesome-TCM-LLM. Haoyuan Li, Guozhen Zhao and colleagues at the Institute of Basic Resea…"
+seo_description: "Pediatric influenza Chinese patent-medicine recommender (KG + LLM) — TCM LLM resource in Awesome-TCM-LLM. Haoyuan Li, Guozhen Zhao and colleagues at the Institute of Basic Resea…"
 keywords:
 - "TCM LLM"
 - "Traditional Chinese Medicine"
@@ -26,7 +26,7 @@ keywords:
 - "Pediatric influenza Chinese patent-medicine recommender (KG + LLM)"
 tcm_type: "resource"
 tcm_type_label: "resource"
-tcm_date: "2026.05"
+tcm_date: "2026.11.13"
 ---
 
 {% include tcm-item.html %}

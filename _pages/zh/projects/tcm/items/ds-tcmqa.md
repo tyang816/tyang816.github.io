@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "TCMQA｜中医大模型（TCM LLM）数据集。38279道中医执照考试题，并配101名执业医师的15151条作答"
-seo_description: "TCMQA｜中医大模型（TCM LLM）数据集。38279道中医执照考试题，并配101名执业医师的15151条作答"
+description: "TCMQA｜中医大模型（TCM LLM）数据集。论文报告38,279题和101名执业医师；当前HF数据卡为qa 33,872题、医师标注5,250题（102名医师、15,151次作答）。两个配置不可直接相加为独立题数，使用时需固定公开版本。CC BY-NC-SA 4.0。"
+seo_description: "TCMQA｜中医大模型（TCM LLM）数据集。论文报告38,279题和101名执业医师；当前HF数据卡为qa 33,872题、医师标注5,250题（102名医师、15,151次作答）。两个配置不可直接相加为独立题数，使用时需固定公开版本。CC BY-NC-SA 4.0。"
 keywords:
 - "中医大模型"
 - "TCM LLM"

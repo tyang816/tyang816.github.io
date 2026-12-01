@@ -10,7 +10,7 @@
 {% endfor %}
 
 {% if is_zh %}
-  {% assign type_labels = "news:新闻,resource:资源,survey:综述,dataset:数据集,model_hf:模型,tool:工具,kg:知识图谱,product:产品,patent:专利,benchmark:评测" | split: "," %}
+  {% assign type_labels = "news:新闻,resource:资源,survey:综述,dataset:数据集,model_hf:模型,tool:工具,kg:知识图谱,product:产品,patent:专利,benchmark:评测,person:导师" | split: "," %}
   {% assign back_label = "返回资源目录" %}
   {% assign hub_url = "/zh/projects/tcm/" %}
   {% assign links_heading = "相关链接" %}
@@ -21,7 +21,7 @@
   {% assign tags_label = "标签" %}
   {% assign missing = "未找到该条目，可能已被移除。请返回目录。" %}
 {% else %}
-  {% assign type_labels = "news:news,resource:resource,survey:survey,dataset:dataset,model_hf:model,tool:tool,kg:kg,product:product,patent:patent,benchmark:benchmark" | split: "," %}
+  {% assign type_labels = "news:news,resource:resource,survey:survey,dataset:dataset,model_hf:model,tool:tool,kg:kg,product:product,patent:patent,benchmark:benchmark,person:mentor" | split: "," %}
   {% assign back_label = "Back to catalog" %}
   {% assign hub_url = "/projects/tcm/" %}
   {% assign links_heading = "Links" %}

@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "TCM misinformation detection evaluation — TCM LLM resource in Awesome-TCM-LLM. Safety evaluation framework with 3,000+ TCM exam items × 4 paradigms, covering wrong-option, misle…"
-seo_description: "TCM misinformation detection evaluation — TCM LLM resource in Awesome-TCM-LLM. Safety evaluation framework with 3,000+ TCM exam items × 4 paradigms, covering wrong-option, misle…"
+description: "TCM misinformation detection evaluation — TCM LLM resource in Awesome-TCM-LLM. Evaluates large language models on TCM knowledge and misinformation detection."
+seo_description: "TCM misinformation detection evaluation — TCM LLM resource in Awesome-TCM-LLM. Evaluates large language models on TCM knowledge and misinformation detection."
 keywords:
 - "TCM LLM"
 - "Traditional Chinese Medicine"

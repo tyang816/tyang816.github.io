@@ -35,6 +35,7 @@ TYPE_LABELS_ZH = {
     "product": "产品",
     "patent": "专利",
     "benchmark": "评测",
+    "person": "导师",
 }
 
 TYPE_LABELS_EN = {
@@ -48,6 +49,7 @@ TYPE_LABELS_EN = {
     "product": "product",
     "patent": "patent",
     "benchmark": "benchmark",
+    "person": "mentor",
 }
 
 LINK_LABEL_EN = {
@@ -108,6 +110,8 @@ LINK_LABEL_EN = {
     "PMC": "PMC",
     "方剂": "Formulas",
     "脚本": "Script",
+    "主页": "Homepage",
+    "招生": "Admissions",
     "相关论文": "Related paper",
     "期刊": "Journal",
     "预注册": "Preregistration",

@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "MTCMB｜中医大模型（TCM LLM）资源。中医多任务评测基准，12子集约7100样本，覆盖知识/推理/方剂/安全"
-seo_description: "MTCMB｜中医大模型（TCM LLM）资源。中医多任务评测基准，12子集约7100样本，覆盖知识/推理/方剂/安全"
+description: "MTCMB｜中医大模型（TCM LLM）资源。中医多任务评测基准，12 个数据集、7,100 个样本，覆盖知识、推理、方剂与安全任务（Scientific Data 2026）。"
+seo_description: "MTCMB｜中医大模型（TCM LLM）资源。中医多任务评测基准，12 个数据集、7,100 个样本，覆盖知识、推理、方剂与安全任务（Scientific Data 2026）。"
 keywords:
 - "中医大模型"
 - "TCM LLM"

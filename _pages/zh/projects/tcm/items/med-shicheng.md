@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "Med-Shicheng（师承）｜中医大模型（TCM LLM）资源。基于天医 (Tianyi) 的轻量级名老中医经验传承框架，单模型内化5位国医大师知识系统、覆盖7类任务"
-seo_description: "Med-Shicheng（师承）｜中医大模型（TCM LLM）资源。基于天医 (Tianyi) 的轻量级名老中医经验传承框架，单模型内化5位国医大师知识系统、覆盖7类任务"
+description: "Med-Shicheng（师承）｜中医大模型（TCM LLM）资源。沿用 Tianyi 的多阶段训练思路，在 Qwen2.5-1.5B-Base 上实施续训、监督微调和 KTO，学习 5 位中医名家的经验，覆盖 7 类任务。"
+seo_description: "Med-Shicheng（师承）｜中医大模型（TCM LLM）资源。沿用 Tianyi 的多阶段训练思路，在 Qwen2.5-1.5B-Base 上实施续训、监督微调和 KTO，学习 5 位中医名家的经验，覆盖 7 类任务。"
 keywords:
 - "中医大模型"
 - "TCM LLM"

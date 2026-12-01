@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "Lingdan-V2 — TCM LLM resource in Awesome-TCM-LLM. BJTU's second Lingdan TCM reasoning family (Qwen3 4B/8B/14B with CPT, SFT, and prescription GRPO). The ModelScope weights are u…"
-seo_description: "Lingdan-V2 — TCM LLM resource in Awesome-TCM-LLM. BJTU's second Lingdan TCM reasoning family (Qwen3 4B/8B/14B with CPT, SFT, and prescription GRPO). The ModelScope weights are u…"
+description: "Lingdan-V2 — TCM LLM resource in Awesome-TCM-LLM. A Qwen3 4B/8B/14B TCM reasoning family trained with continued pretraining, SFT and prescription GRPO. The Lingdan-8B-R1 Hugging…"
+seo_description: "Lingdan-V2 — TCM LLM resource in Awesome-TCM-LLM. A Qwen3 4B/8B/14B TCM reasoning family trained with continued pretraining, SFT and prescription GRPO. The Lingdan-8B-R1 Hugging…"
 keywords:
 - "TCM LLM"
 - "Traditional Chinese Medicine"
@@ -24,6 +24,7 @@ keywords:
 - "model"
 - "reasoning"
 - "prescription"
+- "open-weights"
 - "Lingdan-V2"
 tcm_type: "resource"
 tcm_type_label: "resource"

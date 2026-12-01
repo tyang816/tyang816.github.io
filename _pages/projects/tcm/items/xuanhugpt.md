@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "XuanHuGPT — TCM LLM resource in Awesome-TCM-LLM. TCM domain LLM built with parameter-efficient fine-tuning (PEFT)."
-seo_description: "XuanHuGPT — TCM LLM resource in Awesome-TCM-LLM. TCM domain LLM built with parameter-efficient fine-tuning (PEFT)."
+description: "XuanHuGPT — TCM LLM resource in Awesome-TCM-LLM. ChatGLM2-6B adapted to TCM using parameter-efficient fine-tuning with LoRA and P-Tuning v2."
+seo_description: "XuanHuGPT — TCM LLM resource in Awesome-TCM-LLM. ChatGLM2-6B adapted to TCM using parameter-efficient fine-tuning with LoRA and P-Tuning v2."
 keywords:
 - "TCM LLM"
 - "Traditional Chinese Medicine"

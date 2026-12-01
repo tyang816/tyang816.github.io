@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "MTCMB — TCM LLM resource in Awesome-TCM-LLM. Multi-task TCM benchmark (~12 subsets, ~7.1k samples) covering knowledge, reasoning, formulas, and safety."
-seo_description: "MTCMB — TCM LLM resource in Awesome-TCM-LLM. Multi-task TCM benchmark (~12 subsets, ~7.1k samples) covering knowledge, reasoning, formulas, and safety."
+description: "MTCMB — TCM LLM resource in Awesome-TCM-LLM. Multi-task TCM benchmark with 12 datasets and 7,100 samples covering knowledge, reasoning, formulas, and safety (Scientific Data 2026)."
+seo_description: "MTCMB — TCM LLM resource in Awesome-TCM-LLM. Multi-task TCM benchmark with 12 datasets and 7,100 samples covering knowledge, reasoning, formulas, and safety (Scientific Data 2026)."
 keywords:
 - "TCM LLM"
 - "Traditional Chinese Medicine"

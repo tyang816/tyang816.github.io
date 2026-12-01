@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "TongueBench｜中医大模型（TCM LLM）数据集。经质量控制的舌象照片集，Zenodo 说明含 2694 张舌照片及文件级元数据，公开文件为 TongueBench Dataset.zip。"
-seo_description: "TongueBench｜中医大模型（TCM LLM）数据集。经质量控制的舌象照片集，Zenodo 说明含 2694 张舌照片及文件级元数据，公开文件为 TongueBench Dataset.zip。"
+description: "TongueBench｜中医大模型（TCM LLM）数据集。2,694 张舌象、22 个标签；比较 9 个多模态模型、3 种提示策略及重复输出稳定性，配有图像数据和推理/评分示例。"
+seo_description: "TongueBench｜中医大模型（TCM LLM）数据集。2,694 张舌象、22 个标签；比较 9 个多模态模型、3 种提示策略及重复输出稳定性，配有图像数据和推理/评分示例。"
 keywords:
 - "中医大模型"
 - "TCM LLM"

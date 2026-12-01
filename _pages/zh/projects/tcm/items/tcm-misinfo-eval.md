@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "中医大模型误导信息检测评测｜中医大模型（TCM LLM）资源。3000+中医考题×4种范式的安全性评测框架，覆盖错误选项、误导与捏造检测"
-seo_description: "中医大模型误导信息检测评测｜中医大模型（TCM LLM）资源。3000+中医考题×4种范式的安全性评测框架，覆盖错误选项、误导与捏造检测"
+description: "中医大模型误导信息检测评测｜中医大模型（TCM LLM）资源。评估大语言模型的中医知识表现与误导信息检测能力。"
+seo_description: "中医大模型误导信息检测评测｜中医大模型（TCM LLM）资源。评估大语言模型的中医知识表现与误导信息检测能力。"
 keywords:
 - "中医大模型"
 - "TCM LLM"

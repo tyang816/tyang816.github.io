@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "TongueBench — TCM LLM dataset in Awesome-TCM-LLM. Quality-controlled tongue-image set of 2,694 photographs with file-level metadata; the open file is TongueBench Dataset.zip."
-seo_description: "TongueBench — TCM LLM dataset in Awesome-TCM-LLM. Quality-controlled tongue-image set of 2,694 photographs with file-level metadata; the open file is TongueBench Dataset.zip."
+description: "TongueBench — TCM LLM dataset in Awesome-TCM-LLM. 2,694 tongue images and 22 labels; compares nine multimodal models, three prompting strategies and repeated-output stability. I…"
+seo_description: "TongueBench — TCM LLM dataset in Awesome-TCM-LLM. 2,694 tongue images and 22 labels; compares nine multimodal models, three prompting strategies and repeated-output stability. I…"
 keywords:
 - "TCM LLM"
 - "Traditional Chinese Medicine"

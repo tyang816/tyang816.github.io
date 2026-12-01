@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "TCM4NSCLC｜中医大模型（TCM LLM）数据集。一位资深中医门诊的非小细胞肺癌真实世界记录，整理成可计算数据，用于辨证、处方，以及真实世界疗效和亚组分析。"
-seo_description: "TCM4NSCLC｜中医大模型（TCM LLM）数据集。一位资深中医门诊的非小细胞肺癌真实世界记录，整理成可计算数据，用于辨证、处方，以及真实世界疗效和亚组分析。"
+description: "TCM4NSCLC｜中医大模型（TCM LLM）数据集。来自一位资深中医门诊的 3,790 条非小细胞肺癌病例记录，包含重复就诊，用于辨证、处方及真实世界研究。"
+seo_description: "TCM4NSCLC｜中医大模型（TCM LLM）数据集。来自一位资深中医门诊的 3,790 条非小细胞肺癌病例记录，包含重复就诊，用于辨证、处方及真实世界研究。"
 keywords:
 - "中医大模型"
 - "TCM LLM"

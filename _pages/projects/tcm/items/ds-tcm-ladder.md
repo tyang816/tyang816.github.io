@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "TCM-Ladder — TCM LLM dataset in Awesome-TCM-LLM. TCM-Ladder: a multimodal QA benchmark for comprehensively evaluating TCM multimodal LLMs on real-world tasks (arXiv 2025)."
-seo_description: "TCM-Ladder — TCM LLM dataset in Awesome-TCM-LLM. TCM-Ladder: a multimodal QA benchmark for comprehensively evaluating TCM multimodal LLMs on real-world tasks (arXiv 2025)."
+description: "TCM-Ladder — TCM LLM dataset in Awesome-TCM-LLM. Multimodal TCM benchmark with 52,169 question-answer pairs and image, audio, and video data (NeurIPS 2025)."
+seo_description: "TCM-Ladder — TCM LLM dataset in Awesome-TCM-LLM. Multimodal TCM benchmark with 52,169 question-answer pairs and image, audio, and video data (NeurIPS 2025)."
 keywords:
 - "TCM LLM"
 - "Traditional Chinese Medicine"

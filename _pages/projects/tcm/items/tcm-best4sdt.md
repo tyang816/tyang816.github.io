@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "TCM-BEST4SDT — TCM LLM resource in Awesome-TCM-LLM. Case benchmark for syndrome differentiation and treatment (knowledge / ethics / safety / SDT)."
-seo_description: "TCM-BEST4SDT — TCM LLM resource in Awesome-TCM-LLM. Case benchmark for syndrome differentiation and treatment (knowledge / ethics / safety / SDT)."
+description: "TCM-BEST4SDT — TCM LLM resource in Awesome-TCM-LLM. 600 evaluation items: 300 syndrome-differentiation-and-treatment cases and 100 questions each on TCM knowledge, medical ethic…"
+seo_description: "TCM-BEST4SDT — TCM LLM resource in Awesome-TCM-LLM. 600 evaluation items: 300 syndrome-differentiation-and-treatment cases and 100 questions each on TCM knowledge, medical ethic…"
 keywords:
 - "TCM LLM"
 - "Traditional Chinese Medicine"
@@ -25,7 +25,7 @@ keywords:
 - "TCM-BEST4SDT"
 tcm_type: "resource"
 tcm_type_label: "resource"
-tcm_date: "2025"
+tcm_date: "2026"
 ---
 
 {% include tcm-item.html %}

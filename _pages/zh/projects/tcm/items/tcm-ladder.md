@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "TCM-Ladder｜中医大模型（TCM LLM）资源。首个中医多模态问答评测基准，涵盖52000+题目"
-seo_description: "TCM-Ladder｜中医大模型（TCM LLM）资源。首个中医多模态问答评测基准，涵盖52000+题目"
+description: "TCM-Ladder｜中医大模型（TCM LLM）资源。中医多模态问答基准，含 52,169 个问答对，并包含图像、音频和视频数据（NeurIPS 2025）。"
+seo_description: "TCM-Ladder｜中医大模型（TCM LLM）资源。中医多模态问答基准，含 52,169 个问答对，并包含图像、音频和视频数据（NeurIPS 2025）。"
 keywords:
 - "中医大模型"
 - "TCM LLM"

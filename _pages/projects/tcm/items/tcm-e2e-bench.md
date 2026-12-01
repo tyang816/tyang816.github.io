@@ -1,6 +1,6 @@
 ---
 permalink: /projects/tcm/items/tcm-e2e-bench/
-title: "End-to-end TCM clinical support benchmark | TCM LLM"
+title: "DCB (Dynamic TCM Clinical Benchmark) | TCM LLM"
 layout: default
 project: tcm
 section: item
@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "End-to-end TCM clinical support benchmark — TCM LLM resource in Awesome-TCM-LLM. Benchmark for end-to-end TCM clinical support across the full LLM care pipeline."
-seo_description: "End-to-end TCM clinical support benchmark — TCM LLM resource in Awesome-TCM-LLM. Benchmark for end-to-end TCM clinical support across the full LLM care pipeline."
+description: "DCB (Dynamic TCM Clinical Benchmark) — TCM LLM resource in Awesome-TCM-LLM. Builds dialogues from 205 clinical cases and introduces misleading symptom or diagnostic statements t…"
+seo_description: "DCB (Dynamic TCM Clinical Benchmark) — TCM LLM resource in Awesome-TCM-LLM. Builds dialogues from 205 clinical cases and introduces misleading symptom or diagnostic statements t…"
 keywords:
 - "TCM LLM"
 - "Traditional Chinese Medicine"
@@ -23,7 +23,7 @@ keywords:
 - "resource"
 - "benchmark"
 - "evaluation"
-- "End-to-end TCM clinical support benchmark"
+- "DCB (Dynamic TCM Clinical Benchmark)"
 tcm_type: "resource"
 tcm_type_label: "resource"
 tcm_date: "2026"

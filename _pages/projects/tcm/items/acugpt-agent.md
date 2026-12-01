@@ -14,14 +14,16 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "AcuGPT-Agent — TCM LLM resource in Awesome-TCM-LLM. An LLM agent for acupuncture-based infertility treatment."
-seo_description: "AcuGPT-Agent — TCM LLM resource in Awesome-TCM-LLM. An LLM agent for acupuncture-based infertility treatment."
+description: "AcuGPT-Agent — TCM LLM resource in Awesome-TCM-LLM. Combines a specialized LLM, an infertility-acupuncture knowledge graph and routing across specialist knowledge bases; EvalAcu…"
+seo_description: "AcuGPT-Agent — TCM LLM resource in Awesome-TCM-LLM. Combines a specialized LLM, an infertility-acupuncture knowledge graph and routing across specialist knowledge bases; EvalAcu…"
 keywords:
 - "TCM LLM"
 - "Traditional Chinese Medicine"
 - "Awesome-TCM-LLM"
 - "resource"
 - "agent"
+- "rag"
+- "kg"
 - "AcuGPT-Agent"
 tcm_type: "resource"
 tcm_type_label: "resource"

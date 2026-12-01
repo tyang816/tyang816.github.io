@@ -1,6 +1,6 @@
 ---
 permalink: /projects/tcm/items/ds-linglan/
-title: "LingLan | TCM LLM"
+title: "LingLanMedBench | TCM LLM"
 layout: default
 project: tcm
 section: item
@@ -14,15 +14,15 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "LingLan — TCM LLM dataset in Awesome-TCM-LLM. LingLan large multi-task TCM evaluation benchmark (2026)."
-seo_description: "LingLan — TCM LLM dataset in Awesome-TCM-LLM. LingLan large multi-task TCM evaluation benchmark (2026)."
+description: "LingLanMedBench — TCM LLM dataset in Awesome-TCM-LLM. LingLanMedBench (formerly LingLanMiDian): 25,620 expert-verified items across 13 subtasks and five domains. Each subtask ha…"
+seo_description: "LingLanMedBench — TCM LLM dataset in Awesome-TCM-LLM. LingLanMedBench (formerly LingLanMiDian): 25,620 expert-verified items across 13 subtasks and five domains. Each subtask ha…"
 keywords:
 - "TCM LLM"
 - "Traditional Chinese Medicine"
 - "Awesome-TCM-LLM"
 - "dataset"
 - "benchmark"
-- "LingLan"
+- "LingLanMedBench"
 tcm_type: "dataset"
 tcm_type_label: "dataset"
 tcm_date: "2026"

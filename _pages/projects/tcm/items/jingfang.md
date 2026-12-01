@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "Jingfang — TCM LLM resource in Awesome-TCM-LLM. LLM-based multi-agent TCM diagnosis/treatment system reporting large relative SDT gains under the authors' protocol."
-seo_description: "Jingfang — TCM LLM resource in Awesome-TCM-LLM. LLM-based multi-agent TCM diagnosis/treatment system reporting large relative SDT gains under the authors' protocol."
+description: "Jingfang — TCM LLM resource in Awesome-TCM-LLM. Multi-agent TCM consultation and treatment system combining Ten Questions Song-guided inquiry, syndrome classification, and two-s…"
+seo_description: "Jingfang — TCM LLM resource in Awesome-TCM-LLM. Multi-agent TCM consultation and treatment system combining Ten Questions Song-guided inquiry, syndrome classification, and two-s…"
 keywords:
 - "TCM LLM"
 - "Traditional Chinese Medicine"

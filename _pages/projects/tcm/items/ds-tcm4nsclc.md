@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "TCM4NSCLC — TCM LLM dataset in Awesome-TCM-LLM. Computable real-world outpatient records from one senior TCM physician on non-small-cell lung cancer, for syndrome differentiatio…"
-seo_description: "TCM4NSCLC — TCM LLM dataset in Awesome-TCM-LLM. Computable real-world outpatient records from one senior TCM physician on non-small-cell lung cancer, for syndrome differentiatio…"
+description: "TCM4NSCLC — TCM LLM dataset in Awesome-TCM-LLM. 3,790 non-small-cell lung cancer case records from one senior TCM physician, including repeat visits, for syndrome differentiatio…"
+seo_description: "TCM4NSCLC — TCM LLM dataset in Awesome-TCM-LLM. 3,790 non-small-cell lung cancer case records from one senior TCM physician, including repeat visits, for syndrome differentiatio…"
 keywords:
 - "TCM LLM"
 - "Traditional Chinese Medicine"

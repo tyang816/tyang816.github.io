@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "TCM-VisResolve (TCM-VR) — TCM LLM resource in Awesome-TCM-LLM. Qwen2.5-VL-based TCM multimodal LLM — 163-class dried-herb recognition over 220k images plus clinical MCQs with 88…"
-seo_description: "TCM-VisResolve (TCM-VR) — TCM LLM resource in Awesome-TCM-LLM. Qwen2.5-VL-based TCM multimodal LLM — 163-class dried-herb recognition over 220k images plus clinical MCQs with 88…"
+description: "TCM-VisResolve (TCM-VR) — TCM LLM resource in Awesome-TCM-LLM. Qwen2.5-VL-based dried-herb recognition and clinical MCQ model. The authors' model card reports 163 herb categorie…"
+seo_description: "TCM-VisResolve (TCM-VR) — TCM LLM resource in Awesome-TCM-LLM. Qwen2.5-VL-based dried-herb recognition and clinical MCQ model. The authors' model card reports 163 herb categorie…"
 keywords:
 - "TCM LLM"
 - "Traditional Chinese Medicine"

@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "青囊 (QingNangTCM)｜中医大模型（TCM LLM）资源。参数高效微调的中医问答与临床推理模型，构建10万条QnTCM_Dataset语料"
-seo_description: "青囊 (QingNangTCM)｜中医大模型（TCM LLM）资源。参数高效微调的中医问答与临床推理模型，构建10万条QnTCM_Dataset语料"
+description: "青囊 (QingNangTCM)｜中医大模型（TCM LLM）资源。基于 GLM-4-9B-Chat，以 P-Tuning v2 适配中医问答与临床推理；构建 100,000 条 QnTCM_Dataset 训练语料。"
+seo_description: "青囊 (QingNangTCM)｜中医大模型（TCM LLM）资源。基于 GLM-4-9B-Chat，以 P-Tuning v2 适配中医问答与临床推理；构建 100,000 条 QnTCM_Dataset 训练语料。"
 keywords:
 - "中医大模型"
 - "TCM LLM"

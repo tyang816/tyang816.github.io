@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "MedChatZH｜中医大模型（TCM LLM）资源。面向中医问诊对话的微调大语言模型 MedChatZH，开源问诊数据集与模型权重（Computers in Biology and Medicine 2024）"
-seo_description: "MedChatZH｜中医大模型（TCM LLM）资源。面向中医问诊对话的微调大语言模型 MedChatZH，开源问诊数据集与模型权重（Computers in Biology and Medicine 2024）"
+description: "MedChatZH｜中医大模型（TCM LLM）资源。基于 Baichuan-7B 的中医问诊对话模型，公开配套问诊数据与模型权重（Computers in Biology and Medicine 2024）。"
+seo_description: "MedChatZH｜中医大模型（TCM LLM）资源。基于 Baichuan-7B 的中医问诊对话模型，公开配套问诊数据与模型权重（Computers in Biology and Medicine 2024）。"
 keywords:
 - "中医大模型"
 - "TCM LLM"

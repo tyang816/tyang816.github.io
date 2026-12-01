@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "TCM-VisResolve (TCM-VR)｜中医大模型（TCM LLM）资源。基于Qwen2.5-VL的中医多模态大模型，支持163类22万张干药材图像识别与88万候选答案临床MCQ"
-seo_description: "TCM-VisResolve (TCM-VR)｜中医大模型（TCM LLM）资源。基于Qwen2.5-VL的中医多模态大模型，支持163类22万张干药材图像识别与88万候选答案临床MCQ"
+description: "TCM-VisResolve (TCM-VR)｜中医大模型（TCM LLM）资源。基于 Qwen2.5-VL，支持干药材识别与临床选择题问答；作者模型卡报告 163 类药材、220,000 张图像和 220,000 道选择题（共 880,000 个答案选项）。"
+seo_description: "TCM-VisResolve (TCM-VR)｜中医大模型（TCM LLM）资源。基于 Qwen2.5-VL，支持干药材识别与临床选择题问答；作者模型卡报告 163 类药材、220,000 张图像和 220,000 道选择题（共 880,000 个答案选项）。"
 keywords:
 - "中医大模型"
 - "TCM LLM"

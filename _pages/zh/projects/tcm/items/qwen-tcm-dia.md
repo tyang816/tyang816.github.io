@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "Qwen-TCM-Dia｜中医大模型（TCM LLM）资源。面向中医泄泻的专科微调模型（续训+CoT指令微调），覆盖症状→病机→治法→方药推理链。Digital Chinese Medicine 署名首都医科大学附属北京中医医院与北京中医药大学等"
-seo_description: "Qwen-TCM-Dia｜中医大模型（TCM LLM）资源。面向中医泄泻的专科微调模型（续训+CoT指令微调），覆盖症状→病机→治法→方药推理链。Digital Chinese Medicine 署名首都医科大学附属北京中医医院与北京中医药大学等"
+description: "Qwen-TCM-Dia｜中医大模型（TCM LLM）资源。基于 Qwen2.5 的中医泄泻专科模型，以两阶段 LoRA 完成领域续训和思维链指令微调，连接症状、病机、治法与方药。"
+seo_description: "Qwen-TCM-Dia｜中医大模型（TCM LLM）资源。基于 Qwen2.5 的中医泄泻专科模型，以两阶段 LoRA 完成领域续训和思维链指令微调，连接症状、病机、治法与方药。"
 keywords:
 - "中医大模型"
 - "TCM LLM"

@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "QingNangTCM — TCM LLM resource in Awesome-TCM-LLM. Parameter-efficient fine-tuned TCM QA and clinical reasoning model; builds the 100k-item QnTCM_Dataset."
-seo_description: "QingNangTCM — TCM LLM resource in Awesome-TCM-LLM. Parameter-efficient fine-tuned TCM QA and clinical reasoning model; builds the 100k-item QnTCM_Dataset."
+description: "QingNangTCM — TCM LLM resource in Awesome-TCM-LLM. GLM-4-9B-Chat adapted with P-Tuning v2 for TCM question answering and clinical reasoning; trained with the 100,000-entry QnTCM…"
+seo_description: "QingNangTCM — TCM LLM resource in Awesome-TCM-LLM. GLM-4-9B-Chat adapted with P-Tuning v2 for TCM question answering and clinical reasoning; trained with the 100,000-entry QnTCM…"
 keywords:
 - "TCM LLM"
 - "Traditional Chinese Medicine"

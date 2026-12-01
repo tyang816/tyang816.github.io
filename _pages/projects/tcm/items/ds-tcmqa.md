@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "TCMQA — TCM LLM dataset in Awesome-TCM-LLM. 38,279 TCM licensing questions with 15,151 responses from 101 licensed practitioners."
-seo_description: "TCMQA — TCM LLM dataset in Awesome-TCM-LLM. 38,279 TCM licensing questions with 15,151 responses from 101 licensed practitioners."
+description: "TCMQA — TCM LLM dataset in Awesome-TCM-LLM. The paper reports 38,279 questions and 101 practitioners. The current HF release documents 33,872 qa rows and 5,250 doctor-annotated …"
+seo_description: "TCMQA — TCM LLM dataset in Awesome-TCM-LLM. The paper reports 38,279 questions and 101 practitioners. The current HF release documents 33,872 qa rows and 5,250 doctor-annotated …"
 keywords:
 - "TCM LLM"
 - "Traditional Chinese Medicine"

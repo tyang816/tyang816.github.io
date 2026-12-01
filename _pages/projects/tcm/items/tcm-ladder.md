@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "TCM-Ladder — TCM LLM resource in Awesome-TCM-LLM. First large multimodal TCM QA benchmark with 52,000+ items (NeurIPS 2025)."
-seo_description: "TCM-Ladder — TCM LLM resource in Awesome-TCM-LLM. First large multimodal TCM QA benchmark with 52,000+ items (NeurIPS 2025)."
+description: "TCM-Ladder — TCM LLM resource in Awesome-TCM-LLM. Multimodal TCM benchmark with 52,169 question-answer pairs and image, audio, and video data (NeurIPS 2025)."
+seo_description: "TCM-Ladder — TCM LLM resource in Awesome-TCM-LLM. Multimodal TCM benchmark with 52,169 question-answer pairs and image, audio, and video data (NeurIPS 2025)."
 keywords:
 - "TCM LLM"
 - "Traditional Chinese Medicine"

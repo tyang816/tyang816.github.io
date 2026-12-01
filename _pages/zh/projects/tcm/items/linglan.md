@@ -1,6 +1,6 @@
 ---
 permalink: /zh/projects/tcm/items/linglan/
-title: "灵兰秘典 (LingLan) | 中医大模型"
+title: "LingLanMedBench（灵兰） | 中医大模型"
 layout: default
 project: tcm
 section: item
@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "灵兰秘典 (LingLan)｜中医大模型（TCM LLM）资源。大规模多任务中医评测基准，覆盖 5 大域、13 子任务、25620 条经专家核对的实例"
-seo_description: "灵兰秘典 (LingLan)｜中医大模型（TCM LLM）资源。大规模多任务中医评测基准，覆盖 5 大域、13 子任务、25620 条经专家核对的实例"
+description: "LingLanMedBench（灵兰）｜中医大模型（TCM LLM）资源。LingLanMedBench（原 LingLanMiDian）：5 大域、13 个子任务，共 25,620 条专家核验样本；每个子任务从完整集内选取 400 条构成 Hard 子集。"
+seo_description: "LingLanMedBench（灵兰）｜中医大模型（TCM LLM）资源。LingLanMedBench（原 LingLanMiDian）：5 大域、13 个子任务，共 25,620 条专家核验样本；每个子任务从完整集内选取 400 条构成 Hard 子集。"
 keywords:
 - "中医大模型"
 - "TCM LLM"
@@ -23,7 +23,7 @@ keywords:
 - "资源"
 - "benchmark"
 - "evaluation"
-- "灵兰秘典 (LingLan)"
+- "LingLanMedBench（灵兰）"
 tcm_type: "resource"
 tcm_type_label: "资源"
 tcm_date: "2026"

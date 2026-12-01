@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "Qwen-TCM-Dia — TCM LLM resource in Awesome-TCM-LLM. Specialty fine-tuned model for TCM diarrhea care (CPT + CoT SFT) covering symptom→pathomechanism→method→formula chains. Digit…"
-seo_description: "Qwen-TCM-Dia — TCM LLM resource in Awesome-TCM-LLM. Specialty fine-tuned model for TCM diarrhea care (CPT + CoT SFT) covering symptom→pathomechanism→method→formula chains. Digit…"
+description: "Qwen-TCM-Dia — TCM LLM resource in Awesome-TCM-LLM. Qwen2.5-based model for TCM diarrhea care, using two-stage LoRA for continued domain pretraining and chain-of-thought instruc…"
+seo_description: "Qwen-TCM-Dia — TCM LLM resource in Awesome-TCM-LLM. Qwen2.5-based model for TCM diarrhea care, using two-stage LoRA for continued domain pretraining and chain-of-thought instruc…"
 keywords:
 - "TCM LLM"
 - "Traditional Chinese Medicine"

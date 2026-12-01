@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "DoPI｜中医大模型（TCM LLM）资源。类医生主动问诊中医大模型，引导模型+专家模型协同架构，问诊准确率84.68%。arXiv HTML 署名天津大学、香港中文大学与中国电科"
-seo_description: "DoPI｜中医大模型（TCM LLM）资源。类医生主动问诊中医大模型，引导模型+专家模型协同架构，问诊准确率84.68%。arXiv HTML 署名天津大学、香港中文大学与中国电科"
+description: "DoPI｜中医大模型（TCM LLM）资源。引导模型与专家模型协同的主动问诊系统；在论文模拟问诊评测中，DoPI-7B 的最终诊断准确率为 84.68%。"
+seo_description: "DoPI｜中医大模型（TCM LLM）资源。引导模型与专家模型协同的主动问诊系统；在论文模拟问诊评测中，DoPI-7B 的最终诊断准确率为 84.68%。"
 keywords:
 - "中医大模型"
 - "TCM LLM"

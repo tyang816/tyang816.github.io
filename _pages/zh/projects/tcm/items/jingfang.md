@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "经方 (Jingfang)｜中医大模型（TCM LLM）资源。基于LLM的中医多智能体诊疗系统，辨证精度提升124%"
-seo_description: "经方 (Jingfang)｜中医大模型（TCM LLM）资源。基于LLM的中医多智能体诊疗系统，辨证精度提升124%"
+description: "经方 (Jingfang)｜中医大模型（TCM LLM）资源。多智能体中医问诊与辨证论治系统，结合十问歌引导问诊、证候判别模型和双阶段处方检索。"
+seo_description: "经方 (Jingfang)｜中医大模型（TCM LLM）资源。多智能体中医问诊与辨证论治系统，结合十问歌引导问诊、证候判别模型和双阶段处方检索。"
 keywords:
 - "中医大模型"
 - "TCM LLM"

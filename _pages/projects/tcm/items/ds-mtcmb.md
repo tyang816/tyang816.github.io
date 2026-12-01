@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "MTCMB — TCM LLM dataset in Awesome-TCM-LLM. MTCMB dataset: a multi-task TCM benchmark covering knowledge, reasoning and safety, 12 subsets with ~7,100 samples (arXiv 2025)."
-seo_description: "MTCMB — TCM LLM dataset in Awesome-TCM-LLM. MTCMB dataset: a multi-task TCM benchmark covering knowledge, reasoning and safety, 12 subsets with ~7,100 samples (arXiv 2025)."
+description: "MTCMB — TCM LLM dataset in Awesome-TCM-LLM. Multi-task TCM benchmark with 12 datasets and 7,100 samples covering knowledge, reasoning, formulas, and safety (Scientific Data 2026)."
+seo_description: "MTCMB — TCM LLM dataset in Awesome-TCM-LLM. Multi-task TCM benchmark with 12 datasets and 7,100 samples covering knowledge, reasoning, formulas, and safety (Scientific Data 2026)."
 keywords:
 - "TCM LLM"
 - "Traditional Chinese Medicine"
@@ -25,7 +25,7 @@ keywords:
 - "MTCMB"
 tcm_type: "dataset"
 tcm_type_label: "dataset"
-tcm_date: "2025"
+tcm_date: "2026"
 ---
 
 {% include tcm-item.html %}

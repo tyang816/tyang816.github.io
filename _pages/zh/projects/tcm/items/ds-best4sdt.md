@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "TCM-BEST4SDT｜中医大模型（TCM LLM）数据集。TCM-BEST4SDT 辨证论治病例评测基准"
-seo_description: "TCM-BEST4SDT｜中医大模型（TCM LLM）数据集。TCM-BEST4SDT 辨证论治病例评测基准"
+description: "TCM-BEST4SDT｜中医大模型（TCM LLM）数据集。600 条评测样本：300 条辨证论治病例，以及中医基础知识、医学伦理和内容安全各 100 题；涵盖 27 个评价维度。"
+seo_description: "TCM-BEST4SDT｜中医大模型（TCM LLM）数据集。600 条评测样本：300 条辨证论治病例，以及中医基础知识、医学伦理和内容安全各 100 题；涵盖 27 个评价维度。"
 keywords:
 - "中医大模型"
 - "TCM LLM"
@@ -25,7 +25,7 @@ keywords:
 - "TCM-BEST4SDT"
 tcm_type: "dataset"
 tcm_type_label: "数据集"
-tcm_date: "2025"
+tcm_date: "2026"
 ---
 
 {% include tcm-item.html %}

@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "TCM-DS — TCM LLM resource in Awesome-TCM-LLM. Domain LLM for medicine–food homology dietary-therapy recommendation."
-seo_description: "TCM-DS — TCM LLM resource in Awesome-TCM-LLM. Domain LLM for medicine–food homology dietary-therapy recommendation."
+description: "TCM-DS — TCM LLM resource in Awesome-TCM-LLM. DeepSeek-LLM-7B adapted with LoRA and retrieval-augmented generation (RAG) for dietary-therapy recommendations based on medicine-fo…"
+seo_description: "TCM-DS — TCM LLM resource in Awesome-TCM-LLM. DeepSeek-LLM-7B adapted with LoRA and retrieval-augmented generation (RAG) for dietary-therapy recommendations based on medicine-fo…"
 keywords:
 - "TCM LLM"
 - "Traditional Chinese Medicine"

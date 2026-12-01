@@ -14,16 +14,18 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "Evidence-Based TCM Visualization Diagnosis System — TCM LLM resource in Awesome-TCM-LLM. Evidence-based TCM visualization diagnosis system: Neo4j knowledge graph (241 patterns, …"
-seo_description: "Evidence-Based TCM Visualization Diagnosis System — TCM LLM resource in Awesome-TCM-LLM. Evidence-based TCM visualization diagnosis system: Neo4j knowledge graph (241 patterns, …"
+description: "Evidence-Based TCM Visualization Diagnosis System — TCM LLM resource in Awesome-TCM-LLM. Uses a symptom–pattern knowledge graph, symptom matching and information-gain question s…"
+seo_description: "Evidence-Based TCM Visualization Diagnosis System — TCM LLM resource in Awesome-TCM-LLM. Uses a symptom–pattern knowledge graph, symptom matching and information-gain question s…"
 keywords:
 - "TCM LLM"
 - "Traditional Chinese Medicine"
 - "Awesome-TCM-LLM"
 - "resource"
+- "agent"
 - "kg"
 - "rag"
 - "dialogue"
+- "preprint"
 - "Evidence-Based TCM Visualization Diagnosis System"
 tcm_type: "resource"
 tcm_type_label: "resource"

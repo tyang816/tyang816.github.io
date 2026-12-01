@@ -14,14 +14,16 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "AcuGPT-Agent｜中医大模型（TCM LLM）资源。面向针灸治疗不孕的大模型智能系统"
-seo_description: "AcuGPT-Agent｜中医大模型（TCM LLM）资源。面向针灸治疗不孕的大模型智能系统"
+description: "AcuGPT-Agent｜中医大模型（TCM LLM）资源。围绕针灸治疗不孕，结合专科大模型、知识图谱和跨知识库路由，并以 EvalAcu 评估知识与任务能力。"
+seo_description: "AcuGPT-Agent｜中医大模型（TCM LLM）资源。围绕针灸治疗不孕，结合专科大模型、知识图谱和跨知识库路由，并以 EvalAcu 评估知识与任务能力。"
 keywords:
 - "中医大模型"
 - "TCM LLM"
 - "Traditional Chinese Medicine"
 - "资源"
 - "agent"
+- "rag"
+- "kg"
 - "AcuGPT-Agent"
 tcm_type: "resource"
 tcm_type_label: "资源"

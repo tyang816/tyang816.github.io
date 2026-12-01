@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "DoPI — TCM LLM resource in Awesome-TCM-LLM. Doctor-like proactive inquiry TCM LLM (guide + expert models); reported inquiry accuracy 84.68%. arXiv HTML authors at Tianjin Univer…"
-seo_description: "DoPI — TCM LLM resource in Awesome-TCM-LLM. Doctor-like proactive inquiry TCM LLM (guide + expert models); reported inquiry accuracy 84.68%. arXiv HTML authors at Tianjin Univer…"
+description: "DoPI — TCM LLM resource in Awesome-TCM-LLM. Proactive inquiry system combining guidance and expert models; DoPI-7B achieves 84.68% final diagnostic accuracy in the paper's simul…"
+seo_description: "DoPI — TCM LLM resource in Awesome-TCM-LLM. Proactive inquiry system combining guidance and expert models; DoPI-7B achieves 84.68% final diagnostic accuracy in the paper's simul…"
 keywords:
 - "TCM LLM"
 - "Traditional Chinese Medicine"

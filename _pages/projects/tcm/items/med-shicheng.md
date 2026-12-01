@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "Med-Shicheng — TCM LLM resource in Awesome-TCM-LLM. Lightweight master-physician experience-inheritance framework built on Tianyi; a single model internalizes 5 national masters…"
-seo_description: "Med-Shicheng — TCM LLM resource in Awesome-TCM-LLM. Lightweight master-physician experience-inheritance framework built on Tianyi; a single model internalizes 5 national masters…"
+description: "Med-Shicheng — TCM LLM resource in Awesome-TCM-LLM. Extends Tianyi's staged training approach on Qwen2.5-1.5B-Base with continued pretraining, supervised fine-tuning, and KTO; m…"
+seo_description: "Med-Shicheng — TCM LLM resource in Awesome-TCM-LLM. Extends Tianyi's staged training approach on Qwen2.5-1.5B-Base with continued pretraining, supervised fine-tuning, and KTO; m…"
 keywords:
 - "TCM LLM"
 - "Traditional Chinese Medicine"

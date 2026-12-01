@@ -14,8 +14,8 @@ redirect_from:
 author_profile: true
 sidebar_collapsed: true
 sidebar_sticky: false
-description: "灵丹-V2 (Lingdan-V2)｜中医大模型（TCM LLM）资源。北交大灵丹二代中医推理家族（Qwen3 4B/8B/14B，CPT+SFT+处方GRPO）。ModelScope 上的权重许可为 Apache-2.0。"
-seo_description: "灵丹-V2 (Lingdan-V2)｜中医大模型（TCM LLM）资源。北交大灵丹二代中医推理家族（Qwen3 4B/8B/14B，CPT+SFT+处方GRPO）。ModelScope 上的权重许可为 Apache-2.0。"
+description: "灵丹-V2 (Lingdan-V2)｜中医大模型（TCM LLM）资源。Qwen3 4B/8B/14B 中医推理模型家族，采用续训、监督微调和处方 GRPO。本轮核验 Hugging Face 的 Lingdan-8B-R1 完整权重（4个分片），模型卡声明 Apache-2.0；第三方数据沿用原许可。"
+seo_description: "灵丹-V2 (Lingdan-V2)｜中医大模型（TCM LLM）资源。Qwen3 4B/8B/14B 中医推理模型家族，采用续训、监督微调和处方 GRPO。本轮核验 Hugging Face 的 Lingdan-8B-R1 完整权重（4个分片），模型卡声明 Apache-2.0；第三方数据沿用原许可。"
 keywords:
 - "中医大模型"
 - "TCM LLM"
@@ -24,6 +24,7 @@ keywords:
 - "model"
 - "reasoning"
 - "prescription"
+- "open-weights"
 - "灵丹-V2 (Lingdan-V2)"
 tcm_type: "resource"
 tcm_type_label: "资源"
