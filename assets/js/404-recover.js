@@ -96,10 +96,11 @@
     pathPart = pathPart.replace(/:/g, '：');
     next = pathPart + queryPart;
 
+    if (/^\/(?:zh\/)?(?:projects\/tcm|tcm-en|tcm)(?:\/|$)/i.test(pathPart)) {
+      return 'https://tcmlm.cn/';
+    }
+
     var rules = [
-      [/^\/tcm-en(\/.*)?$/i, '/projects/tcm'],
-      [/^\/tcm(\/.*)?$/i, '/zh/projects/tcm'],
-      [/^\/zh\/tcm(\/.*)?$/i, '/zh/projects/tcm'],
       [/^\/pub(\/.*)?$/i, '/projects'],
       [/^\/project(\/.*)?$/i, '/projects'],
       [/^\/zh\/project(\/.*)?$/i, '/zh/projects'],

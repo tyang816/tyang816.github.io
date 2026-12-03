@@ -81,7 +81,7 @@ redirect_from:
   </div>
   <p>
     相关资源目录见
-    <a href="{{ '/zh/projects/tcm/' | relative_url }}">TCM AI</a>。
+    <a href="https://tcmlm.cn/">tcmlm.cn</a>。
   </p>
 </section>
 

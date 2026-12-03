@@ -27,7 +27,7 @@ author_profile: true
 - *人工智能*：大语言模型、图神经网络、智能体工作流
 - *生物学*：定向进化、功能预测、蛋白质设计
 
-已在 AI4Bio 相关方向发表论文 20 余篇（含 NeurIPS、ICLR、eLife 等），并担任 NMI、JCTC、ICLR 等审稿人。此外，我长期维护 [中医大模型资源大全]({{ '/zh/projects/tcm/' | relative_url }})（Awesome-TCM-LLM），持续收录中医药大语言模型的模型发布、论文、评测基准与开放数据集。
+已在 AI4Bio 相关方向发表论文 20 余篇（含 NeurIPS、ICLR、eLife 等），并担任 NMI、JCTC、ICLR 等审稿人。此外，我长期维护 [中医大模型资源大全](https://tcmlm.cn/)（Awesome-TCM-LLM），持续收录中医药大语言模型的模型发布、论文、评测基准与开放数据集。
 
 <span class='anchor' id='-news'></span>
 
@@ -39,7 +39,7 @@ author_profile: true
 - *2026.06*：&nbsp;🎉 [VenusFactory]({{ '/zh/blogs/venusfactory/' | relative_url }}) 上线 [国家研究生智慧教育平台](https://graduate.smartedu.cn/ai-for-science)（AI for Science）。
 - *2026.04*：&nbsp;🎉 [VenusFactory2]({{ '/zh/blogs/venusfactory2/' | relative_url }}) 上线免费站点 [venusfactory.bio](https://venusfactory.bio/)，技术报告见 [arXiv](https://arxiv.org/abs/2603.27303)。
 - *2026.01*：&nbsp;🎉 [VenusX]({{ '/zh/blogs/venusx/' | relative_url }}) 被 [ICLR 2026](https://openreview.net/forum?id=zcmL592XRG) 接收，榜单见 [VenusX Leaderboard]({{ '/blogs/venusx/leaderboard/' | relative_url }})。
-- *2025.10*：&nbsp;🎉 [Awesome-TCM-LLM](https://github.com/tyang816/Awesome-TCM-LLM) 汇总中医大模型新闻与开源资源，见 [开源项目 · 中医大模型]({{ '/zh/projects/tcm/' | relative_url }})。
+- *2025.10*：&nbsp;🎉 [Awesome-TCM-LLM](https://github.com/tyang816/Awesome-TCM-LLM) 汇总中医大模型新闻与开源资源，见 [tcmlm.cn](https://tcmlm.cn/)。
 - *2025.04*：&nbsp;🏆 [VenusREM]({{ '/zh/blogs/venusrem/' | relative_url }}) 在 [ProteinGym Substitution](https://proteingym.org/benchmarks) 与 [VenusMutHub](https://lianglab.sjtu.edu.cn/muthub/) 取得第一。
 
 <span class='anchor' id='-blog'></span>

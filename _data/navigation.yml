@@ -10,7 +10,7 @@ main:
     url: "https://venusfactory.bio/"
 
   - title: "TCM LLMs"
-    url: "/projects/tcm/"
+    url: "https://tcmlm.cn/"
 
   - title: "Blogs"
     url: "/blogs/"
@@ -33,7 +33,7 @@ main_zh:
     url: "https://venusfactory.bio/"
 
   - title: "中医大模型"
-    url: "/zh/projects/tcm/"
+    url: "https://tcmlm.cn/"
 
   - title: "博客"
     url: "/zh/blogs/"

@@ -83,11 +83,11 @@
   tagline_zh: 中医大模型开源资源大全
   summary: Filterable hub of TCM LLM news, papers, surveys, models, and datasets — synced with Awesome-TCM-LLM.
   summary_zh: 可筛选的中医大模型开源资源大全：论文、综述、开源权重与数据集，与 Awesome-TCM-LLM 同源维护。
-  url: /projects/tcm/
-  url_zh: /zh/projects/tcm/
+  url: https://tcmlm.cn/
+  url_zh: https://tcmlm.cn/
   code: https://github.com/tyang816/Awesome-TCM-LLM
-  catalog: /projects/tcm/
-  catalog_zh: /zh/projects/tcm/
+  catalog: https://tcmlm.cn/
+  catalog_zh: https://tcmlm.cn/
   date: 2026-09
 - name: VenusREM
   name_zh: VenusREM

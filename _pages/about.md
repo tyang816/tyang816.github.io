@@ -36,7 +36,7 @@ My research interests lie at the intersection of Artificial Intelligence and Bio
 - *AI research*: Large Language Models, Graph Neural Networks, and Agent Workflow.
 - *Biology research*: Directed Evolution, Function Prediction, and Protein Design.
 
-I have published over 20 papers in the field of AI4Bio such as [***NeurIPS***](https://papers.nips.cc/), [***ICLR***](https://openreview.net/group?id=ICLR.cc), and [***eLife***](https://elifesciences.org/). I also serve as a reviewer for [***NMI***](https://www.nature.com/natmachintell/), [***JCTC***](https://pubs.acs.org/journal/jcisd8), and [***ICLR***](https://openreview.net/group?id=ICLR.cc). I also maintain the [TCM LLM hub]({{ '/projects/tcm/' | relative_url }}) (Awesome-TCM-LLM), which continuously tracks Traditional Chinese Medicine large language models, papers, benchmarks, and open datasets.
+I have published over 20 papers in the field of AI4Bio such as [***NeurIPS***](https://papers.nips.cc/), [***ICLR***](https://openreview.net/group?id=ICLR.cc), and [***eLife***](https://elifesciences.org/). I also serve as a reviewer for [***NMI***](https://www.nature.com/natmachintell/), [***JCTC***](https://pubs.acs.org/journal/jcisd8), and [***ICLR***](https://openreview.net/group?id=ICLR.cc). I also maintain the [TCM LLM hub](https://tcmlm.cn/) (Awesome-TCM-LLM), which continuously tracks Traditional Chinese Medicine large language models, papers, benchmarks, and open datasets.
 
 <span class='anchor' id='-news'></span>
 
@@ -48,7 +48,7 @@ I have published over 20 papers in the field of AI4Bio such as [***NeurIPS***](h
 - *2026.06*: &nbsp;🎉 [VenusFactory]({{ '/blogs/venusfactory/' | relative_url }}) is now available on the [National Graduate Smart Education Platform](https://graduate.smartedu.cn/ai-for-science) (AI for Science).
 - *2026.04*: &nbsp;🎉 [VenusFactory2]({{ '/blogs/venusfactory2/' | relative_url }}) releases a **free** website at [venusfactory.bio](https://venusfactory.bio/) and technical report [here](https://arxiv.org/abs/2603.27303).
 - *2026.01*: &nbsp;🎉 [VenusX]({{ '/blogs/venusx/' | relative_url }}) was accepted by [ICLR 2026](https://openreview.net/forum?id=zcmL592XRG), please see the leaderboard [here]({{ '/blogs/venusx/leaderboard/' | relative_url }}).
-- *2025.10*: &nbsp;🎉 [Awesome-TCM-LLM](https://github.com/tyang816/Awesome-TCM-LLM) collects the news and open-source LLMs for Traditional Chinese Medicine — browse at [/projects/tcm/]({{ '/projects/tcm/' | relative_url }}).
+- *2025.10*: &nbsp;🎉 [Awesome-TCM-LLM](https://github.com/tyang816/Awesome-TCM-LLM) collects the news and open-source LLMs for Traditional Chinese Medicine — browse at [tcmlm.cn](https://tcmlm.cn/).
 - *2025.04*: &nbsp;🏆 [VenusREM]({{ '/blogs/venusrem/' | relative_url }}) achieves **1st place** in [ProteinGym Substitution](https://proteingym.org/benchmarks) and [VenusMutHub](https://lianglab.sjtu.edu.cn/muthub/) mutation prediction Leaderboard.
 
 <span class='anchor' id='-blog'></span>
