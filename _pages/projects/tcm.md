@@ -41,7 +41,7 @@ keywords:
     <a class="project-btn project-btn--primary" href="https://github.com/tyang816/Awesome-TCM-LLM" target="_blank" rel="noopener noreferrer">GitHub</a>
     <a class="project-btn project-btn--ghost" href="https://github.com/tyang816/Awesome-TCM-LLM/issues/new?template=resource.yml" target="_blank" rel="noopener noreferrer">Suggest a resource</a>
     <a class="project-btn project-btn--ghost" href="{{ '/zh/projects/tcm/' | relative_url }}">中文</a>
-    <a class="project-btn project-btn--ghost" href="{{ '/projects/' | relative_url }}">Open Projects</a>
+    <a class="project-btn project-btn--ghost" href="{{ '/blogs/' | relative_url }}">Blogs</a>
   </div>
 </header>
 
@@ -79,7 +79,7 @@ keywords:
     <li><a href="{{ '/projects/tcm/items/xinghe/' | relative_url }}">Xinghe (杏核)</a>: Xinghe-TCM Neijing reasoning model on Qwen3.5-9B with open weights (2026)</li>
     <li><a href="{{ '/projects/tcm/items/zhifangdantai/' | relative_url }}">ZhiFangDanTai (知方丹台)</a>: GraphRAG + fine-tuning formula model from Capital Normal University and UQ, with open weights (2025)</li>
     <li><a href="{{ '/projects/tcm/items/xuanhugpt/' | relative_url }}">XuanHuGPT (悬壶)</a>: parameter-efficient fine-tuned TCM domain LLM (2025)</li>
-    <li><a href="{{ '/projects/medchatzh/' | relative_url }}">MedChatZH</a>: first-author work — a Baichuan-7B model fine-tuned for Chinese medical / TCM consultation</li>
+    <li><a href="{{ '/blogs/medchatzh/' | relative_url }}">MedChatZH</a>: first-author work — a Baichuan-7B model fine-tuned for Chinese medical / TCM consultation</li>
   </ul>
   <p>See the full <a href="#tcm-heading-overview">catalog</a> below — filterable by type and year.</p>
 </section>
@@ -184,7 +184,7 @@ Web catalog: https://tyang816.github.io/projects/tcm/</code></pre>
 <section class="project-section">
   <h2 id="tcm-related">Related first-author work</h2>
   <p>
-    <a href="{{ '/projects/medchatzh/' | relative_url }}">MedChatZH</a>
+    <a href="{{ '/blogs/medchatzh/' | relative_url }}">MedChatZH</a>
     is a Baichuan-7B model fine-tuned for Chinese medical / TCM consultation — a concrete model release alongside this curated hub.
   </p>
 </section>

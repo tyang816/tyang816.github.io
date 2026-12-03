@@ -51,7 +51,7 @@
 
 {% if nc_meta.projects %}
   <section class="notes-related-projects">
-    <h2>{% if is_zh %}相关开源项目{% else %}Related Open Projects{% endif %}</h2>
+    <h2>{% if is_zh %}相关文章{% else %}Related posts{% endif %}</h2>
     <div class="project-grid project-grid--entries">
       {% for slug in nc_meta.projects %}
         {% for p in site.data.projects %}
@@ -63,7 +63,6 @@
             {% endif %}
             <a class="hub-entry" href="{% if is_zh %}{{ p.url_zh | relative_url }}{% else %}{{ p.url | relative_url }}{% endif %}">
               <div class="hub-entry__card">
-                {% include hub-media.html image=p.image mark=_pname cat=p.category %}
                 <div class="hub-entry__body">
                   <h2 class="hub-entry__title">{{ _pname }}</h2>
                   <div class="hub-entry__tags">

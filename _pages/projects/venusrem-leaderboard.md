@@ -1,13 +1,14 @@
 ---
-permalink: /projects/venusrem/leaderboard/
+permalink: /blogs/venusrem/leaderboard/
 title: VenusREM Leaderboard
 layout: default
 project: venusrem
 section: leaderboard
 lang: en
-alt_url: /zh/projects/venusrem/
+alt_url: /zh/blogs/venusrem/
 author_profile: true
 redirect_from:
+- /projects/venusrem/leaderboard/
 - /pub/venusrem/leaderboard/
 - /project/venusrem/leaderboard/
 description: VenusREM results on ProteinGym Substitution and related mutation leaderboards.
@@ -21,7 +22,7 @@ description: VenusREM results on ProteinGym Substitution and related mutation le
   </p>
   <div class="project-cta">
     <a class="project-btn project-btn--primary" href="https://proteingym.org/benchmarks" target="_blank" rel="noopener noreferrer">ProteinGym (live)</a>
-    <a class="project-btn project-btn--ghost" href="{{ '/projects/venusrem/' | relative_url }}">Overview</a>
+    <a class="project-btn project-btn--ghost" href="{{ '/blogs/venusrem/' | relative_url }}">Overview</a>
     <a class="project-btn project-btn--ghost" href="https://github.com/ai4protein/VenusREM" target="_blank" rel="noopener noreferrer">Code</a>
   </div>
 </header>
@@ -59,14 +60,14 @@ description: VenusREM results on ProteinGym Substitution and related mutation le
       </thead>
       <tbody>
         <tr>
-          <td><a href="{{ '/projects/protssn/' | relative_url }}">ProtSSN</a></td>
+          <td><a href="{{ '/blogs/protssn/' | relative_url }}">ProtSSN</a></td>
           <td>eLife 2025</td>
           <td>Coords + sequence (EGNN / graph)</td>
           <td>No</td>
           <td>Structure geometry; strong when MSAs are unavailable</td>
         </tr>
         <tr>
-          <td><a href="{{ '/projects/prosst/' | relative_url }}">ProSST</a></td>
+          <td><a href="{{ '/blogs/prosst/' | relative_url }}">ProSST</a></td>
           <td>NeurIPS 2024</td>
           <td>Local structure tokens + sequence</td>
           <td>Optional (α=0)</td>
@@ -123,7 +124,7 @@ description: VenusREM results on ProteinGym Substitution and related mutation le
 <section class="project-section">
   <h2>Related resources</h2>
   <ul>
-    <li><a href="{{ '/projects/venusrem/' | relative_url }}">VenusREM overview</a> — method, wet-lab workflow, citation</li>
+    <li><a href="{{ '/blogs/venusrem/' | relative_url }}">VenusREM overview</a> — method, wet-lab workflow, citation</li>
     <li><a href="https://huggingface.co/datasets/AI4Protein/VenusREM" target="_blank" rel="noopener noreferrer">Dataset</a> — ProteinGym a2m / a3m homology packs</li>
     <li><a href="https://venusfactory.bio" target="_blank" rel="noopener noreferrer">VenusFactory2</a> — browser scoring at venusfactory.bio</li>
   </ul>

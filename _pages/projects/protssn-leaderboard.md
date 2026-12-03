@@ -1,13 +1,14 @@
 ---
-permalink: /projects/protssn/leaderboard/
+permalink: /blogs/protssn/leaderboard/
 title: ProtSSN Leaderboard
 layout: default
 project: protssn
 section: leaderboard
 lang: en
-alt_url: /zh/projects/protssn/
+alt_url: /zh/blogs/protssn/
 author_profile: true
 redirect_from:
+- /projects/protssn/leaderboard/
 - /pub/protssn/leaderboard/
 - /project/protssn/leaderboard/
 description: ProtSSN model variants, ProteinGym context, and selected downstream applications.
@@ -22,7 +23,7 @@ description: ProtSSN model variants, ProteinGym context, and selected downstream
   </p>
   <div class="project-cta">
     <a class="project-btn project-btn--primary" href="https://proteingym.org/benchmarks" target="_blank" rel="noopener noreferrer">Live ProteinGym</a>
-    <a class="project-btn project-btn--ghost" href="{{ '/projects/protssn/' | relative_url }}">Overview</a>
+    <a class="project-btn project-btn--ghost" href="{{ '/blogs/protssn/' | relative_url }}">Overview</a>
     <a class="project-btn project-btn--ghost" href="https://huggingface.co/tyang816/ProtSSN" target="_blank" rel="noopener noreferrer">Hugging Face</a>
     <a class="project-btn project-btn--ghost" href="https://github.com/ai4protein/ProtSSN" target="_blank" rel="noopener noreferrer">Code</a>
   </div>
@@ -140,7 +141,7 @@ description: ProtSSN model variants, ProteinGym context, and selected downstream
   <div class="project-callout">
     <p>
       Honest context: later methods such as
-      <a href="{{ '/projects/venusrem/' | relative_url }}">VenusREM</a>
+      <a href="{{ '/blogs/venusrem/' | relative_url }}">VenusREM</a>
       lead ProteinGym <strong>Substitution</strong> when MSA retrieval is available.
       ProtSSN remains a strong MSA-free sequence–structure baseline and a practical end-to-end scorer when alignments are shallow, costly, or undesirable.
     </p>

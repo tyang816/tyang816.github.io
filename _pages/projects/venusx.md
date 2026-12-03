@@ -1,13 +1,14 @@
 ---
-permalink: /projects/venusx/
+permalink: /blogs/venusx/
 title: VenusX
 layout: default
 project: venusx
 section: overview
 lang: en
-alt_url: /zh/projects/venusx/
+alt_url: /zh/blogs/venusx/
 author_profile: true
 redirect_from:
+- /projects/venusx/
 - /pub/venusx/
 - /project/venusx/
 description: 'VenusX: Unlocking Fine-Grained Functional Understanding of Proteins
@@ -27,7 +28,7 @@ description: 'VenusX: Unlocking Fine-Grained Functional Understanding of Protein
     <a class="project-btn project-btn--primary" href="https://openreview.net/forum?id=zcmL592XRG" target="_blank" rel="noopener noreferrer">Paper</a>
     <a class="project-btn project-btn--ghost" href="https://github.com/ai4protein/VenusX" target="_blank" rel="noopener noreferrer">Code</a>
     <a class="project-btn project-btn--ghost" href="https://huggingface.co/collections/AI4Protein/venusx-dataset" target="_blank" rel="noopener noreferrer">Dataset</a>
-    <a class="project-btn project-btn--ghost" href="{{ '/projects/venusx/leaderboard/' | relative_url }}">Leaderboard</a>
+    <a class="project-btn project-btn--ghost" href="{{ '/blogs/venusx/leaderboard/' | relative_url }}">Leaderboard</a>
   </div>
 </header>
 
@@ -87,7 +88,7 @@ description: 'VenusX: Unlocking Fine-Grained Functional Understanding of Protein
     <p>
       Structure-aware models (e.g. SaProt) often lead difficult <strong>cross-family residue</strong> and <strong>fragment MF50</strong> settings, while strong sequence PLMs (Ankh, ESM2) can dominate easier <strong>mixed-family</strong> residue tasks.
       Pairwise F50 active-site matching is led by structure-aware / alignment methods such as ESM-IF and Foldseek.
-      Full curated tables and tabs live on the <a href="{{ '/projects/venusx/leaderboard/' | relative_url }}">leaderboard page</a>; the interactive board remains at
+      Full curated tables and tabs live on the <a href="{{ '/blogs/venusx/leaderboard/' | relative_url }}">leaderboard page</a>; the interactive board remains at
       <a href="https://ai4protein.github.io/venusx/" target="_blank" rel="noopener noreferrer">ai4protein.github.io/venusx</a>.
     </p>
   </div>

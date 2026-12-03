@@ -1,13 +1,14 @@
 ---
-permalink: /projects/venusx/leaderboard/
+permalink: /blogs/venusx/leaderboard/
 title: VenusX Leaderboard
 layout: default
 project: venusx
 section: leaderboard
 lang: en
-alt_url: /zh/projects/venusx/
+alt_url: /zh/blogs/venusx/
 author_profile: true
 redirect_from:
+- /projects/venusx/leaderboard/
 - /pub/venusx/leaderboard/
 - /project/venusx/leaderboard/
 description: VenusX benchmark leaderboard for residue, fragment, and pairwise functional
@@ -22,7 +23,7 @@ description: VenusX benchmark leaderboard for residue, fragment, and pairwise fu
     Higher is better unless noted.
   </p>
   <div class="project-cta">
-    <a class="project-btn project-btn--primary" href="{{ '/projects/venusx/' | relative_url }}">Overview</a>
+    <a class="project-btn project-btn--primary" href="{{ '/blogs/venusx/' | relative_url }}">Overview</a>
     <a class="project-btn project-btn--ghost" href="https://ai4protein.github.io/venusx/" target="_blank" rel="noopener noreferrer">Full interactive board</a>
     <a class="project-btn project-btn--ghost" href="https://github.com/ai4protein/VenusX" target="_blank" rel="noopener noreferrer">Code</a>
   </div>
@@ -231,6 +232,6 @@ description: VenusX benchmark leaderboard for residue, fragment, and pairwise fu
     <a href="https://github.com/ai4protein/VenusX" target="_blank" rel="noopener noreferrer">ai4protein/VenusX</a>.
     Datasets:
     <a href="https://huggingface.co/collections/AI4Protein/venusx-dataset" target="_blank" rel="noopener noreferrer">Hugging Face collection</a>.
-    Read the <a href="{{ '/projects/venusx/' | relative_url }}">project overview</a> for task definitions and citation.
+    Read the <a href="{{ '/blogs/venusx/' | relative_url }}">project overview</a> for task definitions and citation.
   </p>
 </section>

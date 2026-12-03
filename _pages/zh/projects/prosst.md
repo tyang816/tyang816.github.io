@@ -1,14 +1,15 @@
 ---
-permalink: /zh/projects/prosst/
+permalink: /zh/blogs/prosst/
 title: ProSST
 layout: default
 project: prosst
 section: overview
 lang: zh-CN
-alt_url: /projects/prosst/
+alt_url: /blogs/prosst/
 author_profile: true
 description: ProSST：量化结构与解耦注意力的蛋白质语言建模（NeurIPS 2024）。
 redirect_from:
+- /zh/projects/prosst/
 - /zh/pub/prosst/
 - /zh/project/prosst/
 ---
@@ -27,7 +28,7 @@ redirect_from:
     <a class="project-btn project-btn--primary" href="https://proceedings.neurips.cc/paper_files/paper/2024/file/3ed57b293db0aab7cc30c44f45262348-Paper-Conference.pdf" target="_blank" rel="noopener noreferrer">论文</a>
     <a class="project-btn project-btn--ghost" href="https://github.com/ai4protein/ProSST" target="_blank" rel="noopener noreferrer">代码</a>
     <a class="project-btn project-btn--ghost" href="https://huggingface.co/AI4Protein/ProSST-2048" target="_blank" rel="noopener noreferrer">模型</a>
-    <a class="project-btn project-btn--ghost" href="{{ '/projects/prosst/leaderboard/' | relative_url }}">排行榜</a>
+    <a class="project-btn project-btn--ghost" href="{{ '/blogs/prosst/leaderboard/' | relative_url }}">排行榜</a>
   </div>
 </header>
 
@@ -70,7 +71,7 @@ tokenizer = AutoTokenizer.from_pretrained(
       检查点系列见
       <a href="https://huggingface.co/AI4Protein?search_models=ProSST" target="_blank" rel="noopener noreferrer">AI4Protein/ProSST-*</a>。
       后续工作
-      <a href="{{ '/zh/projects/venusrem/' | relative_url }}">VenusREM</a>
+      <a href="{{ '/zh/blogs/venusrem/' | relative_url }}">VenusREM</a>
       在同一结构感知基础上引入 MSA 检索，并领跑 ProteinGym Substitution；
       亦可在
       <a href="https://venusfactory.bio/" target="_blank" rel="noopener noreferrer">VenusFactory2</a>

@@ -9,8 +9,8 @@
 |------|-----|
 | 英文首页 | `https://tyang816.github.io/` |
 | 中文首页 | `https://tyang816.github.io/zh/` |
-| Open Projects（英） | `https://tyang816.github.io/projects/` |
-| 开源项目（中） | `https://tyang816.github.io/zh/projects/` |
+| Blogs（英） | `https://tyang816.github.io/blogs/` |
+| 博客（中） | `https://tyang816.github.io/zh/blogs/` |
 | 中医门户（中文） | `https://tyang816.github.io/zh/projects/tcm/` |
 | TCM 英文目录 | `https://tyang816.github.io/projects/tcm/` |
 | 开源中医大模型 | `https://tyang816.github.io/zh/projects/tcm/models/` |
@@ -25,7 +25,7 @@
 
 旧路径已用 `redirect_from` 承接：`/pub/`、`/project/`、`/tcm/`、`/tcm-en/` → 对应 `/projects/...`。
 
-重点申请索引：`/`、`/zh/`、`/projects/`、`/zh/projects/`、`/projects/venusx/`、`/projects/venusrem/`、`/projects/prosst/`、`/projects/protssn/`、`/projects/venusfactory2/`、`/projects/tcm/`、`/zh/projects/tcm/`、`/notes/`、`/zh/notes/`、`/timeline/`、`/zh/timeline/`。
+重点申请索引：`/`、`/zh/`、`/blogs/`、`/zh/blogs/`、`/blogs/venusx/`、`/blogs/venusrem/`、`/blogs/prosst/`、`/blogs/protssn/`、`/blogs/venusfactory2/`、`/projects/tcm/`、`/zh/projects/tcm/`、`/notes/`、`/zh/notes/`、`/timeline/`、`/zh/timeline/`。旧的 `/projects/<slug>/` 会跳到 `/blogs/<slug>/`。
 
 ---
 
@@ -44,12 +44,12 @@
 部署后自检：
 
 ```bash
-for u in / /zh/ /projects/ /zh/projects/ /projects/venusx/ /projects/tcm/ /zh/projects/tcm/ /notes/ /zh/notes/; do
+for u in / /zh/ /blogs/ /zh/blogs/ /blogs/venusx/ /projects/tcm/ /zh/projects/tcm/ /notes/ /zh/notes/; do
   code=$(curl -sL -o /dev/null -w '%{http_code}' "https://tyang816.github.io${u}")
   echo "$code $u"
 done
 curl -sL https://tyang816.github.io/sitemap_i18n.xml | rg 'projects/venusx|zh/projects' | head
-curl -sL https://tyang816.github.io/projects/venusx/ | rg 'og:image|SoftwareSourceCode|canonical|hreflang' | head
+curl -sL https://tyang816.github.io/blogs/venusx/ | rg 'og:image|SoftwareSourceCode|canonical|hreflang' | head
 ```
 
 期望：关键 URL 均为 `200`；`sitemap_i18n` 含 projects；项目页有 OG 图与 JSON-LD。
@@ -97,36 +97,36 @@ GitHub Pages 在国内访问与百度抓取均不稳定，**可跳过**。若仍
 在每个一作仓库 README 顶部徽章区增加 Project page：
 
 ```markdown
-[![Project](https://img.shields.io/badge/Project-tyang816.github.io-blue)](https://tyang816.github.io/projects/venusx/)
+[![Project](https://img.shields.io/badge/Project-tyang816.github.io-blue)](https://tyang816.github.io/blogs/venusx/)
 ```
 
 | 仓库 | 链接 |
 |------|------|
-| ai4protein/VenusX | `https://tyang816.github.io/projects/venusx/` |
-| ai4protein/VenusREM | `https://tyang816.github.io/projects/venusrem/` |
-| ai4protein/ProSST | `https://tyang816.github.io/projects/prosst/` |
-| ai4protein/ProtSSN | `https://tyang816.github.io/projects/protssn/` |
-| ai4protein/VenusFactory2 | `https://tyang816.github.io/projects/venusfactory2/` |
-| ai4protein/VenusRAR | `https://tyang816.github.io/projects/venusrar/` |
+| ai4protein/VenusX | `https://tyang816.github.io/blogs/venusx/` |
+| ai4protein/VenusREM | `https://tyang816.github.io/blogs/venusrem/` |
+| ai4protein/ProSST | `https://tyang816.github.io/blogs/prosst/` |
+| ai4protein/ProtSSN | `https://tyang816.github.io/blogs/protssn/` |
+| ai4protein/VenusFactory2 | `https://tyang816.github.io/blogs/venusfactory2/` |
+| ai4protein/VenusRAR | `https://tyang816.github.io/blogs/venusrar/` |
 | tyang816/Awesome-TCM-LLM | `https://tyang816.github.io/zh/projects/tcm/`（中） / `https://tyang816.github.io/projects/tcm/`（英） |
-| tyang816/MedChatZH | `https://tyang816.github.io/projects/medchatzh/` |
-| tyang816/SES-Adapter | `https://tyang816.github.io/projects/ses-adapter/` |
+| tyang816/MedChatZH | `https://tyang816.github.io/blogs/medchatzh/` |
+| tyang816/SES-Adapter | `https://tyang816.github.io/blogs/ses-adapter/` |
 
 论文/会议页若可改链接，优先链项目页而非仅 PDF。
 
 ### 4.2 Hugging Face Model / Dataset Card
 
 ```markdown
-- Project page: https://tyang816.github.io/projects/<slug>/
+- Project page: https://tyang816.github.io/blogs/<slug>/
 ```
 
 ### 4.3 Google Scholar
 
-个人资料 →「主页」可填：`https://tyang816.github.io/` 或 `https://tyang816.github.io/projects/`。
+个人资料 →「主页」可填：`https://tyang816.github.io/` 或 `https://tyang816.github.io/blogs/`。
 
 ### 4.4 中文渠道
 
-Awesome-TCM-LLM README、知乎/博客统一指向 `/zh/projects/tcm/` 与 `/zh/projects/`。
+Awesome-TCM-LLM README、知乎/博客统一指向 `/zh/projects/tcm/` 与 `/zh/blogs/`。
 
 TCM 汇聚页数据来自本仓库 `_data/tcm_catalog.json`（由 `scripts/sync_tcm_catalog.py` 从 Awesome-TCM-LLM 同步；优先本地 `--repo`，并合并 `data/i18n_en.yml` 英文摘要），条目详情在 `/zh/projects/tcm/items/<id>/` 与 `/projects/tcm/items/<id>/`。上游 `meta.portal_url` 若仍指向旧 `/tcm/`，应改为 `/projects/tcm/`（中文 `/zh/projects/tcm/`）。
 

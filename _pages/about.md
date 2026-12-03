@@ -24,8 +24,6 @@ redirect_from:
   - /resume
   - /publications/
   - /publications
-  - /blog/
-  - /blog
 ---
 
 <span class='anchor' id='about-me'></span>
@@ -45,13 +43,20 @@ I have published over 20 papers in the field of AI4Bio such as [***NeurIPS***](h
 ## 🔥 News
 {:.home-section}
 - *2026.11*: &nbsp;🎉 Joined the [Dayan AI4S Community](https://science.tencent.com/dayanAI4S/person/af8fb36b6b06a418003c36847a8acaa2) (Tencent Cloud Education).
-- *2026.09*: &nbsp;🎉 We release [VenusREM-Harness]({{ '/projects/venusrem-harness/' | relative_url }}), which can enhance mutation-effect prediction for any PFM, and **VenusREM2** reaches a new ProteinGym SOTA of **0.556**. Technical report [here](https://arxiv.org/abs/2609.34654). Code is available at [GitHub](https://github.com/ai4protein/VenusREM-Harness).
+- *2026.09*: &nbsp;🎉 We release [VenusREM-Harness]({{ '/blogs/venusrem-harness/' | relative_url }}), which can enhance mutation-effect prediction for any PFM, and **VenusREM2** reaches a new ProteinGym SOTA of **0.556**. Technical report [here](https://arxiv.org/abs/2609.34654). Code is available at [GitHub](https://github.com/ai4protein/VenusREM-Harness).
 - *2026.07*: &nbsp;🎉 [MatwingsVenus (晓鹜)](https://matvenus.com/) wins the **WAIC 2026 National Treasure** and is featured at the [WAIC 2026](https://mp.weixin.qq.com/s/xOOBUqEMyoeONBsGV4vh-A).
-- *2026.06*: &nbsp;🎉 [VenusFactory]({{ '/projects/venusfactory/' | relative_url }}) is now available on the [National Graduate Smart Education Platform](https://graduate.smartedu.cn/ai-for-science) (AI for Science).
-- *2026.04*: &nbsp;🎉 [VenusFactory2]({{ '/projects/venusfactory2/' | relative_url }}) releases a **free** website at [venusfactory.bio](https://venusfactory.bio/) and technical report [here](https://arxiv.org/abs/2603.27303).
-- *2026.01*: &nbsp;🎉 [VenusX]({{ '/projects/venusx/' | relative_url }}) was accepted by [ICLR 2026](https://openreview.net/forum?id=zcmL592XRG), please see the leaderboard [here]({{ '/projects/venusx/leaderboard/' | relative_url }}).
+- *2026.06*: &nbsp;🎉 [VenusFactory]({{ '/blogs/venusfactory/' | relative_url }}) is now available on the [National Graduate Smart Education Platform](https://graduate.smartedu.cn/ai-for-science) (AI for Science).
+- *2026.04*: &nbsp;🎉 [VenusFactory2]({{ '/blogs/venusfactory2/' | relative_url }}) releases a **free** website at [venusfactory.bio](https://venusfactory.bio/) and technical report [here](https://arxiv.org/abs/2603.27303).
+- *2026.01*: &nbsp;🎉 [VenusX]({{ '/blogs/venusx/' | relative_url }}) was accepted by [ICLR 2026](https://openreview.net/forum?id=zcmL592XRG), please see the leaderboard [here]({{ '/blogs/venusx/leaderboard/' | relative_url }}).
 - *2025.10*: &nbsp;🎉 [Awesome-TCM-LLM](https://github.com/tyang816/Awesome-TCM-LLM) collects the news and open-source LLMs for Traditional Chinese Medicine — browse at [/projects/tcm/]({{ '/projects/tcm/' | relative_url }}).
-- *2025.04*: &nbsp;🏆 [VenusREM]({{ '/projects/venusrem/' | relative_url }}) achieves **1st place** in [ProteinGym Substitution](https://proteingym.org/benchmarks) and [VenusMutHub](https://lianglab.sjtu.edu.cn/muthub/) mutation prediction Leaderboard.
+- *2025.04*: &nbsp;🏆 [VenusREM]({{ '/blogs/venusrem/' | relative_url }}) achieves **1st place** in [ProteinGym Substitution](https://proteingym.org/benchmarks) and [VenusMutHub](https://lianglab.sjtu.edu.cn/muthub/) mutation prediction Leaderboard.
+
+<span class='anchor' id='-blog'></span>
+
+## ✍️ Blogs
+{:.home-section}
+
+{% include blog-latest.html limit=3 %}
 
 <span class='anchor' id='-selected-publications'></span>
 
@@ -102,7 +107,15 @@ I have published over 20 papers in the field of AI4Bio such as [***NeurIPS***](h
 
 ## 📖 Educations
 {:.home-section}
-- *2025.09 - Now*, Shanghai Jiao Tong University & Shanghai Innovation Institute. Ph.D. in Computer Science. 
+- *2025.09 - Now*, Shanghai Jiao Tong University & Shanghai Innovation Institute. Ph.D. in Computer Science & GPA 3.7/4.0.
 - *2022.06 - 2025.06*, East China University of Science and Technology. M.S. in Computer Science & GPA: 3.8 / 4.0 & #1 ranking. 
 - *2018.09 - 2022.06*, East China University of Science and Technology. B.S. in Software Engineering & GPA 3.8/4.0 & #1 ranking.
+
+<span class='anchor' id='-experience'></span>
+
+## 💼 Experience
+{:.home-section}
+- *2025.11 - Now*, <a class="exp-org" href="https://www.matwings.com/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/matwings.svg' | relative_url }}" alt="">Matwings</a> Head of Agent R&D.
+- *2023.09 - 2025.06*, <a class="exp-org" href="https://www.shlab.org.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/shlab.webp' | relative_url }}" alt="">Shanghai Artificial Intelligence Laboratory</a>. AI4Science Algorithm Intern.
+- *2023.07 - 2023.08*, <a class="exp-org" href="https://www.sciai.com.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/sjtu-cq.svg' | relative_url }}" alt="">Shanghai Jiao Tong University Chongqing Artificial Intelligence Institute</a>. LLM Development Intern.
 

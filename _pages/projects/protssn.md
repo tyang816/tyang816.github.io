@@ -1,13 +1,14 @@
 ---
-permalink: /projects/protssn/
+permalink: /blogs/protssn/
 title: ProtSSN
 layout: default
 project: protssn
 section: overview
 lang: en
-alt_url: /zh/projects/protssn/
+alt_url: /zh/blogs/protssn/
 author_profile: true
 redirect_from:
+- /projects/protssn/
 - /pub/protssn/
 - /project/protssn/
 description: 'ProtSSN: semantical and geometrical protein encoding toward enhanced
@@ -28,7 +29,7 @@ description: 'ProtSSN: semantical and geometrical protein encoding toward enhanc
     <a class="project-btn project-btn--primary" href="https://elifesciences.org/articles/98033" target="_blank" rel="noopener noreferrer">Paper</a>
     <a class="project-btn project-btn--ghost" href="https://github.com/ai4protein/ProtSSN" target="_blank" rel="noopener noreferrer">Code</a>
     <a class="project-btn project-btn--ghost" href="https://huggingface.co/tyang816/ProtSSN" target="_blank" rel="noopener noreferrer">Models</a>
-    <a class="project-btn project-btn--ghost" href="{{ '/projects/protssn/leaderboard/' | relative_url }}">Leaderboard</a>
+    <a class="project-btn project-btn--ghost" href="{{ '/blogs/protssn/leaderboard/' | relative_url }}">Leaderboard</a>
     <a class="project-btn project-btn--ghost" href="https://proteingym.org/benchmarks" target="_blank" rel="noopener noreferrer">ProteinGym</a>
   </div>
 </header>
@@ -80,8 +81,8 @@ description: 'ProtSSN: semantical and geometrical protein encoding toward enhanc
   <h2>When to use ProtSSN vs ProSST / VenusREM</h2>
   <ul>
     <li><strong>ProtSSN</strong> — Best when you have (or can fold) a structure, want a compact EGNN adapter on ESM2, and prefer an MSA-free pipeline for zero-shot fitness or early directed-evolution screens.</li>
-    <li><strong><a href="{{ '/projects/prosst/' | relative_url }}">ProSST</a></strong> — A full sequence–structure Transformer with quantized structure tokens and disentangled attention; use when you want a dedicated structure-conditioned PLM rather than an EGNN adapter.</li>
-    <li><strong><a href="{{ '/projects/venusrem/' | relative_url }}">VenusREM</a></strong> — Prefer when deep MSAs are available and you need top ProteinGym Substitution accuracy via retrieval-enhanced scoring; VenusREM later leads that board relative to ProtSSN’s 2023 ensemble result.</li>
+    <li><strong><a href="{{ '/blogs/prosst/' | relative_url }}">ProSST</a></strong> — A full sequence–structure Transformer with quantized structure tokens and disentangled attention; use when you want a dedicated structure-conditioned PLM rather than an EGNN adapter.</li>
+    <li><strong><a href="{{ '/blogs/venusrem/' | relative_url }}">VenusREM</a></strong> — Prefer when deep MSAs are available and you need top ProteinGym Substitution accuracy via retrieval-enhanced scoring; VenusREM later leads that board relative to ProtSSN’s 2023 ensemble result.</li>
   </ul>
 </section>
 
@@ -96,7 +97,7 @@ description: 'ProtSSN: semantical and geometrical protein encoding toward enhanc
     <li><a href="https://github.com/ai4protein/VenusFactory2" target="_blank" rel="noopener noreferrer">VenusFactory2</a> / <a href="https://venusfactory.bio/" target="_blank" rel="noopener noreferrer">web server</a> — zero-shot mutation scoring in an open engineering toolkit.</li>
   </ul>
   <p>
-    See the <a href="{{ '/projects/protssn/leaderboard/' | relative_url }}">leaderboard page</a> for model variants, ProteinGym context, and the applications table.
+    See the <a href="{{ '/blogs/protssn/leaderboard/' | relative_url }}">leaderboard page</a> for model variants, ProteinGym context, and the applications table.
   </p>
 </section>
 

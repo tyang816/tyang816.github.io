@@ -1,14 +1,15 @@
 ---
-permalink: /zh/projects/ses-adapter/
+permalink: /zh/blogs/ses-adapter/
 title: SES-Adapter
 layout: default
 project: ses-adapter
 section: overview
 lang: zh-CN
-alt_url: /projects/ses-adapter/
+alt_url: /blogs/ses-adapter/
 author_profile: true
 description: SES-Adapter：简洁、高效、可扩展的结构感知适配器，增强蛋白质语言模型（JCIM 2024）。
 redirect_from:
+- /zh/projects/ses-adapter/
 - /zh/pub/ses-adapter/
 - /zh/project/ses-adapter/
 ---

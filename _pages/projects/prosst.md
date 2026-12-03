@@ -1,13 +1,14 @@
 ---
-permalink: /projects/prosst/
+permalink: /blogs/prosst/
 title: ProSST
 layout: default
 project: prosst
 section: overview
 lang: en
-alt_url: /zh/projects/prosst/
+alt_url: /zh/blogs/prosst/
 author_profile: true
 redirect_from:
+- /projects/prosst/
 - /pub/prosst/
 - /project/prosst/
 description: 'ProSST: Protein Language Modeling with Quantized Structure and Disentangled
@@ -29,7 +30,7 @@ description: 'ProSST: Protein Language Modeling with Quantized Structure and Dis
     <a class="project-btn project-btn--primary" href="https://proceedings.neurips.cc/paper_files/paper/2024/file/3ed57b293db0aab7cc30c44f45262348-Paper-Conference.pdf" target="_blank" rel="noopener noreferrer">Paper</a>
     <a class="project-btn project-btn--ghost" href="https://github.com/ai4protein/ProSST" target="_blank" rel="noopener noreferrer">Code</a>
     <a class="project-btn project-btn--ghost" href="https://huggingface.co/AI4Protein/ProSST-2048" target="_blank" rel="noopener noreferrer">Model</a>
-    <a class="project-btn project-btn--ghost" href="{{ '/projects/prosst/leaderboard/' | relative_url }}">Leaderboard</a>
+    <a class="project-btn project-btn--ghost" href="{{ '/blogs/prosst/leaderboard/' | relative_url }}">Leaderboard</a>
   </div>
 </header>
 
@@ -47,7 +48,7 @@ description: 'ProSST: Protein Language Modeling with Quantized Structure and Dis
   <p>
     The result is a family of Hugging Face checkpoints (<code>ProSST-*</code>) that support zero-shot mutant effect prediction and plug into engineering workflows such as
     <a href="https://venusfactory.bio/" target="_blank" rel="noopener noreferrer">VenusFactory2</a>.
-    An MSA-aware follow-up, <a href="{{ '/projects/venusrem/' | relative_url }}">VenusREM</a>, builds on the same structure-aware foundation and leads ProteinGym’s Substitution track.
+    An MSA-aware follow-up, <a href="{{ '/blogs/venusrem/' | relative_url }}">VenusREM</a>, builds on the same structure-aware foundation and leads ProteinGym’s Substitution track.
   </p>
 </section>
 

@@ -1,14 +1,15 @@
 ---
-permalink: /zh/projects/peta/
+permalink: /zh/blogs/peta/
 title: PETA
 layout: default
 project: peta
 section: overview
 lang: zh-CN
-alt_url: /projects/peta/
+alt_url: /blogs/peta/
 author_profile: true
 description: PETA：子词分词对蛋白质迁移学习下游应用影响的系统评估（Journal of Cheminformatics 2024）。
 redirect_from:
+- /zh/projects/peta/
 - /zh/pub/peta/
 - /zh/project/peta/
 ---

@@ -1,0 +1,48 @@
+{% comment %}
+  Latest blog entries. The blog is the project list in _data/projects.yml.
+  Homepage passes limit=3. Entries with listed: false stay out.
+{% endcomment %}
+{% assign page_lang = page.lang | default: site.lang | default: "en" %}
+{% assign is_zh = false %}
+{% if page_lang == "zh-CN" or page_lang == "zh" %}{% assign is_zh = true %}{% endif %}
+{% if is_zh %}
+  {% assign blog_empty = site.data.i18n.zh.blog_empty | default: "暂无文章。" %}
+  {% assign blog_all = site.data.i18n.zh.blog_all | default: "全部文章" %}
+  {% assign blog_index = "/zh/blogs/" %}
+{% else %}
+  {% assign blog_empty = site.data.i18n.en.blog_empty | default: "No posts yet." %}
+  {% assign blog_all = site.data.i18n.en.blog_all | default: "All posts" %}
+  {% assign blog_index = "/blogs/" %}
+{% endif %}
+{% assign blog_cap = include.limit | default: 3 | plus: 0 %}
+{% assign blog_sorted = site.data.projects | sort: "date" | reverse %}
+{% assign blog_total = 0 %}
+{% for p in blog_sorted %}
+  {% if p.listed == false %}{% continue %}{% endif %}
+  {% assign blog_total = blog_total | plus: 1 %}
+{% endfor %}
+{% if blog_total == 0 %}
+{{ blog_empty }}
+{% else %}
+{% assign blog_shown = 0 %}
+{% for p in blog_sorted %}
+  {% if p.listed == false %}{% continue %}{% endif %}
+  {% if blog_shown >= blog_cap %}{% break %}{% endif %}
+  {% if is_zh %}
+    {% assign blog_url = p.url_zh | default: p.url %}
+    {% assign blog_name = p.name_zh | default: p.name %}
+    {% assign blog_line = p.tagline_zh | default: p.summary_zh | default: p.tagline | default: p.summary %}
+  {% else %}
+    {% assign blog_url = p.url %}
+    {% assign blog_name = p.name %}
+    {% assign blog_line = p.tagline | default: p.summary %}
+  {% endif %}
+  {% assign blog_date = p.date | replace: "-", "." %}
+- *{{ blog_date }}*: &nbsp;[{{ blog_name }}]({{ blog_url | relative_url }}){% if blog_line != "" %} — {{ blog_line }}{% endif %}
+  {% assign blog_shown = blog_shown | plus: 1 %}
+{% endfor %}
+{% if blog_total > blog_cap %}
+
+[{{ blog_all }}]({{ blog_index | relative_url }})
+{% endif %}
+{% endif %}

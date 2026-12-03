@@ -1,13 +1,14 @@
 ---
-permalink: /projects/venusvaccine/
+permalink: /blogs/venusvaccine/
 title: VenusVaccine
 layout: default
 project: venusvaccine
 section: overview
 lang: en
-alt_url: /zh/projects/venusvaccine/
+alt_url: /zh/blogs/venusvaccine/
 author_profile: true
 redirect_from:
+- /projects/venusvaccine/
 - /pub/venusvaccine/
 - /project/venusvaccine/
 description: 'VenusVaccine: immunogenicity prediction with dual attention for vaccine

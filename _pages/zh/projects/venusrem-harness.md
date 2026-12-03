@@ -1,11 +1,13 @@
 ---
-permalink: /zh/projects/venusrem-harness/
+permalink: /zh/blogs/venusrem-harness/
+redirect_from:
+- /zh/projects/venusrem-harness/
 title: VenusREM-Harness
 layout: default
 project: venusrem-harness
 section: overview
 lang: zh-CN
-alt_url: /projects/venusrem-harness/
+alt_url: /blogs/venusrem-harness/
 author_profile: true
 description: VenusREM-Harness：免训练增强任意冻结蛋白质基础模型的适应度预测（arXiv:2609.34654）。
 ---
@@ -38,7 +40,7 @@ description: VenusREM-Harness：免训练增强任意冻结蛋白质基础模型
     VenusREM-Harness（VRH）不改动模型权重。它按模型不确定性把 MSA 证据融合进冻结分数，再用结构置信度和溶剂暴露做门控背景校正与分数收缩。
   </p>
   <p>
-    同一套流程可以套在序列模型、逆折叠模型和结构感知模型上。<a href="{{ '/zh/projects/venusrem/' | relative_url }}">VenusREM</a> 是这一路线上更早的检索增强打分器；VRH 把这一思路推广到任意模型。
+    同一套流程可以套在序列模型、逆折叠模型和结构感知模型上。<a href="{{ '/zh/blogs/venusrem/' | relative_url }}">VenusREM</a> 是这一路线上更早的检索增强打分器；VRH 把这一思路推广到任意模型。
   </p>
 </section>
 

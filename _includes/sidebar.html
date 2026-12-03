@@ -27,7 +27,7 @@
 
   {% assign page_url = page.url | default: page.permalink | default: "" %}
   {% assign collapse_profile = page.sidebar_collapsed %}
-  {% if page_url contains "/projects/" or page_url contains "/notes/" %}
+  {% if page_url contains "/blogs/" or page_url contains "/notes/" %}
     {% assign collapse_profile = true %}
   {% endif %}
   {% if page.sidebar_collapsed == false %}

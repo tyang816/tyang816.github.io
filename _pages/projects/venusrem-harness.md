@@ -1,11 +1,13 @@
 ---
-permalink: /projects/venusrem-harness/
+permalink: /blogs/venusrem-harness/
+redirect_from:
+- /projects/venusrem-harness/
 title: VenusREM-Harness
 layout: default
 project: venusrem-harness
 section: overview
 lang: en
-alt_url: /zh/projects/venusrem-harness/
+alt_url: /zh/blogs/venusrem-harness/
 author_profile: true
 description: 'VenusREM-Harness: a training-free harness that improves fitness prediction for any frozen protein foundation model (arXiv:2609.34654).'
 ---
@@ -38,7 +40,7 @@ description: 'VenusREM-Harness: a training-free harness that improves fitness pr
     VenusREM-Harness (VRH) leaves the PFM frozen. It is <strong>model-agnostic and training-free</strong>: MSA evidence is mixed in according to model uncertainty, then gated background correction and score shrinkage use structural confidence and solvent exposure as additional constraints.
   </p>
   <p>
-    The same procedure applies to sequence models, inverse-folding models, and structure-aware models. <a href="{{ '/projects/venusrem/' | relative_url }}">VenusREM</a> is the earlier retrieval-enhanced scorer this line builds on; VRH generalizes that idea beyond one model.
+    The same procedure applies to sequence models, inverse-folding models, and structure-aware models. <a href="{{ '/blogs/venusrem/' | relative_url }}">VenusREM</a> is the earlier retrieval-enhanced scorer this line builds on; VRH generalizes that idea beyond one model.
   </p>
 </section>
 

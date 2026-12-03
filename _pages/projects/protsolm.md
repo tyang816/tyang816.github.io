@@ -1,13 +1,14 @@
 ---
-permalink: /projects/protsolm/
+permalink: /blogs/protsolm/
 title: ProtSolM
 layout: default
 project: protsolm
 section: overview
 lang: en
-alt_url: /zh/projects/protsolm/
+alt_url: /zh/blogs/protsolm/
 author_profile: true
 redirect_from:
+- /projects/protsolm/
 - /pub/protsolm/
 - /project/protsolm/
 description: 'ProtSolM: protein solubility prediction with multi-modal sequence, structure,
@@ -39,7 +40,7 @@ description: 'ProtSolM: protein solubility prediction with multi-modal sequence,
     (amino-acid composition, GRAVY, secondary-structure composition, hydrogen bonds, exposed-residue fraction, pLDDT, and related signals).
   </p>
   <p>
-    The structure pathway builds on pretrained <a href="{{ '/projects/protssn/' | relative_url }}">ProtSSN</a> checkpoints;
+    The structure pathway builds on pretrained <a href="{{ '/blogs/protssn/' | relative_url }}">ProtSSN</a> checkpoints;
     the recommended default for fine-tuning is <strong><code>k20_h512</code></strong>.
   </p>
 </section>

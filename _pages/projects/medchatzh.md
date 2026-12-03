@@ -1,13 +1,14 @@
 ---
-permalink: /projects/medchatzh/
+permalink: /blogs/medchatzh/
 title: MedChatZH
 layout: default
 project: medchatzh
 section: overview
 lang: en
-alt_url: /zh/projects/medchatzh/
+alt_url: /zh/blogs/medchatzh/
 author_profile: true
 redirect_from:
+- /projects/medchatzh/
 - /pub/medchatzh/
 - /project/medchatzh/
 description: 'MedChatZH: a tuning LLM for traditional Chinese medicine consultations

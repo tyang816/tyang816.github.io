@@ -1,14 +1,15 @@
 ---
-permalink: /zh/projects/venusfactory/
+permalink: /zh/blogs/venusfactory/
 title: VenusFactory
 layout: default
 project: venusfactory
 section: overview
 lang: zh-CN
-alt_url: /projects/venusfactory/
+alt_url: /blogs/venusfactory/
 author_profile: true
 description: VenusFactory——一体化蛋白质工程系统（ACL Demo 2025），并由 VenusFactory2 扩展至 Web。
 redirect_from:
+- /zh/projects/venusfactory/
 - /zh/pub/venusfactory/
 - /zh/project/venusfactory/
 ---
@@ -51,7 +52,7 @@ redirect_from:
 <section class="project-section">
   <h2>VenusFactory2 Web 发布</h2>
   <p>
-    <a href="{{ '/zh/projects/venusfactory2/' | relative_url }}">VenusFactory2</a>
+    <a href="{{ '/zh/blogs/venusfactory2/' | relative_url }}">VenusFactory2</a>
     将工具链扩展为免费 Web 产品：访问
     <a href="https://venusfactory.bio" target="_blank" rel="noopener noreferrer">venusfactory.bio</a>
     进行交互评分，技术报告见
@@ -67,10 +68,10 @@ redirect_from:
 <section class="project-section">
   <h2>相关一作模型</h2>
   <ul>
-    <li><a href="{{ '/zh/projects/venusrem/' | relative_url }}">VenusREM</a>——检索增强零样本突变效应预测。</li>
-    <li><a href="{{ '/zh/projects/prosst/' | relative_url }}">ProSST</a>——结构 token 蛋白质语言建模与解耦注意力。</li>
-    <li><a href="{{ '/zh/projects/protssn/' | relative_url }}">ProtSSN</a>——结构–序列图网络适应度评分。</li>
-    <li><a href="{{ '/zh/projects/venusx/' | relative_url }}">VenusX</a>——残基 / 片段 / 结构域细粒度功能理解。</li>
+    <li><a href="{{ '/zh/blogs/venusrem/' | relative_url }}">VenusREM</a>——检索增强零样本突变效应预测。</li>
+    <li><a href="{{ '/zh/blogs/prosst/' | relative_url }}">ProSST</a>——结构 token 蛋白质语言建模与解耦注意力。</li>
+    <li><a href="{{ '/zh/blogs/protssn/' | relative_url }}">ProtSSN</a>——结构–序列图网络适应度评分。</li>
+    <li><a href="{{ '/zh/blogs/venusx/' | relative_url }}">VenusX</a>——残基 / 片段 / 结构域细粒度功能理解。</li>
   </ul>
 </section>
 

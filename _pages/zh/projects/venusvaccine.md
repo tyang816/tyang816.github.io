@@ -1,14 +1,15 @@
 ---
-permalink: /zh/projects/venusvaccine/
+permalink: /zh/blogs/venusvaccine/
 title: VenusVaccine
 layout: default
 project: venusvaccine
 section: overview
 lang: zh-CN
-alt_url: /projects/venusvaccine/
+alt_url: /blogs/venusvaccine/
 author_profile: true
 description: VenusVaccine：双注意力免疫原性预测，支撑疫苗靶点筛选（ICLR 2025）。
 redirect_from:
+- /zh/projects/venusvaccine/
 - /zh/pub/venusvaccine/
 - /zh/project/venusvaccine/
 ---

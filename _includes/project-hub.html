@@ -6,19 +6,19 @@
   {% assign cat_aria = "分类" %}
   {% assign label_year = "年份" %}
   {% assign all_years = "全部年份" %}
-  {% assign hub_title = "开源项目" %}
-  {% assign search_ph = "搜索项目…" %}
-  {% assign all_blurb_title = "全部项目" %}
-  {% assign all_blurb = "一作/共一开源项目，按分类与年份筛选。" %}
+  {% assign hub_title = "博客" %}
+  {% assign search_ph = "搜索文章…" %}
+  {% assign all_blurb_title = "全部文章" %}
+  {% assign all_blurb = "一作和共一项目的文章，按主题与年份筛选。" %}
 {% else %}
   {% assign all_label = "All" %}
   {% assign cat_aria = "Category" %}
   {% assign label_year = "Year" %}
   {% assign all_years = "All years" %}
-  {% assign hub_title = "Open Projects" %}
-  {% assign search_ph = "Search projects…" %}
-  {% assign all_blurb_title = "All projects" %}
-  {% assign all_blurb = "First-author / co-first open projects — filter by category and year." %}
+  {% assign hub_title = "Blogs" %}
+  {% assign search_ph = "Search posts…" %}
+  {% assign all_blurb_title = "All posts" %}
+  {% assign all_blurb = "Write-ups of first-author and co-first projects — filter by topic and year." %}
 {% endif %}
 {% assign sorted_projects = site.data.projects | sort: "date" | reverse %}
 
@@ -105,7 +105,6 @@
         {% capture p_search %}{{ p_name }} {{ p_summary }} {{ p_venue }}{% endcapture %}
         <a class="hub-entry" href="{{ p_url | relative_url }}" data-cat="{{ p.category }}" data-year="{{ p_year }}" data-search="{{ p_search | strip_newlines | strip | escape }}">
           <div class="hub-entry__card">
-            {% include hub-media.html image=p.image mark=p_name cat=p.category %}
             <div class="hub-entry__body">
               <h2 class="hub-entry__title">{{ p_name }}</h2>
               <div class="hub-entry__tags">

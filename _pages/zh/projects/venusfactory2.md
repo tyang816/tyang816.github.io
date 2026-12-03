@@ -1,14 +1,15 @@
 ---
-permalink: /zh/projects/venusfactory2/
+permalink: /zh/blogs/venusfactory2/
 title: VenusFactory2
 layout: default
 project: venusfactory2
 section: overview
 lang: zh-CN
-alt_url: /projects/venusfactory2/
+alt_url: /blogs/venusfactory2/
 author_profile: true
 description: VenusFactory2——面向蛋白质工程的智能体就绪 Web 平台（arXiv:2603.27303）。
 redirect_from:
+- /zh/projects/venusfactory2/
 - /zh/pub/venusfactory2/
 - /zh/project/venusfactory2/
 ---
@@ -33,7 +34,7 @@ redirect_from:
   <h2>方法</h2>
   <p>
     原版
-    <a href="{{ '/zh/projects/venusfactory/' | relative_url }}">VenusFactory</a>
+    <a href="{{ '/zh/blogs/venusfactory/' | relative_url }}">VenusFactory</a>
     （ACL Demo 2025）将数据检索与 PLM 微调打包为开源工具链。
     VenusFactory2 将其升级为<strong>免费 Web 产品</strong>，提供 playground、API 与面向智能体的接口——湿实验与计算用户无需搭建本地环境即可评分突变、跑基准并调用模型。
   </p>
@@ -49,10 +50,10 @@ redirect_from:
   <h2>集成方法</h2>
   <p>平台接入的模型与基准包括：</p>
   <ul>
-    <li><a href="{{ '/zh/projects/venusx/' | relative_url }}">VenusX</a>——细粒度功能基准</li>
-    <li><a href="{{ '/zh/projects/venusrem/' | relative_url }}">VenusREM</a>——检索增强突变评分</li>
-    <li><a href="{{ '/zh/projects/prosst/' | relative_url }}">ProSST</a> / <a href="{{ '/zh/projects/protssn/' | relative_url }}">ProtSSN</a>——序列–结构 PLM</li>
-    <li><a href="{{ '/zh/projects/venusrar/' | relative_url }}">VenusRAR</a>——智能体 Rank-and-Reason 筛选（同线工作）</li>
+    <li><a href="{{ '/zh/blogs/venusx/' | relative_url }}">VenusX</a>——细粒度功能基准</li>
+    <li><a href="{{ '/zh/blogs/venusrem/' | relative_url }}">VenusREM</a>——检索增强突变评分</li>
+    <li><a href="{{ '/zh/blogs/prosst/' | relative_url }}">ProSST</a> / <a href="{{ '/zh/blogs/protssn/' | relative_url }}">ProtSSN</a>——序列–结构 PLM</li>
+    <li><a href="{{ '/zh/blogs/venusrar/' | relative_url }}">VenusRAR</a>——智能体 Rank-and-Reason 筛选（同线工作）</li>
   </ul>
 </section>
 
@@ -72,6 +73,6 @@ redirect_from:
   </div>
   <p>
     ACL Demo 工具链论文见
-    <a href="{{ '/zh/projects/venusfactory/' | relative_url }}">VenusFactory</a>。
+    <a href="{{ '/zh/blogs/venusfactory/' | relative_url }}">VenusFactory</a>。
   </p>
 </section>

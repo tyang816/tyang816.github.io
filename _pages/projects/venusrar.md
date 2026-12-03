@@ -1,13 +1,14 @@
 ---
-permalink: /projects/venusrar/
+permalink: /blogs/venusrar/
 title: VenusRAR
 layout: default
 project: venusrar
 section: overview
 lang: en
-alt_url: /zh/projects/venusrar/
+alt_url: /zh/blogs/venusrar/
 author_profile: true
 redirect_from:
+- /projects/venusrar/
 - /pub/venusrar/
 - /project/venusrar/
 description: 'VenusRAR (Rank-and-Reason): multi-agent collaboration for zero-shot
@@ -57,12 +58,12 @@ description: 'VenusRAR (Rank-and-Reason): multi-agent collaboration for zero-sho
   <h2>Relation to other Venus tools</h2>
   <p>
     VenusRAR sits above single-model scorers such as
-    <a href="{{ '/projects/venusrem/' | relative_url }}">VenusREM</a>,
-    <a href="{{ '/projects/prosst/' | relative_url }}">ProSST</a>, and
-    <a href="{{ '/projects/protssn/' | relative_url }}">ProtSSN</a>:
+    <a href="{{ '/blogs/venusrem/' | relative_url }}">VenusREM</a>,
+    <a href="{{ '/blogs/prosst/' | relative_url }}">ProSST</a>, and
+    <a href="{{ '/blogs/protssn/' | relative_url }}">ProtSSN</a>:
     it ensembles their signals, then applies LLM agents for biophysical triage.
     Deployment paths can go through
-    <a href="{{ '/projects/venusfactory2/' | relative_url }}">VenusFactory2</a>.
+    <a href="{{ '/blogs/venusfactory2/' | relative_url }}">VenusFactory2</a>.
   </p>
 </section>
 

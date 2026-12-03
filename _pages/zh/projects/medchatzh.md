@@ -1,14 +1,15 @@
 ---
-permalink: /zh/projects/medchatzh/
+permalink: /zh/blogs/medchatzh/
 title: MedChatZH
 layout: default
 project: medchatzh
 section: overview
 lang: zh-CN
-alt_url: /projects/medchatzh/
+alt_url: /blogs/medchatzh/
 author_profile: true
 description: MedChatZH：面向中医问诊的微调大语言模型（Computers in Biology and Medicine 2024）。
 redirect_from:
+- /zh/projects/medchatzh/
 - /zh/pub/medchatzh/
 - /zh/project/medchatzh/
 ---

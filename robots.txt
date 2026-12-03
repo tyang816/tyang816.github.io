@@ -5,6 +5,7 @@ Disallow: /404.html
 
 # Primary index targets (also listed in sitemaps):
 #   /  /zh/  /projects/  /zh/projects/  /notes/  /zh/notes/
+#   /blog/ and /zh/blog/ redirect to the project blog above
 #   /timeline/  /zh/timeline/  /projects/*/  /zh/projects/*/
 
 # AI / answer-engine crawlers (same allow as * ; listed for clarity)

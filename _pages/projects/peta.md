@@ -1,13 +1,14 @@
 ---
-permalink: /projects/peta/
+permalink: /blogs/peta/
 title: PETA
 layout: default
 project: peta
 section: overview
 lang: en
-alt_url: /zh/projects/peta/
+alt_url: /zh/blogs/peta/
 author_profile: true
 redirect_from:
+- /projects/peta/
 - /pub/peta/
 - /project/peta/
 description: 'PETA: evaluating the impact of protein transfer learning with sub-word

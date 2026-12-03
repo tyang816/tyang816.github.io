@@ -139,14 +139,14 @@
     next = next.replace(/^(\/zh)?\/projects\/([^/]+)(\/.*)?$/i, function (all, zh, slug, rest) {
       var lower = slug.toLowerCase();
       if (slugs.indexOf(lower) !== -1) {
-        return (zh || '') + '/projects/' + lower + (rest || '/');
+        return (zh || '') + '/blogs/' + lower + (rest || '/');
       }
       return all;
     });
 
     m = next.match(/^\/([^/]+)\/?$/);
     if (m && slugs.indexOf(m[1].toLowerCase()) !== -1) {
-      next = '/projects/' + m[1].toLowerCase() + '/';
+      next = '/blogs/' + m[1].toLowerCase() + '/';
     }
 
     if (/^(\/zh)?\/projects\/tcm\/items\/?$/.test(next)) {

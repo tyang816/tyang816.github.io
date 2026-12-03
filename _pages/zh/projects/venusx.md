@@ -1,14 +1,15 @@
 ---
-permalink: /zh/projects/venusx/
+permalink: /zh/blogs/venusx/
 title: VenusX
 layout: default
 project: venusx
 section: overview
 lang: zh-CN
-alt_url: /projects/venusx/
+alt_url: /blogs/venusx/
 author_profile: true
 description: VenusX：解锁蛋白质细粒度功能理解（ICLR 2026）。
 redirect_from:
+- /zh/projects/venusx/
 - /zh/pub/venusx/
 - /zh/project/venusx/
 ---
@@ -26,7 +27,7 @@ redirect_from:
     <a class="project-btn project-btn--primary" href="https://openreview.net/forum?id=zcmL592XRG" target="_blank" rel="noopener noreferrer">论文</a>
     <a class="project-btn project-btn--ghost" href="https://github.com/ai4protein/VenusX" target="_blank" rel="noopener noreferrer">代码</a>
     <a class="project-btn project-btn--ghost" href="https://huggingface.co/collections/AI4Protein/venusx-dataset" target="_blank" rel="noopener noreferrer">数据集</a>
-    <a class="project-btn project-btn--ghost" href="{{ '/projects/venusx/leaderboard/' | relative_url }}">排行榜</a>
+    <a class="project-btn project-btn--ghost" href="{{ '/blogs/venusx/leaderboard/' | relative_url }}">排行榜</a>
   </div>
 </header>
 
@@ -58,7 +59,7 @@ redirect_from:
       结构感知模型（如 SaProt）常领先困难的<strong>跨家族残基</strong>与<strong>片段 MF50</strong>；强序列 PLM（Ankh、ESM2）可主导较易的<strong>混合家族</strong>残基任务。
       成对 F50 活性位点匹配由 ESM-IF、Foldseek 等结构感知 / 对齐方法领先。
       完整表格见英文
-      <a href="{{ '/projects/venusx/leaderboard/' | relative_url }}">排行榜页</a>；交互榜单见
+      <a href="{{ '/blogs/venusx/leaderboard/' | relative_url }}">排行榜页</a>；交互榜单见
       <a href="https://ai4protein.github.io/venusx/" target="_blank" rel="noopener noreferrer">ai4protein.github.io/venusx</a>。
     </p>
   </div>
@@ -71,7 +72,7 @@ redirect_from:
     <a href="https://huggingface.co/collections/AI4Protein/venusx-dataset" target="_blank" rel="noopener noreferrer">AI4Protein/venusx-dataset</a>。
     划分含跨家族、混合家族、MF50、F50 / P50；注释主要来自 InterPro（及 BioLiP / SAbDab 等选定设定）。
     VenusX 亦集成于
-    <a href="{{ '/zh/projects/venusfactory2/' | relative_url }}">VenusFactory2</a>。
+    <a href="{{ '/zh/blogs/venusfactory2/' | relative_url }}">VenusFactory2</a>。
   </p>
 </section>
 

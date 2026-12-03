@@ -1,13 +1,14 @@
 ---
-permalink: /projects/protloca/
+permalink: /blogs/protloca/
 title: ProtLOCA
 layout: default
 project: protloca
 section: overview
 lang: en
-alt_url: /zh/projects/protloca/
+alt_url: /zh/blogs/protloca/
 author_profile: true
 redirect_from:
+- /projects/protloca/
 - /pub/protloca/
 - /project/protloca/
 description: 'ProtLOCA: structure-only local geometry alignment for protein homology

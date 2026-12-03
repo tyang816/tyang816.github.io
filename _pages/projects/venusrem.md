@@ -1,13 +1,14 @@
 ---
-permalink: /projects/venusrem/
+permalink: /blogs/venusrem/
 title: VenusREM
 layout: default
 project: venusrem
 section: overview
 lang: en
-alt_url: /zh/projects/venusrem/
+alt_url: /zh/blogs/venusrem/
 author_profile: true
 redirect_from:
+- /projects/venusrem/
 - /pub/venusrem/
 - /project/venusrem/
 description: 'VenusREM: retrieval-enhanced mutation effect prediction (ISMB/ECCB 2025
@@ -28,7 +29,7 @@ description: 'VenusREM: retrieval-enhanced mutation effect prediction (ISMB/ECCB
     <a class="project-btn project-btn--ghost" href="https://github.com/ai4protein/VenusREM" target="_blank" rel="noopener noreferrer">Code</a>
     <a class="project-btn project-btn--ghost" href="https://huggingface.co/datasets/AI4Protein/VenusREM" target="_blank" rel="noopener noreferrer">Dataset</a>
     <a class="project-btn project-btn--ghost" href="https://proteingym.org/benchmarks" target="_blank" rel="noopener noreferrer">ProteinGym</a>
-    <a class="project-btn project-btn--ghost" href="{{ '/projects/venusrem/leaderboard/' | relative_url }}">Leaderboard</a>
+    <a class="project-btn project-btn--ghost" href="{{ '/blogs/venusrem/leaderboard/' | relative_url }}">Leaderboard</a>
   </div>
 </header>
 
@@ -54,8 +55,8 @@ description: 'VenusREM: retrieval-enhanced mutation effect prediction (ISMB/ECCB
     VenusREM sits in a family of zero-shot predictors from the same line of work, each emphasizing a different structural or evolutionary cue:
   </p>
   <ul>
-    <li><a href="{{ '/projects/protssn/' | relative_url }}">ProtSSN</a> — geometrical encoding over amino-acid coordinates (no MSA required).</li>
-    <li><a href="{{ '/projects/prosst/' | relative_url }}">ProSST</a> — local structure tokens with disentangled sequence–structure attention.</li>
+    <li><a href="{{ '/blogs/protssn/' | relative_url }}">ProtSSN</a> — geometrical encoding over amino-acid coordinates (no MSA required).</li>
+    <li><a href="{{ '/blogs/prosst/' | relative_url }}">ProSST</a> — local structure tokens with disentangled sequence–structure attention.</li>
     <li><strong>VenusREM</strong> — explicit MSA retrieval layered on structure-aware PLM scoring.</li>
   </ul>
   <p>
@@ -68,7 +69,7 @@ description: 'VenusREM: retrieval-enhanced mutation effect prediction (ISMB/ECCB
   <h2>Results highlight</h2>
   <div class="project-callout">
     <p>
-      Ranked <strong>1st</strong> on the <a href="https://proteingym.org/benchmarks" target="_blank" rel="noopener noreferrer">ProteinGym Substitution</a> leaderboard (April 2025), with strong standing also reported on VenusMutHub and related mutation-effect suites. See the <a href="{{ '/projects/venusrem/leaderboard/' | relative_url }}">leaderboard page</a> for a compact family comparison; official live rankings remain on ProteinGym.
+      Ranked <strong>1st</strong> on the <a href="https://proteingym.org/benchmarks" target="_blank" rel="noopener noreferrer">ProteinGym Substitution</a> leaderboard (April 2025), with strong standing also reported on VenusMutHub and related mutation-effect suites. See the <a href="{{ '/blogs/venusrem/leaderboard/' | relative_url }}">leaderboard page</a> for a compact family comparison; official live rankings remain on ProteinGym.
     </p>
   </div>
 </section>
@@ -97,7 +98,7 @@ description: 'VenusREM: retrieval-enhanced mutation effect prediction (ISMB/ECCB
     (<a href="https://venusfactory.bio" target="_blank" rel="noopener noreferrer">venusfactory.bio</a>);
     open-source stack on GitHub:
     <a href="https://github.com/ai4protein/VenusFactory2" target="_blank" rel="noopener noreferrer">ai4protein/VenusFactory2</a>.
-    <a href="{{ '/projects/venusrem-harness/' | relative_url }}">VenusREM-Harness</a> later generalizes this retrieval idea to any frozen protein foundation model.
+    <a href="{{ '/blogs/venusrem-harness/' | relative_url }}">VenusREM-Harness</a> later generalizes this retrieval idea to any frozen protein foundation model.
   </p>
 </section>
 

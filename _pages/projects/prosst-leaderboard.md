@@ -1,13 +1,14 @@
 ---
-permalink: /projects/prosst/leaderboard/
+permalink: /blogs/prosst/leaderboard/
 title: ProSST Leaderboard
 layout: default
 project: prosst
 section: leaderboard
 lang: en
-alt_url: /zh/projects/prosst/
+alt_url: /zh/blogs/prosst/
 author_profile: true
 redirect_from:
+- /projects/prosst/leaderboard/
 - /pub/prosst/leaderboard/
 - /project/prosst/leaderboard/
 description: ProSST on ProteinGym — model family, structure vocabulary sizes, and
@@ -22,9 +23,9 @@ description: ProSST on ProteinGym — model family, structure vocabulary sizes, 
   </p>
   <div class="project-cta">
     <a class="project-btn project-btn--primary" href="https://proteingym.org/benchmarks" target="_blank" rel="noopener noreferrer">ProteinGym benchmarks</a>
-    <a class="project-btn project-btn--ghost" href="{{ '/projects/prosst/' | relative_url }}">Overview</a>
+    <a class="project-btn project-btn--ghost" href="{{ '/blogs/prosst/' | relative_url }}">Overview</a>
     <a class="project-btn project-btn--ghost" href="https://huggingface.co/AI4Protein/ProSST-2048" target="_blank" rel="noopener noreferrer">ProSST-2048</a>
-    <a class="project-btn project-btn--ghost" href="{{ '/projects/venusrem/' | relative_url }}">VenusREM</a>
+    <a class="project-btn project-btn--ghost" href="{{ '/blogs/venusrem/' | relative_url }}">VenusREM</a>
   </div>
 </header>
 
@@ -106,7 +107,7 @@ description: ProSST on ProteinGym — model family, structure vocabulary sizes, 
 <section class="project-section">
   <h2>Relation to VenusREM</h2>
   <p>
-    <a href="{{ '/projects/venusrem/' | relative_url }}">VenusREM</a> is an MSA-enhanced follow-up that builds on ProSST’s structure-aware modeling.
+    <a href="{{ '/blogs/venusrem/' | relative_url }}">VenusREM</a> is an MSA-enhanced follow-up that builds on ProSST’s structure-aware modeling.
     On ProteinGym’s Substitution track it has been reported at approximately <strong>0.518</strong> Spearman’s ρ in the
     <a href="https://github.com/ai4protein/ProSST" target="_blank" rel="noopener noreferrer">ProSST README</a>
     project news (approximate / as stated there — confirm against the live ProteinGym board).

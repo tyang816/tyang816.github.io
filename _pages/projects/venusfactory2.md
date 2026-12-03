@@ -1,13 +1,14 @@
 ---
-permalink: /projects/venusfactory2/
+permalink: /blogs/venusfactory2/
 title: VenusFactory2
 layout: default
 project: venusfactory2
 section: overview
 lang: en
-alt_url: /zh/projects/venusfactory2/
+alt_url: /zh/blogs/venusfactory2/
 author_profile: true
 redirect_from:
+- /projects/venusfactory2/
 - /pub/venusfactory2/
 - /project/venusfactory2/
 description: VenusFactory2 — agent-ready web platform for protein engineering (arXiv:2603.27303).
@@ -32,7 +33,7 @@ description: VenusFactory2 — agent-ready web platform for protein engineering 
 <section class="project-section">
   <h2>What VenusFactory2 adds</h2>
   <p>
-    The original <a href="{{ '/projects/venusfactory/' | relative_url }}">VenusFactory</a> (ACL Demo 2025) packaged data retrieval and PLM fine-tuning as an open toolkit.
+    The original <a href="{{ '/blogs/venusfactory/' | relative_url }}">VenusFactory</a> (ACL Demo 2025) packaged data retrieval and PLM fine-tuning as an open toolkit.
     VenusFactory2 turns that stack into a <strong>free web product</strong> with playgrounds, APIs, and agent-oriented interfaces — so wet-lab and computational users can score mutants, run benchmarks, and call models without assembling local environments.
   </p>
   <ul>
@@ -47,10 +48,10 @@ description: VenusFactory2 — agent-ready web platform for protein engineering 
   <h2>Integrated methods</h2>
   <p>Models and benchmarks wired into the platform include:</p>
   <ul>
-    <li><a href="{{ '/projects/venusx/' | relative_url }}">VenusX</a> — fine-grained functional benchmark</li>
-    <li><a href="{{ '/projects/venusrem/' | relative_url }}">VenusREM</a> — retrieval-enhanced mutation scoring</li>
-    <li><a href="{{ '/projects/prosst/' | relative_url }}">ProSST</a> / <a href="{{ '/projects/protssn/' | relative_url }}">ProtSSN</a> — sequence–structure PLMs</li>
-    <li><a href="{{ '/projects/venusrar/' | relative_url }}">VenusRAR</a> — agentic rank-and-reason selection (companion line)</li>
+    <li><a href="{{ '/blogs/venusx/' | relative_url }}">VenusX</a> — fine-grained functional benchmark</li>
+    <li><a href="{{ '/blogs/venusrem/' | relative_url }}">VenusREM</a> — retrieval-enhanced mutation scoring</li>
+    <li><a href="{{ '/blogs/prosst/' | relative_url }}">ProSST</a> / <a href="{{ '/blogs/protssn/' | relative_url }}">ProtSSN</a> — sequence–structure PLMs</li>
+    <li><a href="{{ '/blogs/venusrar/' | relative_url }}">VenusRAR</a> — agentic rank-and-reason selection (companion line)</li>
   </ul>
 </section>
 
@@ -70,6 +71,6 @@ description: VenusFactory2 — agent-ready web platform for protein engineering 
   </div>
   <p>
     For the ACL Demo toolkit paper, see the
-    <a href="{{ '/projects/venusfactory/' | relative_url }}">VenusFactory</a> page.
+    <a href="{{ '/blogs/venusfactory/' | relative_url }}">VenusFactory</a> page.
   </p>
 </section>

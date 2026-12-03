@@ -1,14 +1,15 @@
 ---
-permalink: /zh/projects/venusrar/
+permalink: /zh/blogs/venusrar/
 title: VenusRAR
 layout: default
 project: venusrar
 section: overview
 lang: zh-CN
-alt_url: /projects/venusrar/
+alt_url: /blogs/venusrar/
 author_profile: true
 description: VenusRAR（Rank-and-Reason）：多智能体协作的零样本蛋白质突变预测（arXiv:2602.00197）。
 redirect_from:
+- /zh/projects/venusrar/
 - /zh/pub/venusrar/
 - /zh/project/venusrar/
 ---
@@ -55,12 +56,12 @@ redirect_from:
   <h2>相关工作</h2>
   <p>
     VenusRAR 位于单模型评分器之上，如
-    <a href="{{ '/zh/projects/venusrem/' | relative_url }}">VenusREM</a>、
-    <a href="{{ '/zh/projects/prosst/' | relative_url }}">ProSST</a>、
-    <a href="{{ '/zh/projects/protssn/' | relative_url }}">ProtSSN</a>：
+    <a href="{{ '/zh/blogs/venusrem/' | relative_url }}">VenusREM</a>、
+    <a href="{{ '/zh/blogs/prosst/' | relative_url }}">ProSST</a>、
+    <a href="{{ '/zh/blogs/protssn/' | relative_url }}">ProtSSN</a>：
     先集成其信号，再由 LLM 智能体做生物物理分诊。
     部署可走
-    <a href="{{ '/zh/projects/venusfactory2/' | relative_url }}">VenusFactory2</a>。
+    <a href="{{ '/zh/blogs/venusfactory2/' | relative_url }}">VenusFactory2</a>。
   </p>
 </section>
 

@@ -1,14 +1,15 @@
 ---
-permalink: /zh/projects/protsolm/
+permalink: /zh/blogs/protsolm/
 title: ProtSolM
 layout: default
 project: protsolm
 section: overview
 lang: zh-CN
-alt_url: /projects/protsolm/
+alt_url: /blogs/protsolm/
 author_profile: true
 description: ProtSolM：多模态序列、结构与特征融合的蛋白质溶解度预测（IEEE BIBM 2024）。
 redirect_from:
+- /zh/projects/protsolm/
 - /zh/pub/protsolm/
 - /zh/project/protsolm/
 ---
@@ -38,7 +39,7 @@ redirect_from:
   </p>
   <p>
     结构通路建立在预训练
-    <a href="{{ '/zh/projects/protssn/' | relative_url }}">ProtSSN</a>
+    <a href="{{ '/zh/blogs/protssn/' | relative_url }}">ProtSSN</a>
     检查点之上；微调推荐默认 <strong><code>k20_h512</code></strong>。
   </p>
 </section>

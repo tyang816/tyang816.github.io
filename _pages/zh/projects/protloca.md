@@ -1,14 +1,15 @@
 ---
-permalink: /zh/projects/protloca/
+permalink: /zh/blogs/protloca/
 title: ProtLOCA
 layout: default
 project: protloca
 section: overview
 lang: zh-CN
-alt_url: /projects/protloca/
+alt_url: /blogs/protloca/
 author_profile: true
 description: ProtLOCA：仅结构的局部几何对齐，用于蛋白质同源检测（IEEE BIBM 2024）。
 redirect_from:
+- /zh/projects/protloca/
 - /zh/pub/protloca/
 - /zh/project/protloca/
 ---

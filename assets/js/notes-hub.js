@@ -83,25 +83,6 @@
     return '<span class="' + cls + '">' + esc(text) + '</span>';
   }
 
-  function mediaHtml(p, label, cat) {
-    var mark = String(p.proceedings || label || cat || '·').slice(0, 14);
-    if (p.image) {
-      return (
-        '<div class="hub-entry__media has-img" data-ph-cat="' + esc(cat) + '" data-ph-mark="' + esc(mark) + '">' +
-          '<img src="' + esc(p.image) + '" alt="" loading="lazy" decoding="async"' +
-          ' onerror="var m=this.parentNode;this.remove();m.classList.remove(\'has-img\');var p=document.createElement(\'div\');p.className=\'hub-entry__ph\';p.setAttribute(\'data-cat\',m.getAttribute(\'data-ph-cat\')||\'\');p.innerHTML=\'<span class=hub-entry__ph-mark>\'+(m.getAttribute(\'data-ph-mark\')||\'\')+\'</span>\';m.appendChild(p);">' +
-        '</div>'
-      );
-    }
-    return (
-      '<div class="hub-entry__media">' +
-        '<div class="hub-entry__ph" data-cat="' + esc(cat) + '" aria-hidden="true">' +
-          '<span class="hub-entry__ph-mark">' + esc(mark) + '</span>' +
-        '</div>' +
-      '</div>'
-    );
-  }
-
   function cardHtml(p, locale, catMeta) {
     var cats = subjectCategories(p.categories);
     var primary = cats[0] || '';
@@ -114,7 +95,6 @@
     return (
       '<a class="hub-entry" href="' + String(p.url || '').replace(/"/g, '%22') + '" data-cat="' + esc(primary) + '">' +
         '<div class="hub-entry__card">' +
-          mediaHtml(p, label, primary) +
           '<div class="hub-entry__body">' +
             '<h2 class="hub-entry__title">' + esc(p.title || 'Untitled') + '</h2>' +
             '<div class="hub-entry__tags">' + chips + '</div>' +

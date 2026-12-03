@@ -1,13 +1,14 @@
 ---
-permalink: /projects/venusfactory/
+permalink: /blogs/venusfactory/
 title: VenusFactory
 layout: default
 project: venusfactory
 section: overview
 lang: en
-alt_url: /zh/projects/venusfactory/
+alt_url: /zh/blogs/venusfactory/
 author_profile: true
 redirect_from:
+- /projects/venusfactory/
 - /pub/venusfactory/
 - /project/venusfactory/
 description: VenusFactory — integrated protein engineering system (ACL Demo 2025)
@@ -85,10 +86,10 @@ description: VenusFactory — integrated protein engineering system (ACL Demo 20
     VenusFactory and VenusFactory2 integrate complementary models from the same research line:
   </p>
   <ul>
-    <li><a href="{{ '/projects/venusrem/' | relative_url }}">VenusREM</a> — retrieval-enhanced zero-shot mutation effect prediction.</li>
-    <li><a href="{{ '/projects/prosst/' | relative_url }}">ProSST</a> — structure-token protein language modeling with disentangled attention.</li>
-    <li><a href="{{ '/projects/protssn/' | relative_url }}">ProtSSN</a> — structure–sequence graph networks for fitness scoring.</li>
-    <li><a href="{{ '/projects/venusx/' | relative_url }}">VenusX</a> — fine-grained functional understanding at residue, fragment, and domain levels.</li>
+    <li><a href="{{ '/blogs/venusrem/' | relative_url }}">VenusREM</a> — retrieval-enhanced zero-shot mutation effect prediction.</li>
+    <li><a href="{{ '/blogs/prosst/' | relative_url }}">ProSST</a> — structure-token protein language modeling with disentangled attention.</li>
+    <li><a href="{{ '/blogs/protssn/' | relative_url }}">ProtSSN</a> — structure–sequence graph networks for fitness scoring.</li>
+    <li><a href="{{ '/blogs/venusx/' | relative_url }}">VenusX</a> — fine-grained functional understanding at residue, fragment, and domain levels.</li>
   </ul>
 </section>
 

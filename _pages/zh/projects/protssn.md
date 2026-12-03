@@ -1,14 +1,15 @@
 ---
-permalink: /zh/projects/protssn/
+permalink: /zh/blogs/protssn/
 title: ProtSSN
 layout: default
 project: protssn
 section: overview
 lang: zh-CN
-alt_url: /projects/protssn/
+alt_url: /blogs/protssn/
 author_profile: true
 description: ProtSSN：面向生物活性与热稳定性的语义–几何蛋白质编码（eLife 2025）。
 redirect_from:
+- /zh/projects/protssn/
 - /zh/pub/protssn/
 - /zh/project/protssn/
 ---
@@ -27,7 +28,7 @@ redirect_from:
     <a class="project-btn project-btn--primary" href="https://elifesciences.org/articles/98033" target="_blank" rel="noopener noreferrer">论文</a>
     <a class="project-btn project-btn--ghost" href="https://github.com/ai4protein/ProtSSN" target="_blank" rel="noopener noreferrer">代码</a>
     <a class="project-btn project-btn--ghost" href="https://huggingface.co/tyang816/ProtSSN" target="_blank" rel="noopener noreferrer">模型</a>
-    <a class="project-btn project-btn--ghost" href="{{ '/projects/protssn/leaderboard/' | relative_url }}">排行榜</a>
+    <a class="project-btn project-btn--ghost" href="{{ '/blogs/protssn/leaderboard/' | relative_url }}">排行榜</a>
   </div>
 </header>
 
@@ -72,8 +73,8 @@ redirect_from:
   <h2>与 ProSST / VenusREM 的关系</h2>
   <ul>
     <li><strong>ProtSSN</strong>——有结构（或可折叠）、希望轻量 EGNN 适配 ESM2、偏好无 MSA 管线时的首选。</li>
-    <li><strong><a href="{{ '/zh/projects/prosst/' | relative_url }}">ProSST</a></strong>——完整序列–结构 Transformer，带量化结构 token 与解耦注意力。</li>
-    <li><strong><a href="{{ '/zh/projects/venusrem/' | relative_url }}">VenusREM</a></strong>——深度 MSA 可用、需要 ProteinGym Substitution 顶尖精度时的检索增强方案。</li>
+    <li><strong><a href="{{ '/zh/blogs/prosst/' | relative_url }}">ProSST</a></strong>——完整序列–结构 Transformer，带量化结构 token 与解耦注意力。</li>
+    <li><strong><a href="{{ '/zh/blogs/venusrem/' | relative_url }}">VenusREM</a></strong>——深度 MSA 可用、需要 ProteinGym Substitution 顶尖精度时的检索增强方案。</li>
   </ul>
 </section>
 

@@ -47,7 +47,7 @@ keywords:
     <a class="project-btn project-btn--primary" href="https://github.com/tyang816/Awesome-TCM-LLM" target="_blank" rel="noopener noreferrer">GitHub</a>
     <a class="project-btn project-btn--ghost" href="https://github.com/tyang816/Awesome-TCM-LLM/issues/new?template=resource.yml" target="_blank" rel="noopener noreferrer">提交资源</a>
     <a class="project-btn project-btn--ghost" href="{{ '/projects/tcm/' | relative_url }}">English</a>
-    <a class="project-btn project-btn--ghost" href="{{ '/zh/projects/' | relative_url }}">开源项目</a>
+    <a class="project-btn project-btn--ghost" href="{{ '/zh/blogs/' | relative_url }}">博客</a>
   </div>
 </header>
 
@@ -81,7 +81,7 @@ keywords:
     <li><a href="{{ '/zh/projects/tcm/items/xinghe/' | relative_url }}">杏核 (Xinghe)</a>：Xinghe-TCM 基于 Qwen3.5-9B 的内经推理模型，开源权重（2026）</li>
     <li><a href="{{ '/zh/projects/tcm/items/zhifangdantai/' | relative_url }}">知方丹台 (ZhiFangDanTai)</a>：GraphRAG + 微调的方剂生成模型，首都师大与昆士兰大学，开源权重（2025）</li>
     <li><a href="{{ '/zh/projects/tcm/items/xuanhugpt/' | relative_url }}">悬壶 (XuanHuGPT)</a>：基于参数高效微调的中医领域大模型（2025）</li>
-    <li><a href="{{ '/zh/projects/medchatzh/' | relative_url }}">MedChatZH</a>：本站作者一作，基于 Baichuan-7B 的中文医疗 / 中医问诊微调模型</li>
+    <li><a href="{{ '/zh/blogs/medchatzh/' | relative_url }}">MedChatZH</a>：本站作者一作，基于 Baichuan-7B 的中文医疗 / 中医问诊微调模型</li>
   </ul>
   <p>完整列表见下方<a href="#tcm-heading-overview">资源目录</a>，可按类型与年份筛选。</p>
 </section>
@@ -183,7 +183,7 @@ Web catalog: https://tyang816.github.io/zh/projects/tcm/</code></pre>
 <section class="project-section">
   <h2 id="tcm-related">相关一作工作</h2>
   <p>
-    <a href="{{ '/zh/projects/medchatzh/' | relative_url }}">MedChatZH</a>
+    <a href="{{ '/zh/blogs/medchatzh/' | relative_url }}">MedChatZH</a>
     是基于 Baichuan-7B、面向中文医疗 / 中医问诊的微调模型，与本资源汇聚互补。
   </p>
 </section>

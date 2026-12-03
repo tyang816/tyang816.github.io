@@ -1,13 +1,14 @@
 ---
-permalink: /projects/ses-adapter/
+permalink: /blogs/ses-adapter/
 title: SES-Adapter
 layout: default
 project: ses-adapter
 section: overview
 lang: en
-alt_url: /zh/projects/ses-adapter/
+alt_url: /zh/blogs/ses-adapter/
 author_profile: true
 redirect_from:
+- /projects/ses-adapter/
 - /pub/ses-adapter/
 - /project/ses-adapter/
 description: 'SES-Adapter: simple, efficient, and scalable structure-aware adapters

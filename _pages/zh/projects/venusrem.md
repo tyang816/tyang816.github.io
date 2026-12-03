@@ -1,14 +1,15 @@
 ---
-permalink: /zh/projects/venusrem/
+permalink: /zh/blogs/venusrem/
 title: VenusREM
 layout: default
 project: venusrem
 section: overview
 lang: zh-CN
-alt_url: /projects/venusrem/
+alt_url: /blogs/venusrem/
 author_profile: true
 description: VenusREM：检索增强的突变效应预测（ISMB/ECCB 2025 / Bioinformatics）。
 redirect_from:
+- /zh/projects/venusrem/
 - /zh/pub/venusrem/
 - /zh/project/venusrem/
 ---
@@ -26,7 +27,7 @@ redirect_from:
     <a class="project-btn project-btn--primary" href="https://academic.oup.com/bioinformatics/article/41/Supplement_1/i401/8199374" target="_blank" rel="noopener noreferrer">论文</a>
     <a class="project-btn project-btn--ghost" href="https://github.com/ai4protein/VenusREM" target="_blank" rel="noopener noreferrer">代码</a>
     <a class="project-btn project-btn--ghost" href="https://huggingface.co/datasets/AI4Protein/VenusREM" target="_blank" rel="noopener noreferrer">数据集</a>
-    <a class="project-btn project-btn--ghost" href="{{ '/projects/venusrem/leaderboard/' | relative_url }}">排行榜</a>
+    <a class="project-btn project-btn--ghost" href="{{ '/blogs/venusrem/leaderboard/' | relative_url }}">排行榜</a>
   </div>
 </header>
 
@@ -55,7 +56,7 @@ redirect_from:
       <a href="https://proteingym.org/benchmarks" target="_blank" rel="noopener noreferrer">ProteinGym Substitution</a>
       排行榜位列<strong>第 1</strong>；VenusMutHub 等相关套件亦表现强劲。
       家族对比见英文
-      <a href="{{ '/projects/venusrem/leaderboard/' | relative_url }}">排行榜页</a>；官方实时排名以 ProteinGym 为准。
+      <a href="{{ '/blogs/venusrem/leaderboard/' | relative_url }}">排行榜页</a>；官方实时排名以 ProteinGym 为准。
     </p>
   </div>
 </section>
@@ -63,16 +64,16 @@ redirect_from:
 <section class="project-section">
   <h2>相关工作</h2>
   <ul>
-    <li><a href="{{ '/zh/projects/protssn/' | relative_url }}">ProtSSN</a>——氨基酸坐标上的几何编码（无需 MSA）。</li>
-    <li><a href="{{ '/zh/projects/prosst/' | relative_url }}">ProSST</a>——局部结构 token 与解耦序列–结构注意力。</li>
+    <li><a href="{{ '/zh/blogs/protssn/' | relative_url }}">ProtSSN</a>——氨基酸坐标上的几何编码（无需 MSA）。</li>
+    <li><a href="{{ '/zh/blogs/prosst/' | relative_url }}">ProSST</a>——局部结构 token 与解耦序列–结构注意力。</li>
     <li><strong>VenusREM</strong>——在结构感知 PLM 评分之上叠加显式 MSA 检索。</li>
   </ul>
   <p>
     三者互补：深度、信息丰富的比对可用时检索更有利；MSA 浅或构建成本高时，坐标 / token 级结构模型往往更合适。
     VenusREM 已集成进
-    <a href="{{ '/zh/projects/venusfactory2/' | relative_url }}">VenusFactory2</a>
+    <a href="{{ '/zh/blogs/venusfactory2/' | relative_url }}">VenusFactory2</a>
     （<a href="https://venusfactory.bio" target="_blank" rel="noopener noreferrer">venusfactory.bio</a>）。
-    <a href="{{ '/zh/projects/venusrem-harness/' | relative_url }}">VenusREM-Harness</a> 随后把这一检索思路推广到任意冻结的蛋白质基础模型。
+    <a href="{{ '/zh/blogs/venusrem-harness/' | relative_url }}">VenusREM-Harness</a> 随后把这一检索思路推广到任意冻结的蛋白质基础模型。
   </p>
 </section>
 
