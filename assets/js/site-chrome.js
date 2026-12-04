@@ -259,10 +259,39 @@
     layout();
   }
 
+  function openInNewTab(a) {
+    var href = a.getAttribute('href') || '';
+    if (!href || href.charAt(0) === '#' || href.indexOf('javascript:') === 0) return;
+    a.setAttribute('target', '_blank');
+    var rel = (a.getAttribute('rel') || '').split(/\s+/);
+    if (rel.indexOf('noopener') === -1) rel.push('noopener');
+    if (rel.indexOf('noreferrer') === -1) rel.push('noreferrer');
+    a.setAttribute('rel', rel.filter(Boolean).join(' '));
+  }
+
+  function openLinksInNewTab(root) {
+    var scope = root && root.querySelectorAll ? root : document;
+    var links = scope.querySelectorAll('a[href]');
+    for (var i = 0; i < links.length; i++) openInNewTab(links[i]);
+    if (root && root.matches && root.matches('a[href]')) openInNewTab(root);
+  }
+
   function boot() {
     document.querySelectorAll('[data-scroll-float]').forEach(init);
     document.querySelectorAll('[data-sidebar-collapse]').forEach(initSidebarCollapse);
     initMastheadNav();
+    openLinksInNewTab(document);
+    if (window.MutationObserver && document.body) {
+      var observer = new MutationObserver(function (records) {
+        records.forEach(function (record) {
+          for (var i = 0; i < record.addedNodes.length; i++) {
+            var node = record.addedNodes[i];
+            if (node.nodeType === 1) openLinksInNewTab(node);
+          }
+        });
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+    }
   }
 
   if (document.readyState === 'loading') {
