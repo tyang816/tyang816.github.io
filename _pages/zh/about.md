@@ -21,13 +21,13 @@ author_profile: true
 
 <h1 class="visually-hidden">谭扬（Yang Tan）——上海交通大学与上海创智学院博士生，研究方向为 AI for Biology、蛋白质语言模型与中医大模型</h1>
 
-我是**谭扬（Yang Tan）**，现于[上海交通大学](https://www.sjtu.edu.cn/)与[上海创智学院](https://www.sii.edu.cn/)攻读博士学位，导师为[洪亮](https://ins.sjtu.edu.cn/people/lhong/index.html)教授，联培导师为[董楠卿](https://eveningdong.github.io/)教授。2025 年获华东理工大学计算机科学与技术硕士学位（GPA 3.8/4.0，专业第一），2022 年获软件工程学士学位（GPA 3.8/4.0，专业第一）。
+我是**谭扬（Yang Tan）**，现于[上海交通大学](https://www.sjtu.edu.cn/)与[上海创智学院](https://www.sii.edu.cn/)攻读博士学位，导师为[洪亮](https://ins.sjtu.edu.cn/people/lhong/index.html)教授，联培导师为[董楠卿](https://eveningdong.github.io/)教授。2025 年获[华东理工大学](https://www.ecust.edu.cn/)计算机科学与技术硕士学位（GPA 3.8/4.0，专业第一），2022 年获软件工程学士学位（GPA 3.8/4.0，专业第一）。
 
 研究方向位于人工智能与生物学交叉（AI for Biology）：
 - *人工智能*：大语言模型、图神经网络、智能体工作流
 - *生物学*：定向进化、功能预测、蛋白质设计
 
-已在 AI4Bio 相关方向发表论文 20 余篇（含 NeurIPS、ICLR、eLife 等），并担任 NMI、JCTC、ICLR 等审稿人。此外，我长期维护 [中医大模型资源大全](https://tcmlm.cn/)（Awesome-TCM-LLM），持续收录中医药大语言模型的模型发布、论文、评测基准与开放数据集。
+已在 AI4Bio 相关方向发表论文 20 余篇（含 NeurIPS、ICLR、eLife 等），并担任 NMI、JCTC、ICLR 等审稿人。此外，我长期维护 [Awesome-TCM-LLM](https://github.com/tyang816/Awesome-TCM-LLM)，持续收录中医药大语言模型的模型发布、论文、评测基准与开放数据集。
 
 <span class='anchor' id='-news'></span>
 
@@ -97,14 +97,14 @@ author_profile: true
 
 ## 📖 教育经历
 {:.home-section}
-- *2025.09 - 至今*，上海交通大学 & 上海创智学院，计算机科学博士在读，GPA 3.7/4.0
-- *2022.06 - 2025.06*，华东理工大学，计算机科学与技术硕士，GPA 3.8/4.0，专业第一
-- *2018.09 - 2022.06*，华东理工大学，软件工程学士，GPA 3.8/4.0，专业第一
+- *2025.09 - 至今*，<a class="exp-org" href="https://www.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/sjtu.png' | relative_url }}" alt="">上海交通大学</a>（[sjtu.edu.cn](https://www.sjtu.edu.cn/)）& <a class="exp-org" href="https://www.sii.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/sii-mark.png' | relative_url }}" alt="">上海创智学院</a>（[sii.edu.cn](https://www.sii.edu.cn/)），计算机科学博士在读，GPA 3.7/4.0
+- *2022.06 - 2025.06*，<a class="exp-org" href="https://www.ecust.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/ecust.png' | relative_url }}" alt="">华东理工大学</a>（[ecust.edu.cn](https://www.ecust.edu.cn/)），计算机科学与技术硕士，GPA 3.8/4.0，专业第一
+- *2018.09 - 2022.06*，<a class="exp-org" href="https://www.ecust.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/ecust.png' | relative_url }}" alt="">华东理工大学</a>（[ecust.edu.cn](https://www.ecust.edu.cn/)），软件工程学士，GPA 3.8/4.0，专业第一
 
 <span class='anchor' id='-experience'></span>
 
 ## 💼 工作经历
 {:.home-section}
-- *2025.11 - 至今*，<a class="exp-org" href="https://www.matwings.com/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/matwings.svg' | relative_url }}" alt="">上海天鹜科技有限公司</a>，智能体研发负责人
-- *2023.09 - 2025.06*，<a class="exp-org" href="https://www.shlab.org.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/shlab.webp' | relative_url }}" alt="">上海人工智能实验室</a>，科学智能算法实习生
-- *2023.07 - 2023.08*，<a class="exp-org" href="https://www.sciai.com.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/sjtu-cq.svg' | relative_url }}" alt="">沪渝人工智能研究院</a>，大模型开发实习生
+- *2025.11 - 至今*，<a class="exp-org" href="https://www.matwings.com/" target="_blank" rel="noopener noreferrer"><img class="exp-logo exp-logo--mono" src="{{ '/images/logos/matwings.svg' | relative_url }}" alt="">上海天鹜科技有限公司</a>，智能体研发负责人
+- *2023.09 - 2025.06*，<a class="exp-org" href="https://www.shlab.org.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo exp-logo--mono" src="{{ '/images/logos/shlab.webp' | relative_url }}" alt="">上海人工智能实验室</a>，科学智能算法实习生
+- *2023.07 - 2023.08*，<a class="exp-org" href="https://www.sciai.com.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo exp-logo--mono" src="{{ '/images/logos/sjtu-cq.svg' | relative_url }}" alt="">沪渝人工智能研究院</a>，大模型开发实习生

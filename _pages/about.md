@@ -30,13 +30,13 @@ redirect_from:
 
 <h1 class="visually-hidden">Yang Tan (谭扬) — PhD student at SJTU &amp; SII, AI for Biology, protein language models, and TCM LLMs</h1>
 
-My name is **Yang Tan (谭扬)**. I am now a PhD student in [Shanghai Jiao Tong University](https://en.sjtu.edu.cn/) & [Shanghai Innovation Institute](https://www.sii.edu.cn/), supervised by Prof. [Liang Hong](https://ins.sjtu.edu.cn/people/lhong/index.html) and co-advised by Prof. [Nanqing Dong](https://eveningdong.github.io/). I receive my M.S. degree of Computer Science (GPA 3.8/4.0, #1 ranking) from East China University of Science and Technology in 2025, supervised by Prof. [Guisheng Fan](https://cise.ecust.edu.cn/2011/0615/c7766a55144/page.htm) and Prof. [Huiqun Yu](https://faculty.ecust.edu.cn/cise/yhq/main.htm), and B.S. degree of Software Engineering (GPA 3.8/4.0, #1 ranking) from East China University of Science and Technology in 2022.
+My name is **Yang Tan (谭扬)**. I am now a PhD student in [Shanghai Jiao Tong University](https://en.sjtu.edu.cn/) & [Shanghai Innovation Institute](https://www.sii.edu.cn/), supervised by Prof. [Liang Hong](https://ins.sjtu.edu.cn/people/lhong/index.html) and co-advised by Prof. [Nanqing Dong](https://eveningdong.github.io/). I receive my M.S. degree of Computer Science (GPA 3.8/4.0, #1 ranking) from [East China University of Science and Technology](https://www.ecust.edu.cn/) in 2025, supervised by Prof. [Guisheng Fan](https://cise.ecust.edu.cn/2011/0615/c7766a55144/page.htm) and Prof. [Huiqun Yu](https://faculty.ecust.edu.cn/cise/yhq/main.htm), and B.S. degree of Software Engineering (GPA 3.8/4.0, #1 ranking) from [East China University of Science and Technology](https://www.ecust.edu.cn/) in 2022.
 
 My research interests lie at the intersection of Artificial Intelligence and Biology. 
 - *AI research*: Large Language Models, Graph Neural Networks, and Agent Workflow.
 - *Biology research*: Directed Evolution, Function Prediction, and Protein Design.
 
-I have published over 20 papers in the field of AI4Bio such as [***NeurIPS***](https://papers.nips.cc/), [***ICLR***](https://openreview.net/group?id=ICLR.cc), and [***eLife***](https://elifesciences.org/). I also serve as a reviewer for [***NMI***](https://www.nature.com/natmachintell/), [***JCTC***](https://pubs.acs.org/journal/jcisd8), and [***ICLR***](https://openreview.net/group?id=ICLR.cc). I also maintain the [TCM LLM hub](https://tcmlm.cn/) (Awesome-TCM-LLM), which continuously tracks Traditional Chinese Medicine large language models, papers, benchmarks, and open datasets.
+I have published over 20 papers in the field of AI4Bio such as [***NeurIPS***](https://papers.nips.cc/), [***ICLR***](https://openreview.net/group?id=ICLR.cc), and [***eLife***](https://elifesciences.org/). I also serve as a reviewer for [***NMI***](https://www.nature.com/natmachintell/), [***JCTC***](https://pubs.acs.org/journal/jcisd8), and [***ICLR***](https://openreview.net/group?id=ICLR.cc). I also maintain [Awesome-TCM-LLM](https://github.com/tyang816/Awesome-TCM-LLM), which continuously tracks Traditional Chinese Medicine large language models, papers, benchmarks, and open datasets.
 
 <span class='anchor' id='-news'></span>
 
@@ -107,15 +107,15 @@ I have published over 20 papers in the field of AI4Bio such as [***NeurIPS***](h
 
 ## 📖 Educations
 {:.home-section}
-- *2025.09 - Now*, Shanghai Jiao Tong University & Shanghai Innovation Institute. Ph.D. in Computer Science & GPA 3.7/4.0.
-- *2022.06 - 2025.06*, East China University of Science and Technology. M.S. in Computer Science & GPA: 3.8 / 4.0 & #1 ranking. 
-- *2018.09 - 2022.06*, East China University of Science and Technology. B.S. in Software Engineering & GPA 3.8/4.0 & #1 ranking.
+- *2025.09 - Now*, <a class="exp-org" href="https://en.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/sjtu.png' | relative_url }}" alt="">Shanghai Jiao Tong University</a> ([en.sjtu.edu.cn](https://en.sjtu.edu.cn/)) & <a class="exp-org" href="https://www.sii.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/sii-mark.png' | relative_url }}" alt="">Shanghai Innovation Institute</a> ([sii.edu.cn](https://www.sii.edu.cn/)). Ph.D. in Computer Science & GPA 3.7/4.0.
+- *2022.06 - 2025.06*, <a class="exp-org" href="https://www.ecust.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/ecust.png' | relative_url }}" alt="">East China University of Science and Technology</a> ([ecust.edu.cn](https://www.ecust.edu.cn/)). M.S. in Computer Science & GPA: 3.8 / 4.0 & #1 ranking.
+- *2018.09 - 2022.06*, <a class="exp-org" href="https://www.ecust.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/ecust.png' | relative_url }}" alt="">East China University of Science and Technology</a> ([ecust.edu.cn](https://www.ecust.edu.cn/)). B.S. in Software Engineering & GPA 3.8/4.0 & #1 ranking.
 
 <span class='anchor' id='-experience'></span>
 
 ## 💼 Experience
 {:.home-section}
-- *2025.11 - Now*, <a class="exp-org" href="https://www.matwings.com/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/matwings.svg' | relative_url }}" alt="">Matwings</a> Head of Agent R&D.
-- *2023.09 - 2025.06*, <a class="exp-org" href="https://www.shlab.org.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/shlab.webp' | relative_url }}" alt="">Shanghai Artificial Intelligence Laboratory</a>. AI4Science Algorithm Intern.
-- *2023.07 - 2023.08*, <a class="exp-org" href="https://www.sciai.com.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/sjtu-cq.svg' | relative_url }}" alt="">Shanghai Jiao Tong University Chongqing Artificial Intelligence Institute</a>. LLM Development Intern.
+- *2025.11 - Now*, <a class="exp-org" href="https://www.matwings.com/" target="_blank" rel="noopener noreferrer"><img class="exp-logo exp-logo--mono" src="{{ '/images/logos/matwings.svg' | relative_url }}" alt="">Matwings</a> Head of Agent R&D.
+- *2023.09 - 2025.06*, <a class="exp-org" href="https://www.shlab.org.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo exp-logo--mono" src="{{ '/images/logos/shlab.webp' | relative_url }}" alt="">Shanghai Artificial Intelligence Laboratory</a>. AI4Science Algorithm Intern.
+- *2023.07 - 2023.08*, <a class="exp-org" href="https://www.sciai.com.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo exp-logo--mono" src="{{ '/images/logos/sjtu-cq.svg' | relative_url }}" alt="">Shanghai Jiao Tong University Chongqing Artificial Intelligence Institute</a>. LLM Development Intern.
 
