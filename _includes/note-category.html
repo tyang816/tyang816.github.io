@@ -27,56 +27,54 @@
   {% assign nc_lang = "en" %}
 {% endif %}
 
-<header class="notes-cat-head">
-  <h1>{{ nc_name }} — {{ nc_suffix }}</h1>
-  {% if nc_blurb %}<p>{{ nc_blurb }}</p>{% endif %}
-</header>
-
 {% assign nc_posts = site.posts | where: "lang", nc_lang | where: "categories", nc_id %}
 {% assign nc_posts = nc_posts | sort: "date" | reverse %}
-{% assign nc_by_year = nc_posts | group_by_exp: "p", "p.date | date: '%Y'" | reverse %}
+{% assign month_en = "Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec" | split: "|" %}
 
-<div class="notes-results">
-  {% for year_group in nc_by_year %}
-    <div class="notes-year-block" id="notes-year-{{ year_group.name }}">
-      <h3 class="notes-year-heading">{{ year_group.name }}</h3>
-      <div class="hub-entry-list">
-        {% for post in year_group.items %}
-          {% include note-card.html post=post primary_cat=nc_id cat_label=nc_name %}
-        {% endfor %}
-      </div>
-    </div>
-  {% endfor %}
-</div>
+<div class="blog-index">
+  <header class="blog-index-header">
+    <h1>{{ nc_name }}</h1>
+    {% if nc_blurb %}<p>{{ nc_blurb }}</p>{% endif %}
+  </header>
+
+  <ul class="blog-list">
+    {% for post in nc_posts %}
+      {% include note-card.html post=post primary_cat=nc_id cat_label=nc_name %}
+    {% endfor %}
+  </ul>
 
 {% if nc_meta.projects %}
-  <section class="notes-related-projects">
-    <h2>{% if is_zh %}相关文章{% else %}Related posts{% endif %}</h2>
-    <div class="project-grid project-grid--entries">
-      {% for slug in nc_meta.projects %}
-        {% for p in site.data.projects %}
-          {% if p.slug == slug %}
-            {% if is_zh %}
-              {% assign _pname = p.name_zh | default: p.name %}
-            {% else %}
-              {% assign _pname = p.name %}
-            {% endif %}
-            <a class="hub-entry" href="{% if is_zh %}{{ p.url_zh | relative_url }}{% else %}{{ p.url | relative_url }}{% endif %}">
-              <div class="hub-entry__card">
-                <div class="hub-entry__body">
-                  <h2 class="hub-entry__title">{{ _pname }}</h2>
-                  <div class="hub-entry__tags">
-                    {% if p.venue %}<span class="hub-tag hub-tag--venue">{% if is_zh %}{{ p.venue_zh | default: p.venue }}{% else %}{{ p.venue }}{% endif %}</span>{% endif %}
-                  </div>
-                  <p class="hub-entry__excerpt">{% if is_zh %}{{ p.tagline_zh | default: p.tagline }}{% else %}{{ p.tagline }}{% endif %}</p>
-                </div>
-              </div>
-            </a>
+  <h2 class="blog-index-subhead">{% if is_zh %}相关文章{% else %}Related posts{% endif %}</h2>
+  <ul class="blog-list">
+    {% for slug in nc_meta.projects %}
+      {% for p in site.data.projects %}
+        {% if p.slug == slug and p.listed != false %}
+          {% assign p_year = p.date | slice: 0, 4 %}
+          {% assign p_month = p.date | slice: 5, 2 | plus: 0 %}
+          {% assign p_month_i = p_month | minus: 1 %}
+          {% if is_zh %}
+            {% capture date_label %}{{ p_year }}年{{ p_month }}月{% endcapture %}
+            {% assign p_url = p.url_zh | default: p.url %}
+            {% assign p_name = p.post_title_zh | default: p.post_title | default: p.name_zh | default: p.name %}
+            {% assign p_summary = p.summary_zh | default: p.summary %}
+          {% else %}
+            {% capture date_label %}{{ month_en[p_month_i] }} {{ p_year }}{% endcapture %}
+            {% assign p_url = p.url %}
+            {% assign p_name = p.post_title | default: p.name %}
+            {% assign p_summary = p.summary %}
           {% endif %}
-        {% endfor %}
+          <li class="blog-list-item">
+            <div class="blog-list-meta"><time datetime="{{ p.date }}">{{ date_label }}</time></div>
+            <div class="blog-list-content">
+              <h2><a href="{{ p_url | relative_url }}">{{ p_name }}</a></h2>
+              {% if p_summary != "" %}<p class="blog-list-description">{{ p_summary }}</p>{% endif %}
+            </div>
+          </li>
+        {% endif %}
       {% endfor %}
-    </div>
-  </section>
+    {% endfor %}
+  </ul>
 {% endif %}
+</div>
 
 <p class="notes-cat-all"><a href="{% if is_zh %}{{ '/zh/notes/' | relative_url }}{% else %}{{ '/notes/' | relative_url }}{% endif %}">&larr; {{ nc_all }}</a></p>

@@ -1,6 +1,6 @@
 ---
 permalink: /zh/blogs/venusfactory2/
-title: "VenusFactory2 用智能体在网页上做蛋白发现和定向进化"
+title: "蛋白发现和定向进化整段搬进了网页里的智能体"
 layout: default
 project: venusfactory2
 section: overview
@@ -16,9 +16,9 @@ redirect_from:
 
 <header class="project-hero">
   <p class="project-kicker">平台 · arXiv 2026</p>
-  <h1>VenusFactory2 用智能体在网页上做蛋白发现和定向进化</h1>
+  <h1>蛋白发现和定向进化整段搬进了网页里的智能体</h1>
   <p class="project-lede">
-    面向蛋白质发现与定向进化的自进化 AI 智能体——免费 Web 平台，在浏览器中编排数据、工具与 Venus / Prot* 模型。
+    VenusFactory2 把数据、工具和 Venus / Prot* 模型放进免费网页。发现和定向进化从浏览器里的这一串调用开始。
   </p>
   <p class="project-authors">
     Yang Tan, Lingrong Zhang, Mingchen Li, Yuanxi Yu, Bozitao Zhong, Bingxin Zhou, Nanqing Dong, Liang Hong
@@ -30,31 +30,24 @@ redirect_from:
   </div>
 </header>
 
-<section class="project-section">
-  <h2>方法</h2>
-  <p>
-    原版
-    <a href="{{ '/zh/blogs/venusfactory/' | relative_url }}">VenusFactory</a>
-    （ACL Demo 2025）将数据检索与 PLM 微调打包为开源工具链。
-    VenusFactory2 将其升级为<strong>免费 Web 产品</strong>，提供 playground、API 与面向智能体的接口——湿实验与计算用户无需搭建本地环境即可评分突变、跑基准并调用模型。
-  </p>
-  <ul>
-    <li>浏览器访问 <a href="https://venusfactory.bio" target="_blank" rel="noopener noreferrer">venusfactory.bio</a></li>
-    <li>适应度 / 工程任务的交互 playground</li>
-    <li>集成 VenusX、VenusREM、ProSST、ProtSSN 及相关检查点</li>
-    <li>技术报告：<a href="https://arxiv.org/abs/2603.27303" target="_blank" rel="noopener noreferrer">arXiv:2603.27303</a></li>
-  </ul>
-</section>
+<section class="project-section" id="story">
+  <h2>背景</h2>
+<p>定向进化在纸面上是一串很清楚的决定：找到序列和结构，选一个打分器，列出突变，读排序，决定先合成什么。VenusFactory 把检索和微调收进了一个仓库，人还是得自己装环境、点名检查点、对照 README 找脚本。</p>
+  <h2>为什么这么做</h2>
+<p>真正卡住人的往往是这一圈手续。模型再准一点，也解决不了“第一次分数出现之前先把环境装好”。所以把这一圈挪到浏览器里：人说出蛋白和问题，playground 或 API 把已经接好的模型叫起来。</p>
+  <h2>痛点和意义</h2>
+<p>痛点是计算的人和做实验的人被环境隔开。意义是蛋白发现和定向进化可以从一次网页上的调用开始，数据、工具和 Venus / Prot* 模型待在同一个地方。</p>
+  <h2>做了什么</h2>
+<p>VenusFactory2 是这个网页产品，地址在 <a href="https://venusfactory.bio" target="_blank" rel="noopener noreferrer">venusfactory.bio</a>。里面有 playground、API，以及一个负责在工具之间做选择的智能体。技术报告是 <a href="https://arxiv.org/abs/2603.27303" target="_blank" rel="noopener noreferrer">arXiv:2603.27303</a>。接进去的包括测局部功能的 <a href="{{ '/zh/blogs/venusx/' | relative_url }}">VenusX</a>、有深比对时给突变打分的 <a href="{{ '/zh/blogs/venusrem/' | relative_url }}">VenusREM</a>、用结构词的 <a href="{{ '/zh/blogs/prosst/' | relative_url }}">ProSST</a>、不比对的 <a href="{{ '/zh/blogs/protssn/' | relative_url }}">ProtSSN</a>，以及排序之后审计短名单的 <a href="{{ '/zh/blogs/venusrar/' | relative_url }}">VenusRAR</a>。</p>
 
-<section class="project-section">
-  <h2>集成方法</h2>
-  <p>平台接入的模型与基准包括：</p>
-  <ul>
-    <li><a href="{{ '/zh/blogs/venusx/' | relative_url }}">VenusX</a>——细粒度功能基准</li>
-    <li><a href="{{ '/zh/blogs/venusrem/' | relative_url }}">VenusREM</a>——检索增强突变评分</li>
-    <li><a href="{{ '/zh/blogs/prosst/' | relative_url }}">ProSST</a> / <a href="{{ '/zh/blogs/protssn/' | relative_url }}">ProtSSN</a>——序列–结构 PLM</li>
-    <li><a href="{{ '/zh/blogs/venusrar/' | relative_url }}">VenusRAR</a>——智能体 Rank-and-Reason 筛选（同线工作）</li>
-  </ul>
+  <h2>效果</h2>
+<p>这一轮的效果写在流程上。分数可以在没有本地 GPU 的情况下返回来。人要问的问题，和被叫起来的那个模型，开始对得上号。</p>
+  <h2>分析</h2>
+<p>值得看的是每个工具回答的问题不一样。VenusX 量局部功能。VenusREM 在比对深的时候给突变打分。ProSST 和 ProtSSN 都看序列和结构，一个把结构变成词，一个用几何适配器、不比对。VenusRAR 等排序出来再审计。智能体的好坏，就看它会不会按这个问题去排这个顺序。</p>
+  <h2>需要关注</h2>
+<p>功能标签和突变分数在实验里是两次不同的决定。调用的顺序一乱，返回来的东西会很完整，却对不上你要做的那一步。<a href="{{ '/zh/blogs/venusfactory/' | relative_url }}">VenusFactory</a> 仍是仓库里那套从数据到微调的系统，和这个网页是前后两套。</p>
+  <h2>未来启发</h2>
+<p>下一步是让智能体稳定地按问题选工具，并且把选择的理由留下来。人在浏览器里走完一圈之后，应该还能回到具体模型的页面，看那个分数是怎么来的。</p>
 </section>
 
 <section class="project-section">

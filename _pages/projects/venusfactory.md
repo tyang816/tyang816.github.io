@@ -1,6 +1,6 @@
 ---
 permalink: /blogs/venusfactory/
-title: "VenusFactory puts protein data retrieval and language-model fine-tuning in one toolkit"
+title: "Retrieval and fine-tuning were pulled into one protein toolkit"
 layout: default
 project: venusfactory
 section: overview
@@ -17,9 +17,9 @@ description: VenusFactory — integrated protein engineering system (ACL Demo 20
 
 <header class="project-hero">
   <p class="project-kicker">ACL Demo 2025</p>
-  <h1>VenusFactory puts protein data retrieval and language-model fine-tuning in one toolkit</h1>
+  <h1>Retrieval and fine-tuning were pulled into one protein toolkit</h1>
   <p class="project-lede">
-    An integrated system for protein engineering — biological data retrieval, standardized task benchmarking, and modular language-model fine-tuning in one open toolkit, now extended by VenusFactory2 on the web.
+    The gap this toolkit is aimed at is the distance from a paper checkpoint to a dataset, a split, and a fine-tune. Coverage is 40+ datasets and 40+ protein language models.
   </p>
   <p class="project-authors">
     Yang Tan, Chen Liu, Jingyuan Gao, Banghao Wu, Mingchen Li, Ruilin Wang, Lingrong Zhang, Huiqun Yu, Guisheng Fan, Liang Hong, Bingxin Zhou
@@ -32,65 +32,28 @@ description: VenusFactory — integrated protein engineering system (ACL Demo 20
   </div>
 </header>
 
+<section class="project-section" id="story">
+  <h2>Background</h2>
+<p>After a paper releases a checkpoint, the next person usually still has to find the data, fix a split, and write the training loop again. That is where the person who computes and the person who works on the protein both stop.</p>
+  <h2>Why this way</h2>
+<p>Three jobs go into one system. Retrieval pulls a dataset for a known task. Benchmarking runs under one split convention, so two runs differ by model and task. Fine-tuning becomes a module you can start from the command line or from Gradio.</p>
+  <h2>The pain, and why it matters</h2>
+<p>The pain is that every task feels like an engineering project from zero. The point is that one person can reach many protein tasks through the same plumbing, including the VenusX, VenusREM, ProSST, and ProtSSN workflows.</p>
+  <h2>What was done</h2>
+<p>This is the ACL Demo system, VenusFactory. Coverage is 40+ datasets and 40+ protein language models. The code is <a href="https://github.com/ai4protein/VenusFactory" target="_blank" rel="noopener noreferrer">ai4protein/VenusFactory</a>.</p>
+
 <figure class="project-figure">
   <img src="{{ '/images/papers/venusfactory.png' | relative_url }}" alt="VenusFactory: integrated protein engineering with data retrieval and PLM fine-tuning" loading="lazy">
   <figcaption>VenusFactory unifies data retrieval, benchmarking, and modular PLM fine-tuning for protein engineering workflows.</figcaption>
 </figure>
-
-<section class="project-section">
-  <h2>What VenusFactory does</h2>
-  <p>
-    Protein language models (PLMs) have transformed computational protein science, yet interdisciplinary adoption often stalls on data collection, task setup, and application plumbing.
-    VenusFactory is a versatile engine that closes that gap: it brings biological data retrieval, standardized task benchmarking, and modular fine-tuning into a single open stack for both CS and biology users.
-  </p>
-  <ul>
-    <li><strong>Command-line and no-code</strong> — scripted execution plus a Gradio interface for interactive work.</li>
-    <li><strong>Broad coverage</strong> — 40+ protein-related datasets and 40+ popular PLMs under one roof.</li>
-    <li><strong>Engineering workflows</strong> — integrates first-author models such as VenusX, VenusREM, ProSST, and ProtSSN for end-to-end mutation, function, and design pipelines.</li>
-  </ul>
-</section>
-
-<section class="project-section">
-  <h2>Data retrieval &amp; fine-tuning</h2>
-  <p>
-    VenusFactory treats data and training as first-class parts of the engineering loop rather than afterthoughts:
-  </p>
-  <ul>
-    <li><strong>Data retrieval</strong> — pull and organize protein datasets for common engineering and benchmarking tasks without ad-hoc scraping scripts.</li>
-    <li><strong>Standardized benchmarking</strong> — run comparable evaluations across models and tasks with shared conventions.</li>
-    <li><strong>Modular fine-tuning</strong> — adapt PLMs to downstream objectives through reusable training modules instead of one-off notebooks.</li>
-  </ul>
-  <p>
-    The ACL Demo release focuses on this integrated path from data to fine-tuned models; open-source code lives at
-    <a href="https://github.com/ai4protein/VenusFactory" target="_blank" rel="noopener noreferrer">ai4protein/VenusFactory</a>.
-  </p>
-</section>
-
-<section class="project-section">
-  <h2>VenusFactory2 — free web release</h2>
-  <p>
-    <a href="https://github.com/ai4protein/VenusFactory2" target="_blank" rel="noopener noreferrer">VenusFactory2</a> extends the toolkit into a free web product for browser-based protein engineering.
-    Use the site at <a href="https://venusfactory.bio" target="_blank" rel="noopener noreferrer">venusfactory.bio</a>, and read the technical report on
-    <a href="https://arxiv.org/abs/2603.27303" target="_blank" rel="noopener noreferrer">arXiv:2603.27303</a>.
-  </p>
-  <div class="project-callout">
-    <p>
-      VF2 packages the same research line — including VenusX, VenusREM, ProSST, ProtSSN, and related tools — into a public web stack so wet-lab and ML users can run engineering workflows without local GPU setup.
-    </p>
-  </div>
-</section>
-
-<section class="project-section">
-  <h2>Related first-author models</h2>
-  <p>
-    VenusFactory and VenusFactory2 integrate complementary models from the same research line:
-  </p>
-  <ul>
-    <li><a href="{{ '/blogs/venusrem/' | relative_url }}">VenusREM</a> — retrieval-enhanced zero-shot mutation effect prediction.</li>
-    <li><a href="{{ '/blogs/prosst/' | relative_url }}">ProSST</a> — structure-token protein language modeling with disentangled attention.</li>
-    <li><a href="{{ '/blogs/protssn/' | relative_url }}">ProtSSN</a> — structure–sequence graph networks for fitness scoring.</li>
-    <li><a href="{{ '/blogs/venusx/' | relative_url }}">VenusX</a> — fine-grained functional understanding at residue, fragment, and domain levels.</li>
-  </ul>
+  <h2>What came of it</h2>
+<p>The result is that the path is open: from data, through a shared evaluation convention, to a fine-tune you can run again. The best published number for each task still lives in that task’s own paper. The “40+” is the range one person can reach.</p>
+  <h2>The analysis</h2>
+<p>The repository is about plumbing. Finding data, fixing a split, and writing training stop being a fresh project every time and become a configuration. The no-code view covers the switches on that path. Finer flags in a paper’s script stay with the repository.</p>
+  <h2>What to keep in view</h2>
+<p>The site <a href="https://venusfactory.bio" target="_blank" rel="noopener noreferrer">venusfactory.bio</a> now opens the later web product, <a href="{{ '/blogs/venusfactory2/' | relative_url }}">VenusFactory2</a>. Cite this ACL Demo for the toolkit, and the 2026 report for the agent in the browser.</p>
+  <h2>Where this points</h2>
+<p>Once the tasks share one pipe, the next step is to walk discovery and directed evolution without installing the stack first. That is what the website takes on.</p>
 </section>
 
 <section class="project-section">

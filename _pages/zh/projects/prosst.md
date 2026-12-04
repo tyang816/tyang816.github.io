@@ -1,6 +1,6 @@
 ---
 permalink: /zh/blogs/prosst/
-title: "ProSST 把局部结构量化成词，再和序列一起建模"
+title: "局部结构被大规模量化成词，再和序列放在一起"
 layout: default
 project: prosst
 section: overview
@@ -16,9 +16,9 @@ redirect_from:
 
 <header class="project-hero">
   <p class="project-kicker">NeurIPS 2024</p>
-  <h1>ProSST 把局部结构量化成词，再和序列一起建模</h1>
+  <h1>局部结构被大规模量化成词，再和序列放在一起</h1>
   <p class="project-lede">
-    带量化结构与解耦注意力的蛋白质语言建模——面向表征学习与零样本突变评分的序列–结构预训练 Transformer。
+    连续坐标对序列 Transformer 来说是一个别扭的额外头。ProSST 给每个残基一个结构词，解耦注意力让这条流在被用到之前，不先混进氨基酸嵌入。
   </p>
   <p class="project-authors">
     Mingchen Li<sup>*</sup>, Yang Tan<sup>*</sup>, Xinzhu Ma, Bozitao Zhong, Huiqun Yu, Ziyi Zhou, Wanli Ouyang, Bingxin Zhou, Pan Tan, Liang Hong
@@ -32,31 +32,33 @@ redirect_from:
   </div>
 </header>
 
+<section class="project-section" id="story">
+  <h2>背景</h2>
+<p>蛋白质语言模型长期只看见氨基酸串。结构若要进来，常常是一串连续坐标，或者一张图，接在一个本来吃离散 token 的 Transformer 旁边，两边的语言并不一样。</p>
+  <h2>为什么这么做</h2>
+<p>把局部几何也变成词。每个残基一个结构 token，和氨基酸等长，掩码语言模型同时看两句。解耦注意力让序列的规律和几何的规律能够相遇，同时还能分开，这样以后可以问增益来自哪一句。</p>
+  <h2>痛点和意义</h2>
+<p>痛点是结构信息进不了和序列同一套预训练。意义是零样本的突变分数可以同时看见序列和局部形状，后面的检索模型也有了一个结构感知的底座。</p>
+  <h2>做了什么</h2>
+<p>量化器读 PDB 或 AlphaFold 模型。词表有 20、128、512、1024、2048 和 4096。零样本打分从 ProSST-2048 开始，用 <code>SSTPredictor(structure_vocab_size=2048)</code> 产生 token，检查点是 <code>AI4Protein/ProSST-2048</code>。突变相对野生型做对数似然比。2048 的模型读 2048 的词表。</p>
+
 <figure class="project-figure">
   <img src="{{ '/images/papers/prosst.png' | relative_url }}" alt="ProSST：结构量化与氨基酸–结构 token 解耦注意力">
   <figcaption>ProSST 在 Masked LM 目标下，将离散结构 token 与氨基酸序列联合建模，并采用解耦注意力。</figcaption>
 </figure>
-
-<section class="project-section">
-  <h2>方法</h2>
-  <p>
-    多数蛋白质语言模型只看见氨基酸序列；结构常在后期以连续坐标、图或手工特征注入，既难扩展也不易与序列 Transformer 融合。
-    ProSST 将结构转为并行的离散 token 流，并预训练同时关注两条序列的 Masked Language Model。
-  </p>
-  <p>
-    由 PDB（或 AlphaFold）结构出发，结构量化器把局部几何映射为离散结构 token——相当于结构“词表”。
-    已发布词表规模 <strong>20 / 128 / 512 / 1024 / 2048 / 4096</strong>；每个残基对应一个与氨基酸对齐的结构 token。
-    实践中推荐 <strong>ProSST-2048</strong> 作为 ProteinGym 风格零样本评分的默认检查点。
-  </p>
+  <h2>效果</h2>
+<p>这套检查点能直接做零样本突变评分，也能进 VenusFactory2 的流程。码本更小，留下的几何更少。码本更大，更难估稳。2048 是拿来开工的那个。</p>
+  <h2>分析</h2>
+<p>两句分开，是为了以后的消融还能问是序列还是几何在起作用。2025 年 4 月 ProteinGym Substitution 的领先来自 <a href="{{ '/zh/blogs/venusrem/' | relative_url }}">VenusREM</a>：在这个底座上又加了比对。ProSST 自己负责把结构变成词。</p>
+  <h2>需要关注</h2>
+<p>量化结构和加载模型要用同一套词表。分数是零样本的对数似然比，实验没有去更新权重。</p>
+  <h2>未来启发</h2>
+<p>局部结构一旦变成词，后面的模型就可以在同一套注意力里使用它，也可以再把进化信息加回去。词表大小本身还可以继续当作一个可调的分辨率。</p>
 </section>
 
 <section class="project-section">
-  <h2>解耦注意力与零样本评分</h2>
-  <p>
-    氨基酸与结构 token 携带相关但不同的信号。ProSST 使用<em>解耦注意力</em>，分别沿序列模态与结构模态建模内容交互，而非混入单一 token 流。
-    加载 Hugging Face 检查点，将野生型序列与结构 token 一并分词，即可用对数似然比进行突变评分。
-  </p>
-  <div class="project-cite">
+  <h2>代码里怎么走</h2>
+<div class="project-cite">
 <pre><code>from transformers import AutoModelForMaskedLM, AutoTokenizer
 
 model = AutoModelForMaskedLM.from_pretrained(
@@ -65,18 +67,6 @@ model = AutoModelForMaskedLM.from_pretrained(
 tokenizer = AutoTokenizer.from_pretrained(
     "AI4Protein/ProSST-2048", trust_remote_code=True
 )</code></pre>
-  </div>
-  <div class="project-callout">
-    <p>
-      检查点系列见
-      <a href="https://huggingface.co/AI4Protein?search_models=ProSST" target="_blank" rel="noopener noreferrer">AI4Protein/ProSST-*</a>。
-      后续工作
-      <a href="{{ '/zh/blogs/venusrem/' | relative_url }}">VenusREM</a>
-      在同一结构感知基础上引入 MSA 检索，并领跑 ProteinGym Substitution；
-      亦可在
-      <a href="https://venusfactory.bio/" target="_blank" rel="noopener noreferrer">VenusFactory2</a>
-      中直接调用。
-    </p>
   </div>
 </section>
 

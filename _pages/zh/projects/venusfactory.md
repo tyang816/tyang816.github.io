@@ -1,6 +1,6 @@
 ---
 permalink: /zh/blogs/venusfactory/
-title: "VenusFactory 把蛋白数据检索和语言模型微调放在一套工具里"
+title: "检索和微调被整套收进同一套蛋白工具"
 layout: default
 project: venusfactory
 section: overview
@@ -16,9 +16,9 @@ redirect_from:
 
 <header class="project-hero">
   <p class="project-kicker">ACL Demo 2025</p>
-  <h1>VenusFactory 把蛋白数据检索和语言模型微调放在一套工具里</h1>
+  <h1>检索和微调被整套收进同一套蛋白工具</h1>
   <p class="project-lede">
-    一体化蛋白质工程系统——生物数据检索、标准化任务评测与模块化语言模型微调集于同一开源工具链，现由 VenusFactory2 扩展至 Web。
+    这套工具针对的缺口，是从论文检查点到一份数据、一种划分、一次微调之间的距离。覆盖是 40 多个数据集和 40 多个蛋白质语言模型。
   </p>
   <p class="project-authors">
     Yang Tan, Chen Liu, Jingyuan Gao, Banghao Wu, Mingchen Li, Ruilin Wang, Lingrong Zhang, Huiqun Yu, Guisheng Fan, Liang Hong, Bingxin Zhou
@@ -31,48 +31,28 @@ redirect_from:
   </div>
 </header>
 
+<section class="project-section" id="story">
+  <h2>背景</h2>
+<p>一篇论文放出检查点之后，下一个人通常还要自己找数据、自己定划分、自己把训练循环再写一遍。计算的人和做蛋白的人就停在这些手续上。</p>
+  <h2>为什么这么做</h2>
+<p>把三件事收成一个系统。检索按已知任务把数据拉过来。评测在同一套划分下跑，两次运行的差别落在模型和任务上。微调做成一个模块，命令行和 Gradio 都能走。</p>
+  <h2>痛点和意义</h2>
+<p>痛点是每个任务都像一次从零开始的工程。意义是同一个人可以顺着同一套管道碰到很多蛋白任务，包括 VenusX、VenusREM、ProSST 和 ProtSSN 的工作流。</p>
+  <h2>做了什么</h2>
+<p>这是 ACL Demo 的 VenusFactory。覆盖是 40 多个数据集和 40 多个蛋白质语言模型。代码在 <a href="https://github.com/ai4protein/VenusFactory" target="_blank" rel="noopener noreferrer">ai4protein/VenusFactory</a>。</p>
+
 <figure class="project-figure">
   <img src="{{ '/images/papers/venusfactory.png' | relative_url }}" alt="VenusFactory：数据检索与 PLM 微调的一体化蛋白质工程" loading="lazy">
   <figcaption>VenusFactory 统一数据检索、基准评测与模块化 PLM 微调，服务蛋白质工程工作流。</figcaption>
 </figure>
-
-<section class="project-section">
-  <h2>方法</h2>
-  <p>
-    蛋白质语言模型已改变计算蛋白科学，但跨学科落地常卡在数据收集、任务搭建与应用对接。
-    VenusFactory 将生物数据检索、标准化评测与模块化微调纳入同一开源栈，同时面向 CS 与生物学用户。
-  </p>
-  <ul>
-    <li><strong>命令行与无代码</strong>——脚本执行 + Gradio 交互界面。</li>
-    <li><strong>覆盖面广</strong>——40+ 蛋白相关数据集与 40+ 主流 PLM。</li>
-    <li><strong>工程工作流</strong>——集成 VenusX、VenusREM、ProSST、ProtSSN 等一作模型，贯通突变、功能与设计管线。</li>
-  </ul>
-</section>
-
-<section class="project-section">
-  <h2>VenusFactory2 Web 发布</h2>
-  <p>
-    <a href="{{ '/zh/blogs/venusfactory2/' | relative_url }}">VenusFactory2</a>
-    将工具链扩展为免费 Web 产品：访问
-    <a href="https://venusfactory.bio" target="_blank" rel="noopener noreferrer">venusfactory.bio</a>
-    进行交互评分，技术报告见
-    <a href="https://arxiv.org/abs/2603.27303" target="_blank" rel="noopener noreferrer">arXiv:2603.27303</a>。
-  </p>
-  <div class="project-callout">
-    <p>
-      VF2 将同一研究线——含 VenusX、VenusREM、ProSST、ProtSSN 及相关工具——封装为公共服务，湿实验与 ML 用户无需本地 GPU 即可运行工程工作流。
-    </p>
-  </div>
-</section>
-
-<section class="project-section">
-  <h2>相关一作模型</h2>
-  <ul>
-    <li><a href="{{ '/zh/blogs/venusrem/' | relative_url }}">VenusREM</a>——检索增强零样本突变效应预测。</li>
-    <li><a href="{{ '/zh/blogs/prosst/' | relative_url }}">ProSST</a>——结构 token 蛋白质语言建模与解耦注意力。</li>
-    <li><a href="{{ '/zh/blogs/protssn/' | relative_url }}">ProtSSN</a>——结构–序列图网络适应度评分。</li>
-    <li><a href="{{ '/zh/blogs/venusx/' | relative_url }}">VenusX</a>——残基 / 片段 / 结构域细粒度功能理解。</li>
-  </ul>
+  <h2>效果</h2>
+<p>效果是这条路径通了：从数据，到统一约定下的评测，再到一次可复用的微调。每个任务自己发表过的最好数字，仍在那个任务的论文里。40 多个说的是同一个人够得着的范围。</p>
+  <h2>分析</h2>
+<p>仓库解决的是管道。它把“找数据、定划分、写训练”从每次重来变成一次配置。无代码界面覆盖的是这条路径上的常用开关，论文脚本里更细的旗标仍以仓库为准。</p>
+  <h2>需要关注</h2>
+<p>演示站 <a href="https://venusfactory.bio" target="_blank" rel="noopener noreferrer">venusfactory.bio</a> 现在打开的是后来的网页产品 <a href="{{ '/zh/blogs/venusfactory2/' | relative_url }}">VenusFactory2</a>。引工具箱用这篇 ACL Demo，引浏览器里的智能体用 2026 年的报告。</p>
+  <h2>未来启发</h2>
+<p>工具箱把任务收进同一条管道之后，下一步就是让人不用先装环境也能走完发现和定向进化。那是网页那一套要接的事。</p>
 </section>
 
 <section class="project-section">

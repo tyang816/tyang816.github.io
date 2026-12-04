@@ -1,6 +1,6 @@
 ---
 permalink: /zh/blogs/protssn/
-title: "ProtSSN 不用多序列比对，用序列和结构预测活性和热稳定性"
+title: "活性和热稳定性在完全没有比对的情况下被预测出来"
 layout: default
 project: protssn
 section: overview
@@ -16,10 +16,9 @@ redirect_from:
 
 <header class="project-hero">
   <p class="project-kicker">eLife 2025 · 序列–结构 · 零样本</p>
-  <h1>ProtSSN 不用多序列比对，用序列和结构预测活性和热稳定性</h1>
+  <h1>活性和热稳定性在完全没有比对的情况下被预测出来</h1>
   <p class="project-lede">
-    语义与几何联合的蛋白质编码，提升生物活性与热稳定性预测。
-    融合序列语义与几何结构——无需 MSA——用于零样本突变评分与定向进化。
+    如果全是比对在起作用，没有 MSA 的模型会掉下去。ProtSSN 就是这个模型。2023 年 12 月的集成快照在 ProteinGym 上 Spearman 约 0.449，而且不用 MSA。
   </p>
   <p class="project-authors">
     Yang Tan, Bingxin Zhou, Lirong Zheng, Guisheng Fan, Liang Hong
@@ -32,50 +31,28 @@ redirect_from:
   </div>
 </header>
 
+<section class="project-section" id="story">
+  <h2>背景</h2>
+<p>突变效应的很多分数，骨子里是比对统计：这个位点在家族里很少出现这种氨基酸，分数就低。没有深比对的蛋白，或者来不及做比对的时候，这条路就停了。</p>
+  <h2>为什么这么做</h2>
+<p>于是做一个完全不看比对的模型，看几何本身能不能撑住活性和热稳定性的排序。序列语义用 ESM2，几何用局部 Cα 图上的 EGNN。训练时在 CATH 结构域上做去噪，让网络同时根据序列上下文和三维邻居把氨基酸认回来。</p>
+  <h2>痛点和意义</h2>
+<p>痛点是比对深浅决定了你能不能开工。意义是结构已经在手的时候，单位点突变可以先排一版，定向进化的早期筛选不用等同源搜索。</p>
+  <h2>做了什么</h2>
+<p>邻域 k 取 10、20 或 30，隐藏维取 512、768 或 1280，一共九个检查点。单模型默认 <code>k20_h512</code>。推理输入是一份野生型 PDB 和一张突变表，分数是对数似然比。<code>zeroshot_predict.py</code> 打一个模型，<code>--use_ensemble</code> 打九个。没有实验数据时，<code>src/build_sav.py</code> 先把单位点库建出来。权重在 <a href="https://huggingface.co/tyang816/ProtSSN" target="_blank" rel="noopener noreferrer">Hugging Face</a>。</p>
+
 <figure class="project-figure">
   <img src="{{ '/images/papers/protssn.png' | relative_url }}" alt="ProtSSN：序列–结构融合的零样本蛋白质工程">
   <figcaption>ProtSSN 将 ESM2 序列编码器与 EGNN 结构适配器耦合，端到端完成零样本适应度预测。</figcaption>
 </figure>
-
-<section class="project-section">
-  <h2>方法</h2>
-  <p>
-    ProtSSN 将结构感知建模视为预训练蛋白质语言模型上的<strong>适配器</strong>：
-    来自 <strong>ESM2</strong> 的残基嵌入由在局部 Cα 图上运行的 <strong>EGNN</strong> 精炼
-    （邻域规模 <code>k</code> ∈ {10, 20, 30}），从而在一次前向中融合几何与序列语义。
-  </p>
-  <p>
-    预训练在 CATH 结构域上采用<strong>去噪</strong>目标：残基被破坏后，网络在序列上下文与三维邻域条件下恢复氨基酸身份。
-    推理时突变分数来自对数似然比——无需任务微调，也<strong>无需 MSA</strong>。
-  </p>
-  <div class="project-callout">
-    <p>
-      九个检查点覆盖 <code>k10/20/30</code> × <code>h512/768/1280</code>。
-      单模型推荐 <strong>k20_h512</strong>；九模型集成可进一步提升 ProteinGym 相关性（集成 Spearman ρ ≈ 0.449），代价适中。
-    </p>
-  </div>
-</section>
-
-<section class="project-section">
-  <h2>结果与应用</h2>
-  <p>
-    输入为野生型 <strong>PDB</strong>（实验或预测）与突变表；无实验坐标时可使用 AlphaFold / ESMFold 或 AlphaFold Database。
-    除 ProteinGym DMS 外，还在构建的 <strong>DTm</strong>、<strong>DDG</strong> 稳定性集合上评估，结构上下文尤为关键。
-  </p>
-  <ul>
-    <li><a href="https://www.nature.com/articles/s41586-026-10156-9" target="_blank" rel="noopener noreferrer">Zheng 等，Nature 2026（CytoTape）</a>——单体重设计中的单点突变指导。</li>
-    <li><a href="https://doi.org/10.1016/j.apsb.2025.03.028" target="_blank" rel="noopener noreferrer">Zhang 等，Acta Pharm. Sin. B 2025（VenusMutHub）</a>——数百个小规模实验上的结构感知零样本评分。</li>
-    <li><a href="https://venusfactory.bio/" target="_blank" rel="noopener noreferrer">VenusFactory2</a>——开放工程工具链中的零样本突变评分。</li>
-  </ul>
-</section>
-
-<section class="project-section">
-  <h2>与 ProSST / VenusREM 的关系</h2>
-  <ul>
-    <li><strong>ProtSSN</strong>——有结构（或可折叠）、希望轻量 EGNN 适配 ESM2、偏好无 MSA 管线时的首选。</li>
-    <li><strong><a href="{{ '/zh/blogs/prosst/' | relative_url }}">ProSST</a></strong>——完整序列–结构 Transformer，带量化结构 token 与解耦注意力。</li>
-    <li><strong><a href="{{ '/zh/blogs/venusrem/' | relative_url }}">VenusREM</a></strong>——深度 MSA 可用、需要 ProteinGym Substitution 顶尖精度时的检索增强方案。</li>
-  </ul>
+  <h2>效果</h2>
+<p>2023 年 12 月的 README 快照里，九模型集成在 ProteinGym v1.0 上 Spearman 约 0.449。这是没有 MSA 的结果。稳定性那边还评了 DTm 和 DDG，表在论文里。后来同一批检查点进了 CytoTape 的单体设计、VenusMutHub 的小规模实验打分，以及 VenusFactory2。</p>
+  <h2>分析</h2>
+<p>0.449 是九个模型一起打出来的快照，单模型从 <code>k20_h512</code> 出发。几何单独已经能把突变排到有竞争力的位置。等 <a href="{{ '/zh/blogs/venusrem/' | relative_url }}">VenusREM</a> 把深比对加回去，Substitution 榜再往上走。两件事叠在一起：没有比对也能做，有深比对还能再涨。</p>
+  <h2>需要关注</h2>
+<p>有结构、没有深比对，用 ProtSSN。希望结构是整段 Transformer 里的词，用 <a href="{{ '/zh/blogs/prosst/' | relative_url }}">ProSST</a>。比对很深而且要写进分数，用 VenusREM。DTm 和 DDG 的数看论文，和 0.449 这个 DMS 集成快照分开。</p>
+  <h2>未来启发</h2>
+<p>结构可以成为突变排序的一条独立通路，比对是后来加上去的增强。早期筛选可以先走几何，比对到了再交给检索增强的分数。</p>
 </section>
 
 <section class="project-section">

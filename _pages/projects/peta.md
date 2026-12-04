@@ -1,6 +1,6 @@
 ---
 permalink: /blogs/peta/
-title: "PETA tests how sub-word tokenization affects protein pretraining and transfer"
+title: "Subword tokens sharply changed what the protein model carried downstream"
 layout: default
 project: peta
 section: overview
@@ -17,9 +17,9 @@ description: 'PETA: evaluating the impact of protein transfer learning with sub-
 
 <header class="project-hero">
   <p class="project-kicker">Journal of Cheminformatics 2024</p>
-  <h1>PETA tests how sub-word tokenization affects protein pretraining and transfer</h1>
+  <h1>Subword tokens sharply changed what the protein model carried downstream</h1>
   <p class="project-lede">
-    A systematic study of how sub-word tokenization — BPE and Unigram versus per-amino-acid vocabularies — shapes protein pretraining and transfer to downstream applications.
+    One amino acid per token is a choice. It makes the vocabulary small and the sequence long. PETA varies BPE and Unigram from vocab 50 to 3200 against a per-residue baseline, with the rest of the recipe held roughly fixed.
   </p>
   <p class="project-authors">
     Yang Tan, Mingchen Li, Ziyi Zhou, Pan Tan, Huiqun Yu, Guisheng Fan, Liang Hong
@@ -30,36 +30,33 @@ description: 'PETA: evaluating the impact of protein transfer learning with sub-
   </div>
 </header>
 
+<section class="project-section" id="story">
+  <h2>Background</h2>
+<p>Protein language models almost all treat one amino acid as one token. The vocabulary stays small, a long protein is a long context, and the model predicts a residue. In natural language, subwords merge frequent pieces into one unit. The sequence shortens, and the thing being predicted changes.</p>
+  <h2>Why this way</h2>
+<p>That choice is moved onto proteins, with the other factors held still. Architecture and pretraining budget stay roughly fixed. Only the tokenizer changes: one token per residue, or BPE, or Unigram, with vocabularies from 50 to 3200.</p>
+  <h2>The pain, and why it matters</h2>
+<p>The pain is that “one residue, one token” became the default, and few comparisons hold the training fixed while looking at how it differs from subwords. The point is that, on the way to a downstream task, the change in compression and in the unit of prediction can be seen on its own.</p>
+  <h2>What was done</h2>
+<p>The baseline is <code>AI4Protein/deep_base</code>, vocab 33. BPE and Unigram are <code>deep_bpe_*</code> and <code>deep_unigram_*</code>. The string <code>MSLGAKPFGEKKFIEIKGRRM</code> becomes <code>M SLG AK PF GE KK FI EI KG RR M</code> under BPE at 3200. Fine-tuning uses <code>peta/train.py</code>, and pooling, precision, and whether the backbone updates stay matched across vocabularies. The data live in <a href="https://github.com/mingchen-li/ProteinPretraining" target="_blank" rel="noopener noreferrer">ProteinPretraining</a>.</p>
+
 <figure class="project-figure">
   <img src="{{ '/images/papers/peta.png' | relative_url }}" alt="PETA overview: sub-word tokenization for protein transfer learning" loading="lazy">
   <figcaption>PETA compares per-residue and sub-word protein tokenizers under matched pretraining and fine-tuning protocols.</figcaption>
 </figure>
-
-<section class="project-section">
-  <h2>Why tokenization matters</h2>
-  <p>
-    Most protein language models tokenize sequences <strong>one amino acid at a time</strong>.
-    That choice is simple and biologically natural, but it ignores a lesson from NLP: <strong>sub-word units</strong> can compress repetitive motifs, change context length, and alter what a Masked LM learns to represent.
-  </p>
-  <p>
-    PETA asks a practical question for transfer learning: when you hold architecture and pretraining budget roughly fixed, how do BPE / Unigram vocabularies of different sizes compare to a classic per-AA tokenizer on real downstream protein tasks?
-  </p>
+  <h2>What came of it</h2>
+<p>Under that match, compression and downstream transfer move together, and they move differently by task and by vocabulary size. No tokenizer leads every downstream task.</p>
+  <h2>The analysis</h2>
+<p>A vocab of 50 makes the sequence very short, and the predicted unit is often longer than a residue. A vocab of 3200 is close to giving many residues their own token again. So “we used subwords” needs a size attached. If the training switches move with the vocabulary, the table mixes in the recipe.</p>
+  <h2>What to keep in view</h2>
+<p>When you pick a checkpoint, change the tokenizer with the model. A 3200 model reads a 3200 segmentation.</p>
+  <h2>Where this points</h2>
+<p>In protein pretraining, the definition of a token follows the task. Later work can choose the resolution for the task: stronger merges when the context must be short, a finer vocabulary when the decision is at residue level. PETA keeps that comparison.</p>
 </section>
 
 <section class="project-section">
-  <h2>What PETA provides</h2>
-  <p>
-    The project (also referred to as Venus-PETA in the codebase) releases a family of Masked LM checkpoints and tokenizers on Hugging Face under <code>AI4Protein/deep_*</code>, spanning:
-  </p>
-  <ul>
-    <li><strong>Per-AA baseline</strong> — <code>AI4Protein/deep_base</code> (vocab size 33)</li>
-    <li><strong>BPE</strong> — vocab sizes 50 → 3200 (<code>deep_bpe_*</code>)</li>
-    <li><strong>Unigram</strong> — vocab sizes 50 → 3200 (<code>deep_unigram_*</code>)</li>
-  </ul>
-  <p>
-    Sub-word models merge frequent residue patterns into multi-letter tokens (e.g. <code>SLG</code>, <code>AK</code>, <code>PF</code>), shortening tokenized length relative to character-level encoding while keeping special start/end tokens for Transformer training.
-  </p>
-  <div class="project-cite">
+  <h2>Where the code starts</h2>
+<div class="project-cite">
 <pre><code>from transformers import AutoTokenizer, AutoModelForMaskedLM
 
 tokenizer = AutoTokenizer.from_pretrained("AI4Protein/deep_bpe_3200")
@@ -68,21 +65,6 @@ model = AutoModelForMaskedLM.from_pretrained("AI4Protein/deep_bpe_3200")
 sequence = "MSLGAKPFGEKKFIEIKGRRM"
 print(tokenizer.tokenize(sequence))
 # ['M', 'SLG', 'AK', 'PF', 'GE', 'KK', 'FI', 'EI', 'KG', 'RR', 'M']</code></pre>
-  </div>
-</section>
-
-<section class="project-section">
-  <h2>Downstream evaluation</h2>
-  <p>
-    Beyond releasing pretrained models, PETA packages a fine-tuning harness (<code>peta/train.py</code>) for transfer experiments: choose a dataset split, pooling head (e.g. attention1d), precision, and whether to fine-tune the full backbone or only the head.
-    Benchmark dataset archives and split definitions live with the
-    <a href="https://github.com/mingchen-li/ProteinPretraining" target="_blank" rel="noopener noreferrer">ProteinPretraining</a>
-    repository.
-  </p>
-  <div class="project-callout">
-    <p>
-      The takeaway is evaluative rather than a single “best tokenizer forever”: sub-word schemes change sequence compression and inductive bias, and their effect on transfer depends on the task and vocabulary size — PETA supplies the controlled comparison to measure that trade-off.
-    </p>
   </div>
 </section>
 

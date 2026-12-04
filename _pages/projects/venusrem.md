@@ -1,6 +1,6 @@
 ---
 permalink: /blogs/venusrem/
-title: "VenusREM predicts mutation effects with MSA retrieval"
+title: "Retrieved alignments sharply rewrote mutation scores"
 layout: default
 project: venusrem
 section: overview
@@ -17,9 +17,9 @@ description: 'VenusREM: retrieval-enhanced mutation effect prediction (ISMB/ECCB
 
 <header class="project-hero">
   <p class="project-kicker">ISMB/ECCB 2025 · Bioinformatics</p>
-  <h1>VenusREM predicts mutation effects with MSA retrieval</h1>
+  <h1>Retrieved alignments sharply rewrote mutation scores</h1>
   <p class="project-lede">
-    Retrieval-enhanced fitness prediction that bridges high-throughput mutation evaluation and wet-lab directed evolution — combining structure/sequence protein language model signals with explicit MSA retrieval.
+    The control inside the same script is alpha 0, which leaves a ProSST-style score without the MSA. In April 2025 the full VenusREM score ranked first on ProteinGym Substitution.
   </p>
   <p class="project-authors">
     Yang Tan, Ruilin Wang, Banghao Wu, Liang Hong, Bingxin Zhou
@@ -33,73 +33,28 @@ description: 'VenusREM: retrieval-enhanced mutation effect prediction (ISMB/ECCB
   </div>
 </header>
 
+<section class="project-section" id="story">
+  <h2>Background</h2>
+<p>Sequence and structure could already score a mutation. ProtSSN uses geometry and no alignment. ProSST turns local structure into tokens and models them with the sequence. In the lab there is often also a deep multiple sequence alignment, a count of what this family does at each site. That count was not yet in the score.</p>
+  <h2>Why this way</h2>
+<p>The setting stays zero-shot. The assay is not used to fine-tune. The alignment enters as one term in the score, and the same script can turn that term off. The difference between the two runs is what the alignment added.</p>
+  <h2>The pain, and why it matters</h2>
+<p>The pain is that deep evolutionary information sits unused while the model decides from one sequence and one structure. The point is to make “with the alignment” and “without it” two scores from the same computation, including the ranking you take into the wet lab.</p>
+  <h2>What was done</h2>
+<p>The inputs are a wild-type sequence, a structure you trust, structure tokens, an alignment, and a mutant table. The alignment is JackHMMER against UniRef100, saved as an EVCouplings <code>a2m</code>, or a ColabFold <code>a3m</code>. Structure tokens come from <code>get_struc_seq.py</code>. The mutant table comes from the assay, or <code>get_sav.py</code> builds every single-site change. <code>compute_fitness.py</code> writes the scores. <code>--alpha 0</code> turns off the MSA reweighting and leaves a ProSST-style score. Preprocessed ProteinGym v1 bundles are in the <a href="https://huggingface.co/datasets/AI4Protein/VenusREM" target="_blank" rel="noopener noreferrer">dataset</a>.</p>
+
 <figure class="project-figure">
   <img src="{{ '/images/papers/venusrem.png' | relative_url }}" alt="VenusREM overview figure" loading="lazy">
   <figcaption>VenusREM scores mutants by fusing PLM logits with retrieved MSA context for zero-shot fitness prediction.</figcaption>
 </figure>
-
-<section class="project-section">
-  <h2>What the model does</h2>
-  <p>
-    VenusREM performs <strong>zero-shot mutant scoring</strong>: given a wild-type sequence, structure, and optional substitution list, it estimates relative fitness without assay-specific fine-tuning.
-    Structure and sequence protein language model (PLM) signals are combined with <strong>MSA retrieval</strong> — homology alignments prepared as EVCouplings <code>a2m</code> or ColabFold <code>a3m</code> files, released with the VenusREM dataset on Hugging Face.
-  </p>
-  <p>
-    The same inference path supports ProteinGym-scale evaluation and single-protein wet-lab campaigns: prepare sequences, structures, structure tokens, and alignments, then run <code>compute_fitness.py</code>.
-  </p>
-</section>
-
-<section class="project-section">
-  <h2>Why retrieval helps</h2>
-  <p>
-    VenusREM sits in a family of zero-shot predictors from the same line of work, each emphasizing a different structural or evolutionary cue:
-  </p>
-  <ul>
-    <li><a href="{{ '/blogs/protssn/' | relative_url }}">ProtSSN</a> — geometrical encoding over amino-acid coordinates (no MSA required).</li>
-    <li><a href="{{ '/blogs/prosst/' | relative_url }}">ProSST</a> — local structure tokens with disentangled sequence–structure attention.</li>
-    <li><strong>VenusREM</strong> — explicit MSA retrieval layered on structure-aware PLM scoring.</li>
-  </ul>
-  <p>
-    In practice the three are complementary: retrieval helps when deep, informative alignments are available; coordinate- or token-level structure models can be preferable when MSAs are shallow or costly to build.
-    Setting <code>--alpha 0</code> in VenusREM’s fitness script recovers a ProSST-style score without MSA reweighting, easing head-to-head comparison.
-  </p>
-</section>
-
-<section class="project-section">
-  <h2>Results highlight</h2>
-  <div class="project-callout">
-    <p>
-      Ranked <strong>1st</strong> on the <a href="https://proteingym.org/benchmarks" target="_blank" rel="noopener noreferrer">ProteinGym Substitution</a> leaderboard (April 2025), with strong standing also reported on VenusMutHub and related mutation-effect suites. See the <a href="{{ '/blogs/venusrem/leaderboard/' | relative_url }}">leaderboard page</a> for a compact family comparison; official live rankings remain on ProteinGym.
-    </p>
-  </div>
-</section>
-
-<section class="project-section">
-  <h2>Wet-lab oriented workflow</h2>
-  <p>
-    For a custom protein, the README pipeline mirrors a typical directed-evolution prep:
-  </p>
-  <ol>
-    <li><strong>Homology search</strong> — JackHMMER / EVCouplings against UniRef100; select an <code>a2m</code> (or supply ColabFold <code>a3m</code>).</li>
-    <li><strong>Structure</strong> — high-quality PDB from AlphaFold DB/Server, ESMFold, or experiment.</li>
-    <li><strong>Structure sequence</strong> — <code>get_struc_seq.py</code> over the PDB directory.</li>
-    <li><strong>Mutant table</strong> — assay CSV or all single-site variants via <code>get_sav.py</code>.</li>
-    <li><strong>Score</strong> — <code>compute_fitness.py --base_dir … --out_scores_dir …</code>.</li>
-  </ol>
-  <p>
-    Preprocessed ProteinGym v1 bundles (alignments, PDBs, structure sequences, substitutions) are available from the <a href="https://huggingface.co/datasets/AI4Protein/VenusREM" target="_blank" rel="noopener noreferrer">VenusREM dataset</a>.
-  </p>
-</section>
-
-<section class="project-section">
-  <h2>Integration</h2>
-  <p>
-    VenusREM is integrated into <a href="https://venusfactory.bio" target="_blank" rel="noopener noreferrer">VenusFactory2</a>
-    (<a href="https://venusfactory.bio" target="_blank" rel="noopener noreferrer">venusfactory.bio</a>);
-    open-source stack on GitHub:
-    <a href="https://github.com/ai4protein/VenusFactory2" target="_blank" rel="noopener noreferrer">ai4protein/VenusFactory2</a>.
-    <a href="{{ '/blogs/venusrem-harness/' | relative_url }}">VenusREM-Harness</a> later generalizes this retrieval idea to any frozen protein foundation model.
-  </p>
+  <h2>What came of it</h2>
+<p>In April 2025 the full score, alignment included, ranked first on ProteinGym Substitution. The aggregate uses ProteinGym’s bias-corrected protocol. The live board keeps moving. The snapshot stays on that date.</p>
+  <h2>The analysis</h2>
+<p>The switch inside one script is what isolates retrieval. The lead arrives after the alignment is written into the score, which is a different story from winning by switching to an unrelated method. When the alignment is shallow, the path changes to <a href="{{ '/blogs/protssn/' | relative_url }}">ProtSSN</a>, the model built for the case with no alignment.</p>
+  <h2>What to keep in view</h2>
+<p>The structure has to be one you trust. A bad fold makes the structure tokens look confident. Cite the rank with April 2025, and send the reader to ProteinGym for the board as it stands. The <a href="{{ '/blogs/venusrem/leaderboard/' | relative_url }}">leaderboard page</a> keeps the comparison inside the model family.</p>
+  <h2>Where this points</h2>
+<p>The alignment can leave the single scorer and wrap other frozen models. That is the later <a href="{{ '/blogs/venusrem-harness/' | relative_url }}">VenusREM-Harness</a>. Use it when the alignment is deep, and fall back to geometry when it is not.</p>
 </section>
 
 <section class="project-section">

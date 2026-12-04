@@ -9,16 +9,17 @@
   category: fitness
   venue: arXiv 2026
   venue_zh: arXiv 2026
-  post_title: "VenusREM-Harness can improve mutation prediction for any protein foundation model"
-  post_title_zh: VenusREM-Harness 可以提高任意蛋白质基础模型的突变预测能力
+  post_title: "Mutation scores rose sharply, without retraining the protein model"
+  post_title_zh: "突变分数大幅提高了，蛋白质模型没有再训练"
   tagline: A general harness for protein foundation model fitness prediction
   tagline_zh: 蛋白质基础模型适应度预测的通用增强框架
-  summary: Training-free harness that improves any frozen protein foundation model by fusing MSA evidence with structural confidence; VenusREM2 reaches ProteinGym Spearman 0.556.
-  summary_zh: 免训练框架，用 MSA 证据和结构置信度增强任意冻结的蛋白质基础模型；VenusREM2 在 ProteinGym 达到 Spearman 0.556。
+  summary: "A way to raise mutation prediction by a wide margin without retraining the protein model. Across 1,211 assays and 71 settings, Spearman rose by 0.073 on average."
+  summary_zh: "一种不需要重新训练蛋白质模型，就可以大幅度提高突变预测的方法。1,211 个实验、71 种配置，Spearman 平均提高 0.073。"
   url: /blogs/venusrem-harness/
   url_zh: /zh/blogs/venusrem-harness/
   paper: https://arxiv.org/abs/2609.34654
   code: https://github.com/ai4protein/VenusREM-Harness
+  read_min: 8
   date: 2026-09
 - name: VenusFactory2
   name_zh: VenusFactory2
@@ -27,18 +28,18 @@
   category: platform
   venue: arXiv 2026
   venue_zh: arXiv 2026
-  post_title: "VenusFactory2 uses agents on the web for protein discovery and directed evolution"
-  post_title_zh: VenusFactory2 用智能体在网页上做蛋白发现和定向进化
+  post_title: "Protein discovery and directed evolution moved wholesale onto a web agent"
+  post_title_zh: "蛋白发现和定向进化整段搬进了网页里的智能体"
   tagline: Self-evolving agents for protein discovery
   tagline_zh: 面向蛋白发现的自演进智能体平台
-  summary: Free web platform with AI agents for protein discovery and directed evolution — integrating Venus / Prot* models
-    in the browser.
-  summary_zh: 免费 Web 平台，以智能体编排蛋白发现与定向进化，浏览器内集成 Venus / Prot* 模型。
+  summary: "VenusFactory2 puts data, tools, and the Venus / Prot* models behind a free web agent, so the first score does not start from a local install."
+  summary_zh: "VenusFactory2 把数据、工具和 Venus / Prot* 模型放进免费网页智能体，第一次打分不用先在本地装环境。"
   url: /blogs/venusfactory2/
   url_zh: /zh/blogs/venusfactory2/
   paper: https://arxiv.org/abs/2603.27303
   code: https://github.com/ai4protein/VenusFactory2
   demo: https://venusfactory.bio
+  read_min: 7
   date: 2026-04
 - name: VenusRAR
   name_zh: VenusRAR
@@ -47,16 +48,17 @@
   category: agents
   venue: arXiv 2026
   venue_zh: arXiv 2026
-  post_title: "VenusRAR ranks mutations with language models, then checks them with biophysical reasoning"
-  post_title_zh: VenusRAR 用语言模型给突变排序，再用生物物理推理检查
+  post_title: "Biophysical reasoning sharply rewrote the ranked mutations"
+  post_title_zh: "生物物理推理大幅改写了已经排好的突变"
   tagline: Rank-and-Reason multi-agent mutation selection
   tagline_zh: Rank-and-Reason 多智能体突变筛选
-  summary: Two-stage agentic framework that ensembles PLMs then audits candidates with biophysical chain-of-thought reasoning.
-  summary_zh: 两阶段智能体框架：先集成 PLM 排序，再用生物物理链式推理审核候选突变。
+  summary: "VenusRAR ensembles protein language models to Spearman 0.551 on ProteinGym, then an agent panel audits the shortlist. Top-5 hit rate on ProteinGym-DMS99 rose by up to 367%. Those are different metrics."
+  summary_zh: "VenusRAR 把蛋白质语言模型集成到 ProteinGym Spearman 0.551，再由智能体小组审计短名单。ProteinGym-DMS99 的 Top-5 命中率最高提高约 367%。这是两个不同的指标。"
   url: /blogs/venusrar/
   url_zh: /zh/blogs/venusrar/
   paper: https://arxiv.org/abs/2602.00197
   code: https://github.com/ai4protein/VenusRAR
+  read_min: 6
   date: 2026-02
 - name: VenusX
   name_zh: VenusX
@@ -64,12 +66,12 @@
   category: benchmark
   venue: ICLR 2026
   venue_zh: ICLR 2026
-  post_title: "VenusX evaluates protein function at residue, fragment, and domain levels"
-  post_title_zh: VenusX 评测残基、片段和结构域三级的蛋白质功能
+  post_title: "Protein function was opened up at residue, fragment, and domain scale"
+  post_title_zh: "蛋白质功能被大规模拆开，按残基、片段和结构域测试"
   tagline: Unlocking fine-grained functional understanding of proteins
   tagline_zh: 解锁蛋白质细粒度功能理解
-  summary: A large-scale benchmark for residue-, fragment-, and domain-level protein functional annotation and pairing.
-  summary_zh: 面向残基、片段与结构域级功能注释与配对的大规模基准。
+  summary: "VenusX keeps local function separate from whole-protein labels. Cross-family residue tasks stay hard. Mixed-family residue tasks, and some pairing tasks, look much easier."
+  summary_zh: "VenusX 把局部功能和整条蛋白的标签拆开。跨家族残基任务仍然难。混家族残基任务，以及一部分配对任务，看起来容易得多。"
   url: /blogs/venusx/
   url_zh: /zh/blogs/venusx/
   leaderboard: /blogs/venusx/leaderboard/
@@ -78,6 +80,7 @@
   code: https://github.com/ai4protein/VenusX
   dataset: https://huggingface.co/collections/AI4Protein/venusx-dataset
   image: /images/papers/venusx.png
+  read_min: 6
   date: 2026-01
 - name: TCM AI
   name_zh: 中医大模型
@@ -103,12 +106,12 @@
   category: fitness
   venue: ISMB/ECCB 2025
   venue_zh: ISMB/ECCB 2025
-  post_title: "VenusREM predicts mutation effects with MSA retrieval"
-  post_title_zh: VenusREM 用多序列比对检索预测突变效应
+  post_title: "Retrieved alignments sharply rewrote mutation scores"
+  post_title_zh: "检索到的多序列比对大幅改写了突变分数"
   tagline: Retrieval-enhanced mutation effect prediction
   tagline_zh: 检索增强的突变效应预测
-  summary: From high-throughput evaluation to wet-lab studies — advancing fitness prediction with MSA-aware retrieval.
-  summary_zh: 从高通量评估到湿实验：用 MSA 检索增强适应度预测。
+  summary: "VenusREM adds an explicit MSA on top of a structure-aware protein language model. Setting alpha to 0 drops that reweighting. In April 2025 the full score ranked first on ProteinGym Substitution."
+  summary_zh: "VenusREM 在结构感知的蛋白质语言模型上再加一份明确的多序列比对。alpha 设为 0 就去掉这层重加权。2025 年 4 月，完整分数在 ProteinGym Substitution 上排第一。"
   url: /blogs/venusrem/
   url_zh: /zh/blogs/venusrem/
   leaderboard: /blogs/venusrem/leaderboard/
@@ -117,6 +120,7 @@
   code: https://github.com/ai4protein/VenusREM
   dataset: https://huggingface.co/datasets/AI4Protein/VenusREM
   image: /images/papers/venusrem.png
+  read_min: 7
   date: 2025-07
 - name: VenusFactory
   name_zh: VenusFactory
@@ -124,18 +128,19 @@
   category: platform
   venue: ACL Demo 2025
   venue_zh: ACL Demo 2025
-  post_title: "VenusFactory puts protein data retrieval and language-model fine-tuning in one toolkit"
-  post_title_zh: VenusFactory 把蛋白数据检索和语言模型微调放在一套工具里
+  post_title: "Retrieval and fine-tuning were pulled into one protein toolkit"
+  post_title_zh: "检索和微调被整套收进同一套蛋白工具"
   tagline: An integrated system for protein engineering
   tagline_zh: 蛋白工程一体化系统
-  summary: Data retrieval and language-model fine-tuning in one open toolkit for protein engineering workflows.
-  summary_zh: 将数据检索与语言模型微调整合为开放工具箱，服务蛋白工程流程。
+  summary: "VenusFactory puts dataset retrieval, a shared benchmark convention, and modular fine-tuning in one stack: 40+ datasets and 40+ protein language models. That is coverage, not a claim that every task is state of the art."
+  summary_zh: "VenusFactory 把数据检索、统一的评测约定和模块化微调放进同一套工具：40 多个数据集、40 多个蛋白质语言模型。这是覆盖范围，不是说每个任务都是最好。"
   url: /blogs/venusfactory/
   url_zh: /zh/blogs/venusfactory/
   paper: https://aclanthology.org/2025.acl-demo.23/
   code: https://github.com/ai4protein/VenusFactory
   demo: https://venusfactory.bio
   image: /images/papers/venusfactory.png
+  read_min: 7
   date: 2025-07
 - name: ProtSSN
   name_zh: ProtSSN
@@ -143,12 +148,12 @@
   category: plm
   venue: eLife 2025
   venue_zh: eLife 2025
-  post_title: "ProtSSN predicts activity and stability from sequence and structure without an MSA"
-  post_title_zh: ProtSSN 不用多序列比对，用序列和结构预测活性和热稳定性
+  post_title: "Activity and stability were predicted outright, with no alignment"
+  post_title_zh: "活性和热稳定性在完全没有比对的情况下被预测出来"
   tagline: Sequence–structure fusion for zero-shot protein engineering
   tagline_zh: 序列–结构融合的零样本蛋白工程模型
-  summary: Semantical and geometrical protein encoding toward enhanced bioactivity and thermostability — no MSA required.
-  summary_zh: 语义与几何联合编码，提升生物活性与热稳定性预测；推理无需 MSA。
+  summary: "ProtSSN reads sequence and a local Cα graph, and the score is a log-likelihood ratio with no MSA. The nine-model ensemble is the 0.449 Spearman snapshot. The single-model default is k20_h512."
+  summary_zh: "ProtSSN 读序列和局部 Cα 图，分数是对数似然比，不用 MSA。九模型集成对应 Spearman 约 0.449 的那张快照。单模型默认是 k20_h512。"
   url: /blogs/protssn/
   url_zh: /zh/blogs/protssn/
   leaderboard: /blogs/protssn/leaderboard/
@@ -157,6 +162,7 @@
   code: https://github.com/ai4protein/ProtSSN
   model: https://huggingface.co/tyang816/ProtSSN
   image: /images/papers/protssn.png
+  read_min: 8
   date: 2025-05
 - name: VenusVaccine
   name_zh: VenusVaccine
@@ -164,17 +170,18 @@
   category: fitness
   venue: ICLR 2025
   venue_zh: ICLR 2025
-  post_title: "VenusVaccine distinguishes protective antigens from non-protective ones"
-  post_title_zh: VenusVaccine 区分保护性抗原和非保护性抗原
+  post_title: "Protective antigens were sharply separated from the rest"
+  post_title_zh: "保护性抗原被从其余抗原里大幅分开"
   tagline: Immunogenicity prediction for vaccine target selection
   tagline_zh: 面向疫苗靶点筛选的免疫原性预测
-  summary: Dual-attention multimodal antigen encoding to classify protective vs non-protective antigens.
-  summary_zh: 双注意力多模态抗原编码，区分保护性与非保护性抗原。
+  summary: "VenusVaccine classifies protective versus non-protective antigens with separate Bacteria, Virus, and Tumor checkpoints. Sequence, Foldseek, ESM3, and E/Z descriptors go through dual attention. This page does not carry the accuracy table."
+  summary_zh: "VenusVaccine 用分开的细菌、病毒和肿瘤检查点，区分保护性和非保护性抗原。序列、Foldseek、ESM3 和 E/Z 描述符走双注意力。这一页没有准确率表。"
   url: /blogs/venusvaccine/
   url_zh: /zh/blogs/venusvaccine/
   paper: https://openreview.net/forum?id=hWmwL9gizZ
   code: https://github.com/ai4protein/VenusVaccine
   image: /images/papers/venusvaccine.png
+  read_min: 6
   date: 2025-04
 - name: ProSST
   name_zh: ProSST
@@ -182,12 +189,12 @@
   category: plm
   venue: NeurIPS 2024
   venue_zh: NeurIPS 2024
-  post_title: "ProSST quantizes local structure into tokens and models it with the sequence"
-  post_title_zh: ProSST 把局部结构量化成词，再和序列一起建模
+  post_title: "Local structure was quantized at scale into tokens beside the sequence"
+  post_title_zh: "局部结构被大规模量化成词，再和序列放在一起"
   tagline: Quantized structure meets disentangled attention
   tagline_zh: 结构量化与解耦注意力的蛋白质语言模型
-  summary: A pretrained protein sequence–structure Transformer with structure tokenization and disentangled attention.
-  summary_zh: 预训练序列–结构 Transformer，将局部结构量化为离散 token，并以解耦注意力融合序列与结构。
+  summary: "ProSST quantizes local geometry into a discrete vocabulary and pretrains a masked model with disentangled attention over sequence and structure. The default zero-shot checkpoint is ProSST-2048."
+  summary_zh: "ProSST 把局部几何量化成离散词表，用解耦注意力对序列和结构做掩码预训练。零样本打分默认用 ProSST-2048。"
   url: /blogs/prosst/
   url_zh: /zh/blogs/prosst/
   leaderboard: /blogs/prosst/leaderboard/
@@ -196,6 +203,7 @@
   code: https://github.com/ai4protein/ProSST
   model: https://huggingface.co/AI4Protein/ProSST-2048
   image: /images/papers/prosst.png
+  read_min: 7
   date: 2024-12
 - name: ProtLOCA
   name_zh: ProtLOCA
@@ -204,16 +212,17 @@
   category: plm
   venue: IEEE BIBM 2024
   venue_zh: IEEE BIBM 2024
-  post_title: "ProtLOCA detects homology and matches local structure from structure alone"
-  post_title_zh: ProtLOCA 只用结构做同源检测和局部匹配
+  post_title: "Homology detection held up on structure alone"
+  post_title_zh: "同源检测只靠结构就站住了"
   tagline: Structure-only local geometry alignment
   tagline_zh: 仅用结构的局部几何对齐
-  summary: Homology detection and local structure matching without amino-acid sequence embeddings.
-  summary_zh: 不依赖氨基酸类型嵌入，仅用结构信息进行同源检测与局部结构匹配。
+  summary: "ProtLOCA matches domains and local folds with a roto-equivariant network and no residue-type embedding. The local test is the one a global TM-score is built to miss."
+  summary_zh: "ProtLOCA 用旋转等变网络做结构域和局部折叠的匹配，不用残基类型嵌入。局部测试正是全局 TM 分数会漏掉的那种。"
   url: /blogs/protloca/
   url_zh: /zh/blogs/protloca/
   paper: https://doi.org/10.1109/BIBM62325.2024.10822035
   code: https://github.com/tyang816/ProtLOCA
+  read_min: 6
   date: 2024-12
 - name: ProtSolM
   name_zh: ProtSolM
@@ -222,17 +231,18 @@
   category: fitness
   venue: IEEE BIBM 2024
   venue_zh: IEEE BIBM 2024
-  post_title: "ProtSolM predicts protein solubility from sequence, structure, and chemistry"
-  post_title_zh: ProtSolM 用序列、结构和理化特征预测蛋白质溶解度
+  post_title: "Solubility was pulled from sequence, fold, and chemistry at once"
+  post_title_zh: "序列、折叠和化学性质一起把溶解度拉了出来"
   tagline: Multimodal protein solubility prediction
   tagline_zh: 多模态蛋白质溶解度预测
-  summary: Fusion of sequence, structure, and physicochemical features for solubility prediction.
-  summary_zh: 融合序列、结构与理化特征进行溶解度预测。
+  summary: "ProtSolM keeps sequence, a ProtSSN structure encoding, and an explicit chemistry vector as separate inputs. pLDDT is in that vector. It is a property of the predicted structure, not of the protein in the cell. The hold-out is PDBSol plus ExternalTest."
+  summary_zh: "ProtSolM 把序列、ProtSSN 的结构编码和一组显式化学特征分成不同输入。向量里有 pLDDT。它是预测结构的性质，不是细胞内那条蛋白的性质。留出集是 PDBSol 加 ExternalTest。"
   url: /blogs/protsolm/
   url_zh: /zh/blogs/protsolm/
   paper: https://ieeexplore.ieee.org/document/10822310
   code: https://github.com/tyang816/ProtSolM
   dataset: https://huggingface.co/datasets/tyang816/ProtSolM_ESMFold_PDB
+  read_min: 6
   date: 2024-12
 - name: SES-Adapter
   name_zh: SES-Adapter
@@ -240,17 +250,18 @@
   category: fitness
   venue: J. Chem. Inf. Model. 2024
   venue_zh: JCIM 2024
-  post_title: "SES-Adapter uses a structure adapter to improve fitness fine-tuning"
-  post_title_zh: SES-Adapter 用结构适配器提高适应度微调的效果
+  post_title: "A structure adapter sharply lifted fine-tuning, and cut the time"
+  post_title_zh: "结构适配器大幅抬高了微调，也大幅缩短了训练"
   tagline: Structure-aware adapters for fitness prediction
   tagline_zh: 结构感知适配器增强适应度预测
-  summary: Simple, efficient, scalable structure serialization + cross-modal attention for stronger PLM fine-tuning on fitness tasks.
-  summary_zh: 简单高效可扩展：结构序列化 + 跨模态注意力，提升蛋白质语言模型在适应度相关下游任务上的表现。
+  summary: "Against vanilla fine-tuning of the same backbone, SES-Adapter gained up to 11% and 3% on average, across 9 protein language models, 9 datasets, and 4 task types. Training sped up by up to 1034% and 362% on average. The tail and the average are different claims."
+  summary_zh: "相对同一骨架的普通微调，SES-Adapter 在 9 个蛋白质语言模型、9 个数据集、4 类任务上最高提高 11%，平均 3%。训练最快加速 1034%，平均 362%。尾巴和平均是两个不同的说法。"
   url: /blogs/ses-adapter/
   url_zh: /zh/blogs/ses-adapter/
   paper: https://pubs.acs.org/doi/10.1021/acs.jcim.4c00689
   code: https://github.com/tyang816/SES-Adapter
   image: /images/papers/ses-adapter.png
+  read_min: 6
   date: 2024-07
 - name: PETA
   name_zh: PETA
@@ -258,17 +269,18 @@
   category: benchmark
   venue: J. Cheminformatics 2024
   venue_zh: J. Cheminformatics 2024
-  post_title: "PETA tests how sub-word tokenization affects protein pretraining and transfer"
-  post_title_zh: PETA 检验子词分词对蛋白质预训练和下游迁移的影响
+  post_title: "Subword tokens sharply changed what the protein model carried downstream"
+  post_title_zh: "子词大幅改变了蛋白质模型带到下游的东西"
   tagline: Sub-word tokenization for protein transfer learning
   tagline_zh: 子词分词对蛋白迁移学习的影响评测
-  summary: Evaluating how sub-word tokenization shapes protein pretraining and downstream transfer.
-  summary_zh: 系统评估子词分词如何影响蛋白质预训练与下游迁移表现。
+  summary: "PETA holds the architecture and the pretraining budget roughly fixed and varies the tokenizer: one residue per token, or BPE and Unigram from vocab 50 to 3200. There is no tokenizer that wins every downstream task on this page."
+  summary_zh: "PETA 大致固定结构和预训练预算，只改变分词：一个残基一个 token，或者 BPE 和 Unigram，词表从 50 到 3200。这一页上没有一种分词在所有下游任务上都赢。"
   url: /blogs/peta/
   url_zh: /zh/blogs/peta/
   paper: https://link.springer.com/article/10.1186/s13321-024-00884-3
   code: https://github.com/mingchen-li/ProteinPretraining
   image: /images/papers/peta.png
+  read_min: 6
   date: 2024-06
 - name: MedChatZH
   name_zh: MedChatZH
@@ -276,12 +288,12 @@
   category: llm
   venue: Comput. Biol. Med. 2024
   venue_zh: 计算机生物学与医学 2024
-  post_title: "MedChatZH trains a Chinese consultation model on TCM books and dialogues"
-  post_title_zh: MedChatZH 用中医典籍和问诊对话训练中文问诊模型
+  post_title: "A Chinese clinic model was trained on a large body of classical texts and dialogues"
+  post_title_zh: "中文问诊模型用大规模典籍和问诊对话训了出来"
   tagline: A TCM-capable Chinese medical consultation LLM
   tagline_zh: 面向中医问诊的中文医疗大模型
-  summary: Baichuan-7B tuned on TCM books and medical instruction dialogues for Chinese clinical Q&A.
-  summary_zh: 基于百川-7B，在中医典籍与医疗指令对话上微调，支持中文临床与中医问答。
+  summary: "MedChatZH continues from Baichuan-7B on classical TCM books plus instruction dialogues. Of about 7 million raw dialogues, the release keeps 764 thousand cleaner medical ones and 2 million mixed ones. A formula name in the output is not a prescription."
+  summary_zh: "MedChatZH 从百川-7B 接着训，语料是中医典籍和指令对话。大约 700 万条原始对话里，放出的是 76.4 万条更干净的医疗对话，和 200 万条混合对话。输出里的方剂名不是处方。"
   url: /blogs/medchatzh/
   url_zh: /zh/blogs/medchatzh/
   paper: https://doi.org/10.1016/j.compbiomed.2024.108290
@@ -289,4 +301,5 @@
   model: https://huggingface.co/tyang816/MedChatZH
   dataset: https://huggingface.co/datasets/tyang816/MedChatZH
   image: /images/papers/medchatzh.png
+  read_min: 9
   date: 2024-03

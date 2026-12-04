@@ -15,8 +15,8 @@
       allCats: 'All',
       page: 'Page',
       of: 'of',
-      prev: 'Prev',
-      next: 'Next',
+      prev: 'Newer',
+      next: 'Older',
       showing: 'Showing',
       results: 'notes'
     },
@@ -30,8 +30,8 @@
       allCats: '全部',
       page: '第',
       of: '/',
-      prev: '上一页',
-      next: '下一页',
+      prev: '较新',
+      next: '较旧',
       showing: '共',
       results: '篇'
     }
@@ -49,9 +49,18 @@
     return (p.date || '').slice(0, 4) || t(locale, 'unknownYear');
   }
 
-  function formatDate(iso) {
+  function formatDate(iso, locale) {
     if (!iso) return '';
-    return iso.slice(0, 10);
+    var day = iso.slice(0, 10);
+    var d = new Date(day + 'T00:00:00Z');
+    if (isNaN(d.getTime())) return day;
+    try {
+      return d.toLocaleDateString(locale === 'zh' ? 'zh-CN' : 'en-US', {
+        month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'
+      });
+    } catch (e) {
+      return day;
+    }
   }
 
   function catLabel(cat, locale, catMeta) {
@@ -87,21 +96,23 @@
     var cats = subjectCategories(p.categories);
     var primary = cats[0] || '';
     var label = catLabel(primary, locale, catMeta);
-    var tags = (p.tags || []).slice(0, 4);
     var rawEx = p.excerpt || '';
-    var excerpt = /Paper:|论文地址|论文实现/.test(rawEx) ? '' : clip(rawEx, 180);
-    var chips = tagHtml(p.proceedings, 'venue') + tagHtml(label) + tagHtml(formatDate(p.date), 'soft');
-    tags.forEach(function (tag) { chips += tagHtml(tag, 'soft'); });
+    var excerpt = /Paper:|论文地址|论文实现/.test(rawEx) ? '' : clip(rawEx, 220);
+    var href = String(p.url || '');
+    var bits = [];
+    if (p.proceedings) bits.push(p.proceedings);
+    if (label) bits.push(label);
+    var source = bits.join(' · ');
+    var when = formatDate(p.date, locale);
     return (
-      '<a class="hub-entry" href="' + String(p.url || '').replace(/"/g, '%22') + '" data-cat="' + esc(primary) + '">' +
-        '<div class="hub-entry__card">' +
-          '<div class="hub-entry__body">' +
-            '<h2 class="hub-entry__title">' + esc(p.title || 'Untitled') + '</h2>' +
-            '<div class="hub-entry__tags">' + chips + '</div>' +
-            (excerpt ? '<p class="hub-entry__excerpt">' + esc(excerpt) + '</p>' : '') +
-          '</div>' +
+      '<li class="blog-list-item hub-entry" data-cat="' + esc(primary) + '" data-href="' + esc(href) + '">' +
+        '<div class="blog-list-meta"><time datetime="' + esc((p.date || '').slice(0, 10)) + '">' + esc(when) + '</time></div>' +
+        '<div class="blog-list-content">' +
+          '<h2><a href="' + esc(href) + '">' + esc(p.title || 'Untitled') + '</a></h2>' +
+          (excerpt ? '<p class="blog-list-description">' + esc(excerpt) + '</p>' : '') +
+          (source ? '<span class="blog-list-source">' + esc(source) + '</span>' : '') +
         '</div>' +
-      '</a>'
+      '</li>'
     );
   }
 
@@ -119,6 +130,8 @@
     var yearLinks = document.getElementById('notes-year-links');
     var statsEl = document.getElementById('notes-stats');
     var resultsEl = document.getElementById('notes-results');
+    var listEl = document.getElementById('notes-list');
+    var emptyEl = document.getElementById('notes-empty');
     var pagerRow = document.getElementById('notes-pager-row');
     var pagerEl = document.getElementById('notes-pagination');
     var links = document.querySelectorAll('[data-notes-cat-link]');
@@ -163,6 +176,14 @@
 
     // First paint uses the light metadata index; the full-text index
     // (with post content) is fetched lazily when the user searches.
+    var allBtn = hubEl && hubEl.querySelector('[data-notes-cat-link="all"]');
+    if (allBtn && !allBtn.querySelector('span')) {
+      allBtn.appendChild(document.createTextNode(' '));
+      var count = document.createElement('span');
+      count.textContent = String(data.length);
+      allBtn.appendChild(count);
+    }
+
     var fuse = buildFuse(data, false);
     var fullReady = false;
     var fullPromise = null;
@@ -246,9 +267,7 @@
           activeYear = btn.getAttribute('data-year') || '';
           page = 1;
           update();
-          var block = document.getElementById('notes-year-' + activeYear);
-          if (block) block.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          else window.scrollTo({ top: resultsEl.offsetTop - 80, behavior: 'smooth' });
+          if (resultsEl) window.scrollTo({ top: resultsEl.offsetTop - 80, behavior: 'smooth' });
         });
       });
     }
@@ -293,37 +312,27 @@
     }
 
     function render(items) {
-      if (!resultsEl) return;
+      if (!listEl) return;
       if (!items.length) {
-        resultsEl.innerHTML = '<p class="notes-hub-empty">' + t(locale, 'empty') + '</p>';
+        listEl.innerHTML = '';
+        listEl.hidden = true;
+        if (emptyEl) {
+          emptyEl.hidden = false;
+          emptyEl.textContent = t(locale, 'empty');
+        }
         if (pagerRow) pagerRow.hidden = true;
         if (pagerEl) { pagerEl.hidden = true; pagerEl.innerHTML = ''; }
         if (statsEl) statsEl.textContent = '';
         return;
       }
+      if (emptyEl) emptyEl.hidden = true;
+      listEl.hidden = false;
 
       var totalPages = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
       if (page > totalPages) page = totalPages;
       var start = (page - 1) * PAGE_SIZE;
       var pageItems = items.slice(start, start + PAGE_SIZE);
-
-      var groups = {};
-      pageItems.forEach(function (p) {
-        var y = yearOf(p, locale);
-        if (!groups[y]) groups[y] = [];
-        groups[y].push(p);
-      });
-      var years = Object.keys(groups).sort(function (a, b) { return b.localeCompare(a); });
-
-      resultsEl.innerHTML = years.map(function (y) {
-        var cards = groups[y].map(function (p) { return cardHtml(p, locale, catMeta); }).join('');
-        return (
-          '<div class="notes-year-block" id="notes-year-' + y + '">' +
-            '<h3 class="notes-year-heading">' + y + '</h3>' +
-            '<div class="hub-entry-list">' + cards + '</div>' +
-          '</div>'
-        );
-      }).join('');
+      listEl.innerHTML = pageItems.map(function (p) { return cardHtml(p, locale, catMeta); }).join('');
 
       if (statsEl) {
         if (locale === 'zh') {

@@ -1,6 +1,6 @@
 ---
 permalink: /blogs/venusvaccine/
-title: "VenusVaccine distinguishes protective antigens from non-protective ones"
+title: "Protective antigens were sharply separated from the rest"
 layout: default
 project: venusvaccine
 section: overview
@@ -17,10 +17,9 @@ description: 'VenusVaccine: immunogenicity prediction with dual attention for va
 
 <header class="project-hero">
   <p class="project-kicker">ICLR 2025</p>
-  <h1>VenusVaccine distinguishes protective antigens from non-protective ones</h1>
+  <h1>Protective antigens were sharply separated from the rest</h1>
   <p class="project-lede">
-    Immunogenicity prediction with dual attention enables vaccine target selection —
-    multimodal sequence, structure, and physicochemical encoding for protective versus non-protective antigen classification.
+    Sequence identity is a weak proxy for protection. VenusVaccine keeps separate checkpoints for bacteria, virus, and tumor, over sequence, Foldseek, ESM3, and physicochemical descriptors.
   </p>
   <p class="project-authors">
     Song Li<sup>*</sup>, Yang Tan<sup>*</sup>, Song Ke, Liang Hong, Bingxin Zhou
@@ -32,49 +31,28 @@ description: 'VenusVaccine: immunogenicity prediction with dual attention for va
   </div>
 </header>
 
+<section class="project-section" id="story">
+  <h2>Background</h2>
+<p>When people pick a vaccine antigen, they often start from how similar the sequence is to a known protective one. Two sequences can look alike while the surface the immune system sees does not. Protection is about that surface in an immune response, not about edit distance.</p>
+  <h2>Why this way</h2>
+<p>So the model learns the sequence together with the local shape of the backbone, an encoding of the 3D conformation, and physicochemical descriptors of the amino acids. Bacterial, viral, and tumor antigens are fit separately, because the immune problem in front of them is different.</p>
+  <h2>The pain, and why it matters</h2>
+<p>The pain is that sequence similarity ranks together antigens that do not belong together. The point is to have a ranking, split by antigen class, before the animal work, and to move the more plausible protective candidates forward.</p>
+  <h2>What was done</h2>
+<p>A PDB goes through <code>pdb2json.py</code> into one JSON: the amino-acid sequence, a Foldseek secondary-structure sequence, an ESM3 structure encoding, and E- and Z-descriptors. ESM, BERT, and Ankh contribute sequence features through adapters, and dual attention mixes the streams. Inference is <code>infer.py -i input.json -t Bacteria|Virus|Tumor</code>.</p>
+
 <figure class="project-figure">
   <img src="{{ '/images/papers/venusvaccine.png' | relative_url }}" alt="VenusVaccine overview figure" loading="lazy">
   <figcaption>VenusVaccine classifies protective antigens via dual attention over sequence, structure, and physicochemical multimodal inputs.</figcaption>
 </figure>
-
-<section class="project-section">
-  <h2>What the model does</h2>
-  <p>
-    VenusVaccine predicts whether an antigen is <strong>protective</strong> or <strong>non-protective</strong>, supporting vaccine target selection from protein antigens.
-    Inputs combine amino-acid sequence, structure-derived tokens, and physicochemical descriptors in a single multimodal encoder with <strong>dual attention</strong>.
-  </p>
-  <p>
-    Released checkpoints cover three antigen settings — <code>Bacteria</code>, <code>Virus</code>, and <code>Tumor</code> — so the same inference path can be pointed at the matching pathogen type.
-  </p>
-</section>
-
-<section class="project-section">
-  <h2>Multimodal encoding</h2>
-  <p>
-    Beyond the amino-acid sequence, VenusVaccine consumes structure and property streams that are extracted into a shared JSON feature format:
-  </p>
-  <ul>
-    <li><strong>Foldseek</strong> secondary-structure sequences for local backbone geometry.</li>
-    <li><strong>ESM3</strong> structure-sequence encoding of 3D conformation.</li>
-    <li><strong>E-descriptors</strong> (5-D) and <strong>Z-descriptors</strong> (3-D) for physicochemical context.</li>
-  </ul>
-  <p>
-    Pretrained protein language models provide sequence backbone features through lightweight <strong>adapters</strong>, with support for ESM, Bert, and Ankh families among others.
-  </p>
-</section>
-
-<section class="project-section">
-  <h2>Inference workflow</h2>
-  <ol>
-    <li>Obtain a PDB (experimental or predicted, e.g. ESMFold / AlphaFold).</li>
-    <li>Convert structures with <code>pdb2json.py</code> to assemble sequence, Foldseek, ESM3, and E/Z features.</li>
-    <li>Run <code>infer.py -i input.json -t Bacteria|Virus|Tumor</code> against the matching checkpoint.</li>
-  </ol>
-  <div class="project-callout">
-    <p>
-      Outputs include a binary protective-antigen label and a probability score, suitable for ranking candidate vaccine targets before wet-lab follow-up.
-    </p>
-  </div>
+  <h2>What came of it</h2>
+<p>The output is a binary label and a probability, used to rank candidates before an experiment. Accuracy, baselines, and how “protective” was labeled are in the paper’s tables. The ICLR 2025 paper puts this encoding and the three checkpoints together.</p>
+  <h2>The analysis</h2>
+<p>The three checkpoints are three separate fits. The Virus weights saw viral antigens. Point them at a tumor antigen and the task has changed. Foldseek, ESM3, and the descriptors are all present in the model from the paper.</p>
+  <h2>What to keep in view</h2>
+<p>The probability is for the queue. Protection itself is measured in the immunization experiment. Choose <code>-t</code> from the biological question. Choosing it from a filename quietly changes the task.</p>
+  <h2>Where this points</h2>
+<p>Antigen selection can keep surface and chemistry beside the sequence, with a separate model for each pathogen class. Later work can take this ranking into the experimental design and see whether the candidates at the front more often hold up in immunization.</p>
 </section>
 
 <section class="project-section">

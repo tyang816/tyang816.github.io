@@ -1,6 +1,6 @@
 # English nav (default)
 main:
-  - title: "My News"
+  - title: "News"
     url: "/#-news"
 
   - title: "Matvenus"
@@ -15,10 +15,10 @@ main:
   - title: "Blogs"
     url: "/blogs/"
 
-  - title: "Paper Notes"
+  - title: "Notes"
     url: "/notes/"
 
-  - title: "Life Timeline"
+  - title: "Timeline"
     url: "/timeline/"
 
 # Chinese nav

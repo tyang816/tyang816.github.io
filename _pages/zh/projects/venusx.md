@@ -1,6 +1,6 @@
 ---
 permalink: /zh/blogs/venusx/
-title: "VenusX 评测残基、片段和结构域三级的蛋白质功能"
+title: "蛋白质功能被大规模拆开，按残基、片段和结构域测试"
 layout: default
 project: venusx
 section: overview
@@ -16,9 +16,9 @@ redirect_from:
 
 <header class="project-hero">
   <p class="project-kicker">ICLR 2026</p>
-  <h1>VenusX 评测残基、片段和结构域三级的蛋白质功能</h1>
+  <h1>蛋白质功能被大规模拆开，按残基、片段和结构域测试</h1>
   <p class="project-lede">
-    大规模基准，面向残基、片段与结构域层面的细粒度蛋白质功能注释与配对。
+    整条蛋白的标签可以看起来没问题，催化残基却是错的。VenusX 在共享家族和不共享家族的划分上，分别给残基、片段和配对打分。
   </p>
   <p class="project-authors">
     Yang Tan, Wenrui Gou, Bozitao Zhong, Huiqun Yu, Liang Hong, Bingxin Zhou
@@ -31,49 +31,28 @@ redirect_from:
   </div>
 </header>
 
+<section class="project-section" id="story">
+  <h2>背景</h2>
+<p>很多蛋白质基准给整条蛋白一个标签。模型可以把家族认对，催化残基却标错。功能在生物学里经常发生在一个位点、一段序列，或者两段对得上的局部，而不是整条链的一个分类号。</p>
+  <h2>为什么这么做</h2>
+<p>所以评测也按这个尺度拆开。残基上看是不是活性位点、结合位点、保守位点、模体或结构域。片段上给一段序列一个角色。配对时不要求说出功能名称，只问两段在功能上有多近。划分再把“家族还在不在训练集里”单独拿出来。</p>
+  <h2>痛点和意义</h2>
+<p>痛点是一个平均准确率会把这些能力拌在一起。模型可以靠记住家族拿到高分，看起来像懂了功能。意义是让局部迁移、家族识别和局部匹配各自留下一个数，以后改模型就知道改的是哪一种能力。</p>
+  <h2>做了什么</h2>
+<p>VenusX 按任务、注释和划分来命名数据。名字 <code>VenusX_Res_Act_MF50</code> 是残基级、活性位点、混家族，并按 50% 片段相似度聚类。跨家族划分让训练和测试的家族不相交。混家族则两侧都有同一批家族。MF50 是片段多分类。F50 和 P50 是片段级和蛋白级的配对。注释主要来自 InterPro，一部分结合位点和表位来自 BioLiP 和 SAbDab。表在<a href="{{ '/zh/blogs/venusx/leaderboard/' | relative_url }}">排行榜页</a>。</p>
+
 <figure class="project-figure">
   <img src="{{ '/images/papers/venusx.png' | relative_url }}" alt="VenusX：残基、片段与成对功能任务框架" loading="lazy">
   <figcaption>VenusX 在残基、片段与成对相似性设定下评估细粒度功能理解。</figcaption>
 </figure>
-
-<section class="project-section">
-  <h2>方法：评测什么</h2>
-  <p>
-    全局蛋白标签与全序列嵌入只讲述部分故事。VenusX 要求模型在生物学真正发生的位置——局部位点、片段与匹配的子结构——解析功能，包含三类互补任务：
-  </p>
-  <ul>
-    <li><strong>残基级二分类</strong>——识别功能重要残基（活性位点、结合位点、保守位点、基序、结构域等）。</li>
-    <li><strong>片段级多分类</strong>——在家族感知划分下为序列片段赋予生物学角色。</li>
-    <li><strong>成对功能相似性评分</strong>——匹配功能相关的蛋白或片段，推理时无需显式功能标签。</li>
-  </ul>
-</section>
-
-<section class="project-section">
-  <h2>结果要点</h2>
-  <p>
-    许多基准奖励全局能力；这些信号有价值，却可能掩盖局部 grounding 不足。
-    VenusX 将该差距显性化：跨家族残基任务对强预训练基线仍难，而混合家族与部分片段 / 成对设定则容易得多。
-  </p>
-  <div class="project-callout">
-    <p>
-      结构感知模型（如 SaProt）常领先困难的<strong>跨家族残基</strong>与<strong>片段 MF50</strong>；强序列 PLM（Ankh、ESM2）可主导较易的<strong>混合家族</strong>残基任务。
-      成对 F50 活性位点匹配由 ESM-IF、Foldseek 等结构感知 / 对齐方法领先。
-      完整表格见英文
-      <a href="{{ '/blogs/venusx/leaderboard/' | relative_url }}">排行榜页</a>；交互榜单见
-      <a href="https://ai4protein.github.io/venusx/" target="_blank" rel="noopener noreferrer">ai4protein.github.io/venusx</a>。
-    </p>
-  </div>
-</section>
-
-<section class="project-section">
-  <h2>数据与相关工作</h2>
-  <p>
-    数据集以 Hugging Face collection 发布：
-    <a href="https://huggingface.co/collections/AI4Protein/venusx-dataset" target="_blank" rel="noopener noreferrer">AI4Protein/venusx-dataset</a>。
-    划分含跨家族、混合家族、MF50、F50 / P50；注释主要来自 InterPro（及 BioLiP / SAbDab 等选定设定）。
-    VenusX 亦集成于
-    <a href="{{ '/zh/blogs/venusfactory2/' | relative_url }}">VenusFactory2</a>。
-  </p>
+  <h2>效果</h2>
+<p>难的跨家族残基任务和片段 MF50 上，SaProt 这类结构感知模型领先。更容易的混家族残基任务上，Ankh 和 ESM2 这类序列模型领先。F50 活性位点配对上，ESM-IF 和 Foldseek 领先。</p>
+  <h2>分析</h2>
+<p>这个格局和划分是对齐的。家族还在训练划分里，序列模型认出家族就够了。家族被拿走之后，结构在做局部迁移。配对问的是局部是否对得上，结构和比对方法就到前面来。把跨家族和混家族平均成一个“功能分数”，这条线就看不见了。</p>
+  <h2>需要关注</h2>
+<p>读任何一个数之前，先读数据集名字里的划分。同一栏里再比模型。跨家族的数和混家族的数回答的是两件不同的事。</p>
+  <h2>未来启发</h2>
+<p>以后的蛋白质模型可以把“认家族”和“找到起化学反应的那几个残基”分开报告。VenusX 留下的就是这组可以分开看的尺子。</p>
 </section>
 
 <section class="project-section">

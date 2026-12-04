@@ -1,6 +1,6 @@
 ---
 permalink: /zh/blogs/venusrem/
-title: "VenusREM 用多序列比对检索预测突变效应"
+title: "检索到的多序列比对大幅改写了突变分数"
 layout: default
 project: venusrem
 section: overview
@@ -16,9 +16,9 @@ redirect_from:
 
 <header class="project-hero">
   <p class="project-kicker">ISMB/ECCB 2025 · Bioinformatics</p>
-  <h1>VenusREM 用多序列比对检索预测突变效应</h1>
+  <h1>检索到的多序列比对大幅改写了突变分数</h1>
   <p class="project-lede">
-    检索增强的适应度预测，衔接高通量突变评估与湿实验定向进化——融合结构 / 序列蛋白质语言模型信号与显式 MSA 检索。
+    同一个脚本里的对照是 alpha 设为 0，剩下的是不带 MSA 的 ProSST 式分数。2025 年 4 月，完整的 VenusREM 在 ProteinGym Substitution 上排第一。
   </p>
   <p class="project-authors">
     Yang Tan, Ruilin Wang, Banghao Wu, Liang Hong, Bingxin Zhou
@@ -31,50 +31,28 @@ redirect_from:
   </div>
 </header>
 
+<section class="project-section" id="story">
+  <h2>背景</h2>
+<p>序列和结构已经能给突变打分。ProtSSN 走几何，不比对。ProSST 把局部结构变成词，再和序列一起建模。实验室里常常还躺着一份很深的多序列比对，里面是这个家族在每个位点上的计数。那份计数当时还没写进分数。</p>
+  <h2>为什么这么做</h2>
+<p>零样本的设定保持不变，实验不用来微调。把比对作为分数里的一项加进去，再用同一个脚本把它关掉。两次运行的差，就是比对带来的那一项。</p>
+  <h2>痛点和意义</h2>
+<p>痛点是深的进化信息闲着，模型却只靠单条序列和一份结构做决定。意义是让“有比对”和“没比对”成为同一次计算里可以对比的两个分数，湿实验前的排序也能走这条路。</p>
+  <h2>做了什么</h2>
+<p>输入是野生型序列、一份靠得住的结构、结构 token、比对和突变表。比对来自对 UniRef100 的 JackHMMER，做成 EVCouplings 的 <code>a2m</code>，或者用 ColabFold 的 <code>a3m</code>。结构 token 由 <code>get_struc_seq.py</code> 产生。突变表来自实验，或由 <code>get_sav.py</code> 生成全部单位点。<code>compute_fitness.py</code> 写出分数。<code>--alpha 0</code> 关掉 MSA 重加权，剩下 ProSST 式的分数。预处理好的 ProteinGym v1 在 <a href="https://huggingface.co/datasets/AI4Protein/VenusREM" target="_blank" rel="noopener noreferrer">数据集</a>里。</p>
+
 <figure class="project-figure">
   <img src="{{ '/images/papers/venusrem.png' | relative_url }}" alt="VenusREM 概览图" loading="lazy">
   <figcaption>VenusREM 将 PLM logits 与检索到的 MSA 上下文融合，用于零样本适应度预测。</figcaption>
 </figure>
-
-<section class="project-section">
-  <h2>方法</h2>
-  <p>
-    VenusREM 做<strong>零样本突变评分</strong>：给定野生型序列、结构与可选替换列表，无需实验特异微调即可估计相对适应度。
-    结构与序列 PLM 信号结合 <strong>MSA 检索</strong>——同源比对以 EVCouplings <code>a2m</code> 或 ColabFold <code>a3m</code> 准备，随 VenusREM 数据集发布于 Hugging Face。
-  </p>
-  <p>
-    同一推理路径支持 ProteinGym 规模评估与单蛋白湿实验：准备序列、结构、结构 token 与比对后运行 <code>compute_fitness.py</code>。
-    设置 <code>--alpha 0</code> 可恢复无 MSA 重加权的 ProSST 风格分数，便于对照。
-  </p>
-</section>
-
-<section class="project-section">
-  <h2>结果</h2>
-  <div class="project-callout">
-    <p>
-      2025 年 4 月在
-      <a href="https://proteingym.org/benchmarks" target="_blank" rel="noopener noreferrer">ProteinGym Substitution</a>
-      排行榜位列<strong>第 1</strong>；VenusMutHub 等相关套件亦表现强劲。
-      家族对比见英文
-      <a href="{{ '/blogs/venusrem/leaderboard/' | relative_url }}">排行榜页</a>；官方实时排名以 ProteinGym 为准。
-    </p>
-  </div>
-</section>
-
-<section class="project-section">
-  <h2>相关工作</h2>
-  <ul>
-    <li><a href="{{ '/zh/blogs/protssn/' | relative_url }}">ProtSSN</a>——氨基酸坐标上的几何编码（无需 MSA）。</li>
-    <li><a href="{{ '/zh/blogs/prosst/' | relative_url }}">ProSST</a>——局部结构 token 与解耦序列–结构注意力。</li>
-    <li><strong>VenusREM</strong>——在结构感知 PLM 评分之上叠加显式 MSA 检索。</li>
-  </ul>
-  <p>
-    三者互补：深度、信息丰富的比对可用时检索更有利；MSA 浅或构建成本高时，坐标 / token 级结构模型往往更合适。
-    VenusREM 已集成进
-    <a href="{{ '/zh/blogs/venusfactory2/' | relative_url }}">VenusFactory2</a>
-    （<a href="https://venusfactory.bio" target="_blank" rel="noopener noreferrer">venusfactory.bio</a>）。
-    <a href="{{ '/zh/blogs/venusrem-harness/' | relative_url }}">VenusREM-Harness</a> 随后把这一检索思路推广到任意冻结的蛋白质基础模型。
-  </p>
+  <h2>效果</h2>
+<p>2025 年 4 月，带上比对的完整分数在 ProteinGym Substitution 上排第一。汇总用的是 ProteinGym 的偏差校正协议。线上榜会继续变，这张快照停在那个日期。</p>
+  <h2>分析</h2>
+<p>同一个脚本里的开关把检索单独留了出来。领先来自比对写进分数之后，和“换了一个完全不同的方法所以赢了”是两种叙述。比对很浅的时候，这条路上该换 <a href="{{ '/zh/blogs/protssn/' | relative_url }}">ProtSSN</a>，那个模型就是为没有比对准备的。</p>
+  <h2>需要关注</h2>
+<p>结构要靠得住。坏的折叠会让结构 token 看起来很自信。引用名次时带上 2025 年 4 月，并让读者到 ProteinGym 上看现在的榜。<a href="{{ '/zh/blogs/venusrem/leaderboard/' | relative_url }}">排行榜页</a>放了家族内部的对照。</p>
+  <h2>未来启发</h2>
+<p>比对可以作为一项，从单个打分器里再拿出来，套到别的冻结模型上。这就是后来的 <a href="{{ '/zh/blogs/venusrem-harness/' | relative_url }}">VenusREM-Harness</a>。深比对存在的时候用它，浅的时候退回几何。</p>
 </section>
 
 <section class="project-section">

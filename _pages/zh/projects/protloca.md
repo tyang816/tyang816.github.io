@@ -1,6 +1,6 @@
 ---
 permalink: /zh/blogs/protloca/
-title: "ProtLOCA 只用结构做同源检测和局部匹配"
+title: "同源检测只靠结构就站住了"
 layout: default
 project: protloca
 section: overview
@@ -16,9 +16,9 @@ redirect_from:
 
 <header class="project-hero">
   <p class="project-kicker">IEEE BIBM 2024</p>
-  <h1>ProtLOCA 只用结构做同源检测和局部匹配</h1>
+  <h1>同源检测只靠结构就站住了</h1>
   <p class="project-lede">
-    仅依赖结构的局部几何对齐，用于蛋白质同源检测——追问氨基酸类型嵌入是否总是有益，以及何时几何本身才是更好的线索。
+    氨基酸类型在结构模型里通常被当成免费信息。做比对时它并不免费：不相似的序列可以共享折叠，相似的序列可以在结构上分开。ProtLOCA 把类型嵌入拿掉。
   </p>
   <p class="project-authors">
     Yang Tan, Lirong Zheng, Bozitao Zhong, Liang Hong, Bingxin Zhou
@@ -30,27 +30,24 @@ redirect_from:
   </div>
 </header>
 
-<section class="project-section">
-  <h2>方法</h2>
-  <p>
-    许多结构模型默认注入氨基酸身份。ProtLOCA 表明：对结构对齐而言，序列嵌入<strong>并非总是有益</strong>——序列不相似可共享折叠，序列相似也可能结构偏离，类型特征反而稀释几何信号。
-  </p>
-  <p>
-    因此模型用旋转等变图网络在骨架邻域上编码<strong>仅结构的局部几何</strong>，匹配时不依赖残基类型嵌入。
-  </p>
-</section>
+<section class="project-section" id="story">
+  <h2>背景</h2>
+<p>找同源的时候，人很容易把序列像不像当成结构像不像。这两件事会朝两边分开：序列已经差很远的蛋白可以共享同一个折叠，序列很像的蛋白可以在结构上走开。</p>
+  <h2>为什么这么做</h2>
+<p>匹配若能看见氨基酸类型，就会被拉向序列一致。ProtLOCA 把类型嵌入拿掉，只用骨架邻域。网络是旋转等变的，结构转一个角度，表示跟着转，匹配关系还在。</p>
+  <h2>痛点和意义</h2>
+<p>痛点是序列嵌入在对齐任务里会喧宾夺主。意义是回答一个具体的问题：做结构同源的时候，把序列信息嵌进去，是不是总会更好。</p>
+  <h2>做了什么</h2>
+<p>测试有两个。CATH 上的全局匹配，看结构一致的结构域对能否比常见的序列和结构基线恢复得更快、更准，留出集是 CATH-aligns。局部配对看残基级的对应，对象是整体折叠不同、却共享功能局部的蛋白，比如 DNA 结合模体。TM-align 给全局叠加打分，会把这种局部放过。</p>
 
-<section class="project-section">
-  <h2>结果</h2>
-  <ul>
-    <li><strong>CATH 全局匹配</strong>——基于 CATH 的域对相似性标签；在 held-out CATH-aligns 上，ProtLOCA 比常见序列与结构基线更快、更准地匹配结构一致的域。</li>
-    <li><strong>局部共有结构配对</strong>——残基级点匹配，突出整体结构不同但功能相同的局部折叠（如 DNA 结合基序）；全局对齐器如 TM-align 常会错过这种局部对应。</li>
-  </ul>
-  <div class="project-callout">
-    <p>
-      两组设定共同支持：当推理目标是结构同源而非序列同一性时，宜采用几何优先表征。
-    </p>
-  </div>
+  <h2>效果</h2>
+<p>在这两项上，只用几何就完成了匹配。论文的题目把问题写在外面：嵌入序列信息是否总会带来更好的结果。这里的结果是，对结构同源这件事，不会。</p>
+  <h2>分析</h2>
+<p>全局测试回答“是不是同一个折叠”。局部测试回答“共享的那一块在哪里”。两个数不能互相代替。折叠模型和突变模型把氨基酸类型当信号，那是它们的任务。这项实验看的是匹配。</p>
+  <h2>需要关注</h2>
+<p>拿结果去讲的时候，先说你在讲全局还是局部。TM 分数回答的是整链叠得像不像。</p>
+  <h2>未来启发</h2>
+<p>表示学习里，“多给一种模态”需要看任务。同源检测可以坚持以几何为主。序列信息在别的任务里仍然是信号，换任务再决定加不加。</p>
 </section>
 
 <section class="project-section">

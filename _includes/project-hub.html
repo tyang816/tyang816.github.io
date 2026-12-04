@@ -7,24 +7,27 @@
   {% assign label_year = "年份" %}
   {% assign all_years = "全部年份" %}
   {% assign hub_title = "博客" %}
-  {% assign search_ph = "搜索文章…" %}
-  {% assign all_blurb_title = "全部文章" %}
-  {% assign all_blurb = "一作和共一项目的文章，按主题与年份筛选。" %}
+  {% assign hub_dek = "蛋白质模型、突变和智能体。" %}
+  {% assign search_ph = "搜索" %}
+  {% assign empty_label = "没有匹配的文章。" %}
 {% else %}
-  {% assign all_label = "All" %}
+  {% assign all_label = "All posts" %}
   {% assign cat_aria = "Category" %}
   {% assign label_year = "Year" %}
   {% assign all_years = "All years" %}
   {% assign hub_title = "Blogs" %}
-  {% assign search_ph = "Search posts…" %}
-  {% assign all_blurb_title = "All posts" %}
-  {% assign all_blurb = "Write-ups of first-author and co-first projects — filter by topic and year." %}
+  {% assign hub_dek = "Notes on protein models, mutation, and agents." %}
+  {% assign search_ph = "Search" %}
+  {% assign empty_label = "No matching posts." %}
 {% endif %}
 {% assign sorted_projects = site.data.projects | sort: "date" | reverse %}
+{% assign month_en = "Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec" | split: "|" %}
 
 {% assign project_years = "" | split: "" %}
+{% assign n_posts = 0 %}
 {% for p in sorted_projects %}
   {% if p.listed == false %}{% continue %}{% endif %}
+  {% assign n_posts = n_posts | plus: 1 %}
   {% if p.date %}
     {% assign y = p.date | slice: 0, 4 %}
     {% assign project_years = project_years | push: y %}
@@ -32,94 +35,69 @@
 {% endfor %}
 {% assign project_years = project_years | uniq | sort | reverse %}
 
-<div class="project-hub" data-project-hub data-locale="{% if is_zh %}zh{% else %}en{% endif %}">
-  <div class="hub-title-row">
+<div class="project-hub blog-index" data-project-hub data-locale="{% if is_zh %}zh{% else %}en{% endif %}">
+  <header class="blog-index-header">
     <h1>{{ hub_title }}</h1>
-    <input id="projects-search" type="search" placeholder="{{ search_ph }}" autocomplete="off" data-projects-search>
-  </div>
-
-  <div class="hub-filters">
-    <details class="hub-filter" open data-hub-filter="cat">
-      <summary>
-        <span class="hub-filter__label">{{ cat_aria }}</span>
-        <span class="hub-filter__value" data-filter-summary>{{ all_label }}</span>
-      </summary>
-      <nav class="project-cat-nav" aria-label="{{ cat_aria }}" data-cat-nav>
-        <button type="button" class="is-active" data-cat-link="all" data-hash="#cat-all" data-blurb-title="{{ all_blurb_title | escape }}" data-blurb="{{ all_blurb | escape }}">{{ all_label }}</button>
-        {% for cat in site.data.project_categories %}
-          {% if is_zh %}
-            {% assign cat_name = cat.name_zh | default: cat.name %}
-            {% assign cat_blurb = cat.blurb_zh | default: cat.blurb %}
-          {% else %}
-            {% assign cat_name = cat.name %}
-            {% assign cat_blurb = cat.blurb %}
-          {% endif %}
-          <button type="button" data-cat-link="{{ cat.id }}" data-hash="#cat-{{ cat.id }}" data-blurb-title="{{ cat_name | escape }}" data-blurb="{{ cat_blurb | escape }}">{{ cat_name }}</button>
-        {% endfor %}
-      </nav>
-    </details>
-
-    <details class="hub-filter" data-hub-filter="year">
-      <summary>
-        <span class="hub-filter__label">{{ label_year }}</span>
-        <span class="hub-filter__value" data-filter-summary>{{ all_years }}</span>
-      </summary>
-      <nav class="project-cat-nav" aria-label="{{ label_year }}" data-year-nav>
-        <button type="button" class="is-active" data-year-link="all">{{ all_years }}</button>
-        {% for y in project_years %}
-          <button type="button" data-year-link="{{ y }}">{{ y }}</button>
-        {% endfor %}
-      </nav>
-    </details>
-  </div>
-
-  <header class="project-cat-head" data-cat-blurb>
-    <h2 data-cat-blurb-title>{{ all_blurb_title }}</h2>
-    <p data-cat-blurb-text>{{ all_blurb }}</p>
+    <p>{{ hub_dek }}</p>
   </header>
 
+  <div class="blog-index-toolbar">
+    <nav class="blog-index-nav" aria-label="{{ cat_aria }}" data-cat-nav>
+      <button type="button" class="is-active" data-cat-link="all" data-hash="#cat-all">{{ all_label }} <span>{{ n_posts }}</span></button>
+      {% for cat in site.data.project_categories %}
+        {% if is_zh %}
+          {% assign cat_name = cat.name_zh | default: cat.name %}
+        {% else %}
+          {% assign cat_name = cat.name %}
+        {% endif %}
+        <button type="button" data-cat-link="{{ cat.id }}" data-hash="#cat-{{ cat.id }}">{{ cat_name }}</button>
+      {% endfor %}
+    </nav>
+    <nav class="blog-index-topics" aria-label="{{ label_year }}" data-year-nav>
+      <button type="button" class="is-active" data-year-link="all">{{ all_years }}</button>
+      {% for y in project_years %}
+        <button type="button" data-year-link="{{ y }}">{{ y }}</button>
+      {% endfor %}
+    </nav>
+    <input id="projects-search" class="blog-index-search" type="search" placeholder="{{ search_ph }}" autocomplete="off" data-projects-search>
+  </div>
+
   <div class="project-hub-results">
-    <div class="project-grid project-grid--entries" data-projects-grid>
+    <p class="blog-list-empty" data-projects-empty hidden>{{ empty_label }}</p>
+    <ul class="blog-list" data-projects-grid>
       {% for p in sorted_projects %}
         {% if p.listed == false %}{% continue %}{% endif %}
         {% assign p_year = p.date | slice: 0, 4 %}
+        {% assign p_month = p.date | slice: 5, 2 | plus: 0 %}
+        {% assign p_month_i = p_month | minus: 1 %}
         {% if is_zh %}
+          {% capture date_label %}{{ p_year }}年{{ p_month }}月{% endcapture %}
           {% assign p_url = p.url_zh | default: p.url %}
           {% assign p_name = p.post_title_zh | default: p.post_title | default: p.tagline_zh | default: p.name_zh | default: p.name %}
           {% assign p_summary = p.summary_zh | default: p.summary %}
           {% assign p_venue = p.venue_zh | default: p.venue %}
-          {% assign cat_label = "" %}
-          {% for cat in site.data.project_categories %}
-            {% if cat.id == p.category %}{% assign cat_label = cat.name_zh | default: cat.name %}{% endif %}
-          {% endfor %}
+          {% if p.read_min %}{% capture read_label %}{{ p.read_min }} 分钟{% endcapture %}{% else %}{% assign read_label = "" %}{% endif %}
         {% else %}
+          {% capture date_label %}{{ month_en[p_month_i] }} {{ p_year }}{% endcapture %}
           {% assign p_url = p.url %}
           {% assign p_name = p.post_title | default: p.tagline | default: p.name %}
           {% assign p_summary = p.summary %}
           {% assign p_venue = p.venue %}
-          {% assign cat_label = "" %}
-          {% for cat in site.data.project_categories %}
-            {% if cat.id == p.category %}{% assign cat_label = cat.name %}{% endif %}
-          {% endfor %}
+          {% if p.read_min %}{% capture read_label %}{{ p.read_min }} min read{% endcapture %}{% else %}{% assign read_label = "" %}{% endif %}
         {% endif %}
         {% capture p_search %}{{ p_name }} {{ p.name }} {{ p.name_zh }} {{ p_summary }} {{ p_venue }}{% endcapture %}
-        <a class="hub-entry" href="{{ p_url | relative_url }}" data-cat="{{ p.category }}" data-year="{{ p_year }}" data-search="{{ p_search | strip_newlines | strip | escape }}">
-          <div class="hub-entry__card">
-            <div class="hub-entry__body">
-              <h2 class="hub-entry__title">{{ p_name }}</h2>
-              <div class="hub-entry__tags">
-                {% if p_venue != "" %}<span class="hub-tag hub-tag--venue">{{ p_venue }}</span>{% endif %}
-                {% if cat_label != "" %}<span class="hub-tag">{{ cat_label }}</span>{% endif %}
-                {% if p_year != "" %}<span class="hub-tag hub-tag--soft">{{ p_year }}</span>{% endif %}
-              </div>
-              {% if p_summary != "" %}
-              <p class="hub-entry__excerpt">{{ p_summary }}</p>
-              {% endif %}
-            </div>
+        <li class="blog-list-item hub-entry" data-cat="{{ p.category }}" data-year="{{ p_year }}" data-href="{{ p_url | relative_url }}" data-search="{{ p_search | strip_newlines | strip | escape }}">
+          <div class="blog-list-meta">
+            <time datetime="{{ p.date }}">{{ date_label }}</time>
+            {% if read_label != "" %}<span class="blog-list-reading-time">{{ read_label }}</span>{% endif %}
           </div>
-        </a>
+          <div class="blog-list-content">
+            <h2><a href="{{ p_url | relative_url }}">{{ p_name }}</a></h2>
+            {% if p_summary != "" %}<p class="blog-list-description">{{ p_summary }}</p>{% endif %}
+          </div>
+        </li>
       {% endfor %}
-    </div>
+    </ul>
   </div>
 
   <div class="hub-pager-row" data-projects-pager-row hidden>

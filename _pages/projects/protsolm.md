@@ -1,6 +1,6 @@
 ---
 permalink: /blogs/protsolm/
-title: "ProtSolM predicts protein solubility from sequence, structure, and chemistry"
+title: "Solubility was pulled from sequence, fold, and chemistry at once"
 layout: default
 project: protsolm
 section: overview
@@ -17,10 +17,9 @@ description: 'ProtSolM: protein solubility prediction with multi-modal sequence,
 
 <header class="project-hero">
   <p class="project-kicker">IEEE BIBM 2024</p>
-  <h1>ProtSolM predicts protein solubility from sequence, structure, and chemistry</h1>
+  <h1>Solubility was pulled from sequence, fold, and chemistry at once</h1>
   <p class="project-lede">
-    Protein solubility prediction with multi-modal features —
-    fusing sequence, structure, and hand-crafted physicochemical descriptors for more reliable solubility labels.
+    Solubility moves with charge, hydrophobicity, exposed surface, and whether the predicted fold is confident. ProtSolM keeps those as separate inputs, so the fusion can still show which one moved the score.
   </p>
   <p class="project-authors">
     Yang Tan, Jia Zheng, Liang Hong, Bingxin Zhou
@@ -32,32 +31,24 @@ description: 'ProtSolM: protein solubility prediction with multi-modal sequence,
   </div>
 </header>
 
-<section class="project-section">
-  <h2>What the model does</h2>
-  <p>
-    ProtSolM predicts protein <strong>solubility</strong> by combining three complementary views:
-    sequence context, 3D structure encodings, and explicit physicochemical / structural feature vectors
-    (amino-acid composition, GRAVY, secondary-structure composition, hydrogen bonds, exposed-residue fraction, pLDDT, and related signals).
-  </p>
-  <p>
-    The structure pathway builds on pretrained <a href="{{ '/blogs/protssn/' | relative_url }}">ProtSSN</a> checkpoints;
-    the recommended default for fine-tuning is <strong><code>k20_h512</code></strong>.
-  </p>
-</section>
+<section class="project-section" id="story">
+  <h2>Background</h2>
+<p>Whether a protein stays in solution moves with several things at once: net charge, hydrophobicity, how much surface is exposed, and how confident the predicted fold is. Once a pretrained embedding stirs them into one vector, it is hard to see which one pushed the label.</p>
+  <h2>Why this way</h2>
+<p>Three views go in separately. Sequence is context along the chain. Structure is a ProtSSN encoding, fine-tuned from <code>k20_h512</code> by default. The third is a vector written out by hand: composition, GRAVY, secondary-structure composition, hydrogen bonds, exposed-residue fraction, pLDDT, and related terms. Each one can be wrong on its own, and the fusion can still use the other two.</p>
+  <h2>The pain, and why it matters</h2>
+<p>The pain is that solubility is a composite label. Sequence alone misses fold quality and surface. The point is a prediction, before expression, purification, and formulation, that keeps these factors apart, and that shows when the model is borrowing the confidence of the predicted structure.</p>
+  <h2>What was done</h2>
+<p>Evaluation is on PDBSol, with an ExternalTest hold-out. ESMFold structures for both are on Hugging Face. Features, fine-tuning, and evaluation are <code>get_feature.py</code>, <code>run_ft.py</code>, and <code>eval.py</code>. A custom PDB and CSV take the same three scripts.</p>
 
-<section class="project-section">
-  <h2>Benchmarks and data</h2>
-  <p>
-    Evaluation centers on <strong>PDBSol</strong> with an <strong>ExternalTest</strong> hold-out.
-    ESMFold PDBs for both sets are released on Hugging Face
-    (<a href="https://huggingface.co/datasets/tyang816/ProtSolM_ESMFold_PDB" target="_blank" rel="noopener noreferrer">tyang816/ProtSolM_ESMFold_PDB</a>);
-    labels ship with the repository under <code>data/PDBSol</code> and <code>data/ExternalTest</code>.
-  </p>
-  <div class="project-callout">
-    <p>
-      Feature extraction (<code>get_feature.py</code>), fine-tuning (<code>run_ft.py</code>), and evaluation (<code>eval.py</code>) scripts support both the paper splits and custom PDB + CSV datasets.
-    </p>
-  </div>
+  <h2>What came of it</h2>
+<p>The comparison the design sets up is sequence alone, against sequence plus fold plus this chemistry vector. The numerical gap against the sequence-only baseline is in the paper’s result table.</p>
+  <h2>The analysis</h2>
+<p>pLDDT is the confidence of this predicted structure. When it moves the score, the model is using “this fold looks reliable,” and on some sets that travels with solubility. Leaving it in the explicit vector keeps that dependence visible.</p>
+  <h2>What to keep in view</h2>
+<p>On your own data, the structure and the label have to belong to the same sequence. Separate the contribution of pLDDT from composition and GRAVY, and you can see which term the model is mainly using.</p>
+  <h2>Where this points</h2>
+<p>Property prediction can split “what is in the sequence,” “what the fold looks like,” and “how confident this fold is.” After solubility, other expression-related labels can be checked along the same three roads.</p>
 </section>
 
 <section class="project-section">

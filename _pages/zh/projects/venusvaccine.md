@@ -1,6 +1,6 @@
 ---
 permalink: /zh/blogs/venusvaccine/
-title: "VenusVaccine 区分保护性抗原和非保护性抗原"
+title: "保护性抗原被从其余抗原里大幅分开"
 layout: default
 project: venusvaccine
 section: overview
@@ -16,9 +16,9 @@ redirect_from:
 
 <header class="project-hero">
   <p class="project-kicker">ICLR 2025</p>
-  <h1>VenusVaccine 区分保护性抗原和非保护性抗原</h1>
+  <h1>保护性抗原被从其余抗原里大幅分开</h1>
   <p class="project-lede">
-    双注意力免疫原性预测，支撑疫苗靶点筛选——多模态序列、结构与理化编码，区分保护性与非保护性抗原。
+    序列相似不是保护性的好代理。VenusVaccine 把细菌、病毒和肿瘤分成不同检查点，输入是序列、Foldseek、ESM3 和理化描述符。
   </p>
   <p class="project-authors">
     Song Li<sup>*</sup>, Yang Tan<sup>*</sup>, Song Ke, Liang Hong, Bingxin Zhou
@@ -30,40 +30,28 @@ redirect_from:
   </div>
 </header>
 
+<section class="project-section" id="story">
+  <h2>背景</h2>
+<p>选疫苗抗原时，人常先看序列像不像已知的保护性抗原。两条序列可以很像，免疫系统真正看见的表面却不一样。保护性是这个表面在免疫里起不起作用，不是编辑距离。</p>
+  <h2>为什么这么做</h2>
+<p>所以把序列、骨架的局部形状、三维构象的一种编码，以及氨基酸的理化描述符放在一起学。细菌、病毒和肿瘤的抗原分开拟合，因为它们在免疫里面对的问题不一样。</p>
+  <h2>痛点和意义</h2>
+<p>痛点是序列相似会把不该放在一起的抗原排到一起。意义是在做动物实验之前，先有一个按抗原类型分开的排序，把更可能有保护性的候选往前放。</p>
+  <h2>做了什么</h2>
+<p>PDB 经 <code>pdb2json.py</code> 收成一份 JSON，里面有氨基酸序列、Foldseek 的二级结构序列、ESM3 的结构编码，以及 E 描述符和 Z 描述符。ESM、BERT、Ankh 通过适配器提供序列特征，双注意力把这些流合在一起。推理是 <code>infer.py -i input.json -t Bacteria|Virus|Tumor</code>。</p>
+
 <figure class="project-figure">
   <img src="{{ '/images/papers/venusvaccine.png' | relative_url }}" alt="VenusVaccine 概览图" loading="lazy">
   <figcaption>VenusVaccine 通过序列、结构与理化多模态输入上的双注意力，分类保护性抗原。</figcaption>
 </figure>
-
-<section class="project-section">
-  <h2>方法</h2>
-  <p>
-    VenusVaccine 预测抗原为<strong>保护性</strong>或<strong>非保护性</strong>，支撑从蛋白抗原中筛选疫苗靶点。
-    输入融合氨基酸序列、结构衍生 token 与理化描述子，在统一多模态编码器中配合<strong>双注意力</strong>。
-  </p>
-  <ul>
-    <li><strong>Foldseek</strong> 二级结构序列，刻画局部骨架几何。</li>
-    <li><strong>ESM3</strong> 结构序列编码，表征三维构象。</li>
-    <li><strong>E-descriptors</strong>（5 维）与 <strong>Z-descriptors</strong>（3 维）提供理化上下文。</li>
-  </ul>
-  <p>
-    预训练蛋白质语言模型经轻量<strong>适配器</strong>提供序列骨干特征，支持 ESM、Bert、Ankh 等家族。
-    已发布检查点覆盖 <code>Bacteria</code>、<code>Virus</code>、<code>Tumor</code> 三种抗原设定。
-  </p>
-</section>
-
-<section class="project-section">
-  <h2>推理流程</h2>
-  <ol>
-    <li>获取 PDB（实验或预测，如 ESMFold / AlphaFold）。</li>
-    <li>用 <code>pdb2json.py</code> 组装序列、Foldseek、ESM3 与 E/Z 特征。</li>
-    <li>运行 <code>infer.py -i input.json -t Bacteria|Virus|Tumor</code> 加载对应检查点。</li>
-  </ol>
-  <div class="project-callout">
-    <p>
-      输出含二分类保护性抗原标签与概率分数，便于湿实验前对候选疫苗靶点排序。
-    </p>
-  </div>
+  <h2>效果</h2>
+<p>输出是一个二分类标签和一个概率，用来在实验前排序。准确率、基线，以及“保护性”如何标注，写在论文的表里。ICLR 2025 的这篇把这套编码和三个检查点放在一起。</p>
+  <h2>分析</h2>
+<p>三个检查点是三次分开的拟合。Virus 的权重见过的是病毒抗原。拿去打一条肿瘤抗原，任务已经换了。Foldseek、ESM3 和理化描述符一起在，模型才是论文里的那一个。</p>
+  <h2>需要关注</h2>
+<p>概率用来排队。保护性本身要在免疫实验里测。选 <code>-t</code> 的时候按生物学问题选，按文件名选会悄悄换掉任务。</p>
+  <h2>未来启发</h2>
+<p>抗原筛选可以把表面和化学性质放在序列旁边，并且按病原类型分开建模型。后面的工作可以把这个排序接进实验设计，看排在前面的候选在免疫里是否真的更常成立。</p>
 </section>
 
 <section class="project-section">

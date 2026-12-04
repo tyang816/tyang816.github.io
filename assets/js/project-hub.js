@@ -2,24 +2,24 @@
 (function () {
   'use strict';
 
-  var PAGE_SIZE = 6;
+  var PAGE_SIZE = 8;
 
   var I18N = {
     en: {
-      prev: 'Prev',
-      next: 'Next',
+      prev: 'Newer',
+      next: 'Older',
       page: 'Page',
       of: 'of',
       showing: 'Showing',
-      results: 'projects'
+      results: 'posts'
     },
     zh: {
-      prev: '上一页',
-      next: '下一页',
+      prev: '较新',
+      next: '较旧',
       page: '第',
       of: '/',
       showing: '共',
-      results: '个'
+      results: '篇'
     }
   };
 
@@ -37,14 +37,13 @@
     var yearNav = root.querySelector('[data-year-nav]');
     var yearBtns = yearNav ? yearNav.querySelectorAll('[data-year-link]') : [];
     var grid = root.querySelector('[data-projects-grid]');
-    var cards = grid ? [].slice.call(grid.querySelectorAll('.hub-entry[data-cat], .project-card-link[data-cat]')) : [];
+    var cards = grid ? [].slice.call(grid.querySelectorAll('.blog-list-item[data-cat], .hub-entry[data-cat]')) : [];
     var searchInput = root.querySelector('[data-projects-search]');
     var pagerRow = root.querySelector('[data-projects-pager-row]');
     var pagerEl = root.querySelector('[data-projects-pagination]');
     var statsEl = root.querySelector('[data-projects-stats]');
-    var blurbTitle = root.querySelector('[data-cat-blurb-title]');
-    var blurbText = root.querySelector('[data-cat-blurb-text]');
-    var anchorEl = catNav || root.querySelector('.hub-title-row') || root;
+    var emptyEl = root.querySelector('[data-projects-empty]');
+    var anchorEl = catNav || root.querySelector('.blog-index-header') || root;
     if (!catLinks.length || !cards.length) return;
 
     var activeCat = 'all';
@@ -61,15 +60,12 @@
       return catOk && yearOk && searchOk;
     }
 
-    function activeCatBtn() {
-      return root.querySelector('[data-cat-link="' + activeCat + '"]');
+    function cardKey(card) {
+      return (card.getAttribute('data-href') || card.getAttribute('href') || '') + '|' + (card.getAttribute('data-cat') || '');
     }
 
-    function updateBlurb() {
-      var btn = activeCatBtn();
-      if (!btn) return;
-      if (blurbTitle) blurbTitle.textContent = btn.getAttribute('data-blurb-title') || '';
-      if (blurbText) blurbText.textContent = btn.getAttribute('data-blurb') || '';
+    function activeCatBtn() {
+      return root.querySelector('[data-cat-link="' + activeCat + '"]');
     }
 
     function setFilterValue(name, text, isSet) {
@@ -98,7 +94,6 @@
         yearBtns.forEach(function (b) {
           b.classList.toggle('is-active', (b.getAttribute('data-year-link') || 'all') === activeYear);
         });
-        updateBlurb();
         var catBtn = activeCatBtn();
         var yearBtn = root.querySelector('[data-year-link].is-active');
         setFilterValue('cat', catBtn ? catBtn.textContent : '', activeCat !== 'all');
@@ -113,16 +108,17 @@
         var start = (page - 1) * PAGE_SIZE;
         var visible = {};
         matched.slice(start, start + PAGE_SIZE).forEach(function (card) {
-          visible[card.getAttribute('href') + '|' + card.getAttribute('data-cat')] = true;
+          visible[cardKey(card)] = true;
         });
 
         cards.forEach(function (card) {
-          var key = card.getAttribute('href') + '|' + card.getAttribute('data-cat');
-          var on = !!visible[key];
+          var on = !!visible[cardKey(card)];
           card.classList.toggle('is-filtered-out', !on);
           card.hidden = !on;
           if (bootstrapped) card.classList.add('is-static');
         });
+        if (emptyEl) emptyEl.hidden = total !== 0;
+        if (grid) grid.hidden = total === 0;
 
         renderStats(total, totalPages);
         renderPager(total, totalPages);

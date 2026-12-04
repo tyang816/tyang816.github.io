@@ -1,6 +1,6 @@
 ---
 permalink: /blogs/medchatzh/
-title: "MedChatZH trains a Chinese consultation model on TCM books and dialogues"
+title: "A Chinese clinic model was trained on a large body of classical texts and dialogues"
 layout: default
 project: medchatzh
 section: overview
@@ -17,9 +17,9 @@ description: 'MedChatZH: a tuning LLM for traditional Chinese medicine consultat
 
 <header class="project-hero">
   <p class="project-kicker">Computers in Biology and Medicine 2024</p>
-  <h1>MedChatZH trains a Chinese consultation model on TCM books and dialogues</h1>
+  <h1>A Chinese clinic model was trained on a large body of classical texts and dialogues</h1>
   <p class="project-lede">
-    A Chinese medical consultation LLM fine-tuned from Baichuan-7B on traditional Chinese medicine (TCM) books and medical instruction dialogues — built to understand TCM-style questions in clinical Q&amp;A.
+    A fluent Chinese answer can still miss how a traditional-medicine consultation is phrased. MedChatZH continues from Baichuan-7B on classical books and instruction dialogues. The smaller dialogue set and the larger one are doing different jobs.
   </p>
   <p class="project-authors">
     Yang Tan, Zhixing Zhang, Mingchen Li, Fei Pan, Hao Duan, Zijie Huang, Hua Deng, Zhuohang Yu, Chen Yang, Guoyang Shen, Peng Qi, Chengyuan Yue, Yuxian Liu, Liang Hong, Huiqun Yu, Guisheng Fan, Yun Tang
@@ -33,44 +33,33 @@ description: 'MedChatZH: a tuning LLM for traditional Chinese medicine consultat
   </div>
 </header>
 
+<section class="project-section" id="story">
+  <h2>Background</h2>
+<p>A general Chinese model can write fluently and still miss how a traditional-medicine consultation is phrased: how a syndrome is named, how a formula appears, and when the answer stops and sends the person to a clinician.</p>
+  <h2>Why this way</h2>
+<p>Training continues from Baichuan-7B. The classics carry the doctrine and the formula names into the model. The dialogues teach it to answer a particular person. The two corpora do different jobs, so both stay, and the dialogues are split again into a cleaner set and a larger mixed set.</p>
+  <h2>The pain, and why it matters</h2>
+<p>The pain is that fluency and knowing how to consult are different. The point is a Chinese model that can speak with TCM texts and in the tone of a consultation, and that builds “stop and see a clinician” into the shape of the answer. The release is for research.</p>
+  <h2>What was done</h2>
+<p>From about 7 million raw dialogues, the release keeps 764 thousand higher-quality medical instruction dialogues and 2 million mixed medical and general dialogues, plus the TCM books. Weights and data are both at tyang816/MedChatZH on Hugging Face. Chat, batch inference, and the local web view are <code>scripts/dialog.sh</code>, <code>scripts/inference.sh</code>, and <code>scripts/interface.sh</code>.</p>
+
 <figure class="project-figure">
   <img src="{{ '/images/papers/medchatzh.png' | relative_url }}" alt="MedChatZH overview: Chinese medical and TCM consultation LLM" loading="lazy">
   <figcaption>MedChatZH adapts Baichuan-7B with TCM literature and large-scale medical instruction data for Chinese clinical dialogue.</figcaption>
 </figure>
-
-<section class="project-section">
-  <h2>What MedChatZH is</h2>
-  <p>
-    General-purpose Chinese LLMs often struggle with <strong>traditional Chinese medicine</strong> terminology, syndrome-style reasoning, and patient-facing consultation tone.
-    MedChatZH starts from <strong>Baichuan-7B</strong> and continues training on TCM book corpora plus curated medical instruction dialogues so the model can answer Chinese medical questions — including TCM-oriented ones — in a conversational setting.
-  </p>
-  <p>
-    Weights, inference scripts, and a simple web interface are released with the
-    <a href="https://github.com/tyang816/MedChatZH" target="_blank" rel="noopener noreferrer">GitHub repo</a>;
-    the 7B checkpoint lives on
-    <a href="https://huggingface.co/tyang816/MedChatZH" target="_blank" rel="noopener noreferrer">Hugging Face</a>.
-  </p>
+  <h2>What came of it</h2>
+<p>The sample on this page is a child with abdominal pain. The answer says to watch a mild case, offer warm water, keep food bland, and see a clinician if the pain is severe or lasts. Longer examples in the paper and the README, alopecia, cerebral atrophy, adjunctive formulas in late-stage lung cancer, acne with constipation, name formulas, and the shape is still advice plus a stop.</p>
+  <h2>The analysis</h2>
+<p>The 764 thousand keep consultation turns clean. The 2 million keep the topics wider, so the model does not shrink to a handful of formulas. A classic states a doctrine. A dialogue answers a person. A formula name in the paragraph is generated text. The dose, and whether to use it, is a clinician’s decision.</p>
+  <h2>What to keep in view</h2>
+<p>The output can be wrong, and it can miss something it should have refused. It is a draft in the tone of a consultation. The license is research use.</p>
+  <h2>Where this points</h2>
+<p>The difference between a domain model and a general model can sit in three roles for the data: classical text, clean task dialogue, and a mixed set that keeps the model from shrinking. Beyond TCM, other clinical settings with their own way of speaking can prepare data in those three roles.</p>
 </section>
 
 <section class="project-section">
-  <h2>Data scale</h2>
-  <p>
-    From roughly 7M raw dialogues, the release keeps two cleaned instruction packs on
-    <a href="https://huggingface.co/datasets/tyang816/MedChatZH" target="_blank" rel="noopener noreferrer">Hugging Face Datasets</a>:
-  </p>
-  <ul>
-    <li><strong>764k</strong> high-quality medical instruction dialogues</li>
-    <li><strong>2M</strong> mixed medical / general dialogues for broader conversational coverage</li>
-  </ul>
-  <p>
-    Together with TCM book text, these corpora supply both domain knowledge and instruction-following behavior for consultation-style generation.
-  </p>
-</section>
-
-<section class="project-section">
-  <h2>Example dialogue</h2>
-  <p>A short interactive exchange (from the project README):</p>
-  <div class="project-cite">
+  <h2>A sample answer</h2>
+<div class="project-cite">
 <pre><code>User: 你好
 MedChatZH: 你好，有什么我可以帮助你的吗？
 
@@ -79,24 +68,6 @@ MedChatZH: 如果孩子的疼痛不是很严重的话，您可以先观察一下
 如果他只是轻微的腹痛和腹泻，那么您可以给他喝些温水或者淡盐水来缓解不适感。
 但是如果孩子的疼痛非常剧烈或持续时间较长，建议及时就医以确定病因并进行治疗。
 同时，注意给孩子提供清淡易消化的食物，避免食用过于油腻、辛辣等刺激性食品。</code></pre>
-  </div>
-  <p>
-    The paper and README also report longer TCM-themed Q&amp;A examples (alopecia, cerebral atrophy, adjunctive TCM for late-stage lung cancer, acne with constipation), illustrating how the model mixes lifestyle advice, classical formula names, and “see a clinician” caveats.
-  </p>
-</section>
-
-<section class="project-section">
-  <h2>Usage</h2>
-  <ul>
-    <li>Quick chat: <code>scripts/dialog.sh</code> (edit generation settings in <code>src/dialog.py</code>)</li>
-    <li>Batch / scripted inference: <code>scripts/inference.sh</code></li>
-    <li>Local web UI: <code>scripts/interface.sh</code></li>
-  </ul>
-  <div class="project-callout">
-    <p>
-      <strong>Research-only license.</strong> The model, dataset, and derivatives are released for research purposes only — not for commercial use or other socially harmful applications.
-      Outputs may be factually wrong, may fail to filter harmful instructions, and are not a substitute for professional medical advice. The project accepts no liability arising from use of the model or data.
-    </p>
   </div>
 </section>
 

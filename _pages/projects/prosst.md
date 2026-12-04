@@ -1,6 +1,6 @@
 ---
 permalink: /blogs/prosst/
-title: "ProSST quantizes local structure into tokens and models it with the sequence"
+title: "Local structure was quantized at scale into tokens beside the sequence"
 layout: default
 project: prosst
 section: overview
@@ -17,10 +17,9 @@ description: 'ProSST: Protein Language Modeling with Quantized Structure and Dis
 
 <header class="project-hero">
   <p class="project-kicker">NeurIPS 2024</p>
-  <h1>ProSST quantizes local structure into tokens and models it with the sequence</h1>
+  <h1>Local structure was quantized at scale into tokens beside the sequence</h1>
   <p class="project-lede">
-    Protein language modeling with quantized structure and disentangled attention —
-    a pretrained sequence–structure Transformer for representation learning and zero-shot mutant scoring.
+    Continuous coordinates are an awkward extra head on a sequence transformer. ProSST gives each residue one structure token, and disentangled attention keeps that stream from being mixed into the amino-acid embedding before the model can use it.
   </p>
   <p class="project-authors">
     Mingchen Li<sup>*</sup>, Yang Tan<sup>*</sup>, Xinzhu Ma, Bozitao Zhong, Huiqun Yu, Ziyi Zhou, Wanli Ouyang, Bingxin Zhou, Pan Tan, Liang Hong
@@ -34,62 +33,40 @@ description: 'ProSST: Protein Language Modeling with Quantized Structure and Dis
   </div>
 </header>
 
+<section class="project-section" id="story">
+  <h2>Background</h2>
+<p>Protein language models spent a long time seeing only the amino-acid string. When structure arrived, it often arrived as continuous coordinates or as a graph, sitting beside a transformer that was built to eat discrete tokens. The two sides were not speaking the same language.</p>
+  <h2>Why this way</h2>
+<p>Local geometry becomes words too. One structure token per residue, the same length as the amino acids, and a masked language model reads both sentences. Disentangled attention lets sequence patterns and geometric patterns meet while staying separable, so a later ablation can ask which sentence carried the gain.</p>
+  <h2>The pain, and why it matters</h2>
+<p>The pain is that structure could not enter the same pretraining regime as sequence. The point is that a zero-shot mutation score can see sequence and local shape together, and later retrieval models inherit a structure-aware base.</p>
+  <h2>What was done</h2>
+<p>The quantizer reads a PDB or an AlphaFold model. Vocabularies are 20, 128, 512, 1024, 2048, and 4096. Zero-shot scoring starts at ProSST-2048. Tokens come from <code>SSTPredictor(structure_vocab_size=2048)</code>, and the checkpoint is <code>AI4Protein/ProSST-2048</code>. Mutants are scored by log-likelihood ratio against the wild type. A 2048 model reads a 2048 vocabulary.</p>
+
 <figure class="project-figure">
   <img src="{{ '/images/papers/prosst.png' | relative_url }}" alt="ProSST overview: structure quantization and disentangled attention over amino-acid and structure tokens">
   <figcaption>ProSST couples discrete structure tokens with amino-acid sequences under a Masked LM objective and disentangled attention.</figcaption>
 </figure>
-
-<section class="project-section">
-  <h2>What ProSST does</h2>
-  <p>
-    Most protein language models see only amino-acid sequences. Structure is often injected later — as continuous coordinates, graphs, or hand-crafted features — which can be awkward to scale and hard to fuse with sequence Transformers.
-    ProSST instead turns structure into a parallel discrete token stream and pretrains a Masked Language Model that attends over both sequences jointly.
-  </p>
-  <p>
-    The result is a family of Hugging Face checkpoints (<code>ProSST-*</code>) that support zero-shot mutant effect prediction and plug into engineering workflows such as
-    <a href="https://venusfactory.bio/" target="_blank" rel="noopener noreferrer">VenusFactory2</a>.
-    An MSA-aware follow-up, <a href="{{ '/blogs/venusrem/' | relative_url }}">VenusREM</a>, builds on the same structure-aware foundation and leads ProteinGym’s Substitution track.
-  </p>
+  <h2>What came of it</h2>
+<p>These checkpoints score mutants with no assay fine-tuning, and they also enter the VenusFactory2 loop. A smaller code keeps less geometry. A larger code is harder to estimate. 2048 is the one you start with.</p>
+  <h2>The analysis</h2>
+<p>The two sentences stay separable so a later ablation can still ask whether sequence or geometry did the work. The April 2025 lead on ProteinGym Substitution comes from <a href="{{ '/blogs/venusrem/' | relative_url }}">VenusREM</a>, which adds an alignment on this base. ProSST’s own job is to turn structure into tokens.</p>
+  <h2>What to keep in view</h2>
+<p>Quantize the structure with the same vocabulary the checkpoint was trained on. The score is a zero-shot log-likelihood ratio. The assay does not update the weights.</p>
+  <h2>Where this points</h2>
+<p>Once local structure is a token, later models can use it inside the same attention, and they can add evolutionary information back. The vocabulary size remains a resolution you can still turn.</p>
 </section>
 
 <section class="project-section">
-  <h2>Structure quantization</h2>
-  <p>
-    From a PDB (or AlphaFold) structure, a structure quantizer maps local geometric context into discrete structure tokens — analogous to a vocabulary over structural “words.”
-    Vocabularies of size <strong>20 / 128 / 512 / 1024 / 2048 / 4096</strong> are released; each residue gets one structure token aligned with its amino acid.
-  </p>
-  <p>
-    Quantization keeps structure in the same discrete modeling regime as sequence tokens, so standard Transformer pretraining applies without continuous coordinate heads.
-    In practice, <strong>ProSST-2048</strong> is the recommended default for ProteinGym-style zero-shot scoring.
-  </p>
-  <div class="project-cite">
+  <h2>Where the code starts</h2>
+<div class="project-cite">
 <pre><code>from prosst.structure.get_sst_seq import SSTPredictor
 
 predictor = SSTPredictor(structure_vocab_size=2048)  # 20, 128, 512, 1024, 2048, 4096
 result = predictor.predict_from_pdb("example.pdb")
 # → [407, 998, 1841, 1421, ...]</code></pre>
   </div>
-</section>
-
-<section class="project-section">
-  <h2>Disentangled attention</h2>
-  <p>
-    Amino acids and structure tokens carry related but distinct signals. ProSST uses <em>disentangled attention</em> so the model can separate content interactions along the sequence modality and the structure modality, rather than collapsing everything into a single mixed token stream.
-  </p>
-  <p>
-    Intuitively: sequence attention captures evolutionary / chemical patterns in the AA string, while structure attention routes geometric neighborhood information through the quantized tokens.
-    Cross-talk still happens — the Masked LM must predict masked residues given both views — but the attention factorization keeps the two sources of evidence easier to learn and ablate.
-  </p>
-</section>
-
-<section class="project-section">
-  <h2>Zero-shot mutant scoring</h2>
-  <p>
-    Load a checkpoint with Hugging Face Transformers, tokenize the wild-type sequence together with its structure tokens, and score mutants from log-likelihood ratios (see the
-    <a href="https://github.com/ai4protein/ProSST/blob/main/zero_shot/score_mutant.ipynb" target="_blank" rel="noopener noreferrer">score_mutant</a>
-    notebook and ProteinGym benchmark script in the repo).
-  </p>
-  <div class="project-cite">
+<div class="project-cite">
 <pre><code>from transformers import AutoModelForMaskedLM, AutoTokenizer
 
 model = AutoModelForMaskedLM.from_pretrained(
@@ -98,14 +75,6 @@ model = AutoModelForMaskedLM.from_pretrained(
 tokenizer = AutoTokenizer.from_pretrained(
     "AI4Protein/ProSST-2048", trust_remote_code=True
 )</code></pre>
-  </div>
-  <div class="project-callout">
-    <p>
-      Family checkpoints live under
-      <a href="https://huggingface.co/AI4Protein?search_models=ProSST" target="_blank" rel="noopener noreferrer">AI4Protein/ProSST-*</a>
-      (vocab 20–4096). ProSST is also available through the
-      <a href="https://venusfactory.bio/" target="_blank" rel="noopener noreferrer">VenusFactory2</a> web server.
-    </p>
   </div>
 </section>
 

@@ -3,20 +3,28 @@
 {% if page_lang == "zh-CN" or page_lang == "zh" %}{% assign is_zh = true %}{% endif %}
 {% if is_zh %}
   {% assign all_label = "全部" %}
-  {% assign cat_aria = "分类" %}
-  {% assign search_ph = "搜索笔记…" %}
+  {% assign cat_aria = "主题" %}
+  {% assign search_ph = "搜索" %}
   {% assign hub_title = "论文笔记" %}
+  {% assign hub_dek = "读过的论文，按时间排。" %}
   {% assign locale_js = "zh" %}
   {% assign label_proc = "期刊/会议" %}
   {% assign label_year = "年份" %}
+  {% assign all_proc = "全部" %}
+  {% assign all_years = "全部年份" %}
+  {% assign empty_label = "没有匹配的笔记。" %}
 {% else %}
-  {% assign all_label = "All" %}
+  {% assign all_label = "All notes" %}
   {% assign cat_aria = "Topic" %}
-  {% assign search_ph = "Search notes…" %}
+  {% assign search_ph = "Search" %}
   {% assign hub_title = "Paper Notes" %}
+  {% assign hub_dek = "Notes on papers, newest first." %}
   {% assign locale_js = "en" %}
   {% assign label_proc = "Venue" %}
   {% assign label_year = "Year" %}
+  {% assign all_proc = "All" %}
+  {% assign all_years = "All years" %}
+  {% assign empty_label = "No matching notes." %}
 {% endif %}
 
 {% capture cat_meta_json %}{
@@ -25,65 +33,39 @@
 {%- endfor -%}
 }{% endcapture %}
 
-<div class="project-hub notes-hub" id="notes-hub" data-index="{{ '/notes-index.json' | relative_url }}" data-search-index="{{ '/search.json' | relative_url }}">
+<div class="project-hub notes-hub blog-index" id="notes-hub" data-index="{{ '/notes-index.json' | relative_url }}" data-search-index="{{ '/search.json' | relative_url }}">
   <script type="application/json" id="notes-cat-meta">{{ cat_meta_json }}</script>
 
-  <div class="hub-title-row">
+  <header class="blog-index-header">
     <h1>{{ hub_title }}</h1>
-    <input id="notes-search" type="search" placeholder="{{ search_ph }}" autocomplete="off">
+    <p>{{ hub_dek }}</p>
+  </header>
+
+  <div class="blog-index-toolbar">
+    <nav class="blog-index-nav" aria-label="{{ cat_aria }}" id="notes-cat-nav">
+      <button type="button" class="is-active" data-notes-cat-link="all" data-hash="#cat-all">{{ all_label }}</button>
+      {% for cat in site.data.note_categories %}
+        {% if is_zh %}
+          {% assign cat_name = cat.name_zh | default: cat.name %}
+        {% else %}
+          {% assign cat_name = cat.name %}
+        {% endif %}
+        <button type="button" data-notes-cat-link="{{ cat.id }}" data-hash="#cat-{{ cat.id }}">{{ cat_name }}</button>
+      {% endfor %}
+    </nav>
+    <label class="blog-index-filter">
+      <span>{{ label_proc }}</span>
+      <nav class="blog-index-topics" aria-label="{{ label_proc }}" id="notes-proc-links"></nav>
+    </label>
+    <label class="blog-index-filter">
+      <span>{{ label_year }}</span>
+      <nav class="blog-index-topics" aria-label="{{ label_year }}" id="notes-year-links"></nav>
+    </label>
+    <input id="notes-search" class="blog-index-search" type="search" placeholder="{{ search_ph }}" autocomplete="off">
   </div>
-
-  <div class="hub-filters">
-    <details class="hub-filter" open data-hub-filter="cat">
-      <summary>
-        <span class="hub-filter__label">{{ cat_aria }}</span>
-        <span class="hub-filter__value" data-filter-summary>{{ all_label }}</span>
-      </summary>
-      <nav class="project-cat-nav" aria-label="{{ cat_aria }}" id="notes-cat-nav">
-        <button type="button" class="is-active" data-notes-cat-link="all" data-hash="#cat-all">{{ all_label }}</button>
-        {% for cat in site.data.note_categories %}
-          {% if is_zh %}
-            {% assign cat_name = cat.name_zh | default: cat.name %}
-          {% else %}
-            {% assign cat_name = cat.name %}
-          {% endif %}
-          <button type="button" data-notes-cat-link="{{ cat.id }}" data-hash="#cat-{{ cat.id }}">{{ cat_name }}</button>
-        {% endfor %}
-      </nav>
-    </details>
-
-    <details class="hub-filter" data-hub-filter="proc">
-      <summary>
-        <span class="hub-filter__label">{{ label_proc }}</span>
-        <span class="hub-filter__value" data-filter-summary>{% if is_zh %}全部{% else %}All{% endif %}</span>
-      </summary>
-      <nav class="project-cat-nav" aria-label="{{ label_proc }}" id="notes-proc-links"></nav>
-    </details>
-
-    <details class="hub-filter" data-hub-filter="year">
-      <summary>
-        <span class="hub-filter__label">{{ label_year }}</span>
-        <span class="hub-filter__value" data-filter-summary>{% if is_zh %}全部年份{% else %}All years{% endif %}</span>
-      </summary>
-      <nav class="project-cat-nav" aria-label="{{ label_year }}" id="notes-year-links"></nav>
-    </details>
-  </div>
-
-  {% for cat in site.data.note_categories %}
-    {% if is_zh %}
-      {% assign cat_blurb = cat.blurb_zh | default: cat.blurb %}
-      {% assign cat_name = cat.name_zh | default: cat.name %}
-    {% else %}
-      {% assign cat_blurb = cat.blurb %}
-      {% assign cat_name = cat.name %}
-    {% endif %}
-    <header class="project-cat-head notes-cat-blurb" data-notes-blurb="{{ cat.id }}" hidden>
-      <h2>{{ cat_name }}</h2>
-      <p>{{ cat_blurb }}</p>
-    </header>
-  {% endfor %}
 
   <div id="notes-results" class="notes-results">
+    <p class="blog-list-empty" id="notes-empty" hidden>{{ empty_label }}</p>
     {% comment %}
       Static server-rendered list: crawlable without JS and shown instantly on load.
       notes-hub.js replaces this with the interactive paginated view once the
@@ -95,12 +77,8 @@
       {% assign static_posts = site.posts | where: "lang", "en" %}
     {% endif %}
     {% assign static_posts = static_posts | sort: "date" | reverse %}
-    {% assign posts_by_year = static_posts | group_by_exp: "p", "p.date | date: '%Y'" | reverse %}
-    {% for year_group in posts_by_year %}
-      <div class="notes-year-block" id="notes-year-{{ year_group.name }}">
-        <h3 class="notes-year-heading">{{ year_group.name }}</h3>
-        <div class="hub-entry-list">
-          {% for post in year_group.items %}
+    <ul class="blog-list" id="notes-list">
+          {% for post in static_posts %}
             {% assign primary_cat = "" %}
             {% for c in post.categories %}
               {% unless c == "zh" or c == "en" %}
@@ -119,48 +97,17 @@
             {% endfor %}
             {% include note-card.html post=post primary_cat=primary_cat cat_label=cat_label %}
           {% endfor %}
-        </div>
-      </div>
-    {% endfor %}
+    </ul>
   </div>
   <div class="hub-pager-row" id="notes-pager-row" hidden>
     <p id="notes-stats" class="notes-stats"></p>
     <nav id="notes-pagination" class="notes-pagination" aria-label="Pagination"></nav>
   </div>
 
-  {% comment %} Static topic links: crawlable hub → category → note chain. {% endcomment %}
-  <nav class="notes-topic-links" aria-label="{% if is_zh %}按主题浏览{% else %}Browse by topic{% endif %}">
-    <span class="notes-topic-label">{% if is_zh %}按主题浏览：{% else %}Browse by topic:{% endif %}</span>
-    {% for cat in site.data.note_categories %}
-      {% assign cslug = cat.id | downcase %}
-      {% if is_zh %}
-        <a href="{{ '/zh/notes/' | append: cslug | append: '/' | relative_url }}">{{ cat.name_zh | default: cat.name }}</a>
-      {% else %}
-        <a href="{{ '/notes/' | append: cslug | append: '/' | relative_url }}">{{ cat.name }}</a>
-      {% endif %}
-      {% unless forloop.last %}<span aria-hidden="true"> · </span>{% endunless %}
-    {% endfor %}
-  </nav>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.6.2"></script>
 <script src="{{ '/assets/js/notes-hub.js' | relative_url }}"></script>
 <script>
-(function () {
-  var blurbs = document.querySelectorAll('[data-notes-blurb]');
-  var links = document.querySelectorAll('[data-notes-cat-link]');
-  function syncBlurb(id) {
-    blurbs.forEach(function (el) {
-      el.hidden = el.getAttribute('data-notes-blurb') !== id;
-    });
-  }
-  links.forEach(function (a) {
-    a.addEventListener('click', function () {
-      syncBlurb(a.getAttribute('data-notes-cat-link') === 'all' ? '' : a.getAttribute('data-notes-cat-link'));
-    });
-  });
-  var hash = (location.hash || '#cat-all').replace('#cat-', '');
-  syncBlurb(hash === 'all' || !hash ? '' : hash);
   NotesHub.boot({{ locale_js | jsonify }});
-})();
 </script>

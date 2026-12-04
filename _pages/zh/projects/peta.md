@@ -1,6 +1,6 @@
 ---
 permalink: /zh/blogs/peta/
-title: "PETA 检验子词分词对蛋白质预训练和下游迁移的影响"
+title: "子词大幅改变了蛋白质模型带到下游的东西"
 layout: default
 project: peta
 section: overview
@@ -16,9 +16,9 @@ redirect_from:
 
 <header class="project-hero">
   <p class="project-kicker">Journal of Cheminformatics 2024</p>
-  <h1>PETA 检验子词分词对蛋白质预训练和下游迁移的影响</h1>
+  <h1>子词大幅改变了蛋白质模型带到下游的东西</h1>
   <p class="project-lede">
-    系统研究子词分词——BPE 与 Unigram 相对逐氨基酸词表——如何塑造蛋白质预训练及其向下游应用的迁移。
+    一个氨基酸一个 token 是一种选择。它让词表小、序列长。PETA 用每个残基一个 token 的基线，去对 BPE 和 Unigram，词表从 50 到 3200，其余配方大致不动。
   </p>
   <p class="project-authors">
     Yang Tan, Mingchen Li, Ziyi Zhou, Pan Tan, Huiqun Yu, Guisheng Fan, Liang Hong
@@ -29,38 +29,28 @@ redirect_from:
   </div>
 </header>
 
+<section class="project-section" id="story">
+  <h2>背景</h2>
+<p>蛋白质语言模型几乎都把一个氨基酸当成一个 token。词表很小，一条长蛋白就是很长的上下文，模型每次预测一个残基。自然语言里，子词会把常见片段并成一个单位，序列变短，预测的东西也变了。</p>
+  <h2>为什么这么做</h2>
+<p>把这个选择拿到蛋白质上，并且把别的因素按住。结构和预训练预算大致不动，只改变分词：每个残基一个 token，或者 BPE，或者 Unigram，词表从 50 到 3200。</p>
+  <h2>痛点和意义</h2>
+<p>痛点是“一个残基一个 token”被当成默认，很少有人在同一套训练下看它和子词差在哪里。意义是迁移到下游任务时，压缩序列和预测单位的变化可以被单独看见。</p>
+  <h2>做了什么</h2>
+<p>基线是 <code>AI4Protein/deep_base</code>，词表 33。BPE 和 Unigram 是 <code>deep_bpe_*</code> 和 <code>deep_unigram_*</code>。例子 <code>MSLGAKPFGEKKFIEIKGRRM</code> 在 3200 的 BPE 下变成 <code>M SLG AK PF GE KK FI EI KG RR M</code>。微调用 <code>peta/train.py</code>，池化、精度、骨架是否更新，在不同词表之间保持一致。数据包在 <a href="https://github.com/mingchen-li/ProteinPretraining" target="_blank" rel="noopener noreferrer">ProteinPretraining</a>。</p>
+
 <figure class="project-figure">
   <img src="{{ '/images/papers/peta.png' | relative_url }}" alt="PETA：蛋白质迁移学习中的子词分词" loading="lazy">
   <figcaption>PETA 在匹配的预训练与微调协议下，比较逐残基与子词蛋白质分词器。</figcaption>
 </figure>
-
-<section class="project-section">
-  <h2>方法</h2>
-  <p>
-    多数蛋白质语言模型<strong>按氨基酸逐个</strong>分词。选择简单且符合生物学直觉，却忽略了 NLP 的教训：
-    <strong>子词单元</strong>可压缩重复基序、改变上下文长度，并改写 Masked LM 所学表征。
-  </p>
-  <p>
-    PETA 在架构与预训练预算大致固定时，比较不同规模的 BPE / Unigram 词表与经典逐 AA 分词器在真实下游蛋白任务上的表现。
-    项目在 Hugging Face 发布系列 Masked LM 检查点（<code>AI4Protein/deep_*</code>）：
-  </p>
-  <ul>
-    <li><strong>逐 AA 基线</strong>——<code>AI4Protein/deep_base</code>（词表 33）</li>
-    <li><strong>BPE</strong>——词表 50 → 3200（<code>deep_bpe_*</code>）</li>
-    <li><strong>Unigram</strong>——词表 50 → 3200（<code>deep_unigram_*</code>）</li>
-  </ul>
-</section>
-
-<section class="project-section">
-  <h2>结果</h2>
-  <p>
-    除发布预训练模型外，PETA 提供微调脚手架（<code>peta/train.py</code>）：选择数据划分、池化头、精度，以及全骨干或仅头微调。
-  </p>
-  <div class="project-callout">
-    <p>
-      结论偏评估性而非“永久最佳分词器”：子词方案改变序列压缩与归纳偏置，对迁移的影响依赖任务与词表规模——PETA 提供可控对照以度量该权衡。
-    </p>
-  </div>
+  <h2>效果</h2>
+<p>在这组对齐的条件下，压缩和下游迁移一起变化，而且随任务和词表大小变的方式不同。没有一种分词在所有下游任务上都领先。</p>
+  <h2>分析</h2>
+<p>词表 50 把序列压得很短，预测单位经常比一个残基长。词表 3200 又接近把很多残基各自还成一个 token。所以“用了子词”这句话要带上大小。开关若随词表一起变，表里看到的就混进了训练配方。</p>
+  <h2>需要关注</h2>
+<p>选检查点时，分词器和模型一起换。3200 的模型读的是 3200 的切分。</p>
+  <h2>未来启发</h2>
+<p>蛋白质预训练里，token 的定义会跟着任务走。以后可以按任务去选分辨率：要短上下文，用更强的合并；要残基级的决定，回到更细的词表。PETA 把这张对照留了下来。</p>
 </section>
 
 <section class="project-section">

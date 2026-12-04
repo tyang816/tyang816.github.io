@@ -1,6 +1,6 @@
 ---
 permalink: /blogs/protloca/
-title: "ProtLOCA detects homology and matches local structure from structure alone"
+title: "Homology detection held up on structure alone"
 layout: default
 project: protloca
 section: overview
@@ -17,10 +17,9 @@ description: 'ProtLOCA: structure-only local geometry alignment for protein homo
 
 <header class="project-hero">
   <p class="project-kicker">IEEE BIBM 2024</p>
-  <h1>ProtLOCA detects homology and matches local structure from structure alone</h1>
+  <h1>Homology detection held up on structure alone</h1>
   <p class="project-lede">
-    Structure-only local geometry alignment for protein homology detection —
-    asking whether amino-acid type embeddings always help, and when geometry alone is the better cue.
+    Amino-acid type is usually treated as free information in a structure model. On alignment it is not free: dissimilar sequences share folds, and similar sequences diverge. ProtLOCA leaves the type embedding out.
   </p>
   <p class="project-authors">
     Yang Tan, Lirong Zheng, Bozitao Zhong, Liang Hong, Bingxin Zhou
@@ -32,28 +31,24 @@ description: 'ProtLOCA: structure-only local geometry alignment for protein homo
   </div>
 </header>
 
-<section class="project-section">
-  <h2>Key idea</h2>
-  <p>
-    Many structure models still inject amino-acid identities by default.
-    ProtLOCA shows that, for structure alignment, sequence embeddings are <strong>not always helpful</strong> — dissimilar sequences can share folds, and similar sequences can diverge structurally, so type features can dilute the geometric signal.
-  </p>
-  <p>
-    The model therefore encodes <strong>structure-only local geometry</strong> with roto-equivariant graph networks over backbone neighborhoods, without relying on residue-type embeddings for matching.
-  </p>
-</section>
+<section class="project-section" id="story">
+  <h2>Background</h2>
+<p>When people search for homology, it is easy to treat sequence likeness as structure likeness. The two come apart in both directions. Proteins whose sequences have drifted far can share a fold. Proteins with similar sequences can walk apart in structure.</p>
+  <h2>Why this way</h2>
+<p>If the match can see the amino-acid type, it gets pulled toward sequence identity. ProtLOCA leaves the type embedding out and uses backbone neighborhoods. The network is roto-equivariant: rotate the structure and the representation rotates with it, and the match remains.</p>
+  <h2>The pain, and why it matters</h2>
+<p>The pain is that a sequence embedding can take over an alignment task. The point is a specific question: when the job is structural homology, does embedding sequence information always help.</p>
+  <h2>What was done</h2>
+<p>There are two tests. Global matching on CATH asks whether structurally consistent domain pairs are recovered faster and more accurately than common sequence and structure baselines, on held-out CATH-aligns. Local pairing asks for residue-level correspondence between proteins that differ in overall fold and share a functional piece, such as a DNA-binding motif. TM-align scores the global superposition and can miss that piece.</p>
 
-<section class="project-section">
-  <h2>What ProtLOCA evaluates</h2>
-  <ul>
-    <li><strong>Global matching on CATH</strong> — binary domain-pair similarity labels from CATH; ProtLOCA matches structurally consistent domains more quickly and accurately than common sequence- and structure-based baselines on held-out CATH-aligns benchmarks.</li>
-    <li><strong>Local common-structure pairing</strong> — residue-level point matching that highlights shared local folds across proteins with <em>different</em> overall structures but the <em>same</em> function (e.g. DNA-binding motifs), where global aligners such as TM-align can miss the local correspondence.</li>
-  </ul>
-  <div class="project-callout">
-    <p>
-      Together, the two settings argue for geometry-first representation when the inference goal is structural homology rather than sequence identity.
-    </p>
-  </div>
+  <h2>What came of it</h2>
+<p>On both tests, geometry alone did the matching. The paper’s title states the question: does embedding sequence information always lead to a better result. For structural homology, here, it does not.</p>
+  <h2>The analysis</h2>
+<p>The global test answers “is this the same fold.” The local test answers “where is the shared piece.” The two numbers do not stand in for each other. Folding models and mutation models use amino-acid type as signal. That is their task. This experiment is about the match.</p>
+  <h2>What to keep in view</h2>
+<p>When you tell the result, say whether you mean global or local. A TM-score answers how well the whole chains superpose.</p>
+  <h2>Where this points</h2>
+<p>In representation learning, “add another modality” depends on the task. Homology detection can stay with geometry. Sequence remains a signal in other tasks, and you decide whether to add it when the task changes.</p>
 </section>
 
 <section class="project-section">

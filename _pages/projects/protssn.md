@@ -1,6 +1,6 @@
 ---
 permalink: /blogs/protssn/
-title: "ProtSSN predicts activity and stability from sequence and structure without an MSA"
+title: "Activity and stability were predicted outright, with no alignment"
 layout: default
 project: protssn
 section: overview
@@ -17,10 +17,9 @@ description: 'ProtSSN: semantical and geometrical protein encoding toward enhanc
 
 <header class="project-hero">
   <p class="project-kicker">eLife 2025 · Sequence–structure · Zero-shot</p>
-  <h1>ProtSSN predicts activity and stability from sequence and structure without an MSA</h1>
+  <h1>Activity and stability were predicted outright, with no alignment</h1>
   <p class="project-lede">
-    Semantical and geometrical protein encoding toward enhanced bioactivity and thermostability.
-    Fuse sequence semantics with geometric structure—no MSA required—for zero-shot mutant scoring and directed evolution.
+    If the alignment were doing all the work, a model with no MSA would fall off. ProtSSN is that model. The December 2023 ensemble snapshot is about 0.449 Spearman on ProteinGym, MSA-free.
   </p>
   <p class="project-authors">
     Yang Tan, Bingxin Zhou, Lirong Zheng, Guisheng Fan, Liang Hong
@@ -34,71 +33,28 @@ description: 'ProtSSN: semantical and geometrical protein encoding toward enhanc
   </div>
 </header>
 
+<section class="project-section" id="story">
+  <h2>Background</h2>
+<p>A lot of mutation scores are, at bottom, alignment statistics. If the family rarely shows that amino acid at the site, the score drops. For a protein with no deep alignment, or no time to build one, that road stops.</p>
+  <h2>Why this way</h2>
+<p>So the model is built to never look at an alignment, and the question is whether geometry alone can rank activity and thermostability. Sequence meaning comes from ESM2. Geometry comes from an EGNN on a local Cα graph. Training denoises amino-acid identity on CATH domains, so the network recovers the residue from sequence context and 3D neighbors together.</p>
+  <h2>The pain, and why it matters</h2>
+<p>The pain is that the depth of the alignment decides whether you can start. The point is that once a structure is in hand, single-site mutations can be ranked before a homology search finishes, which is what an early directed-evolution screen needs.</p>
+  <h2>What was done</h2>
+<p>Neighborhood size k is 10, 20, or 30, and hidden size is 512, 768, or 1280: nine checkpoints. The single-model default is <code>k20_h512</code>. Inference takes a wild-type PDB and a mutant table, and the score is a log-likelihood ratio. <code>zeroshot_predict.py</code> scores one model. <code>--use_ensemble</code> scores all nine. With no assay, <code>src/build_sav.py</code> builds the single-site library first. Weights are on <a href="https://huggingface.co/tyang816/ProtSSN" target="_blank" rel="noopener noreferrer">Hugging Face</a>.</p>
+
 <figure class="project-figure">
   <img src="{{ '/images/papers/protssn.png' | relative_url }}" alt="ProtSSN overview: sequence–structure fusion for zero-shot protein engineering">
   <figcaption>ProtSSN couples an ESM2 sequence encoder with an EGNN structural adapter for end-to-end zero-shot fitness prediction.</figcaption>
 </figure>
-
-<section class="project-section">
-  <h2>Method</h2>
-  <p>
-    ProtSSN treats structure-aware modeling as an <strong>adapter</strong> on a pretrained protein language model.
-    Residue embeddings from <strong>ESM2</strong> are refined by an <strong>EGNN</strong> that operates on a local Cα graph
-    (neighborhood size <code>k</code> ∈ {10, 20, 30}), so geometry and sequence semantics are fused in one forward pass.
-  </p>
-  <p>
-    Pretraining follows a <strong>denoising</strong> objective on CATH domains: residues are corrupted and the network
-    learns to recover amino-acid identity conditioned on both sequence context and 3D neighbors.
-    At inference, mutant scores come from log-likelihood ratios—no task-specific fine-tuning and <strong>no MSA</strong>.
-  </p>
-  <div class="project-callout">
-    <p>
-      Nine checkpoints span <code>k10/20/30</code> × <code>h512/768/1280</code>.
-      For a single model, prefer <strong>k20_h512</strong>; ensembling all nine further improves ProteinGym correlation at modest cost.
-    </p>
-  </div>
-</section>
-
-<section class="project-section">
-  <h2>Zero-shot usage</h2>
-  <p>
-    Inputs are a wild-type <strong>PDB</strong> (experimental or predicted) and a mutant table.
-    Fold with AlphaFold / ESMFold or pull structures from the AlphaFold Database when wet-lab coordinates are unavailable.
-  </p>
-  <ul>
-    <li>Download checkpoints from <a href="https://huggingface.co/tyang816/ProtSSN" target="_blank" rel="noopener noreferrer">Hugging Face</a> (e.g. <code>protssn_k20_h512.pt</code>).</li>
-    <li>Run <code>zeroshot_predict.py</code> for single-model or <code>--use_ensemble</code> scoring.</li>
-    <li>For proteins without assay data, build single-site saturation libraries (<code>src/build_sav.py</code>) and rank variants for directed evolution.</li>
-    <li>Fine-tuning and embedding extraction scripts are included for downstream labels and representation analysis.</li>
-  </ul>
-  <p>
-    Beyond ProteinGym DMS assays, ProtSSN was evaluated on constructed <strong>DTm</strong> and <strong>DDG</strong> stability sets,
-    where structural context is especially informative.
-  </p>
-</section>
-
-<section class="project-section">
-  <h2>When to use ProtSSN vs ProSST / VenusREM</h2>
-  <ul>
-    <li><strong>ProtSSN</strong> — Best when you have (or can fold) a structure, want a compact EGNN adapter on ESM2, and prefer an MSA-free pipeline for zero-shot fitness or early directed-evolution screens.</li>
-    <li><strong><a href="{{ '/blogs/prosst/' | relative_url }}">ProSST</a></strong> — A full sequence–structure Transformer with quantized structure tokens and disentangled attention; use when you want a dedicated structure-conditioned PLM rather than an EGNN adapter.</li>
-    <li><strong><a href="{{ '/blogs/venusrem/' | relative_url }}">VenusREM</a></strong> — Prefer when deep MSAs are available and you need top ProteinGym Substitution accuracy via retrieval-enhanced scoring; VenusREM later leads that board relative to ProtSSN’s 2023 ensemble result.</li>
-  </ul>
-</section>
-
-<section class="project-section">
-  <h2>Applications</h2>
-  <p>
-    ProtSSN is used in wet-lab redesign and community evaluation stacks:
-  </p>
-  <ul>
-    <li><a href="https://www.nature.com/articles/s41586-026-10156-9" target="_blank" rel="noopener noreferrer">Zheng et al., Nature 2026 (CytoTape)</a> — guided single-site mutagenesis during monomer redesign.</li>
-    <li><a href="https://doi.org/10.1016/j.apsb.2025.03.028" target="_blank" rel="noopener noreferrer">Zhang et al., Acta Pharm. Sin. B 2025 (VenusMutHub)</a> — structure-aware zero-shot mutant scoring across hundreds of small-scale assays.</li>
-    <li><a href="https://github.com/ai4protein/VenusFactory2" target="_blank" rel="noopener noreferrer">VenusFactory2</a> / <a href="https://venusfactory.bio/" target="_blank" rel="noopener noreferrer">web server</a> — zero-shot mutation scoring in an open engineering toolkit.</li>
-  </ul>
-  <p>
-    See the <a href="{{ '/blogs/protssn/leaderboard/' | relative_url }}">leaderboard page</a> for model variants, ProteinGym context, and the applications table.
-  </p>
+  <h2>What came of it</h2>
+<p>In the December 2023 README snapshot, the nine-model ensemble reaches about 0.449 Spearman on ProteinGym v1.0. That number has no MSA in it. Stability was also evaluated on DTm and DDG, with the tables in the paper. The same checkpoints later show up in CytoTape’s monomer redesign, in VenusMutHub’s small-assay scoring, and on VenusFactory2.</p>
+  <h2>The analysis</h2>
+<p>The 0.449 is the snapshot of all nine models scoring together. A single model starts from <code>k20_h512</code>. Geometry by itself already ranks mutations at a competitive level. When <a href="{{ '/blogs/venusrem/' | relative_url }}">VenusREM</a> adds a deep alignment back, the Substitution board moves further. The two facts stack: you can work with no alignment, and a deep alignment can still raise the score.</p>
+  <h2>What to keep in view</h2>
+<p>A structure and no deep alignment points to ProtSSN. Structure as tokens inside a full transformer points to <a href="{{ '/blogs/prosst/' | relative_url }}">ProSST</a>. A deep alignment you want inside the score points to VenusREM. Read DTm and DDG from the paper, apart from the 0.449 DMS ensemble snapshot.</p>
+  <h2>Where this points</h2>
+<p>Structure can be its own road to a mutation ranking, and the alignment is an addition that comes later. An early screen can follow geometry, and hand the score to a retrieval model once the alignment arrives.</p>
 </section>
 
 <section class="project-section">
