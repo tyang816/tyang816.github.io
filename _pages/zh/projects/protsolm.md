@@ -1,6 +1,6 @@
 ---
 permalink: /zh/blogs/protsolm/
-title: ProtSolM
+title: "ProtSolM 用序列、结构和理化特征预测蛋白质溶解度"
 layout: default
 project: protsolm
 section: overview
@@ -16,7 +16,7 @@ redirect_from:
 
 <header class="project-hero">
   <p class="project-kicker">IEEE BIBM 2024</p>
-  <h1>ProtSolM</h1>
+  <h1>ProtSolM 用序列、结构和理化特征预测蛋白质溶解度</h1>
   <p class="project-lede">
     多模态特征下的蛋白质溶解度预测——融合序列、结构与手工理化描述子，获得更可靠的溶解度标签。
   </p>

@@ -1,6 +1,6 @@
 ---
 permalink: /zh/blogs/venusx/
-title: VenusX
+title: "VenusX 评测残基、片段和结构域三级的蛋白质功能"
 layout: default
 project: venusx
 section: overview
@@ -16,7 +16,7 @@ redirect_from:
 
 <header class="project-hero">
   <p class="project-kicker">ICLR 2026</p>
-  <h1>VenusX</h1>
+  <h1>VenusX 评测残基、片段和结构域三级的蛋白质功能</h1>
   <p class="project-lede">
     大规模基准，面向残基、片段与结构域层面的细粒度蛋白质功能注释与配对。
   </p>

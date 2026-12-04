@@ -1,6 +1,6 @@
 ---
 permalink: /blogs/venusfactory2/
-title: VenusFactory2
+title: "VenusFactory2 uses agents on the web for protein discovery and directed evolution"
 layout: default
 project: venusfactory2
 section: overview
@@ -16,7 +16,7 @@ description: VenusFactory2 — agent-ready web platform for protein engineering 
 
 <header class="project-hero">
   <p class="project-kicker">Platform · arXiv 2026</p>
-  <h1>VenusFactory2</h1>
+  <h1>VenusFactory2 uses agents on the web for protein discovery and directed evolution</h1>
   <p class="project-lede">
     Self-evolving AI agents for protein discovery and directed evolution — a free web platform that orchestrates data, tools, and Venus / Prot* models in the browser.
   </p>

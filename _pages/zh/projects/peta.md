@@ -1,6 +1,6 @@
 ---
 permalink: /zh/blogs/peta/
-title: PETA
+title: "PETA 检验子词分词对蛋白质预训练和下游迁移的影响"
 layout: default
 project: peta
 section: overview
@@ -16,7 +16,7 @@ redirect_from:
 
 <header class="project-hero">
   <p class="project-kicker">Journal of Cheminformatics 2024</p>
-  <h1>PETA</h1>
+  <h1>PETA 检验子词分词对蛋白质预训练和下游迁移的影响</h1>
   <p class="project-lede">
     系统研究子词分词——BPE 与 Unigram 相对逐氨基酸词表——如何塑造蛋白质预训练及其向下游应用的迁移。
   </p>

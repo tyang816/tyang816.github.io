@@ -1,6 +1,6 @@
 ---
 permalink: /blogs/protloca/
-title: ProtLOCA
+title: "ProtLOCA detects homology and matches local structure from structure alone"
 layout: default
 project: protloca
 section: overview
@@ -17,7 +17,7 @@ description: 'ProtLOCA: structure-only local geometry alignment for protein homo
 
 <header class="project-hero">
   <p class="project-kicker">IEEE BIBM 2024</p>
-  <h1>ProtLOCA</h1>
+  <h1>ProtLOCA detects homology and matches local structure from structure alone</h1>
   <p class="project-lede">
     Structure-only local geometry alignment for protein homology detection —
     asking whether amino-acid type embeddings always help, and when geometry alone is the better cue.

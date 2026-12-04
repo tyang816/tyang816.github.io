@@ -1,6 +1,6 @@
 ---
 permalink: /zh/blogs/venusrar/
-title: VenusRAR
+title: "VenusRAR 用语言模型给突变排序，再用生物物理推理检查"
 layout: default
 project: venusrar
 section: overview
@@ -16,7 +16,7 @@ redirect_from:
 
 <header class="project-hero">
   <p class="project-kicker">智能体 · arXiv 2026</p>
-  <h1>VenusRAR</h1>
+  <h1>VenusRAR 用语言模型给突变排序，再用生物物理推理检查</h1>
   <p class="project-lede">
     Rank-and-Reason——两阶段多智能体框架，将 PLM 集成排序转化为可进湿实验的突变短名单，并以生物物理链式思维审计候选。
   </p>

@@ -1,6 +1,6 @@
 ---
 permalink: /blogs/venusx/
-title: VenusX
+title: "VenusX evaluates protein function at residue, fragment, and domain levels"
 layout: default
 project: venusx
 section: overview
@@ -17,7 +17,7 @@ description: 'VenusX: Unlocking Fine-Grained Functional Understanding of Protein
 
 <header class="project-hero">
   <p class="project-kicker">ICLR 2026</p>
-  <h1>VenusX</h1>
+  <h1>VenusX evaluates protein function at residue, fragment, and domain levels</h1>
   <p class="project-lede">
     A large-scale benchmark for fine-grained protein functional annotation and pairing at residue, fragment, and domain levels.
   </p>

@@ -1,6 +1,6 @@
 ---
 permalink: /zh/blogs/venusfactory/
-title: VenusFactory
+title: "VenusFactory 把蛋白数据检索和语言模型微调放在一套工具里"
 layout: default
 project: venusfactory
 section: overview
@@ -16,7 +16,7 @@ redirect_from:
 
 <header class="project-hero">
   <p class="project-kicker">ACL Demo 2025</p>
-  <h1>VenusFactory</h1>
+  <h1>VenusFactory 把蛋白数据检索和语言模型微调放在一套工具里</h1>
   <p class="project-lede">
     一体化蛋白质工程系统——生物数据检索、标准化任务评测与模块化语言模型微调集于同一开源工具链，现由 VenusFactory2 扩展至 Web。
   </p>

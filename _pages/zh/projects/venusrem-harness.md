@@ -2,7 +2,7 @@
 permalink: /zh/blogs/venusrem-harness/
 redirect_from:
 - /zh/projects/venusrem-harness/
-title: VenusREM-Harness
+title: "VenusREM-Harness 可以提高任意蛋白质基础模型的突变预测能力"
 layout: default
 project: venusrem-harness
 section: overview
@@ -14,7 +14,7 @@ description: VenusREM-Harness：免训练增强任意冻结蛋白质基础模型
 
 <header class="project-hero">
   <p class="project-kicker">适应度预测 · arXiv 2026</p>
-  <h1>VenusREM-Harness</h1>
+  <h1>VenusREM-Harness 可以提高任意蛋白质基础模型的突变预测能力</h1>
   <p class="project-lede">
     一个与具体模型无关、无需训练的通用框架，用家族进化证据和结构上下文改进任意冻结蛋白质基础模型的突变效应分数。
   </p>

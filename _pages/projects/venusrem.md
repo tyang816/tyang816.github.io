@@ -1,6 +1,6 @@
 ---
 permalink: /blogs/venusrem/
-title: VenusREM
+title: "VenusREM predicts mutation effects with MSA retrieval"
 layout: default
 project: venusrem
 section: overview
@@ -17,7 +17,7 @@ description: 'VenusREM: retrieval-enhanced mutation effect prediction (ISMB/ECCB
 
 <header class="project-hero">
   <p class="project-kicker">ISMB/ECCB 2025 · Bioinformatics</p>
-  <h1>VenusREM</h1>
+  <h1>VenusREM predicts mutation effects with MSA retrieval</h1>
   <p class="project-lede">
     Retrieval-enhanced fitness prediction that bridges high-throughput mutation evaluation and wet-lab directed evolution — combining structure/sequence protein language model signals with explicit MSA retrieval.
   </p>

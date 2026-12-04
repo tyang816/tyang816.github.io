@@ -1,6 +1,6 @@
 ---
 permalink: /zh/blogs/medchatzh/
-title: MedChatZH
+title: "MedChatZH 用中医典籍和问诊对话训练中文问诊模型"
 layout: default
 project: medchatzh
 section: overview
@@ -16,7 +16,7 @@ redirect_from:
 
 <header class="project-hero">
   <p class="project-kicker">Computers in Biology and Medicine 2024</p>
-  <h1>MedChatZH</h1>
+  <h1>MedChatZH 用中医典籍和问诊对话训练中文问诊模型</h1>
   <p class="project-lede">
     基于 Baichuan-7B、在中医典籍与医学指令对话上继续训练的中文医疗问诊大模型，面向临床问答场景中的中医式提问与表述。
   </p>

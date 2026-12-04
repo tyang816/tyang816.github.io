@@ -1,6 +1,6 @@
 ---
 permalink: /zh/blogs/prosst/
-title: ProSST
+title: "ProSST 把局部结构量化成词，再和序列一起建模"
 layout: default
 project: prosst
 section: overview
@@ -16,7 +16,7 @@ redirect_from:
 
 <header class="project-hero">
   <p class="project-kicker">NeurIPS 2024</p>
-  <h1>ProSST</h1>
+  <h1>ProSST 把局部结构量化成词，再和序列一起建模</h1>
   <p class="project-lede">
     带量化结构与解耦注意力的蛋白质语言建模——面向表征学习与零样本突变评分的序列–结构预训练 Transformer。
   </p>

@@ -1,6 +1,6 @@
 ---
 permalink: /zh/blogs/protloca/
-title: ProtLOCA
+title: "ProtLOCA 只用结构做同源检测和局部匹配"
 layout: default
 project: protloca
 section: overview
@@ -16,7 +16,7 @@ redirect_from:
 
 <header class="project-hero">
   <p class="project-kicker">IEEE BIBM 2024</p>
-  <h1>ProtLOCA</h1>
+  <h1>ProtLOCA 只用结构做同源检测和局部匹配</h1>
   <p class="project-lede">
     仅依赖结构的局部几何对齐，用于蛋白质同源检测——追问氨基酸类型嵌入是否总是有益，以及何时几何本身才是更好的线索。
   </p>

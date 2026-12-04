@@ -1,6 +1,6 @@
 ---
 permalink: /zh/blogs/ses-adapter/
-title: SES-Adapter
+title: "SES-Adapter 用结构适配器提高适应度微调的效果"
 layout: default
 project: ses-adapter
 section: overview
@@ -16,7 +16,7 @@ redirect_from:
 
 <header class="project-hero">
   <p class="project-kicker">Journal of Chemical Information and Modeling 2024</p>
-  <h1>SES-Adapter</h1>
+  <h1>SES-Adapter 用结构适配器提高适应度微调的效果</h1>
   <p class="project-lede">
     面向蛋白质语言模型的简洁、高效、可扩展结构感知适配器——序列化结构、跨模态注意力，更快微调并获得更强下游精度。
   </p>

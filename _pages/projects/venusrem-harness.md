@@ -2,7 +2,7 @@
 permalink: /blogs/venusrem-harness/
 redirect_from:
 - /projects/venusrem-harness/
-title: VenusREM-Harness
+title: "VenusREM-Harness can improve mutation prediction for any protein foundation model"
 layout: default
 project: venusrem-harness
 section: overview
@@ -14,7 +14,7 @@ description: 'VenusREM-Harness: a training-free harness that improves fitness pr
 
 <header class="project-hero">
   <p class="project-kicker">Fitness · arXiv 2026</p>
-  <h1>VenusREM-Harness</h1>
+  <h1>VenusREM-Harness can improve mutation prediction for any protein foundation model</h1>
   <p class="project-lede">
     A general, model-agnostic, training-free harness that improves mutation-effect scores from any frozen protein foundation model, using family-specific evolutionary evidence and structural context.
   </p>

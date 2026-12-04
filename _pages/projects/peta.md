@@ -1,6 +1,6 @@
 ---
 permalink: /blogs/peta/
-title: PETA
+title: "PETA tests how sub-word tokenization affects protein pretraining and transfer"
 layout: default
 project: peta
 section: overview
@@ -17,7 +17,7 @@ description: 'PETA: evaluating the impact of protein transfer learning with sub-
 
 <header class="project-hero">
   <p class="project-kicker">Journal of Cheminformatics 2024</p>
-  <h1>PETA</h1>
+  <h1>PETA tests how sub-word tokenization affects protein pretraining and transfer</h1>
   <p class="project-lede">
     A systematic study of how sub-word tokenization — BPE and Unigram versus per-amino-acid vocabularies — shapes protein pretraining and transfer to downstream applications.
   </p>

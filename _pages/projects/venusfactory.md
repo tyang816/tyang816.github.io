@@ -1,6 +1,6 @@
 ---
 permalink: /blogs/venusfactory/
-title: VenusFactory
+title: "VenusFactory puts protein data retrieval and language-model fine-tuning in one toolkit"
 layout: default
 project: venusfactory
 section: overview
@@ -17,7 +17,7 @@ description: VenusFactory — integrated protein engineering system (ACL Demo 20
 
 <header class="project-hero">
   <p class="project-kicker">ACL Demo 2025</p>
-  <h1>VenusFactory</h1>
+  <h1>VenusFactory puts protein data retrieval and language-model fine-tuning in one toolkit</h1>
   <p class="project-lede">
     An integrated system for protein engineering — biological data retrieval, standardized task benchmarking, and modular language-model fine-tuning in one open toolkit, now extended by VenusFactory2 on the web.
   </p>

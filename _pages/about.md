@@ -107,9 +107,9 @@ I have published over 20 papers in the field of AI4Bio such as [***NeurIPS***](h
 
 ## 📖 Educations
 {:.home-section}
-- *2025.09 - Now*, <a class="exp-org" href="https://en.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/sjtu.png' | relative_url }}" alt="">Shanghai Jiao Tong University</a> ([en.sjtu.edu.cn](https://en.sjtu.edu.cn/)) & <a class="exp-org" href="https://www.sii.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/sii-mark.png' | relative_url }}" alt="">Shanghai Innovation Institute</a> ([sii.edu.cn](https://www.sii.edu.cn/)). Ph.D. in Computer Science & GPA 3.7/4.0.
-- *2022.06 - 2025.06*, <a class="exp-org" href="https://www.ecust.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/ecust.png' | relative_url }}" alt="">East China University of Science and Technology</a> ([ecust.edu.cn](https://www.ecust.edu.cn/)). M.S. in Computer Science & GPA: 3.8 / 4.0 & #1 ranking.
-- *2018.09 - 2022.06*, <a class="exp-org" href="https://www.ecust.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/ecust.png' | relative_url }}" alt="">East China University of Science and Technology</a> ([ecust.edu.cn](https://www.ecust.edu.cn/)). B.S. in Software Engineering & GPA 3.8/4.0 & #1 ranking.
+- *2025.09 - Now*, <a class="exp-org" href="https://en.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/sjtu.png' | relative_url }}" alt="">Shanghai Jiao Tong University</a> & <a class="exp-org" href="https://www.sii.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/sii-mark.png' | relative_url }}" alt="">Shanghai Innovation Institute</a>. Ph.D. in Computer Science & GPA 3.7/4.0.
+- *2022.06 - 2025.06*, <a class="exp-org" href="https://www.ecust.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/ecust.png' | relative_url }}" alt="">East China University of Science and Technology</a>. M.S. in Computer Science & GPA: 3.8 / 4.0 & #1 ranking.
+- *2018.09 - 2022.06*, <a class="exp-org" href="https://www.ecust.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/ecust.png' | relative_url }}" alt="">East China University of Science and Technology</a>. B.S. in Software Engineering & GPA 3.8/4.0 & #1 ranking.
 
 <span class='anchor' id='-experience'></span>
 

@@ -1,6 +1,6 @@
 ---
 permalink: /blogs/medchatzh/
-title: MedChatZH
+title: "MedChatZH trains a Chinese consultation model on TCM books and dialogues"
 layout: default
 project: medchatzh
 section: overview
@@ -17,7 +17,7 @@ description: 'MedChatZH: a tuning LLM for traditional Chinese medicine consultat
 
 <header class="project-hero">
   <p class="project-kicker">Computers in Biology and Medicine 2024</p>
-  <h1>MedChatZH</h1>
+  <h1>MedChatZH trains a Chinese consultation model on TCM books and dialogues</h1>
   <p class="project-lede">
     A Chinese medical consultation LLM fine-tuned from Baichuan-7B on traditional Chinese medicine (TCM) books and medical instruction dialogues — built to understand TCM-style questions in clinical Q&amp;A.
   </p>

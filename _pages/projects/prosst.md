@@ -1,6 +1,6 @@
 ---
 permalink: /blogs/prosst/
-title: ProSST
+title: "ProSST quantizes local structure into tokens and models it with the sequence"
 layout: default
 project: prosst
 section: overview
@@ -17,7 +17,7 @@ description: 'ProSST: Protein Language Modeling with Quantized Structure and Dis
 
 <header class="project-hero">
   <p class="project-kicker">NeurIPS 2024</p>
-  <h1>ProSST</h1>
+  <h1>ProSST quantizes local structure into tokens and models it with the sequence</h1>
   <p class="project-lede">
     Protein language modeling with quantized structure and disentangled attention —
     a pretrained sequence–structure Transformer for representation learning and zero-shot mutant scoring.

@@ -97,9 +97,9 @@ author_profile: true
 
 ## 📖 教育经历
 {:.home-section}
-- *2025.09 - 至今*，<a class="exp-org" href="https://www.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/sjtu.png' | relative_url }}" alt="">上海交通大学</a>（[sjtu.edu.cn](https://www.sjtu.edu.cn/)）& <a class="exp-org" href="https://www.sii.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/sii-mark.png' | relative_url }}" alt="">上海创智学院</a>（[sii.edu.cn](https://www.sii.edu.cn/)），计算机科学博士在读，GPA 3.7/4.0
-- *2022.06 - 2025.06*，<a class="exp-org" href="https://www.ecust.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/ecust.png' | relative_url }}" alt="">华东理工大学</a>（[ecust.edu.cn](https://www.ecust.edu.cn/)），计算机科学与技术硕士，GPA 3.8/4.0，专业第一
-- *2018.09 - 2022.06*，<a class="exp-org" href="https://www.ecust.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/ecust.png' | relative_url }}" alt="">华东理工大学</a>（[ecust.edu.cn](https://www.ecust.edu.cn/)），软件工程学士，GPA 3.8/4.0，专业第一
+- *2025.09 - 至今*，<a class="exp-org" href="https://www.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/sjtu.png' | relative_url }}" alt="">上海交通大学</a> & <a class="exp-org" href="https://www.sii.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/sii-mark.png' | relative_url }}" alt="">上海创智学院</a>，计算机科学博士在读，GPA 3.7/4.0
+- *2022.06 - 2025.06*，<a class="exp-org" href="https://www.ecust.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/ecust.png' | relative_url }}" alt="">华东理工大学</a>，计算机科学与技术硕士，GPA 3.8/4.0，专业第一
+- *2018.09 - 2022.06*，<a class="exp-org" href="https://www.ecust.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/ecust.png' | relative_url }}" alt="">华东理工大学</a>，软件工程学士，GPA 3.8/4.0，专业第一
 
 <span class='anchor' id='-experience'></span>
 

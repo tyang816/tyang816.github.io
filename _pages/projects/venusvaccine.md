@@ -1,6 +1,6 @@
 ---
 permalink: /blogs/venusvaccine/
-title: VenusVaccine
+title: "VenusVaccine distinguishes protective antigens from non-protective ones"
 layout: default
 project: venusvaccine
 section: overview
@@ -17,7 +17,7 @@ description: 'VenusVaccine: immunogenicity prediction with dual attention for va
 
 <header class="project-hero">
   <p class="project-kicker">ICLR 2025</p>
-  <h1>VenusVaccine</h1>
+  <h1>VenusVaccine distinguishes protective antigens from non-protective ones</h1>
   <p class="project-lede">
     Immunogenicity prediction with dual attention enables vaccine target selection —
     multimodal sequence, structure, and physicochemical encoding for protective versus non-protective antigen classification.

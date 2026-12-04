@@ -1,6 +1,6 @@
 ---
 permalink: /zh/blogs/venusvaccine/
-title: VenusVaccine
+title: "VenusVaccine 区分保护性抗原和非保护性抗原"
 layout: default
 project: venusvaccine
 section: overview
@@ -16,7 +16,7 @@ redirect_from:
 
 <header class="project-hero">
   <p class="project-kicker">ICLR 2025</p>
-  <h1>VenusVaccine</h1>
+  <h1>VenusVaccine 区分保护性抗原和非保护性抗原</h1>
   <p class="project-lede">
     双注意力免疫原性预测，支撑疫苗靶点筛选——多模态序列、结构与理化编码，区分保护性与非保护性抗原。
   </p>

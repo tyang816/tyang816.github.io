@@ -30,15 +30,13 @@
   {% if blog_shown >= blog_cap %}{% break %}{% endif %}
   {% if is_zh %}
     {% assign blog_url = p.url_zh | default: p.url %}
-    {% assign blog_name = p.name_zh | default: p.name %}
-    {% assign blog_line = p.tagline_zh | default: p.summary_zh | default: p.tagline | default: p.summary %}
+    {% assign blog_name = p.post_title_zh | default: p.post_title | default: p.tagline_zh | default: p.name_zh | default: p.name %}
   {% else %}
     {% assign blog_url = p.url %}
-    {% assign blog_name = p.name %}
-    {% assign blog_line = p.tagline | default: p.summary %}
+    {% assign blog_name = p.post_title | default: p.tagline | default: p.name %}
   {% endif %}
   {% assign blog_date = p.date | replace: "-", "." %}
-- *{{ blog_date }}*: &nbsp;[{{ blog_name }}]({{ blog_url | relative_url }}){% if blog_line != "" %} — {{ blog_line }}{% endif %}
+- *{{ blog_date }}*: &nbsp;[{{ blog_name }}]({{ blog_url | relative_url }})
   {% assign blog_shown = blog_shown | plus: 1 %}
 {% endfor %}
 {% if blog_total > blog_cap %}

@@ -1,6 +1,6 @@
 ---
 permalink: /blogs/protssn/
-title: ProtSSN
+title: "ProtSSN predicts activity and stability from sequence and structure without an MSA"
 layout: default
 project: protssn
 section: overview
@@ -17,7 +17,7 @@ description: 'ProtSSN: semantical and geometrical protein encoding toward enhanc
 
 <header class="project-hero">
   <p class="project-kicker">eLife 2025 · Sequence–structure · Zero-shot</p>
-  <h1>ProtSSN</h1>
+  <h1>ProtSSN predicts activity and stability from sequence and structure without an MSA</h1>
   <p class="project-lede">
     Semantical and geometrical protein encoding toward enhanced bioactivity and thermostability.
     Fuse sequence semantics with geometric structure—no MSA required—for zero-shot mutant scoring and directed evolution.

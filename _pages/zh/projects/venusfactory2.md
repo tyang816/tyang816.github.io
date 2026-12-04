@@ -1,6 +1,6 @@
 ---
 permalink: /zh/blogs/venusfactory2/
-title: VenusFactory2
+title: "VenusFactory2 用智能体在网页上做蛋白发现和定向进化"
 layout: default
 project: venusfactory2
 section: overview
@@ -16,7 +16,7 @@ redirect_from:
 
 <header class="project-hero">
   <p class="project-kicker">平台 · arXiv 2026</p>
-  <h1>VenusFactory2</h1>
+  <h1>VenusFactory2 用智能体在网页上做蛋白发现和定向进化</h1>
   <p class="project-lede">
     面向蛋白质发现与定向进化的自进化 AI 智能体——免费 Web 平台，在浏览器中编排数据、工具与 Venus / Prot* 模型。
   </p>

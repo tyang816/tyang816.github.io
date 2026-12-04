@@ -1,6 +1,6 @@
 ---
 permalink: /blogs/venusrar/
-title: VenusRAR
+title: "VenusRAR ranks mutations with language models, then checks them with biophysical reasoning"
 layout: default
 project: venusrar
 section: overview
@@ -17,7 +17,7 @@ description: 'VenusRAR (Rank-and-Reason): multi-agent collaboration for zero-sho
 
 <header class="project-hero">
   <p class="project-kicker">Agents · arXiv 2026</p>
-  <h1>VenusRAR</h1>
+  <h1>VenusRAR ranks mutations with language models, then checks them with biophysical reasoning</h1>
   <p class="project-lede">
     Rank-and-Reason — a two-stage multi-agent framework that turns PLM ensembles into wet-lab-ready mutant shortlists, with biophysical chain-of-thought auditing.
   </p>

@@ -1,6 +1,6 @@
 ---
 permalink: /zh/blogs/protssn/
-title: ProtSSN
+title: "ProtSSN 不用多序列比对，用序列和结构预测活性和热稳定性"
 layout: default
 project: protssn
 section: overview
@@ -16,7 +16,7 @@ redirect_from:
 
 <header class="project-hero">
   <p class="project-kicker">eLife 2025 · 序列–结构 · 零样本</p>
-  <h1>ProtSSN</h1>
+  <h1>ProtSSN 不用多序列比对，用序列和结构预测活性和热稳定性</h1>
   <p class="project-lede">
     语义与几何联合的蛋白质编码，提升生物活性与热稳定性预测。
     融合序列语义与几何结构——无需 MSA——用于零样本突变评分与定向进化。

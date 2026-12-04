@@ -1,6 +1,6 @@
 ---
 permalink: /blogs/protsolm/
-title: ProtSolM
+title: "ProtSolM predicts protein solubility from sequence, structure, and chemistry"
 layout: default
 project: protsolm
 section: overview
@@ -17,7 +17,7 @@ description: 'ProtSolM: protein solubility prediction with multi-modal sequence,
 
 <header class="project-hero">
   <p class="project-kicker">IEEE BIBM 2024</p>
-  <h1>ProtSolM</h1>
+  <h1>ProtSolM predicts protein solubility from sequence, structure, and chemistry</h1>
   <p class="project-lede">
     Protein solubility prediction with multi-modal features —
     fusing sequence, structure, and hand-crafted physicochemical descriptors for more reliable solubility labels.

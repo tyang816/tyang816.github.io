@@ -1,6 +1,6 @@
 ---
 permalink: /zh/blogs/venusrem/
-title: VenusREM
+title: "VenusREM 用多序列比对检索预测突变效应"
 layout: default
 project: venusrem
 section: overview
@@ -16,7 +16,7 @@ redirect_from:
 
 <header class="project-hero">
   <p class="project-kicker">ISMB/ECCB 2025 · Bioinformatics</p>
-  <h1>VenusREM</h1>
+  <h1>VenusREM 用多序列比对检索预测突变效应</h1>
   <p class="project-lede">
     检索增强的适应度预测，衔接高通量突变评估与湿实验定向进化——融合结构 / 序列蛋白质语言模型信号与显式 MSA 检索。
   </p>

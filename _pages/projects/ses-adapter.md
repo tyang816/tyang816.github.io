@@ -1,6 +1,6 @@
 ---
 permalink: /blogs/ses-adapter/
-title: SES-Adapter
+title: "SES-Adapter uses a structure adapter to improve fitness fine-tuning"
 layout: default
 project: ses-adapter
 section: overview
@@ -17,7 +17,7 @@ description: 'SES-Adapter: simple, efficient, and scalable structure-aware adapt
 
 <header class="project-hero">
   <p class="project-kicker">Journal of Chemical Information and Modeling 2024</p>
-  <h1>SES-Adapter</h1>
+  <h1>SES-Adapter uses a structure adapter to improve fitness fine-tuning</h1>
   <p class="project-lede">
     A simple, efficient, and scalable structure-aware adapter for protein language models —
     serialize structure, attend across modalities, and fine-tune faster with stronger downstream accuracy.

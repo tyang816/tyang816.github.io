@@ -85,7 +85,7 @@
         {% assign p_year = p.date | slice: 0, 4 %}
         {% if is_zh %}
           {% assign p_url = p.url_zh | default: p.url %}
-          {% assign p_name = p.name_zh | default: p.name %}
+          {% assign p_name = p.post_title_zh | default: p.post_title | default: p.tagline_zh | default: p.name_zh | default: p.name %}
           {% assign p_summary = p.summary_zh | default: p.summary %}
           {% assign p_venue = p.venue_zh | default: p.venue %}
           {% assign cat_label = "" %}
@@ -94,7 +94,7 @@
           {% endfor %}
         {% else %}
           {% assign p_url = p.url %}
-          {% assign p_name = p.name %}
+          {% assign p_name = p.post_title | default: p.tagline | default: p.name %}
           {% assign p_summary = p.summary %}
           {% assign p_venue = p.venue %}
           {% assign cat_label = "" %}
@@ -102,7 +102,7 @@
             {% if cat.id == p.category %}{% assign cat_label = cat.name %}{% endif %}
           {% endfor %}
         {% endif %}
-        {% capture p_search %}{{ p_name }} {{ p_summary }} {{ p_venue }}{% endcapture %}
+        {% capture p_search %}{{ p_name }} {{ p.name }} {{ p.name_zh }} {{ p_summary }} {{ p_venue }}{% endcapture %}
         <a class="hub-entry" href="{{ p_url | relative_url }}" data-cat="{{ p.category }}" data-year="{{ p_year }}" data-search="{{ p_search | strip_newlines | strip | escape }}">
           <div class="hub-entry__card">
             <div class="hub-entry__body">
