@@ -19,7 +19,7 @@ author_profile: true
 
 <span class='anchor' id='about-me'></span>
 
-<h1 class="visually-hidden">谭扬（Yang Tan）——上海交通大学与上海创智学院博士生，研究方向为 AI for Biology、蛋白质语言模型与中医大模型</h1>
+<h1 class="visually-hidden">谭扬（Yang Tan）</h1>
 
 我是**谭扬（Yang Tan）**，现于[上海交通大学](https://www.sjtu.edu.cn/)与[上海创智学院](https://www.sii.edu.cn/)攻读博士学位，导师为[洪亮](https://ins.sjtu.edu.cn/people/lhong/index.html)教授，联培导师为[董楠卿](https://eveningdong.github.io/)教授。2025 年获[华东理工大学](https://www.ecust.edu.cn/)计算机科学与技术硕士学位（GPA 3.8/4.0，专业第一），2022 年获软件工程学士学位（GPA 3.8/4.0，专业第一）。
 

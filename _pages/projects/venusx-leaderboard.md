@@ -5,7 +5,6 @@ layout: default
 project: venusx
 section: leaderboard
 lang: en
-alt_url: /zh/blogs/venusx/
 author_profile: true
 redirect_from:
 - /projects/venusx/leaderboard/

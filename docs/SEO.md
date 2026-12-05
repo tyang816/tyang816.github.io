@@ -11,21 +11,16 @@
 | 中文首页 | `https://tyang816.github.io/zh/` |
 | Blogs（英） | `https://tyang816.github.io/blogs/` |
 | 博客（中） | `https://tyang816.github.io/zh/blogs/` |
-| 中医门户（中文） | `https://tyang816.github.io/zh/projects/tcm/` |
-| TCM 英文目录 | `https://tyang816.github.io/projects/tcm/` |
-| 开源中医大模型 | `https://tyang816.github.io/zh/projects/tcm/models/` |
-| 中医大模型数据集 | `https://tyang816.github.io/zh/projects/tcm/datasets/` |
-| 中医大模型综述 | `https://tyang816.github.io/zh/projects/tcm/surveys/` |
-| 中医大模型专利 | `https://tyang816.github.io/zh/projects/tcm/patents/` |
+| 中医大模型目录 | `https://tcmlm.cn/` |
 | 全站 sitemap | `https://tyang816.github.io/sitemap.xml` |
 | 双语优先 sitemap | `https://tyang816.github.io/sitemap_i18n.xml` |
-| TCM 专用 sitemap | `https://tyang816.github.io/sitemap_tcm.xml` |
+| 论文笔记 sitemap | `https://tyang816.github.io/sitemap_notes.xml` |
 | robots | `https://tyang816.github.io/robots.txt` |
 | llms.txt（给 Gemini / ChatGPT / Perplexity） | `https://tyang816.github.io/llms.txt` |
 
-旧路径已用 `redirect_from` 承接：`/pub/`、`/project/`、`/tcm/`、`/tcm-en/` → 对应 `/projects/...`。
+旧路径已用 `redirect_from` 承接：`/projects/`、`/pub/`、`/project/`、`/blog/` → `/blogs/`。本站不再托管中医目录页，目录在 tcmlm.cn。
 
-重点申请索引：`/`、`/zh/`、`/blogs/`、`/zh/blogs/`、`/blogs/venusx/`、`/blogs/venusrem/`、`/blogs/prosst/`、`/blogs/protssn/`、`/blogs/venusfactory2/`、`/projects/tcm/`、`/zh/projects/tcm/`、`/notes/`、`/zh/notes/`、`/timeline/`、`/zh/timeline/`。旧的 `/projects/<slug>/` 会跳到 `/blogs/<slug>/`。
+重点申请索引：`/`、`/zh/`、`/blogs/`、`/zh/blogs/`、`/blogs/venusx/`、`/blogs/venusrem/`、`/blogs/prosst/`、`/blogs/protssn/`、`/blogs/venusfactory2/`、`/notes/`、`/zh/notes/`、`/timeline/`、`/zh/timeline/`。旧的 `/projects/<slug>/` 会跳到 `/blogs/<slug>/`。
 
 ---
 
@@ -34,25 +29,25 @@
 本地已做的站内优化：
 
 - Hub / 首页补齐 `seo_title`、`seo_description`、`keywords`
-- `sitemap_i18n.xml`：首页 + notes/timeline/projects hub + 全部项目双语对 + 英文 leaderboard；含 `lastmod` / `priority`
-- 笔记 posts 默认 `sitemap: false`（仍可从 `/notes/` 发现，避免 200+ 笔记稀释主 sitemap）
+- `sitemap_i18n.xml`：首页 + notes/timeline/blogs hub + 全部博客双语对 + 英文 leaderboard；含 `lastmod` / `priority`
+- 笔记 posts 默认 `sitemap: false`（仍可从 `/notes/` 发现，完整清单在 `sitemap_notes.xml`）
 - `jekyll-redirect-from` 加入 `whitelist`，保证旧 URL 跳转在 `--safe` / Pages 场景生效
 - `robots.txt` 声明双 sitemap
 
-**你必须完成：** 将含 `/projects/` 的改动 **commit + push 到 `main`**。上线前线上 `/projects/` 为 404，搜索引擎无法收录项目页。
+**你必须完成：** 改动 push 到 `main` 后，GitHub Pages 才会更新线上标题和 sitemap。
 
 部署后自检：
 
 ```bash
-for u in / /zh/ /blogs/ /zh/blogs/ /blogs/venusx/ /projects/tcm/ /zh/projects/tcm/ /notes/ /zh/notes/; do
+for u in / /zh/ /blogs/ /zh/blogs/ /blogs/venusx/ /notes/ /zh/notes/ /timeline/ /zh/timeline/; do
   code=$(curl -sL -o /dev/null -w '%{http_code}' "https://tyang816.github.io${u}")
   echo "$code $u"
 done
-curl -sL https://tyang816.github.io/sitemap_i18n.xml | rg 'projects/venusx|zh/projects' | head
-curl -sL https://tyang816.github.io/blogs/venusx/ | rg 'og:image|SoftwareSourceCode|canonical|hreflang' | head
+curl -sL https://tyang816.github.io/sitemap_i18n.xml | rg 'blogs/venusx|zh/blogs' | head
+curl -sL https://tyang816.github.io/blogs/venusx/ | rg 'og:image|SoftwareSourceCode|canonical|hreflang|<title>' | head
 ```
 
-期望：关键 URL 均为 `200`；`sitemap_i18n` 含 projects；项目页有 OG 图与 JSON-LD。
+期望：关键 URL 均为 `200`；`sitemap_i18n` 含 blogs；项目页有 OG 图与 JSON-LD。中医目录不在本站，见 https://tcmlm.cn/ 。`sitemap_tcm.xml` 已不存在。
 
 ---
 
@@ -62,8 +57,8 @@ curl -sL https://tyang816.github.io/blogs/venusx/ | rg 'og:image|SoftwareSourceC
 2. **站点地图**：提交 / 重新提交：
    - `sitemap.xml`
    - `sitemap_i18n.xml`（优先看这个）
-   - `sitemap_tcm.xml`（中医大模型目录 + 全部条目）
-3. **请求编入索引**：对「重点申请索引」中的 URL 逐条「网址检查 → 请求编入索引」，并加上 `/zh/projects/tcm/models/`、`/datasets/`、`/surveys/`、`/patents/`
+   - `sitemap_notes.xml`（论文笔记）
+3. **请求编入索引**：对「重点申请索引」中的 URL 逐条「网址检查 → 请求编入索引」
 4. 数日后在「页面」查看是否已收录；关注是否仍抓到旧 `/tcm/`、`/tcm-en/`（应 301/redirect 到新地址）
 
 ---
@@ -84,7 +79,7 @@ bing_site_verification: "粘贴这里"
 
 ## 3. 百度搜索资源平台（可选，可跳过）
 
-GitHub Pages 在国内访问与百度抓取均不稳定，**可跳过**。若仍要尝试，见历史步骤：添加站点 → HTML 验证 → 提交 sitemap，并以外链指向 `/zh/` 与 `/zh/projects/tcm/`。
+GitHub Pages 在国内访问与百度抓取均不稳定，**可跳过**。若仍要尝试，见历史步骤：添加站点 → HTML 验证 → 提交 sitemap，并以外链指向 `/zh/`、`/zh/blogs/` 与 https://tcmlm.cn/ 。
 
 ---
 
@@ -108,7 +103,7 @@ GitHub Pages 在国内访问与百度抓取均不稳定，**可跳过**。若仍
 | ai4protein/ProtSSN | `https://tyang816.github.io/blogs/protssn/` |
 | ai4protein/VenusFactory2 | `https://tyang816.github.io/blogs/venusfactory2/` |
 | ai4protein/VenusRAR | `https://tyang816.github.io/blogs/venusrar/` |
-| tyang816/Awesome-TCM-LLM | `https://tyang816.github.io/zh/projects/tcm/`（中） / `https://tyang816.github.io/projects/tcm/`（英） |
+| tyang816/Awesome-TCM-LLM | `https://tcmlm.cn/` |
 | tyang816/MedChatZH | `https://tyang816.github.io/blogs/medchatzh/` |
 | tyang816/SES-Adapter | `https://tyang816.github.io/blogs/ses-adapter/` |
 
@@ -126,9 +121,7 @@ GitHub Pages 在国内访问与百度抓取均不稳定，**可跳过**。若仍
 
 ### 4.4 中文渠道
 
-Awesome-TCM-LLM README、知乎/博客统一指向 `/zh/projects/tcm/` 与 `/zh/blogs/`。
-
-TCM 汇聚页数据来自本仓库 `_data/tcm_catalog.json`（由 `scripts/sync_tcm_catalog.py` 从 Awesome-TCM-LLM 同步；优先本地 `--repo`，并合并 `data/i18n_en.yml` 英文摘要），条目详情在 `/zh/projects/tcm/items/<id>/` 与 `/projects/tcm/items/<id>/`。上游 `meta.portal_url` 若仍指向旧 `/tcm/`，应改为 `/projects/tcm/`（中文 `/zh/projects/tcm/`）。
+Awesome-TCM-LLM README、知乎/博客统一指向 https://tcmlm.cn/ 与 `/zh/blogs/`。本站不再生成中医目录页。
 
 ---
 
@@ -164,14 +157,14 @@ TCM 汇聚页数据来自本仓库 `_data/tcm_catalog.json`（由 `scripts/sync_
 
 - **About / Description** 写成：`中医大模型（TCM LLM）开源资源：模型、论文、数据集与评测`
 - **README 主标题** 含「中医大模型」，不要只写「开源中文医疗大模型」
-- **门户链接** 用 `https://tyang816.github.io/zh/projects/tcm/`（不要旧的 `/tcm/`）
-- 顶部徽章链到中文门户；英文 README 链 `/projects/tcm/`
+- **门户链接** 用 `https://tcmlm.cn/`（不要旧的 `/tcm/` 或 `/projects/tcm/`）
+- 顶部徽章链到 tcmlm.cn
 - 加 `CITATION.cff`，方便论文引用
 
 ### 上线后在 GSC 做的
 
-1. 提交 `sitemap_tcm.xml`
-2. 对 `/zh/projects/tcm/`、`/zh/projects/tcm/models/`、`/datasets/`、`/surveys/`、`/patents/` 请求编入索引
+1. 提交 `sitemap_i18n.xml` 和 `sitemap_notes.xml`。不要再提交 `sitemap_tcm.xml`，该地址已 404
+2. 对 `/zh/`、`/zh/blogs/`、`/blogs/medchatzh/` 请求编入索引。中医目录的收录看 https://tcmlm.cn/
 3. 用「[中医大模型 site:tyang816.github.io](https://www.google.com/search?q=%E4%B8%AD%E5%8C%BB%E5%A4%A7%E6%A8%A1%E5%9E%8B+site%3Atyang816.github.io)」确认已收录
 
 ### 让 Gemini / ChatGPT 愿意点名

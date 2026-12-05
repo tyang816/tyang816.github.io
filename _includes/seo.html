@@ -39,10 +39,17 @@
 {% endif %}
 
 {% assign raw_title = page.title | strip %}
+{% if is_zh_page %}
+  {% assign brand_suffix = " | 谭扬" %}
+{% else %}
+  {% assign brand_suffix = " | Yang Tan" %}
+{% endif %}
 {% if page.seo_title %}
   {% assign seo_title = page.seo_title %}
 {% elsif page.tcm_item_id and raw_title != "" %}
   {% assign seo_title = raw_title %}
+{% elsif seo_project and raw_title != "" %}
+  {% assign seo_title = raw_title | append: brand_suffix %}
 {% elsif seo_project %}
   {% if is_zh_page %}
     {% assign _pname = seo_project.name_zh | default: seo_project.name %}
@@ -75,7 +82,16 @@
 {% elsif page_path == "/" or raw_title == "" %}
   {% assign seo_title = site.seo_title | default: "Yang Tan | AI for Biology & TCM LLMs" %}
 {% else %}
-  {% assign seo_title = raw_title | append: " | " | append: site.title %}
+  {% comment %}
+    Paper-note titles are the full citation string. Cap the tag so the
+    unique part is not pushed out of the search snippet by the site name.
+  {% endcomment %}
+  {% assign title_budget = 70 | minus: brand_suffix.size %}
+  {% assign head = raw_title %}
+  {% if head.size > title_budget %}
+    {% assign head = head | truncate: title_budget %}
+  {% endif %}
+  {% assign seo_title = head | append: brand_suffix %}
 {% endif %}
 
 {% assign seo_description = page.description | default: page.seo_description %}
@@ -255,7 +271,11 @@
   {% assign seo_description = seo_description | default: site.description %}
 {% endif %}
 {% if seo_description %}
-  {% assign seo_description = seo_description | markdownify | strip_html | strip_newlines | escape_once %}
+  {% assign seo_description = seo_description | markdownify | strip_html | strip_newlines | strip %}
+  {% if seo_description.size > 160 %}
+    {% assign seo_description = seo_description | truncate: 157 %}
+  {% endif %}
+  {% assign seo_description = seo_description | escape_once %}
 {% endif %}
 
 {% assign seo_keywords = page.keywords | default: site.keywords %}
@@ -320,7 +340,7 @@
 
 <meta property="og:locale" content="{{ og_locale }}">
 <meta property="og:locale:alternate" content="{{ og_locale_alt }}">
-<meta property="og:type" content="{% if page_path == '/' or page_path == '/zh/' %}website{% else %}article{% endif %}">
+<meta property="og:type" content="{% if is_post or seo_project %}article{% else %}website{% endif %}">
 <meta property="og:site_name" content="{{ site.title | escape }}">
 <meta property="og:title" content="{{ seo_title | escape }}">
 {% unless page.permalink == '/404.html' %}

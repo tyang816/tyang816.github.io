@@ -5,7 +5,6 @@ layout: default
 project: protssn
 section: leaderboard
 lang: en
-alt_url: /zh/blogs/protssn/
 author_profile: true
 redirect_from:
 - /projects/protssn/leaderboard/

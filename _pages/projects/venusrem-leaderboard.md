@@ -5,7 +5,6 @@ layout: default
 project: venusrem
 section: leaderboard
 lang: en
-alt_url: /zh/blogs/venusrem/
 author_profile: true
 redirect_from:
 - /projects/venusrem/leaderboard/

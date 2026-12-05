@@ -5,7 +5,6 @@ layout: default
 project: prosst
 section: leaderboard
 lang: en
-alt_url: /zh/blogs/prosst/
 author_profile: true
 redirect_from:
 - /projects/prosst/leaderboard/

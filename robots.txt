@@ -4,9 +4,9 @@ Allow: /
 Disallow: /404.html
 
 # Primary index targets (also listed in sitemaps):
-#   /  /zh/  /projects/  /zh/projects/  /notes/  /zh/notes/
-#   /blog/ and /zh/blog/ redirect to the project blog above
-#   /timeline/  /zh/timeline/  /projects/*/  /zh/projects/*/
+#   /  /zh/  /blogs/  /zh/blogs/  /notes/  /zh/notes/
+#   /projects/ and /blog/ redirect to /blogs/
+#   /timeline/  /zh/timeline/  /blogs/*/  /zh/blogs/*/
 
 # AI / answer-engine crawlers (same allow as * ; listed for clarity)
 User-agent: GPTBot

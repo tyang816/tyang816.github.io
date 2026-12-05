@@ -28,7 +28,7 @@ redirect_from:
 
 <span class='anchor' id='about-me'></span>
 
-<h1 class="visually-hidden">Yang Tan (谭扬) — PhD student at SJTU &amp; SII, AI for Biology, protein language models, and TCM LLMs</h1>
+<h1 class="visually-hidden">Yang Tan (谭扬)</h1>
 
 My name is **Yang Tan (谭扬)**. I am now a PhD student in [Shanghai Jiao Tong University](https://en.sjtu.edu.cn/) & [Shanghai Innovation Institute](https://www.sii.edu.cn/), supervised by Prof. [Liang Hong](https://ins.sjtu.edu.cn/people/lhong/index.html) and co-advised by Prof. [Nanqing Dong](https://eveningdong.github.io/). I receive my M.S. degree of Computer Science (GPA 3.8/4.0, #1 ranking) from [East China University of Science and Technology](https://www.ecust.edu.cn/) in 2025, supervised by Prof. [Guisheng Fan](https://cise.ecust.edu.cn/2011/0615/c7766a55144/page.htm) and Prof. [Huiqun Yu](https://faculty.ecust.edu.cn/cise/yhq/main.htm), and B.S. degree of Software Engineering (GPA 3.8/4.0, #1 ranking) from [East China University of Science and Technology](https://www.ecust.edu.cn/) in 2022.
 
