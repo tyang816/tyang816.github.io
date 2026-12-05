@@ -189,12 +189,12 @@
   category: plm
   venue: NeurIPS 2024
   venue_zh: NeurIPS 2024
-  post_title: "Local structure was quantized at scale into tokens beside the sequence"
-  post_title_zh: "局部结构被大规模量化成词，再和序列放在一起"
+  post_title: "Turning Local Protein Structure Into Discrete Language Tokens"
+  post_title_zh: "把局部蛋白质结构变成离散的语言词"
   tagline: Quantized structure meets disentangled attention
   tagline_zh: 结构量化与解耦注意力的蛋白质语言模型
-  summary: "ProSST quantizes local geometry into a discrete vocabulary and pretrains a masked model with disentangled attention over sequence and structure. The default zero-shot checkpoint is ProSST-2048."
-  summary_zh: "ProSST 把局部几何量化成离散词表，用解耦注意力对序列和结构做掩码预训练。零样本打分默认用 ProSST-2048。"
+  summary: "ProSST quantizes local 3D geometry into per-residue structure tokens and models them with amino-acid sequences via disentangled attention. The recommended zero-shot checkpoint is ProSST-2048."
+  summary_zh: "ProSST 把局部三维几何量化成每个残基一个结构词，再用解耦注意力和氨基酸序列一起建模。零样本建议从 ProSST-2048 开始。"
   url: /blogs/prosst/
   url_zh: /zh/blogs/prosst/
   leaderboard: /blogs/prosst/leaderboard/

@@ -1,13 +1,13 @@
 ---
 permalink: /zh/blogs/prosst/
-title: "局部结构被大规模量化成词，再和序列放在一起"
+title: "把局部蛋白质结构变成离散的语言词"
 layout: default
 project: prosst
 section: overview
 lang: zh-CN
 alt_url: /blogs/prosst/
 author_profile: true
-description: ProSST：量化结构与解耦注意力的蛋白质语言建模（NeurIPS 2024）。
+description: ProSST 把局部三维几何量化成每个残基一个结构词，再用解耦注意力和氨基酸序列放在一起建模，让结构原生进入掩码语言模型的预训练。
 redirect_from:
 - /zh/projects/prosst/
 - /zh/pub/prosst/
@@ -15,10 +15,10 @@ redirect_from:
 ---
 
 <header class="project-hero">
-  <p class="project-kicker">NeurIPS 2024</p>
-  <h1>局部结构被大规模量化成词，再和序列放在一起</h1>
+  <p class="project-kicker">NeurIPS 2024 · 序列–结构 · 掩码语言建模</p>
+  <h1>把局部蛋白质结构变成离散的语言词</h1>
   <p class="project-lede">
-    连续坐标对序列 Transformer 来说是一个别扭的额外头。ProSST 给每个残基一个结构词，解耦注意力让这条流在被用到之前，不先混进氨基酸嵌入。
+    ProSST 把局部三维几何量化成每个残基一个结构词，再用解耦注意力和氨基酸序列放在一起建模，让结构原生进入掩码语言模型的预训练。
   </p>
   <p class="project-authors">
     Mingchen Li<sup>*</sup>, Yang Tan<sup>*</sup>, Xinzhu Ma, Bozitao Zhong, Huiqun Yu, Ziyi Zhou, Wanli Ouyang, Bingxin Zhou, Pan Tan, Liang Hong
@@ -32,35 +32,70 @@ redirect_from:
   </div>
 </header>
 
-<section class="project-section" id="story">
-  <h2>背景</h2>
-<p>蛋白质语言模型长期只看见氨基酸串。结构若要进来，常常是一串连续坐标，或者一张图，接在一个本来吃离散 token 的 Transformer 旁边，两边的语言并不一样。</p>
-  <h2>为什么这么做</h2>
-<p>把局部几何也变成词。每个残基一个结构 token，和氨基酸等长，掩码语言模型同时看两句。解耦注意力让序列的规律和几何的规律能够相遇，同时还能分开，这样以后可以问增益来自哪一句。</p>
-  <h2>痛点和意义</h2>
-<p>痛点是结构信息进不了和序列同一套预训练。意义是零样本的突变分数可以同时看见序列和局部形状，后面的检索模型也有了一个结构感知的底座。</p>
-  <h2>做了什么</h2>
-<p>量化器读 PDB 或 AlphaFold 模型。词表有 20、128、512、1024、2048 和 4096。零样本打分从 ProSST-2048 开始，用 <code>SSTPredictor(structure_vocab_size=2048)</code> 产生 token，检查点是 <code>AI4Protein/ProSST-2048</code>。突变相对野生型做对数似然比。2048 的模型读 2048 的词表。</p>
+<p>
+  多年以来，蛋白质语言模型只看见一级氨基酸字符串。三维结构进来时，通常是连续坐标，或者一块辅助图，接在一个为离散词建造的 Transformer 上。两种模态说的不是同一种语言，结构信息就很难直接进标准的掩码语言模型（MLM）预训练。
+</p>
+<p>
+  ProSST 在 NeurIPS 2024 上展示，把局部几何变成词表，从而跨过这条缝。给定 PDB 或 AlphaFold 结构，结构量化器给每个残基分配一个离散词，和氨基酸序列一一对齐，于是同一个掩码语言模型可以在两路上联合预训练。
+</p>
 
-<figure class="project-figure">
-  <img src="{{ '/images/papers/prosst.png' | relative_url }}" alt="ProSST：结构量化与氨基酸–结构 token 解耦注意力">
-  <figcaption>ProSST 在 Masked LM 目标下，将离散结构 token 与氨基酸序列联合建模，并采用解耦注意力。</figcaption>
-</figure>
-  <h2>效果</h2>
-<p>这套检查点能直接做零样本突变评分，也能进 VenusFactory2 的流程。码本更小，留下的几何更少。码本更大，更难估稳。2048 是拿来开工的那个。</p>
-  <h2>分析</h2>
-<p>两句分开，是为了以后的消融还能问是序列还是几何在起作用。2025 年 4 月 ProteinGym Substitution 的领先来自 <a href="{{ '/zh/blogs/venusrem/' | relative_url }}">VenusREM</a>：在这个底座上又加了比对。ProSST 自己负责把结构变成词。</p>
-  <h2>需要关注</h2>
-<p>量化结构和加载模型要用同一套词表。分数是零样本的对数似然比，实验没有去更新权重。</p>
-  <h2>未来启发</h2>
-<p>局部结构一旦变成词，后面的模型就可以在同一套注意力里使用它，也可以再把进化信息加回去。词表大小本身还可以继续当作一个可调的分辨率。</p>
+<section class="project-section">
+  <h2>量化后的结构，和解耦注意力</h2>
+  <p>
+    ProSST 不把序列和结构过早融进一个缠在一起的嵌入，而是用解耦注意力让两路保持明确。序列模式和局部几何模式在层与层之间相互作用，同时仍然可分，下游消融可以直接问：是序列上下文还是三维几何推动了这次预测。
+  </p>
+  <p>
+    量化器给出六种结构词表大小（20、128、512、1024、2048、4096），相当于局部几何的分辨率旋钮：码本更小，细的几何细节会被丢掉；码本更大，就更难估稳。在零样本突变任务上，<a href="https://huggingface.co/AI4Protein/ProSST-2048" target="_blank" rel="noopener noreferrer">ProSST-2048</a> 是建议的起点。
+  </p>
+  <div class="project-table-wrap">
+    <table class="project-table project-table--prose">
+      <thead>
+        <tr>
+          <th>组件</th>
+          <th>配置 / 细节</th>
+          <th>在 ProSST 里的作用</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>结构量化器</td>
+          <td>在 PDB 或 AlphaFold 模型上运行 <code>SSTPredictor</code>（<code>vocab_size</code>：20、128、512、1024、2048、4096）</td>
+          <td>把局部三维邻域离散成每个残基一个结构词</td>
+        </tr>
+        <tr>
+          <td>语言模型</td>
+          <td>带解耦注意力的 MLM（默认：<code>AI4Protein/ProSST-2048</code>）</td>
+          <td>联合建模氨基酸流和结构流，同时保持两者可分</td>
+        </tr>
+        <tr>
+          <td>零样本打分</td>
+          <td>相对野生型残基的对数似然比</td>
+          <td>不做实验微调，直接给突变打分</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="project-figure">
+    <img src="{{ '/images/papers/prosst.png' | relative_url }}" alt="ProSST 总览" loading="lazy">
+    <figcaption>ProSST 总览。ProSST 在掩码语言模型目标和解耦注意力下，把离散结构词和氨基酸序列接在一起。</figcaption>
+  </figure>
 </section>
 
 <section class="project-section">
-  <h2>代码里怎么走</h2>
-<div class="project-cite">
-<pre><code>from transformers import AutoModelForMaskedLM, AutoTokenizer
+  <h2>快速开始</h2>
+  <p>
+    量化输入结构时，词表大小必须和目标检查点训练时用的完全一致。例如 <code>structure_vocab_size=2048</code> 配 <code>AI4Protein/ProSST-2048</code>：
+  </p>
+  <div class="project-cite">
+<pre><code>from prosst.structure.get_sst_seq import SSTPredictor
+from transformers import AutoModelForMaskedLM, AutoTokenizer
 
+# 1. Quantize local structure (vocab options: 20, 128, 512, 1024, 2048, 4096)
+predictor = SSTPredictor(structure_vocab_size=2048)
+result = predictor.predict_from_pdb("example.pdb")
+# -&gt; [407, 998, 1841, 1421, ...]
+
+# 2. Load the matching ProSST checkpoint
 model = AutoModelForMaskedLM.from_pretrained(
     "AI4Protein/ProSST-2048", trust_remote_code=True
 )
@@ -71,8 +106,18 @@ tokenizer = AutoTokenizer.from_pretrained(
 </section>
 
 <section class="project-section">
+  <h2>给下游模型的结构感知底座</h2>
+  <p>
+    ProSST 的核心贡献，是把局部三维几何干净地放进离散词的预训练。这些预训练检查点本身就能在不做实验微调的情况下零样本给突变打分，并且直接接进 <a href="{{ '/zh/blogs/venusfactory2/' | relative_url }}">VenusFactory2</a> 的流程。
+  </p>
+  <p>
+    同样重要的是，把局部结构变成分辨率可调的词，做出一个结构感知的底座，后来的方法可以在同一套注意力框架里往上加。例如 <a href="{{ '/zh/blogs/venusrem/' | relative_url }}">VenusREM</a> 就建在这个底座上，再加上检索到的进化比对，在 2025 年 4 月的 ProteinGym Substitution 上取得领先。
+  </p>
+</section>
+
+<section class="project-section">
   <h2>引用</h2>
-  <p>若使用 ProSST，请引用：</p>
+  <p>如果使用 ProSST，请引用：</p>
   <div class="project-cite">
 <pre><code>@inproceedings{li2024prosst,
   title={ProSST: Protein Language Modeling with Quantized Structure and Disentangled Attention},
