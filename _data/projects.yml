@@ -288,12 +288,12 @@
   category: llm
   venue: Comput. Biol. Med. 2024
   venue_zh: 计算机生物学与医学 2024
-  post_title: "A Chinese clinic model was trained on a large body of classical texts and dialogues"
-  post_title_zh: "中文问诊模型用大规模典籍和问诊对话训了出来"
+  post_title: "Adapting Language Models to Traditional Chinese Medicine Consultations"
+  post_title_zh: "把语言模型适配到中医问诊"
   tagline: A TCM-capable Chinese medical consultation LLM
   tagline_zh: 面向中医问诊的中文医疗大模型
-  summary: "MedChatZH continues from Baichuan-7B on classical TCM books plus instruction dialogues. Of about 7 million raw dialogues, the release keeps 764 thousand cleaner medical ones and 2 million mixed ones. A formula name in the output is not a prescription."
-  summary_zh: "MedChatZH 从百川-7B 接着训，语料是中医典籍和指令对话。大约 700 万条原始对话里，放出的是 76.4 万条更干净的医疗对话，和 200 万条混合对话。输出里的方剂名不是处方。"
+  summary: "MedChatZH continues from Baichuan-7B on classical texts, 764K curated medical dialogues, and 2M mixed dialogues. Outputs are research-use consultation drafts, not prescriptions."
+  summary_zh: "MedChatZH 从百川-7B 继续训，语料分成典籍、76.4 万条整理过的医疗对话和 200 万条混合对话。输出是研究用途的问诊草稿，不是处方。"
   url: /blogs/medchatzh/
   url_zh: /zh/blogs/medchatzh/
   paper: https://doi.org/10.1016/j.compbiomed.2024.108290

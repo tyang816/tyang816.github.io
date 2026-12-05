@@ -1,6 +1,6 @@
 ---
 permalink: /blogs/medchatzh/
-title: "A Chinese clinic model was trained on a large body of classical texts and dialogues"
+title: "Adapting Language Models to Traditional Chinese Medicine Consultations"
 layout: default
 project: medchatzh
 section: overview
@@ -11,15 +11,14 @@ redirect_from:
 - /projects/medchatzh/
 - /pub/medchatzh/
 - /project/medchatzh/
-description: 'MedChatZH: a tuning LLM for traditional Chinese medicine consultations
-  (Computers in Biology and Medicine 2024).'
+description: 'A fluent Chinese response still misses how a TCM consultation actually works. MedChatZH continues pretraining and instruction tuning from Baichuan-7B across classical texts, 764K curated medical dialogues, and 2M mixed dialogues.'
 ---
 
 <header class="project-hero">
-  <p class="project-kicker">Computers in Biology and Medicine 2024</p>
-  <h1>A Chinese clinic model was trained on a large body of classical texts and dialogues</h1>
+  <p class="project-kicker">Computers in Biology and Medicine 2024 · Clinical NLP · Chinese Medical LLM</p>
+  <h1>Adapting Language Models to Traditional Chinese Medicine Consultations</h1>
   <p class="project-lede">
-    A fluent Chinese answer can still miss how a traditional-medicine consultation is phrased. MedChatZH continues from Baichuan-7B on classical books and instruction dialogues. The smaller dialogue set and the larger one are doing different jobs.
+    A fluent Chinese response still misses how a TCM consultation actually works. MedChatZH continues pretraining and instruction tuning from Baichuan-7B across three distinct data roles—classical texts, 764K curated medical dialogues, and 2M mixed dialogues—to align tone, domain vocabulary, and clinical referral boundaries.
   </p>
   <p class="project-authors">
     Yang Tan, Zhixing Zhang, Mingchen Li, Fei Pan, Hao Duan, Zijie Huang, Hua Deng, Zhuohang Yu, Chen Yang, Guoyang Shen, Peng Qi, Chengyuan Yue, Yuxian Liu, Liang Hong, Huiqun Yu, Guisheng Fan, Yun Tang
@@ -33,33 +32,66 @@ description: 'MedChatZH: a tuning LLM for traditional Chinese medicine consultat
   </div>
 </header>
 
-<section class="project-section" id="story">
-  <h2>Background</h2>
-<p>A general Chinese model can write fluently and still miss how a traditional-medicine consultation is phrased: how a syndrome is named, how a formula appears, and when the answer stops and sends the person to a clinician.</p>
-  <h2>Why this way</h2>
-<p>Training continues from Baichuan-7B. The classics carry the doctrine and the formula names into the model. The dialogues teach it to answer a particular person. The two corpora do different jobs, so both stay, and the dialogues are split again into a cleaner set and a larger mixed set.</p>
-  <h2>The pain, and why it matters</h2>
-<p>The pain is that fluency and knowing how to consult are different. The point is a Chinese model that can speak with TCM texts and in the tone of a consultation, and that builds “stop and see a clinician” into the shape of the answer. The release is for research.</p>
-  <h2>What was done</h2>
-<p>From about 7 million raw dialogues, the release keeps 764 thousand higher-quality medical instruction dialogues and 2 million mixed medical and general dialogues, plus the TCM books. Weights and data are both at tyang816/MedChatZH on Hugging Face. Chat, batch inference, and the local web view are <code>scripts/dialog.sh</code>, <code>scripts/inference.sh</code>, and <code>scripts/interface.sh</code>.</p>
+<p>
+  General-purpose Chinese language models can write fluent prose while still missing the structure of a traditional Chinese medicine (TCM) consultation—how syndromes are named, how formulas are referenced in context, and when an answer should stop and direct the patient to a clinician. Fluency alone does not teach consultation discipline.
+</p>
+<p>
+  MedChatZH, published in <em>Computers in Biology and Medicine</em> (2024), adapts Baichuan-7B for Chinese medical and TCM dialogue by separating domain knowledge from conversational skill. Rather than pooling all training data into one undifferentiated corpus, it assigns distinct roles to classical literature, clean consultation turns, and broader mixed dialogues—releasing both model weights and data for research use.
+</p>
 
-<figure class="project-figure">
-  <img src="{{ '/images/papers/medchatzh.png' | relative_url }}" alt="MedChatZH overview: Chinese medical and TCM consultation LLM" loading="lazy">
-  <figcaption>MedChatZH adapts Baichuan-7B with TCM literature and large-scale medical instruction data for Chinese clinical dialogue.</figcaption>
-</figure>
-  <h2>What came of it</h2>
-<p>The sample on this page is a child with abdominal pain. The answer says to watch a mild case, offer warm water, keep food bland, and see a clinician if the pain is severe or lasts. Longer examples in the paper and the README, alopecia, cerebral atrophy, adjunctive formulas in late-stage lung cancer, acne with constipation, name formulas, and the shape is still advice plus a stop.</p>
-  <h2>The analysis</h2>
-<p>The 764 thousand keep consultation turns clean. The 2 million keep the topics wider, so the model does not shrink to a handful of formulas. A classic states a doctrine. A dialogue answers a person. A formula name in the paragraph is generated text. The dose, and whether to use it, is a clinician’s decision.</p>
-  <h2>What to keep in view</h2>
-<p>The output can be wrong, and it can miss something it should have refused. It is a draft in the tone of a consultation. The license is research use.</p>
-  <h2>Where this points</h2>
-<p>The difference between a domain model and a general model can sit in three roles for the data: classical text, clean task dialogue, and a mixed set that keeps the model from shrinking. Beyond TCM, other clinical settings with their own way of speaking can prepare data in those three roles.</p>
+<section class="project-section">
+  <h2>Three Data Roles and Open-Source Tooling</h2>
+  <p>
+    Filtered from roughly 7 million raw dialogues alongside curated classical TCM texts, the released training mixture keeps each corpus responsible for a specific capability. Weights and datasets are hosted together at <a href="https://huggingface.co/tyang816/MedChatZH" target="_blank" rel="noopener noreferrer">tyang816/MedChatZH</a> on Hugging Face, accompanied by ready-to-run shell scripts for local interaction and inference:
+  </p>
+  <div class="project-table-wrap">
+    <table class="project-table project-table--prose">
+      <thead>
+        <tr>
+          <th>Component</th>
+          <th>Scale / Entry Point</th>
+          <th>Role in MedChatZH</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Classical TCM texts</td>
+          <td>Curated traditional medical literature</td>
+          <td>Grounds the model in TCM doctrine, terminology, and formula names</td>
+        </tr>
+        <tr>
+          <td>Clean medical dialogues</td>
+          <td>764K high-quality medical instruction dialogues</td>
+          <td>Teaches focused, patient-facing consultation turns and structured advice</td>
+        </tr>
+        <tr>
+          <td>Mixed dialogues</td>
+          <td>2M combined medical and general dialogues</td>
+          <td>Preserves topical breadth so the model does not collapse onto a narrow set of formulas</td>
+        </tr>
+        <tr>
+          <td>Local workflows</td>
+          <td><code>scripts/dialog.sh</code>, <code>scripts/inference.sh</code>, <code>scripts/interface.sh</code></td>
+          <td>Runs interactive chat, batch inference, and the local web interface from <a href="https://github.com/tyang816/MedChatZH" target="_blank" rel="noopener noreferrer">tyang816/MedChatZH</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="project-figure">
+    <img src="{{ '/images/papers/medchatzh.png' | relative_url }}" alt="MedChatZH overview" loading="lazy">
+    <figcaption>MedChatZH overview. MedChatZH adapts Baichuan-7B with TCM literature and large-scale medical instruction data for Chinese clinical dialogue.</figcaption>
+  </figure>
 </section>
 
 <section class="project-section">
-  <h2>A sample answer</h2>
-<div class="project-cite">
+  <h2>Consultation Behavior and Sample Dialogue</h2>
+  <p>
+    Across both simple triage questions and complex TCM consultations, MedChatZH is shaped to pair supportive guidance with explicit clinical escalation. Longer examples in the paper and README—covering alopecia, cerebral atrophy, adjunctive formulas in late-stage lung cancer, and acne with constipation—reference traditional formulas while preserving the same "advice plus referral boundary" structure.
+  </p>
+  <p>
+    On a routine pediatric abdominal pain query, the model suggests observation for mild symptoms, warm water or light saline, and bland, easily digestible food—while advising prompt medical evaluation if the pain is severe or persistent:
+  </p>
+  <div class="project-cite">
 <pre><code>User: 你好
 MedChatZH: 你好，有什么我可以帮助你的吗？
 
@@ -69,6 +101,16 @@ MedChatZH: 如果孩子的疼痛不是很严重的话，您可以先观察一下
 但是如果孩子的疼痛非常剧烈或持续时间较长，建议及时就医以确定病因并进行治疗。
 同时，注意给孩子提供清淡易消化的食物，避免食用过于油腻、辛辣等刺激性食品。</code></pre>
   </div>
+</section>
+
+<section class="project-section">
+  <h2>Clinical Boundaries and Transferable Data Design</h2>
+  <p>
+    Because classical literature states doctrine while a consultation answers an individual patient, outputs from MedChatZH must be treated strictly as consultation-style draft text. The release is licensed for research use: generated answers can be inaccurate or fail to refuse unsafe queries, and any formula name appearing in a paragraph is generated text—whether to use a formula and at what dosage remains strictly a clinician's decision.
+  </p>
+  <p>
+    Beyond TCM, the data split behind MedChatZH highlights a practical pattern for domain adaptation in specialized clinical settings: pairing canonical domain texts, clean task-specific dialogues, and a broad mixed corpus lets a compact backbone adopt specialized clinical discourse without narrowing into brittle, repetitive outputs.
+  </p>
 </section>
 
 <section class="project-section">
