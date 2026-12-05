@@ -269,12 +269,12 @@
   category: benchmark
   venue: J. Cheminformatics 2024
   venue_zh: J. Cheminformatics 2024
-  post_title: "Subword tokens sharply changed what the protein model carried downstream"
-  post_title_zh: "子词大幅改变了蛋白质模型带到下游的东西"
+  post_title: "Rethinking the Default Protein Tokenizer Under Controlled Pretraining"
+  post_title_zh: "在受控预训练下重新看蛋白质的默认分词器"
   tagline: Sub-word tokenization for protein transfer learning
   tagline_zh: 子词分词对蛋白迁移学习的影响评测
-  summary: "PETA holds the architecture and the pretraining budget roughly fixed and varies the tokenizer: one residue per token, or BPE and Unigram from vocab 50 to 3200. There is no tokenizer that wins every downstream task on this page."
-  summary_zh: "PETA 大致固定结构和预训练预算，只改变分词：一个残基一个 token，或者 BPE 和 Unigram，词表从 50 到 3200。这一页上没有一种分词在所有下游任务上都赢。"
+  summary: "PETA benchmarks per-residue, BPE, and Unigram tokenizers from vocab 50 to 3,200 under matched pretraining and fine-tuning. No single tokenizer leads every downstream application."
+  summary_zh: "PETA 在对齐的预训练和微调下，比较逐残基、BPE 和 Unigram，词表从 50 到 3,200。没有一种分词器在每一个下游应用上都领先。"
   url: /blogs/peta/
   url_zh: /zh/blogs/peta/
   paper: https://link.springer.com/article/10.1186/s13321-024-00884-3
