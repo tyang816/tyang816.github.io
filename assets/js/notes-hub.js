@@ -126,7 +126,6 @@
     locale = locale === 'zh' ? 'zh' : 'en';
     var catMeta = parseCatMeta();
     var searchInput = document.getElementById('notes-search');
-    var procLinks = document.getElementById('notes-proc-links');
     var yearLinks = document.getElementById('notes-year-links');
     var statsEl = document.getElementById('notes-stats');
     var resultsEl = document.getElementById('notes-results');
@@ -201,8 +200,26 @@
       return fullPromise;
     }
 
+    var CONFERENCES = {
+      'NeurIPS': 1, 'ICML': 1, 'ICLR': 1, 'ICLRw': 1, 'CVPR': 1, 'ACL': 1, 'EMNLP': 1,
+      'ICSE': 1, 'KDD': 1, 'AAAI': 1, 'ECCV': 1, 'ICCV': 1, 'ICPC': 1, 'NAACL': 1,
+      'IJCAI': 1, 'COLING': 1, 'ICMLw': 1, 'GCPR': 1, 'SIGGRAPH': 1, 'MM': 1, 'WACV': 1,
+      'SIGIR': 1, 'OSDI': 1, 'GTC': 1, 'SC': 1, 'MLSys': 1, 'MSR': 1, 'ICSME': 1, 'IJCNLP': 1
+    };
+    var PREPRINTS = { 'arXiv': 1, 'bioRxiv': 1, 'OpenAI': 1, 'DeepMind': 1 };
+
+    function venueKind(name) {
+      name = String(name || '').trim();
+      if (!name) return '';
+      var low = name.toLowerCase();
+      if (low.indexOf('arxiv') !== -1 || low.indexOf('rxiv') !== -1 || PREPRINTS[name]) return 'preprint';
+      if (CONFERENCES[name]) return 'conference';
+      if (name === 'Stanford') return '';
+      return 'journal';
+    }
+
     var activeCat = 'all';
-    var activeProc = '';
+    var activeKind = '';
     var activeYear = '';
     var page = 1;
 
@@ -214,27 +231,6 @@
       box.classList.toggle('is-set', !!isSet);
     }
 
-    function renderProcJump(values) {
-      if (!procLinks) return;
-      if (activeProc && values.indexOf(activeProc) === -1) activeProc = '';
-      procLinks.innerHTML = '';
-      function addBtn(value, label) {
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.setAttribute('data-proc', value);
-        btn.textContent = label;
-        if (activeProc === value) btn.classList.add('is-active');
-        btn.addEventListener('click', function () {
-          activeProc = btn.getAttribute('data-proc') || '';
-          page = 1;
-          update();
-        });
-        procLinks.appendChild(btn);
-      }
-      addBtn('', t(locale, 'allProceedings'));
-      values.forEach(function (v) { addBtn(v, v); });
-    }
-
     function filteredList() {
       var q = searchInput ? searchInput.value.trim() : '';
       var base = q && fuse ? fuse.search(q).map(function (r) { return r.item; }) : data.slice();
@@ -242,7 +238,7 @@
       return base.filter(function (p) {
         var cats = subjectCategories(p.categories);
         if (activeCat && activeCat !== 'all' && cats.indexOf(activeCat) === -1) return false;
-        if (activeProc && (p.proceedings || '') !== activeProc) return false;
+        if (activeKind && venueKind(p.proceedings) !== activeKind) return false;
         if (activeYear && yearOf(p, locale) !== activeYear) return false;
         return true;
       }).sort(byDateDesc);
@@ -348,14 +344,6 @@
 
     function update(resetPage) {
       if (resetPage !== false) page = 1;
-      // Proceedings options: ignore activeProc so chips stay complete
-      var savedProc = activeProc;
-      activeProc = '';
-      var procsBase = filteredList();
-      activeProc = savedProc;
-      var procSet = new Set();
-      procsBase.forEach(function (p) { if (p.proceedings) procSet.add(p.proceedings); });
-      renderProcJump(Array.from(procSet).sort());
 
       // Year jump options should reflect filters except the year filter itself
       var withoutYear = filteredListWithoutYear();
@@ -365,7 +353,10 @@
 
       var catBtn = hubEl.querySelector('[data-notes-cat-link].is-active');
       setFilterValue('cat', catBtn ? catBtn.textContent : t(locale, 'allCats'), activeCat !== 'all');
-      setFilterValue('proc', activeProc || t(locale, 'allProceedings'), !!activeProc);
+      var kindBtns = hubEl.querySelectorAll('[data-notes-kind]');
+      kindBtns.forEach(function (btn) {
+        btn.classList.toggle('is-active', (btn.getAttribute('data-notes-kind') || '') === activeKind);
+      });
       setFilterValue('year', activeYear || t(locale, 'allYears'), !!activeYear);
     }
 
@@ -390,6 +381,14 @@
       btn.addEventListener('click', function () {
         show(btn.getAttribute('data-notes-cat-link'));
         history.replaceState(null, '', btn.getAttribute('data-hash') || '#cat-all');
+      });
+    });
+
+    hubEl.querySelectorAll('[data-notes-kind]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeKind = btn.getAttribute('data-notes-kind') || '';
+        page = 1;
+        update(false);
       });
     });
 

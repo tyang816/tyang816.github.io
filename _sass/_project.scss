@@ -1227,11 +1227,12 @@ $project-wide: 100%;
   }
 }
 
-/* Blog / notes index, arranged like a plain post list:
-   date column, title, one-sentence description. */
+/* Blog / notes index: date column, title, one-sentence description.
+   Use the full content column so the list is not stuck in a 720px measure. */
 .blog-index {
-  max-width: 720px;
-  margin: 0 auto;
+  max-width: none;
+  width: 100%;
+  margin: 0;
   padding-bottom: 2rem;
 
   .blog-index-subhead {

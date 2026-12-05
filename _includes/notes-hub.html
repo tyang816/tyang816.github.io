@@ -8,9 +8,12 @@
   {% assign hub_title = "论文笔记" %}
   {% assign hub_dek = "读过的论文，按时间排。" %}
   {% assign locale_js = "zh" %}
-  {% assign label_proc = "期刊/会议" %}
+  {% assign label_kind = "类型" %}
+  {% assign kind_journal = "期刊" %}
+  {% assign kind_conference = "会议" %}
+  {% assign kind_preprint = "预印本" %}
+  {% assign all_kind = "全部" %}
   {% assign label_year = "年份" %}
-  {% assign all_proc = "全部" %}
   {% assign all_years = "全部年份" %}
   {% assign empty_label = "没有匹配的笔记。" %}
 {% else %}
@@ -20,9 +23,12 @@
   {% assign hub_title = "Paper Notes" %}
   {% assign hub_dek = "Notes on papers, newest first." %}
   {% assign locale_js = "en" %}
-  {% assign label_proc = "Venue" %}
+  {% assign label_kind = "Type" %}
+  {% assign kind_journal = "Journal" %}
+  {% assign kind_conference = "Conference" %}
+  {% assign kind_preprint = "Preprint" %}
+  {% assign all_kind = "All" %}
   {% assign label_year = "Year" %}
-  {% assign all_proc = "All" %}
   {% assign all_years = "All years" %}
   {% assign empty_label = "No matching notes." %}
 {% endif %}
@@ -53,10 +59,12 @@
         <button type="button" data-notes-cat-link="{{ cat.id }}" data-hash="#cat-{{ cat.id }}">{{ cat_name }}</button>
       {% endfor %}
     </nav>
-    <label class="blog-index-filter">
-      <span>{{ label_proc }}</span>
-      <nav class="blog-index-topics" aria-label="{{ label_proc }}" id="notes-proc-links"></nav>
-    </label>
+    <nav class="blog-index-nav" id="notes-kind-nav" aria-label="{{ label_kind }}">
+      <button type="button" class="is-active" data-notes-kind="">{{ all_kind }}</button>
+      <button type="button" data-notes-kind="journal">{{ kind_journal }}</button>
+      <button type="button" data-notes-kind="conference">{{ kind_conference }}</button>
+      <button type="button" data-notes-kind="preprint">{{ kind_preprint }}</button>
+    </nav>
     <label class="blog-index-filter">
       <span>{{ label_year }}</span>
       <nav class="blog-index-topics" aria-label="{{ label_year }}" id="notes-year-links"></nav>

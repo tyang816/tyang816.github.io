@@ -259,9 +259,24 @@
     layout();
   }
 
+  function leavesThisSite(href) {
+    if (!href || href.charAt(0) === '#' || href.indexOf('javascript:') === 0) return false;
+    if (href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0) return false;
+    try {
+      var url = new URL(href, window.location.href);
+      if (url.protocol !== 'http:' && url.protocol !== 'https:') return false;
+      return url.host !== window.location.host;
+    } catch (e) {
+      return false;
+    }
+  }
+
   function openInNewTab(a) {
     var href = a.getAttribute('href') || '';
-    if (!href || href.charAt(0) === '#' || href.indexOf('javascript:') === 0) return;
+    if (!leavesThisSite(href)) {
+      if (a.getAttribute('target') === '_blank') a.removeAttribute('target');
+      return;
+    }
     a.setAttribute('target', '_blank');
     var rel = (a.getAttribute('rel') || '').split(/\s+/);
     if (rel.indexOf('noopener') === -1) rel.push('noopener');

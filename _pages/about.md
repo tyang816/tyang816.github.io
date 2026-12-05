@@ -115,7 +115,7 @@ I have published over 20 papers in the field of AI4Bio such as [***NeurIPS***](h
 
 ## 💼 Experience
 {:.home-section}
-- *2025.11 - Now*, <a class="exp-org" href="https://www.matwings.com/" target="_blank" rel="noopener noreferrer"><img class="exp-logo exp-logo--mono" src="{{ '/images/logos/matwings.svg' | relative_url }}" alt="">Matwings</a> Head of Agent R&D.
+- *2025.11 - Now*, <a class="exp-org" href="https://www.matwings.com/" target="_blank" rel="noopener noreferrer"><img class="exp-logo exp-logo--mono" src="{{ '/images/logos/matwings.svg' | relative_url }}" alt="">Shanghai Matwings Technology</a>, Head of Agent Research and Development.
 - *2023.09 - 2025.06*, <a class="exp-org" href="https://www.shlab.org.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo exp-logo--mono" src="{{ '/images/logos/shlab.webp' | relative_url }}" alt="">Shanghai Artificial Intelligence Laboratory</a>. AI4Science Algorithm Intern.
 - *2023.07 - 2023.08*, <a class="exp-org" href="https://www.sciai.com.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo exp-logo--mono" src="{{ '/images/logos/sjtu-cq.svg' | relative_url }}" alt="">Shanghai Jiao Tong University Chongqing Artificial Intelligence Institute</a>. LLM Development Intern.
 
