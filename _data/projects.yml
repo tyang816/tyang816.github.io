@@ -170,12 +170,12 @@
   category: fitness
   venue: ICLR 2025
   venue_zh: ICLR 2025
-  post_title: "Protective antigens were sharply separated from the rest"
-  post_title_zh: "保护性抗原被从其余抗原里大幅分开"
+  post_title: "Ranking Protective Antigens Beyond Sequence Similarity"
+  post_title_zh: "不靠序列相似性，给保护性抗原排序"
   tagline: Immunogenicity prediction for vaccine target selection
   tagline_zh: 面向疫苗靶点筛选的免疫原性预测
-  summary: "VenusVaccine classifies protective versus non-protective antigens with separate Bacteria, Virus, and Tumor checkpoints. Sequence, Foldseek, ESM3, and E/Z descriptors go through dual attention. This page does not carry the accuracy table."
-  summary_zh: "VenusVaccine 用分开的细菌、病毒和肿瘤检查点，区分保护性和非保护性抗原。序列、Foldseek、ESM3 和 E/Z 描述符走双注意力。这一页没有准确率表。"
+  summary: "VenusVaccine fuses sequence, 3D structure, and physicochemical descriptors through dual attention, with separate checkpoints for bacterial, viral, and tumor antigens."
+  summary_zh: "VenusVaccine 用双注意力融合序列、三维结构和理化描述符，并为细菌、病毒和肿瘤抗原各保留一套检查点。"
   url: /blogs/venusvaccine/
   url_zh: /zh/blogs/venusvaccine/
   paper: https://openreview.net/forum?id=hWmwL9gizZ

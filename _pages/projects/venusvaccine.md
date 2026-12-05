@@ -1,6 +1,6 @@
 ---
 permalink: /blogs/venusvaccine/
-title: "Protective antigens were sharply separated from the rest"
+title: "Ranking Protective Antigens Beyond Sequence Similarity"
 layout: default
 project: venusvaccine
 section: overview
@@ -11,15 +11,14 @@ redirect_from:
 - /projects/venusvaccine/
 - /pub/venusvaccine/
 - /project/venusvaccine/
-description: 'VenusVaccine: immunogenicity prediction with dual attention for vaccine
-  target selection (ICLR 2025).'
+description: 'VenusVaccine fuses sequence encoders, 3D structural representations, and physicochemical descriptors through dual attention—maintaining dedicated checkpoints for bacterial, viral, and tumor antigens to prioritize candidates before animal studies.'
 ---
 
 <header class="project-hero">
-  <p class="project-kicker">ICLR 2025</p>
-  <h1>Protective antigens were sharply separated from the rest</h1>
+  <p class="project-kicker">ICLR 2025 · Multimodal · Antigen Selection</p>
+  <h1>Ranking Protective Antigens Beyond Sequence Similarity</h1>
   <p class="project-lede">
-    Sequence identity is a weak proxy for protection. VenusVaccine keeps separate checkpoints for bacteria, virus, and tumor, over sequence, Foldseek, ESM3, and physicochemical descriptors.
+    VenusVaccine fuses sequence encoders, 3D structural representations, and physicochemical descriptors through dual attention—maintaining dedicated checkpoints for bacterial, viral, and tumor antigens to prioritize candidates before animal studies.
   </p>
   <p class="project-authors">
     Song Li<sup>*</sup>, Yang Tan<sup>*</sup>, Song Ke, Liang Hong, Bingxin Zhou
@@ -31,40 +30,84 @@ description: 'VenusVaccine: immunogenicity prediction with dual attention for va
   </div>
 </header>
 
-<section class="project-section" id="story">
-  <h2>Background</h2>
-<p>When people pick a vaccine antigen, they often start from how similar the sequence is to a known protective one. Two sequences can look alike while the surface the immune system sees does not. Protection is about that surface in an immune response, not about edit distance.</p>
-  <h2>Why this way</h2>
-<p>So the model learns the sequence together with the local shape of the backbone, an encoding of the 3D conformation, and physicochemical descriptors of the amino acids. Bacterial, viral, and tumor antigens are fit separately, because the immune problem in front of them is different.</p>
-  <h2>The pain, and why it matters</h2>
-<p>The pain is that sequence similarity ranks together antigens that do not belong together. The point is to have a ranking, split by antigen class, before the animal work, and to move the more plausible protective candidates forward.</p>
-  <h2>What was done</h2>
-<p>A PDB goes through <code>pdb2json.py</code> into one JSON: the amino-acid sequence, a Foldseek secondary-structure sequence, an ESM3 structure encoding, and E- and Z-descriptors. ESM, BERT, and Ankh contribute sequence features through adapters, and dual attention mixes the streams. Inference is <code>infer.py -i input.json -t Bacteria|Virus|Tumor</code>.</p>
+<p>
+  Early vaccine antigen selection often starts with sequence identity to a known protective target. That shortcut misses the underlying immunology: two proteins can share high sequence similarity while presenting very different surfaces to the immune system. Protective immunity responds to exposed conformation and local surface chemistry rather than edit distance, so homology-based ranking routinely groups together candidates that behave nothing alike in vivo.
+</p>
+<p>
+  VenusVaccine, presented at ICLR 2025, replaces sequence-similarity heuristics with a multimodal, class-specific ranking pipeline. Instead of judging antigens from primary sequence alone, it models sequence context alongside local backbone shape, 3D conformation, and amino-acid physicochemical properties—producing separate, domain-matched predictions for bacterial, viral, and tumor targets before experimental work begins.
+</p>
 
-<figure class="project-figure">
-  <img src="{{ '/images/papers/venusvaccine.png' | relative_url }}" alt="VenusVaccine overview figure" loading="lazy">
-  <figcaption>VenusVaccine classifies protective antigens via dual attention over sequence, structure, and physicochemical multimodal inputs.</figcaption>
-</figure>
-  <h2>What came of it</h2>
-<p>The output is a binary label and a probability, used to rank candidates before an experiment. Accuracy, baselines, and how “protective” was labeled are in the paper’s tables. The ICLR 2025 paper puts this encoding and the three checkpoints together.</p>
-  <h2>The analysis</h2>
-<p>The three checkpoints are three separate fits. The Virus weights saw viral antigens. Point them at a tumor antigen and the task has changed. Foldseek, ESM3, and the descriptors are all present in the model from the paper.</p>
-  <h2>What to keep in view</h2>
-<p>The probability is for the queue. Protection itself is measured in the immunization experiment. Choose <code>-t</code> from the biological question. Choosing it from a filename quietly changes the task.</p>
-  <h2>Where this points</h2>
-<p>Antigen selection can keep surface and chemistry beside the sequence, with a separate model for each pathogen class. Later work can take this ranking into the experimental design and see whether the candidates at the front more often hold up in immunization.</p>
+<section class="project-section">
+  <h2>Multimodal Inputs and Inference Pipeline</h2>
+  <p>
+    Every candidate starts from a PDB structure and passes through a two-step workflow—packaging structural, sequential, and physicochemical features into a single JSON before running dual-attention inference:
+  </p>
+  <div class="project-table-wrap">
+    <table class="project-table project-table--prose">
+      <thead>
+        <tr>
+          <th>Stage / Stream</th>
+          <th>Tooling / Components</th>
+          <th>Role in the Model</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Feature extraction</td>
+          <td><code>pdb2json.py</code> on a candidate PDB</td>
+          <td>Consolidates amino-acid sequence, Foldseek secondary-structure sequence (backbone shape), ESM3 3D structure encoding, and E- / Z-descriptors into one JSON</td>
+        </tr>
+        <tr>
+          <td>Sequence encoders</td>
+          <td>ESM, BERT, and Ankh via adapters</td>
+          <td>Extract complementary sequence-level representations</td>
+        </tr>
+        <tr>
+          <td>Multimodal fusion</td>
+          <td>Dual attention</td>
+          <td>Integrates sequence, structural, and physicochemical streams jointly</td>
+        </tr>
+        <tr>
+          <td>Inference</td>
+          <td><code>infer.py -i input.json -t Bacteria|Virus|Tumor</code></td>
+          <td>Outputs a binary classification label and a ranking probability for the selected antigen class</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="project-figure">
+    <img src="{{ '/images/papers/venusvaccine.png' | relative_url }}" alt="VenusVaccine overview" loading="lazy">
+    <figcaption>VenusVaccine overview. VenusVaccine classifies protective antigens via dual attention over sequence, structure, and physicochemical multimodal inputs.</figcaption>
+  </figure>
+</section>
+
+<section class="project-section">
+  <h2>Why Three Separate Checkpoints Matter</h2>
+  <p>
+    Rather than pooling all targets into a single generic classifier, VenusVaccine fits three independent checkpoints—one each for Bacteria, Virus, and Tumor antigens—reflecting the distinct immunological problems posed by each domain.
+  </p>
+  <p>
+    Because each checkpoint is fit exclusively on its own target class, matching the <code>-t</code> flag to the actual biological question is critical: passing a tumor antigen through the viral weights silently shifts the task out of distribution. Full benchmark accuracy, baseline comparisons, and the labeling criteria defining protective antigens are reported in the ICLR 2025 paper tables.
+  </p>
+</section>
+
+<section class="project-section">
+  <h2>Prioritizing the Immunization Queue</h2>
+  <p>
+    VenusVaccine's output probabilities are built to order the preclinical queue—helping teams decide which plausible protective candidates merit experimental validation first—while actual protection remains established in immunization studies. Keeping surface conformation, physicochemical context, and pathogen-specific modeling side by side gives downstream experimental campaigns a cleaner shortlist to carry into animal testing.
+  </p>
 </section>
 
 <section class="project-section">
   <h2>Citation</h2>
   <p>If you use VenusVaccine, please cite:</p>
   <div class="project-cite">
-{% raw %}<pre><code>@inproceedings{li2025immunogenicity,
-title={Immunogenicity Prediction with Dual Attention Enables Vaccine Target Selection},
-author={Song Li and Yang Tan and Song Ke and Liang Hong and Bingxin Zhou},
-booktitle={The Thirteenth International Conference on Learning Representations},
-year={2025},
-url={https://openreview.net/forum?id=hWmwL9gizZ}
-}</code></pre>{% endraw %}
+<pre><code>@inproceedings{li2025immunogenicity,
+  title={Immunogenicity Prediction with Dual Attention Enables Vaccine Target Selection},
+  author={Song Li and Yang Tan and Song Ke and Liang Hong and Bingxin Zhou},
+  booktitle={The Thirteenth International Conference on Learning Representations},
+  year={2025},
+  url={https://openreview.net/forum?id=hWmwL9gizZ}
+}</code></pre>
   </div>
 </section>
