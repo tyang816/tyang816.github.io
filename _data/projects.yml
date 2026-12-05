@@ -148,12 +148,12 @@
   category: plm
   venue: eLife 2025
   venue_zh: eLife 2025
-  post_title: "Activity and stability were predicted outright, with no alignment"
-  post_title_zh: "活性和热稳定性在完全没有比对的情况下被预测出来"
+  post_title: "Predicting Bioactivity and Thermostability Without Alignments"
+  post_title_zh: "不靠比对，预测生物活性与热稳定性"
   tagline: Sequence–structure fusion for zero-shot protein engineering
   tagline_zh: 序列–结构融合的零样本蛋白工程模型
-  summary: "ProtSSN reads sequence and a local Cα graph, and the score is a log-likelihood ratio with no MSA. The nine-model ensemble is the 0.449 Spearman snapshot. The single-model default is k20_h512."
-  summary_zh: "ProtSSN 读序列和局部 Cα 图，分数是对数似然比，不用 MSA。九模型集成对应 Spearman 约 0.449 的那张快照。单模型默认是 k20_h512。"
+  summary: "ProtSSN couples ESM2 sequence semantics with equivariant 3D geometry to score mutations strictly MSA-free, reaching ~0.449 Spearman on ProteinGym v1.0 in the December 2023 nine-model snapshot."
+  summary_zh: "ProtSSN 把 ESM2 的序列语义和等变三维几何接在一起，完全不用 MSA 给突变打分。2023 年 12 月的九模型快照在 ProteinGym v1.0 上 Spearman 约 0.449。"
   url: /blogs/protssn/
   url_zh: /zh/blogs/protssn/
   leaderboard: /blogs/protssn/leaderboard/
