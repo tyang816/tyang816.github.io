@@ -128,12 +128,12 @@
   category: platform
   venue: ACL Demo 2025
   venue_zh: ACL Demo 2025
-  post_title: "Retrieval and fine-tuning were pulled into one protein toolkit"
-  post_title_zh: "检索和微调被整套收进同一套蛋白工具"
+  post_title: "Unifying Protein Data Retrieval and Language Model Fine-Tuning"
+  post_title_zh: "把蛋白质数据检索和语言模型微调统一起来"
   tagline: An integrated system for protein engineering
   tagline_zh: 蛋白工程一体化系统
-  summary: "VenusFactory puts dataset retrieval, a shared benchmark convention, and modular fine-tuning in one stack: 40+ datasets and 40+ protein language models. That is coverage, not a claim that every task is state of the art."
-  summary_zh: "VenusFactory 把数据检索、统一的评测约定和模块化微调放进同一套工具：40 多个数据集、40 多个蛋白质语言模型。这是覆盖范围，不是说每个任务都是最好。"
+  summary: "VenusFactory closes the engineering gap between a released checkpoint and a reproducible experiment—bringing 40+ datasets and 40+ protein language models into one unified toolkit."
+  summary_zh: "VenusFactory 补上从放出的检查点到可复现实验之间的工程缺口，把 40 多个数据集和 40 多个蛋白质语言模型收进同一套工具。"
   url: /blogs/venusfactory/
   url_zh: /zh/blogs/venusfactory/
   paper: https://aclanthology.org/2025.acl-demo.23/
