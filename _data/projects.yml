@@ -106,12 +106,12 @@
   category: fitness
   venue: ISMB/ECCB 2025
   venue_zh: ISMB/ECCB 2025
-  post_title: "Retrieved alignments sharply rewrote mutation scores"
-  post_title_zh: "检索到的多序列比对大幅改写了突变分数"
+  post_title: "Bringing Evolutionary Retrieval Into Zero-Shot Mutation Scoring"
+  post_title_zh: "把进化检索写进零样本突变打分"
   tagline: Retrieval-enhanced mutation effect prediction
   tagline_zh: 检索增强的突变效应预测
-  summary: "VenusREM adds an explicit MSA on top of a structure-aware protein language model. Setting alpha to 0 drops that reweighting. In April 2025 the full score ranked first on ProteinGym Substitution."
-  summary_zh: "VenusREM 在结构感知的蛋白质语言模型上再加一份明确的多序列比对。alpha 设为 0 就去掉这层重加权。2025 年 4 月，完整分数在 ProteinGym Substitution 上排第一。"
+  summary: "VenusREM fuses pretrained sequence-structure logits with retrieved MSAs in one zero-shot loop. --alpha 0 turns retrieval off. In April 2025 the full score ranked first on ProteinGym Substitution."
+  summary_zh: "VenusREM 在同一个零样本循环里融合预训练的序列–结构 logits 和检索到的 MSA。--alpha 0 关掉检索。2025 年 4 月，完整分数在 ProteinGym Substitution 上排第一。"
   url: /blogs/venusrem/
   url_zh: /zh/blogs/venusrem/
   leaderboard: /blogs/venusrem/leaderboard/
