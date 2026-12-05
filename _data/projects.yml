@@ -9,12 +9,12 @@
   category: fitness
   venue: arXiv 2026
   venue_zh: arXiv 2026
-  post_title: "Mutation scores rose sharply, without retraining the protein model"
-  post_title_zh: "突变分数大幅提高了，蛋白质模型没有再训练"
+  post_title: "Lifting Zero-Shot Mutation Prediction Without Retraining"
+  post_title_zh: "不重新训练，抬高零样本突变预测"
   tagline: A general harness for protein foundation model fitness prediction
   tagline_zh: 蛋白质基础模型适应度预测的通用增强框架
-  summary: "A way to raise mutation prediction by a wide margin without retraining the protein model. Across 1,211 assays and 71 settings, Spearman rose by 0.073 on average."
-  summary_zh: "一种不需要重新训练蛋白质模型，就可以大幅度提高突变预测的方法。1,211 个实验、71 种配置，Spearman 平均提高 0.073。"
+  summary: "A model-agnostic evolutionary and structural harness that improves 71 out of 71 protein model settings across 3.1 million mutations."
+  summary_zh: "一套不依赖具体模型的进化与结构校正。在约 310 万个突变上，71 种蛋白质模型设置全部提高。"
   url: /blogs/venusrem-harness/
   url_zh: /zh/blogs/venusrem-harness/
   paper: https://arxiv.org/abs/2609.34654
@@ -28,12 +28,12 @@
   category: platform
   venue: arXiv 2026
   venue_zh: arXiv 2026
-  post_title: "Protein discovery and directed evolution moved wholesale onto a web agent"
-  post_title_zh: "蛋白发现和定向进化整段搬进了网页里的智能体"
+  post_title: "Protein Discovery and Directed Evolution, Orchestrated by a Web Agent"
+  post_title_zh: "蛋白发现与定向进化，由网页智能体来编排"
   tagline: Self-evolving agents for protein discovery
   tagline_zh: 面向蛋白发现的自演进智能体平台
-  summary: "VenusFactory2 puts data, tools, and the Venus / Prot* models behind a free web agent, so the first score does not start from a local install."
-  summary_zh: "VenusFactory2 把数据、工具和 Venus / Prot* 模型放进免费网页智能体，第一次打分不用先在本地装环境。"
+  summary: "VenusFactory2 places data, bioinformatics tooling, and the Venus / Prot* model families behind a free web agent, playground, and API."
+  summary_zh: "VenusFactory2 把数据、生物信息学工具和 Venus / Prot* 模型家族放到免费的网页智能体、playground 和 API 后面。"
   url: /blogs/venusfactory2/
   url_zh: /zh/blogs/venusfactory2/
   paper: https://arxiv.org/abs/2603.27303

@@ -208,6 +208,13 @@ $project-wide: 100%;
   }
 }
 
+.project-table--prose {
+  th, td {
+    white-space: normal;
+    vertical-align: top;
+  }
+}
+
 .project-tabs {
   display: flex;
   flex-wrap: wrap;

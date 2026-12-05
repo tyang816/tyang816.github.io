@@ -2,21 +2,21 @@
 permalink: /zh/blogs/venusrem-harness/
 redirect_from:
 - /zh/projects/venusrem-harness/
-title: "突变分数大幅提高了，蛋白质模型没有再训练"
+title: "不重新训练，抬高零样本突变预测"
 layout: default
 project: venusrem-harness
 section: overview
 lang: zh-CN
 alt_url: /blogs/venusrem-harness/
 author_profile: true
-description: VenusREM-Harness：免训练增强任意冻结蛋白质基础模型的适应度预测（arXiv:2609.34654）。
+description: 一套不依赖具体模型的进化与结构校正。在约 310 万个突变上，71 种蛋白质模型设置全部提高。
 ---
 
 <header class="project-hero">
   <p class="project-kicker">适应度预测 · arXiv 2026</p>
-  <h1>突变分数大幅提高了，蛋白质模型没有再训练</h1>
+  <h1>不重新训练，抬高零样本突变预测</h1>
   <p class="project-lede">
-    这是一种不需要重新训练蛋白质模型，就可以大幅度提高突变预测的方法。
+    一套不依赖具体模型的进化与结构校正。在约 310 万个突变上，71 种蛋白质模型设置全部提高。
   </p>
   <p class="project-authors">
     Yang Tan, Qijia Tian, Gangyu Sun, Bozitao Zhong, Mingchen Li, Yuanxi Yu, Nanqing Dong, Liang Hong
@@ -29,39 +29,83 @@ description: VenusREM-Harness：免训练增强任意冻结蛋白质基础模型
 </header>
 
 <p>
-  这是一种不需要重新训练蛋白质模型，就可以大幅度提高突变预测的方法。
+  预训练的蛋白质基础模型可以在几秒内给上百万个氨基酸替换打分，但零样本排出的顺序仍然和实验测得的适应度对不齐。这个领域的默认做法是把参数做大，或者用更多数据微调。VenusREM-Harness 走另一条路：模型权重不动，在推理之后重新校正分数。
 </p>
-<p>
-  突变预测做的是这件事。蛋白某个位置上的氨基酸换成另一个，模型给这次替换一个分数，分数高的排在前面。实验室按这个顺序决定先做哪些突变。我们让模型照常打分，再在分数上做一次调整。调整之后，排出来的顺序更接近实验结果。
-</p>
-<p>
-  我们发现了一种现象。模型训练时看过很多蛋白序列，这些序列重叠很大，模型就记住了哪种氨基酸比较常见，并且把这份记忆写进每一个突变的分数。要改的那条蛋白属于一个家族。这个家族在某个位置上常用的氨基酸，常常和全体训练数据里最常见的不一样。
-</p>
-<p>
-  家族的记录在多序列比对里。同一家族的蛋白对齐以后，一个位置是一列。数一数这一列里每种氨基酸出现多少次，就知道家族在这里的习惯。模型打分时不看这一列，只用训练时记下的印象。
-</p>
-<p>
-  接着看到，模型有把握的位置和没把握的位置，该不该用这一列，是相反的。有把握的位置上，模型给出的高低已经和实验比较一致。家族频率加得太多，这个判断会被冲淡。没把握的位置上，几个氨基酸的分数差不多，模型分不出高低，分数更像训练数据里的平均印象。把这一列的频率加进去，排序会更接近实验。所以加多少，按模型在这个位置上有多不确定来定。
-</p>
-<p>
-  结构决定这次加上去的调整留多少。蛋白是一团。埋在内部、周围结构清楚的氨基酸，换掉以后对折叠和活性的影响通常更实在，家族频率带来的调整就多留。露在表面，或者这个位置的结构测不准，局部误差大，同样的调整就少留。看的是两个量：结构有多可信，以及这个氨基酸有多露在外面。
-</p>
-<p>
-  于是是三步。模型先打分。按不确定程度，把比对里这一列的氨基酸频率混进分数。再按埋得深不深、结构清不清楚，把这次调整缩小或保留。调整加在打分之后，序列模型、从结构反推序列的模型、本来就读结构的模型都能用。这三类一共 71 种设置，Spearman 都提高了。Spearman 衡量模型排出的顺序和实验排出的顺序有多像，1 是完全相同，0 是对不上。
-</p>
-<figure class="project-figure">
-  <img src="{{ '/images/papers/venusrem-harness.png' | relative_url }}" alt="VenusREM-Harness 框架图" loading="lazy">
-  <figcaption>模型先打分。这个位置上模型越不确定，就越多混入比对里该位置的氨基酸频率。再按结构是否可信、氨基酸是否露在外面，决定这次调整留多少。VenusREM2 是六个 ProSST 走完这三步后的平均。</figcaption>
-</figure>
-<p>
-  我们在三个数据集上算 Spearman，是为了换不同的蛋白再验一次。ProteinGym 是公开的氨基酸替换实验。VenusMutHub 是另一批突变实验。VenusViroHub 是病毒蛋白。三个加起来 1,211 个实验，大约 310 万个测过的突变。71 种设置的 Spearman 平均提高 0.073。0.073 是这 71 种的平均数。
-</p>
-<p>
-  一个模型走完上面三步，提高大概是这个量级。我们又让六个 ProSST 各走一遍。它们的分数有的整体偏大，有的整体偏小。直接平均，数字大的那个会把结果拽向自己，看不出谁排得更准。先把每个模型的分数改成离它自己的平均有多远，也就是 z-score，再平均。这个平均叫 VenusREM2。它在 ProteinGym 上的平均 Spearman 是 0.556，比当时最好的结果高 0.038。按功能、物种、比对里有多少条序列、测了多少个突变分开看，每一类都是第一。0.073 是一个模型调整后的平均提高。0.556 是六个模型对齐尺度之后再平均的结果。
-</p>
-<p>
-  比对很浅的时候，一列里没几条序列，频率数出来不稳，混进去帮助不大。结构很差的时候，也分不清该多留还是少留。以前的 <a href="{{ '/zh/blogs/venusrem/' | relative_url }}">VenusREM</a> 把比对做进一个专门的打分模型，别的模型用不上。这次是打分之后再调整，已经训练好的模型都可以用。
-</p>
+
+<section class="project-section">
+  <h2>预训练分数里已经写进的偏差</h2>
+  <p>
+    蛋白质语言模型在规模很大、重复很高的序列库上训练。这种重复在权重里留下统计印记：模型记住了整个序列宇宙里哪些氨基酸在全局上更常见，这份背景先验会渗进每一个突变分数。
+  </p>
+  <p>
+    评估一条具体蛋白时，全局常见程度往往不是合适的参照。要紧的是，在这条蛋白自己的同源家族里，进化在这个位置上容许什么。多序列比对（MSA）直接记下这件事：把家族成员对齐之后，每个位点变成一列，列里的氨基酸频率反映局部进化约束。常规的预训练模型在推理时不看这一列，只用预训练时记住的压缩印象。
+  </p>
+</section>
+
+<section class="project-section">
+  <h2>打分之后的三步校正</h2>
+  <p>
+    把 MSA 频率直接混进模型 logits 太粗。VenusREM-Harness 接在任意预训练打分器之后，用两道互相配合的门控：
+  </p>
+  <ol>
+    <li><strong>基础打分。</strong>任意预训练模型照常给候选替换打分。</li>
+    <li><strong>按不确定性加权的进化校正。</strong>进化先验在两种情形里作用相反。模型已经很有把握地区分开高适应度和低适应度替换时，再灌进家族频率，会冲淡一个本来校准好的判断。校正奏效的是模型不确定的位点：几个互相竞争的替换分数很平、几乎分不开，整体塌向训练集平均。用位点上的不确定程度去缩放列频率这一项，进化信号就加在模型自己排不出顺序的地方。</li>
+    <li><strong>按结构衰减。</strong>不是每个残基的结构利害都一样。埋在分辨清楚的核心里的替换，和折叠稳定性、功能绑得很紧，进化校正就多留。溶剂暴露的表面残基，或者结构分辨差的区域，局部噪声更大，调整就减弱。残基埋藏和结构可靠性一起决定校正留下多少。</li>
+  </ol>
+  <figure class="project-figure">
+    <img src="{{ '/images/papers/venusrem-harness.png' | relative_url }}" alt="VenusREM-Harness 框架" loading="lazy">
+    <figcaption>VenusREM-Harness 框架。基础打分之后，位点不确定程度决定 MSA 列频率调整的权重，结构埋藏和可靠性再调节这次调整保留多少。六个经过校正的 ProSST 模型做 z-score 归一化后平均，得到 VenusREM2。</figcaption>
+  </figure>
+</section>
+
+<section class="project-section">
+  <h2>310 万个突变上的一致提高</h2>
+  <p>
+    这套校正只作用在推理之后的分数上，所以跨架构都能用：只看序列的语言模型、从结构反推序列的逆折叠模型，以及直接读入结构的多模态模型。
+  </p>
+  <p>
+    我们在三个基准上评估了 VenusREM-Harness：ProteinGym（公开的替换实验）、VenusMutHub，以及 VenusViroHub（病毒蛋白）。合计 1,211 个实验、大约 310 万个测过的突变。71 种模型与基准设置的 Spearman 秩相关全部提高，单模型平均提高 +0.073。
+  </p>
+  <p>
+    把校正后的模型合在一起，准确度还能再往上走。我们让六个 ProSST 模型走同一套校正。原始分数的尺度在模型之间差很多，直接平均会让数值更大的模型占主导，排序信号被抹平。先对每个模型校正后的分数做 z-score 标准化，再平均，得到 VenusREM2。
+  </p>
+  <div class="project-table-wrap">
+    <table class="project-table project-table--prose">
+      <thead>
+        <tr>
+          <th>方法</th>
+          <th>评估范围</th>
+          <th>主要结果</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>VenusREM-Harness（单模型校正）</td>
+          <td>ProteinGym、VenusMutHub 与 VenusViroHub 上的 71 种设置（1,211 个实验，约 310 万个突变）</td>
+          <td>Spearman 平均提高 +0.073（71/71 全部提高）</td>
+        </tr>
+        <tr>
+          <td>VenusREM2（6 模型 z-score 集成）</td>
+          <td>ProteinGym</td>
+          <td>平均 Spearman 0.556（比此前 SOTA 高 +0.038；各划分均为第一）</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    在 ProteinGym 上，VenusREM2 在每一种划分里都排第一：功能类别、类群、MSA 深度、突变数量。
+  </p>
+</section>
+
+<section class="project-section">
+  <h2>边界，以及做法上的转变</h2>
+  <p>
+    事后校正受它读取的辅助信号质量限制。MSA 很浅时，列频率变吵，相对基础模型几乎抬不起来。结构分辨差时，用来调节校正的埋藏和可靠性估计也会变弱。
+  </p>
+  <p>
+    此前的 <a href="{{ '/zh/blogs/venusrem/' | relative_url }}">VenusREM</a> 把比对信号直接做进一个专门的打分架构，提高绑在那一个模型上。把进化和结构校正从权重里拿出来，做成独立的事后框架之后，VenusREM-Harness 把同一套生物学先验变成任意预训练蛋白质模型都能直接套上的升级。
+  </p>
+</section>
 
 <section class="project-section">
   <h2>引用</h2>

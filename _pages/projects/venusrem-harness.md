@@ -2,21 +2,21 @@
 permalink: /blogs/venusrem-harness/
 redirect_from:
 - /projects/venusrem-harness/
-title: "Mutation scores rose sharply, without retraining the protein model"
+title: "Lifting Zero-Shot Mutation Prediction Without Retraining"
 layout: default
 project: venusrem-harness
 section: overview
 lang: en
 alt_url: /zh/blogs/venusrem-harness/
 author_profile: true
-description: 'VenusREM-Harness: a training-free harness that improves fitness prediction for any frozen protein foundation model (arXiv:2609.34654).'
+description: 'A model-agnostic evolutionary and structural harness that improves 71 out of 71 protein model settings across 3.1 million mutations.'
 ---
 
 <header class="project-hero">
   <p class="project-kicker">Fitness · arXiv 2026</p>
-  <h1>Mutation scores rose sharply, without retraining the protein model</h1>
+  <h1>Lifting Zero-Shot Mutation Prediction Without Retraining</h1>
   <p class="project-lede">
-    A way to raise mutation prediction by a wide margin without retraining the protein model.
+    A model-agnostic evolutionary and structural harness that improves 71 out of 71 protein model settings across 3.1 million mutations.
   </p>
   <p class="project-authors">
     Yang Tan, Qijia Tian, Gangyu Sun, Bozitao Zhong, Mingchen Li, Yuanxi Yu, Nanqing Dong, Liang Hong
@@ -29,39 +29,83 @@ description: 'VenusREM-Harness: a training-free harness that improves fitness pr
 </header>
 
 <p>
-  This is a way to raise mutation prediction by a wide margin without retraining the protein model.
+  Pretrained protein foundation models can score millions of amino acid substitutions in seconds, yet their zero-shot rankings still drift from experimental fitness assays. The default response in the field has been to scale up parameters or fine-tune on more data. VenusREM-Harness takes a different route: leave the model weights untouched and recalibrate the scores after inference.
 </p>
-<p>
-  Mutation prediction works like this. One amino acid is changed for another, the model gives that change a score, and the high scores are tried first. The model still scores as usual. We then adjust the score. After the adjustment, the order sits closer to the experiment.
-</p>
-<p>
-  We found that the models were trained on heavily overlapping sequences, so they remember which amino acids are common, and that memory gets into every mutation score. The protein being changed belongs to one family. The amino acid that family usually uses at a site is often different from the one that is most common in the whole training set.
-</p>
-<p>
-  The family's record is a multiple sequence alignment. Proteins from the same family are lined up, and one position becomes one column. Counting how often each amino acid appears in the column tells you the family's habit there. The model does not look at the column. It uses the impression it stored in training.
-</p>
-<p>
-  Whether to use the column depends on how sure the model is, and the two cases go in opposite directions. At a site where it can already tell high from low, and that order agrees with the assay, too much family frequency waters the call down. At a site where several amino acids get similar scores and it cannot separate them, the score looks more like the training-set average. Adding the column's frequency then moves the ranking toward the experiment. How much to add follows how unsure the model is at that site.
-</p>
-<p>
-  Structure decides how much of the added change to keep. A protein is a packed object. An amino acid buried in the core, with a clear structure around it, usually matters more to the fold and the activity when it is swapped, so more of the family-frequency adjustment stays. An amino acid on the surface, or a site whose structure was measured poorly, carries more local error, so less of the same adjustment stays. The two quantities are how reliable the structure is, and how exposed the amino acid is.
-</p>
-<p>
-  There are three steps. The model scores. Uncertainty sets how much of that column's amino-acid frequency is mixed into the score. Burial and structural clarity then shrink or keep the adjustment. The adjustment comes after scoring, so sequence models, models that infer sequence from structure, and models that already read structure can all use it. Across those kinds, 71 settings all gained Spearman. Spearman measures how closely the model's order matches the experimental order. 1 is the same order. 0 is no agreement.
-</p>
-<figure class="project-figure">
-  <img src="{{ '/images/papers/venusrem-harness.png' | relative_url }}" alt="VenusREM-Harness framework" loading="lazy">
-  <figcaption>The model scores first. The less sure it is at a position, the more of that column's amino-acid frequency is mixed in. Burial and structural clarity then set how much of the adjustment to keep. VenusREM2 is the average of six ProSST models after these steps.</figcaption>
-</figure>
-<p>
-  Spearman was computed on three datasets so the proteins would change. ProteinGym is the public set of amino-acid substitution experiments. VenusMutHub is another set of mutation experiments. VenusViroHub is viral proteins. Together they are 1,211 assays and about 3.1 million measured mutations. The average Spearman gain over the 71 settings is 0.073. That 0.073 is the average of the 71.
-</p>
-<p>
-  One model, after the three steps, moves by about that much. Six ProSST models each went through the same steps. Some of their scores sit high overall, some sit low. A plain average lets the model with the larger numbers pull the result toward itself, and you cannot see who ranked better. Each model's scores are first rewritten as how far they sit from its own average, a z-score, and then averaged. That average is VenusREM2. Its average Spearman on ProteinGym is 0.556, 0.038 above the best result at the time. Split by function, taxon, how many sequences are in the alignment, and how many mutations were tested, it is first in every group. The 0.073 is the average gain after adjusting one model. The 0.556 is six models put on the same scale and then averaged.
-</p>
-<p>
-  When the alignment is shallow, a column has few sequences, the frequency is unstable, and mixing it in does little. When the structure is poor, it is also hard to tell which sites should keep more of the change. The earlier <a href="{{ '/blogs/venusrem/' | relative_url }}">VenusREM</a> put the alignment inside one scoring model, so other models could not use it. This time the adjustment comes after scoring, and a model that is already trained can use it.
-</p>
+
+<section class="project-section">
+  <h2>The Bias Baked Into Pretrained Scores</h2>
+  <p>
+    Protein language models are trained on massive, heavily redundant sequence databases. That redundancy leaves a statistical imprint in the weights: the model internalizes which amino acids are globally common across the sequence universe, and that background prior bleeds into every mutation score.
+  </p>
+  <p>
+    When evaluating a specific protein, however, global prevalence is often the wrong reference frame. What matters is what evolution tolerates at that exact position within that protein's own homologous family. A multiple sequence alignment (MSA) records this directly—aligning family members turns each site into a column whose amino acid frequencies reflect local evolutionary constraints. Standard pretrained models never consult that column at inference time; they rely solely on compressed impressions memorized during pretraining.
+  </p>
+</section>
+
+<section class="project-section">
+  <h2>Post-Hoc Calibration in Three Stages</h2>
+  <p>
+    Simply mixing MSA frequencies into model logits is too blunt. VenusREM-Harness operates downstream of any pretrained scorer using two coupled gating mechanisms:
+  </p>
+  <ol>
+    <li><strong>Base scoring.</strong> Any pretrained model scores candidate substitutions as usual.</li>
+    <li><strong>Uncertainty-gated evolutionary correction.</strong> Evolutionary priors help and hurt in opposite regimes. At sites where a model already separates high- and low-fitness substitutions with high confidence, injecting family frequencies dilutes a well-calibrated call. The correction pays off when the model is uncertain—sites where competing substitutions receive flat, nearly indistinguishable scores that collapse toward the training-set average. Scaling the column-frequency term by site-level uncertainty injects evolutionary signal precisely where the model cannot resolve the ranking on its own.</li>
+    <li><strong>Structure-guided attenuation.</strong> Not every residue carries the same structural stakes. Substitutions buried in a well-resolved core are tightly coupled to fold stability and function, so more of the evolutionary correction is preserved. Solvent-exposed surface residues—or regions with poorly resolved structure—introduce greater local noise, so the adjustment is damped. Together, residue burial and structural reliability determine how much of the correction survives.</li>
+  </ol>
+  <figure class="project-figure">
+    <img src="{{ '/images/papers/venusrem-harness.png' | relative_url }}" alt="The VenusREM-Harness framework" loading="lazy">
+    <figcaption>The VenusREM-Harness framework. After baseline scoring, site-level uncertainty sets the weight of the MSA column-frequency adjustment, while structural burial and reliability modulate how much of that adjustment is retained. Averaging z-score normalized outputs across six calibrated ProSST models produces VenusREM2.</figcaption>
+  </figure>
+</section>
+
+<section class="project-section">
+  <h2>Consistent Gains Across 3.1 Million Mutations</h2>
+  <p>
+    Because the harness acts strictly on post-inference scores, it works across architectures—sequence-only language models, inverse folding models that infer sequence from structure, and multimodal models that ingest structure directly.
+  </p>
+  <p>
+    We evaluated VenusREM-Harness across three benchmarks: ProteinGym (public substitution assays), VenusMutHub, and VenusViroHub (viral proteins), totaling 1,211 assays and roughly 3.1 million measured mutations. Every single one of the 71 model-benchmark settings improved in Spearman rank correlation, with an average single-model gain of +0.073.
+  </p>
+  <p>
+    Combining calibrated models pushes accuracy further. We passed six ProSST models through the same harness. Because raw score scales differ markedly across models, plain averaging lets higher-magnitude models dominate and blurs ranking signal. Standardizing each model's calibrated scores via z-score normalization before averaging yields VenusREM2.
+  </p>
+  <div class="project-table-wrap">
+    <table class="project-table project-table--prose">
+      <thead>
+        <tr>
+          <th>Method</th>
+          <th>Evaluation Scope</th>
+          <th>Key Result</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>VenusREM-Harness (single-model calibration)</td>
+          <td>71 settings across ProteinGym, VenusMutHub &amp; VenusViroHub (1,211 assays, ~3.1M mutations)</td>
+          <td>+0.073 mean Spearman gain (71/71 improved)</td>
+        </tr>
+        <tr>
+          <td>VenusREM2 (6-model z-score ensemble)</td>
+          <td>ProteinGym</td>
+          <td>0.556 mean Spearman (+0.038 over prior SOTA; #1 across all splits)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    On ProteinGym, VenusREM2 ranks first across every stratification—functional category, taxon, MSA depth, and mutation count.
+  </p>
+</section>
+
+<section class="project-section">
+  <h2>Boundaries and Architectural Shift</h2>
+  <p>
+    Post-hoc calibration is bounded by the quality of the auxiliary signals it reads. When an MSA is shallow, column frequencies become noisy and offer little lift over the base model. Likewise, poorly resolved structures weaken the burial and reliability estimates needed to modulate corrections cleanly.
+  </p>
+  <p>
+    Our earlier <a href="{{ '/blogs/venusrem/' | relative_url }}">VenusREM</a> embedded alignment signals directly inside a single bespoke scoring architecture, tying the gain to one model. By pulling evolutionary and structural calibration outside the weights into a standalone post-hoc harness, VenusREM-Harness turns the same biological priors into a drop-in upgrade for any pretrained protein model.
+  </p>
+</section>
 
 <section class="project-section">
   <h2>Citation</h2>

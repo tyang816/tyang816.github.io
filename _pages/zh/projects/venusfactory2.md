@@ -1,13 +1,13 @@
 ---
 permalink: /zh/blogs/venusfactory2/
-title: "蛋白发现和定向进化整段搬进了网页里的智能体"
+title: "蛋白发现与定向进化，由网页智能体来编排"
 layout: default
 project: venusfactory2
 section: overview
 lang: zh-CN
 alt_url: /blogs/venusfactory2/
 author_profile: true
-description: VenusFactory2——面向蛋白质工程的智能体就绪 Web 平台（arXiv:2603.27303）。
+description: VenusFactory2 把数据、生物信息学工具和 Venus / Prot* 模型家族放到免费的网页智能体、playground 和 API 后面，把多步计算蛋白质设计变成在浏览器里就能完成的流程。
 redirect_from:
 - /zh/projects/venusfactory2/
 - /zh/pub/venusfactory2/
@@ -16,43 +16,104 @@ redirect_from:
 
 <header class="project-hero">
   <p class="project-kicker">平台 · arXiv 2026</p>
-  <h1>蛋白发现和定向进化整段搬进了网页里的智能体</h1>
+  <h1>蛋白发现与定向进化，由网页智能体来编排</h1>
   <p class="project-lede">
-    VenusFactory2 把数据、工具和 Venus / Prot* 模型放进免费网页。发现和定向进化从浏览器里的这一串调用开始。
+    VenusFactory2 把数据、生物信息学工具和 Venus / Prot* 模型家族放到免费的网页智能体、playground 和 API 后面，把多步计算蛋白质设计变成在浏览器里就能完成的流程。
   </p>
   <p class="project-authors">
     Yang Tan, Lingrong Zhang, Mingchen Li, Yuanxi Yu, Bozitao Zhong, Bingxin Zhou, Nanqing Dong, Liang Hong
   </p>
   <div class="project-cta">
-    <a class="project-btn project-btn--primary" href="https://venusfactory.bio" target="_blank" rel="noopener noreferrer">演示</a>
-    <a class="project-btn project-btn--ghost" href="https://arxiv.org/abs/2603.27303" target="_blank" rel="noopener noreferrer">论文</a>
+    <a class="project-btn project-btn--primary" href="https://venusfactory.bio" target="_blank" rel="noopener noreferrer">网页演示</a>
+    <a class="project-btn project-btn--ghost" href="https://arxiv.org/abs/2603.27303" target="_blank" rel="noopener noreferrer">技术报告</a>
     <a class="project-btn project-btn--ghost" href="https://github.com/ai4protein/VenusFactory2" target="_blank" rel="noopener noreferrer">代码</a>
   </div>
 </header>
 
-<section class="project-section" id="story">
-  <h2>背景</h2>
-<p>定向进化在纸面上是一串很清楚的决定：找到序列和结构，选一个打分器，列出突变，读排序，决定先合成什么。VenusFactory 把检索和微调收进了一个仓库，人还是得自己装环境、点名检查点、对照 README 找脚本。</p>
-  <h2>为什么这么做</h2>
-<p>真正卡住人的往往是这一圈手续。模型再准一点，也解决不了“第一次分数出现之前先把环境装好”。所以把这一圈挪到浏览器里：人说出蛋白和问题，playground 或 API 把已经接好的模型叫起来。</p>
-  <h2>痛点和意义</h2>
-<p>痛点是计算的人和做实验的人被环境隔开。意义是蛋白发现和定向进化可以从一次网页上的调用开始，数据、工具和 Venus / Prot* 模型待在同一个地方。</p>
-  <h2>做了什么</h2>
-<p>VenusFactory2 是这个网页产品，地址在 <a href="https://venusfactory.bio" target="_blank" rel="noopener noreferrer">venusfactory.bio</a>。里面有 playground、API，以及一个负责在工具之间做选择的智能体。技术报告是 <a href="https://arxiv.org/abs/2603.27303" target="_blank" rel="noopener noreferrer">arXiv:2603.27303</a>。接进去的包括测局部功能的 <a href="{{ '/zh/blogs/venusx/' | relative_url }}">VenusX</a>、有深比对时给突变打分的 <a href="{{ '/zh/blogs/venusrem/' | relative_url }}">VenusREM</a>、用结构词的 <a href="{{ '/zh/blogs/prosst/' | relative_url }}">ProSST</a>、不比对的 <a href="{{ '/zh/blogs/protssn/' | relative_url }}">ProtSSN</a>，以及排序之后审计短名单的 <a href="{{ '/zh/blogs/venusrar/' | relative_url }}">VenusRAR</a>。</p>
+<p>
+  纸面上，计算定向进化看起来是一条直线：取出序列和结构，选定打分模型，枚举变体，给候选排序，再决定合成什么。实际做的时候，这一圈很少能干净地开始。
+</p>
+<p>
+  此前的 <a href="{{ '/zh/blogs/venusfactory/' | relative_url }}">VenusFactory</a> 工具包把检索和微调收进了同一个仓库，但要跑起来，仍然得配置本地环境、准备 GPU、对上检查点名称，再从 README 的脚本里翻。对做湿实验的生物学家来说，挡住他们的是这层安装成本，而不是基准上差两个点。模型更准，也抹不掉研究者拿到第一个能用的分数之前花掉的那些小时。
+</p>
+<p>
+  <a href="https://venusfactory.bio" target="_blank" rel="noopener noreferrer">VenusFactory2</a> 把做模型的人和跑实验的人之间的空隙补上。它不再发另一套本地栈，而是把整段发现和进化循环放进浏览器：playground、API，以及直接接到数据、工具和预训练模型上的自主智能体，不需要本地 GPU。
+</p>
 
-  <h2>效果</h2>
-<p>这一轮的效果写在流程上。分数可以在没有本地 GPU 的情况下返回来。人要问的问题，和被叫起来的那个模型，开始对得上号。</p>
-  <h2>分析</h2>
-<p>值得看的是每个工具回答的问题不一样。VenusX 量局部功能。VenusREM 在比对深的时候给突变打分。ProSST 和 ProtSSN 都看序列和结构，一个把结构变成词，一个用几何适配器、不比对。VenusRAR 等排序出来再审计。智能体的好坏，就看它会不会按这个问题去排这个顺序。</p>
-  <h2>需要关注</h2>
-<p>功能标签和突变分数在实验里是两次不同的决定。调用的顺序一乱，返回来的东西会很完整，却对不上你要做的那一步。<a href="{{ '/zh/blogs/venusfactory/' | relative_url }}">VenusFactory</a> 仍是仓库里那套从数据到微调的系统，和这个网页是前后两套。</p>
-  <h2>未来启发</h2>
-<p>下一步是让智能体稳定地按问题选工具，并且把选择的理由留下来。人在浏览器里走完一圈之后，应该还能回到具体模型的页面，看那个分数是怎么来的。</p>
+<section class="project-section">
+  <h2>把模型对上问题</h2>
+  <p>
+    蛋白质工程智能体有用，是因为它把每个生物学问题送到对的机制上。VenusFactory2 不把每条提示都当成同一种打分任务，而是把 Venus 和 Prot* 家族里各管一段信号、各处在流程不同阶段的专用模型接在一起：
+  </p>
+  <div class="project-table-wrap">
+    <table class="project-table project-table--prose">
+      <thead>
+        <tr>
+          <th>工具</th>
+          <th>主要作用</th>
+          <th>信号与机制</th>
+          <th>在循环中的阶段</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="{{ '/zh/blogs/venusx/' | relative_url }}">VenusX</a></td>
+          <td>局部功能预测</td>
+          <td>残基尺度的功能性质</td>
+          <td>发现与注释</td>
+        </tr>
+        <tr>
+          <td><a href="{{ '/zh/blogs/venusrem/' | relative_url }}">VenusREM</a></td>
+          <td>零样本突变打分</td>
+          <td>序列 + 深度多序列比对（MSA）</td>
+          <td>变体排序（深 MSA）</td>
+        </tr>
+        <tr>
+          <td><a href="{{ '/zh/blogs/prosst/' | relative_url }}">ProSST</a></td>
+          <td>序列–结构适应度打分</td>
+          <td>序列配上离散结构词</td>
+          <td>变体排序（看结构）</td>
+        </tr>
+        <tr>
+          <td><a href="{{ '/zh/blogs/protssn/' | relative_url }}">ProtSSN</a></td>
+          <td>无需比对的适应度打分</td>
+          <td>序列 + 几何结构适配器（不需要 MSA）</td>
+          <td>变体排序（浅比对或无比对）</td>
+        </tr>
+        <tr>
+          <td><a href="{{ '/zh/blogs/venusrar/' | relative_url }}">VenusRAR</a></td>
+          <td>排序之后的短名单审计</td>
+          <td>初排之后的候选核对</td>
+          <td>合成前的最终选择</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="project-section">
+  <h2>真正的瓶颈是调用顺序</h2>
+  <p>
+    把模型放到网页界面后面并不难；让它们按可靠的顺序被调用才难。在实验室里，预测一个局部功能标签，和给一个点突变打分，导向的是完全不同的实验决定。家族 MSA 很浅时还去调用依赖比对的打分器，或者候选排序还不存在就先跑审计工具，都会把流程的逻辑打断。
+  </p>
+  <p>
+    这是我们看得最紧的失败方式：智能体把工具顺序搞错时，它仍然可以交回一份看起来完整、写得很齐的报告，却悄悄跳过了研究者真正需要的那一步。所以智能体的价值，较少在于把一个个检查点包起来，更多在于把用户的实验问题和正确的工具链、执行顺序对齐。
+  </p>
+</section>
+
+<section class="project-section">
+  <h2>仓库和网页系统，以及接下来</h2>
+  <p>
+    <a href="{{ '/zh/blogs/venusfactory/' | relative_url }}">VenusFactory</a> 和 VenusFactory2 是互补的，不是互相替换。VenusFactory 仍是开源仓库，给希望从数据整理一直做到模型微调、并且完全在本地掌控的研究者。VenusFactory2 是建在这套基础上的网页系统，用来立刻、交互地跑起来。
+  </p>
+  <p>
+    往后，我们关注的是透明、可审计的编排。智能体不该只是为问题选对工具，还应该留下它为什么这样选的明确记录。研究者在浏览器里走完一轮设计之后，应该能直接点进底层模型自己的页面，核对每一个分数到底是怎么产生的。
+  </p>
 </section>
 
 <section class="project-section">
   <h2>引用</h2>
-  <p>若使用 VenusFactory2，请引用技术报告：</p>
+  <p>如果使用 VenusFactory2，请引用技术报告：</p>
   <div class="project-cite">
 {% raw %}<pre><code>@misc{tan2026venusfactory2,
   title={Self-evolving AI agents for protein discovery and directed evolution},
@@ -65,7 +126,7 @@ redirect_from:
 }</code></pre>{% endraw %}
   </div>
   <p>
-    ACL Demo 工具链论文见
-    <a href="{{ '/zh/blogs/venusfactory/' | relative_url }}">VenusFactory</a>。
+    ACL Demo 工具包论文见
+    <a href="{{ '/zh/blogs/venusfactory/' | relative_url }}">VenusFactory</a> 页面。
   </p>
 </section>
