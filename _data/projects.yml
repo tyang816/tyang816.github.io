@@ -212,12 +212,12 @@
   category: plm
   venue: IEEE BIBM 2024
   venue_zh: IEEE BIBM 2024
-  post_title: "Homology detection held up on structure alone"
-  post_title_zh: "同源检测只靠结构就站住了"
+  post_title: "Detecting Structural Homology on Geometry Alone"
+  post_title_zh: "只靠几何做结构同源检测"
   tagline: Structure-only local geometry alignment
   tagline_zh: 仅用结构的局部几何对齐
-  summary: "ProtLOCA matches domains and local folds with a roto-equivariant network and no residue-type embedding. The local test is the one a global TM-score is built to miss."
-  summary_zh: "ProtLOCA 用旋转等变网络做结构域和局部折叠的匹配，不用残基类型嵌入。局部测试正是全局 TM 分数会漏掉的那种。"
+  summary: "ProtLOCA drops sequence-type embeddings and relies on roto-equivariant backbone geometry to recover both global folds and local functional motifs."
+  summary_zh: "ProtLOCA 完全去掉序列类型嵌入，只靠旋转等变的主链几何，同时找回全局折叠和局部功能模体。"
   url: /blogs/protloca/
   url_zh: /zh/blogs/protloca/
   paper: https://doi.org/10.1109/BIBM62325.2024.10822035
