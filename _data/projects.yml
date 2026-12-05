@@ -250,12 +250,12 @@
   category: fitness
   venue: J. Chem. Inf. Model. 2024
   venue_zh: JCIM 2024
-  post_title: "A structure adapter sharply lifted fine-tuning, and cut the time"
-  post_title_zh: "结构适配器大幅抬高了微调，也大幅缩短了训练"
+  post_title: "Adding 3D Structure to Protein Language Models at Fine-Tuning Time"
+  post_title_zh: "在微调时把三维结构加进蛋白质语言模型"
   tagline: Structure-aware adapters for fitness prediction
   tagline_zh: 结构感知适配器增强适应度预测
-  summary: "Against vanilla fine-tuning of the same backbone, SES-Adapter gained up to 11% and 3% on average, across 9 protein language models, 9 datasets, and 4 task types. Training sped up by up to 1034% and 362% on average. The tail and the average are different claims."
-  summary_zh: "相对同一骨架的普通微调，SES-Adapter 在 9 个蛋白质语言模型、9 个数据集、4 类任务上最高提高 11%，平均 3%。训练最快加速 1034%，平均 362%。尾巴和平均是两个不同的说法。"
+  summary: "SES-Adapter attaches serialized structure and cross-modal attention to existing PLMs, improving downstream accuracy by 3% on average (up to 11%) and accelerating fine-tuning by 362% on average (up to 1034%) over vanilla fine-tuning."
+  summary_zh: "SES-Adapter 给已有的蛋白质语言模型接上序列化结构和跨模态注意力。相对普通微调，下游准确率平均提高 3%（最高 11%），微调平均加速 362%（最高 1034%）。"
   url: /blogs/ses-adapter/
   url_zh: /zh/blogs/ses-adapter/
   paper: https://pubs.acs.org/doi/10.1021/acs.jcim.4c00689

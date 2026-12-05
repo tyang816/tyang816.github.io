@@ -1,6 +1,6 @@
 ---
 permalink: /blogs/ses-adapter/
-title: "A structure adapter sharply lifted fine-tuning, and cut the time"
+title: "Adding 3D Structure to Protein Language Models at Fine-Tuning Time"
 layout: default
 project: ses-adapter
 section: overview
@@ -11,15 +11,14 @@ redirect_from:
 - /projects/ses-adapter/
 - /pub/ses-adapter/
 - /project/ses-adapter/
-description: 'SES-Adapter: simple, efficient, and scalable structure-aware adapters
-  that boost protein language models (JCIM 2024).'
+description: 'SES-Adapter attaches a serialized structure stream and cross-modal attention to existing PLMs—improving downstream accuracy by 3% on average (up to 11%) while accelerating fine-tuning by 362% on average (up to 1034%) over vanilla fine-tuning.'
 ---
 
 <header class="project-hero">
-  <p class="project-kicker">Journal of Chemical Information and Modeling 2024</p>
-  <h1>A structure adapter sharply lifted fine-tuning, and cut the time</h1>
+  <p class="project-kicker">Journal of Chemical Information and Modeling 2024 · Structure Adapter · Fine-Tuning</p>
+  <h1>Adding 3D Structure to Protein Language Models at Fine-Tuning Time</h1>
   <p class="project-lede">
-    Full structure pretraining is a large bet if all you need is a better fine-tune. SES-Adapter keeps the protein language model and adds a serialized structure stream. The comparison is vanilla fine-tuning of the same backbone.
+    Full structure pretraining is a heavy bet when what you need is a stronger fine-tune. SES-Adapter attaches a serialized structure stream and cross-modal attention to existing PLMs—improving downstream accuracy by 3% on average (up to 11%) while accelerating fine-tuning by 362% on average (up to 1034%) over vanilla fine-tuning.
   </p>
   <p class="project-authors">
     Yang Tan, Mingchen Li, Bingxin Zhou, Bozitao Zhong, Lirong Zheng, Pan Tan, Ziyi Zhou, Huiqun Yu, Guisheng Fan, Liang Hong
@@ -30,28 +29,100 @@ description: 'SES-Adapter: simple, efficient, and scalable structure-aware adapt
   </div>
 </header>
 
-<section class="project-section" id="story">
-  <h2>Background</h2>
-<p>Labels for localization, function, solubility, and annotation often move once a model can see 3D context. Pretraining a new structure foundation model for that movement spends the cost on pretraining, while what you often want is a better fine-tune.</p>
-  <h2>Why this way</h2>
-<p>The backbone stays. A stream of structure tokens is added beside it, and cross-modal attention carries geometry into the residue states during fine-tuning, then into the downstream head. The comparison is vanilla fine-tuning of the same protein language model.</p>
-  <h2>The pain, and why it matters</h2>
-<p>The pain is rebuilding a structure fusion every time the backbone changes. The point is that models you already have, ESM2, ProtBert, ProtT5, Ankh, can meet structure at fine-tuning time, and the training gets shorter as well.</p>
-  <h2>What was done</h2>
-<p>Structure comes from a PDB or AlphaFold model aligned to the sequence, and is serialized into tokens. The repository includes an ESM3 structure-tokenizer path. The scope is nine protein language models, nine datasets, and four task types: localization, function, solubility, and annotation. A JSON or CSV config, or a Hugging Face dataset id, then <code>train.py</code>.</p>
+<p>
+  Downstream protein properties—subcellular localization, function, solubility, and functional annotation—frequently improve once a model can see 3D structural context. Yet pretraining a new structure-aware foundation model from scratch is expensive when the practical objective is better downstream adaptation, and rebuilding custom fusion architectures every time a new sequence backbone arrives quickly becomes unsustainable.
+</p>
+<p>
+  SES-Adapter (Simple, Efficient, and Scalable Structure-Aware Adapter), published in the <em>Journal of Chemical Information and Modeling</em> (2024), brings 3D geometry into existing protein language models—including ESM2, ProtBert, ProtT5, and Ankh—without redesigning or re-pretraining the backbone. Instead of replacing the pretrained model, it injects structural context directly at the fine-tuning layer, evaluated head-to-head against vanilla fine-tuning of the exact same backbone.
+</p>
 
-<figure class="project-figure">
-  <img src="{{ '/images/papers/ses-adapter.png' | relative_url }}" alt="SES-Adapter overview: structure serialization with cross-modal attention on PLMs" loading="lazy">
-  <figcaption>SES-Adapter injects serialized structural tokens into a PLM via cross-modal attention without redesigning the backbone.</figcaption>
-</figure>
-  <h2>What came of it</h2>
-<p>Against vanilla fine-tuning, downstream performance rose by up to 11% and by 3% on average. Training sped up by up to 1034% and by 362% on average, and converged about twice as fast. Memory still follows the backbone. The practical line in the README is a 24 GB GPU.</p>
-  <h2>The analysis</h2>
-<p>The 11% and the 1034% are the best cells. The 3% and the 362% are the more typical movement across the nine-by-nine-by-four suite. The speedup is the wall-clock of the fine-tune. Use the metric the task used: accuracy, F1, MCC, AUROC, Spearman, or multi-label <code>f1_max</code>.</p>
-  <h2>What to keep in view</h2>
-<p>Choose the backbone for the memory you have. The adapter changes how fine-tuning meets structure. It does not turn a large model into a small one.</p>
-  <h2>Where this points</h2>
-<p>Structure can enter an existing protein language model at the fine-tuning layer, without swapping the foundation model every time. When a new backbone arrives, the same road still applies: serialize the structure, cross-modal attention, and the same vanilla-fine-tune comparison, to see whether adding it is worth it.</p>
+<section class="project-section">
+  <h2>Serialized Structure Meets Cross-Modal Attention</h2>
+  <p>
+    Given a PDB or AlphaFold structure aligned to the target sequence, SES-Adapter serializes 3D structural context into discrete tokens (with an ESM3 structure-tokenizer path included in the repository). During fine-tuning, a lightweight cross-modal attention adapter injects that structural stream into the backbone's residue representations before passing them to the downstream prediction head.
+  </p>
+  <div class="project-table-wrap">
+    <table class="project-table project-table--prose">
+      <thead>
+        <tr>
+          <th>Component</th>
+          <th>Configuration / Scope</th>
+          <th>Role in the Workflow</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Structure input</td>
+          <td>Sequence-aligned PDB or AlphaFold model serialized into tokens (including an ESM3 structure-tokenizer path)</td>
+          <td>Supplies 3D geometric context alongside primary sequence</td>
+        </tr>
+        <tr>
+          <td>Adapter fusion</td>
+          <td>Cross-modal attention attached to an unmodified PLM backbone</td>
+          <td>Carries geometric context into residue states during fine-tuning</td>
+        </tr>
+        <tr>
+          <td>Evaluation suite</td>
+          <td>9 PLMs × 9 datasets × 4 task types (localization, function, solubility, annotation)</td>
+          <td>Benchmarks generalization across backbones and task metrics (accuracy, F1, MCC, AUROC, Spearman, multi-label f1_max)</td>
+        </tr>
+        <tr>
+          <td>Entry point &amp; hardware</td>
+          <td>JSON/CSV config or Hugging Face dataset ID via <code>train.py</code></td>
+          <td>Runs directly on standard setups, with a 24 GB GPU as the practical reference in the README</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="project-figure">
+    <img src="{{ '/images/papers/ses-adapter.png' | relative_url }}" alt="SES-Adapter overview" loading="lazy">
+    <figcaption>SES-Adapter overview. SES-Adapter injects serialized structural tokens into a PLM via cross-modal attention without redesigning the backbone.</figcaption>
+  </figure>
+</section>
+
+<section class="project-section">
+  <h2>Faster Convergence and Consistent Gains Over Vanilla Fine-Tuning</h2>
+  <p>
+    Across the 9-model, 9-dataset, 4-task evaluation suite, attaching SES-Adapter outperforms vanilla fine-tuning of the same backbone while substantially cutting wall-clock training time:
+  </p>
+  <div class="project-table-wrap">
+    <table class="project-table project-table--prose">
+      <thead>
+        <tr>
+          <th>Dimension (vs. Vanilla Fine-Tuning)</th>
+          <th>Average Across Suite</th>
+          <th>Peak Setting</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Downstream performance</td>
+          <td>+3%</td>
+          <td>Up to +11%</td>
+        </tr>
+        <tr>
+          <td>Fine-tuning speed (wall-clock)</td>
+          <td>362% faster</td>
+          <td>Up to 1034% faster</td>
+        </tr>
+        <tr>
+          <td>Convergence</td>
+          <td>~2× faster</td>
+          <td>—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Reporting both the suite average and peak cells separates typical day-to-day gains from best-case settings. One practical boundary remains clear on hardware: SES-Adapter changes how fine-tuning absorbs structural signal and cuts training time, but it does not shrink the underlying backbone—peak GPU memory still tracks the PLM you choose, so backbone selection should match available VRAM.
+  </p>
+</section>
+
+<section class="project-section">
+  <h2>A Reusable Bridge as Backbones Evolve</h2>
+  <p>
+    Decoupling structure injection into a fine-tuning adapter keeps structural modeling portable as foundation models turn over. Whenever a stronger sequence PLM is released, the same workflow applies directly without re-pretraining from scratch: serialize the structure, attach cross-modal attention, and compare against vanilla fine-tuning of that backbone to measure whether 3D context pays off on the target task.
+  </p>
 </section>
 
 <section class="project-section">
