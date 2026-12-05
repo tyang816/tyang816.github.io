@@ -231,12 +231,12 @@
   category: fitness
   venue: IEEE BIBM 2024
   venue_zh: IEEE BIBM 2024
-  post_title: "Solubility was pulled from sequence, fold, and chemistry at once"
-  post_title_zh: "序列、折叠和化学性质一起把溶解度拉了出来"
+  post_title: "Disentangling Sequence, Fold, and Chemistry in Protein Solubility Prediction"
+  post_title_zh: "把序列、折叠和化学在溶解度预测里拆开"
   tagline: Multimodal protein solubility prediction
   tagline_zh: 多模态蛋白质溶解度预测
-  summary: "ProtSolM keeps sequence, a ProtSSN structure encoding, and an explicit chemistry vector as separate inputs. pLDDT is in that vector. It is a property of the predicted structure, not of the protein in the cell. The hold-out is PDBSol plus ExternalTest."
-  summary_zh: "ProtSolM 把序列、ProtSSN 的结构编码和一组显式化学特征分成不同输入。向量里有 pLDDT。它是预测结构的性质，不是细胞内那条蛋白的性质。留出集是 PDBSol 加 ExternalTest。"
+  summary: "ProtSolM combines sequence context, ProtSSN structural encodings, and an explicit physicochemical feature vector, keeping pLDDT visible when predicting solubility before expression."
+  summary_zh: "ProtSolM 把序列上下文、ProtSSN 的结构编码和一组显式理化特征合在一起，在表达之前预测溶解度，并让 pLDDT 看得见。"
   url: /blogs/protsolm/
   url_zh: /zh/blogs/protsolm/
   paper: https://ieeexplore.ieee.org/document/10822310

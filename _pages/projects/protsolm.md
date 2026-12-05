@@ -1,6 +1,6 @@
 ---
 permalink: /blogs/protsolm/
-title: "Solubility was pulled from sequence, fold, and chemistry at once"
+title: "Disentangling Sequence, Fold, and Chemistry in Protein Solubility Prediction"
 layout: default
 project: protsolm
 section: overview
@@ -11,15 +11,14 @@ redirect_from:
 - /projects/protsolm/
 - /pub/protsolm/
 - /project/protsolm/
-description: 'ProtSolM: protein solubility prediction with multi-modal sequence, structure,
-  and feature fusion (IEEE BIBM 2024).'
+description: 'ProtSolM combines sequence context, ProtSSN structural encodings, and an explicit physicochemical feature vector—predicting solubility before expression while keeping structural confidence (pLDDT) visible and auditable.'
 ---
 
 <header class="project-hero">
-  <p class="project-kicker">IEEE BIBM 2024</p>
-  <h1>Solubility was pulled from sequence, fold, and chemistry at once</h1>
+  <p class="project-kicker">IEEE BIBM 2024 · Multimodal · Solubility</p>
+  <h1>Disentangling Sequence, Fold, and Chemistry in Protein Solubility Prediction</h1>
   <p class="project-lede">
-    Solubility moves with charge, hydrophobicity, exposed surface, and whether the predicted fold is confident. ProtSolM keeps those as separate inputs, so the fusion can still show which one moved the score.
+    ProtSolM combines sequence context, ProtSSN structural encodings, and an explicit physicochemical feature vector—predicting solubility before expression while keeping structural confidence (pLDDT) visible and auditable.
   </p>
   <p class="project-authors">
     Yang Tan, Jia Zheng, Liang Hong, Bingxin Zhou
@@ -31,37 +30,84 @@ description: 'ProtSolM: protein solubility prediction with multi-modal sequence,
   </div>
 </header>
 
-<section class="project-section" id="story">
-  <h2>Background</h2>
-<p>Whether a protein stays in solution moves with several things at once: net charge, hydrophobicity, how much surface is exposed, and how confident the predicted fold is. Once a pretrained embedding stirs them into one vector, it is hard to see which one pushed the label.</p>
-  <h2>Why this way</h2>
-<p>Three views go in separately. Sequence is context along the chain. Structure is a ProtSSN encoding, fine-tuned from <code>k20_h512</code> by default. The third is a vector written out by hand: composition, GRAVY, secondary-structure composition, hydrogen bonds, exposed-residue fraction, pLDDT, and related terms. Each one can be wrong on its own, and the fusion can still use the other two.</p>
-  <h2>The pain, and why it matters</h2>
-<p>The pain is that solubility is a composite label. Sequence alone misses fold quality and surface. The point is a prediction, before expression, purification, and formulation, that keeps these factors apart, and that shows when the model is borrowing the confidence of the predicted structure.</p>
-  <h2>What was done</h2>
-<p>Evaluation is on PDBSol, with an ExternalTest hold-out. ESMFold structures for both are on Hugging Face. Features, fine-tuning, and evaluation are <code>get_feature.py</code>, <code>run_ft.py</code>, and <code>eval.py</code>. A custom PDB and CSV take the same three scripts.</p>
+<p>
+  Whether a protein stays in solution is never governed by a single signal. Solubility shifts simultaneously with net charge, hydrophobicity, solvent-exposed surface area, and whether the folded conformation itself is well-formed. Sequence-only models miss surface geometry and fold quality altogether; meanwhile, folding everything into a single opaque pretrained embedding blurs which physical factor actually moved the prediction.
+</p>
+<p>
+  ProtSolM, presented at IEEE BIBM 2024, predicts solubility ahead of expression, purification, and formulation by keeping these signals structurally separate. Instead of collapsing everything into one black-box representation, it fuses three distinct views—so even when one modality is noisy, the remaining two can carry the decision, and the contribution of each signal remains interpretable.
+</p>
 
-  <h2>What came of it</h2>
-<p>The comparison the design sets up is sequence alone, against sequence plus fold plus this chemistry vector. The numerical gap against the sequence-only baseline is in the paper’s result table.</p>
-  <h2>The analysis</h2>
-<p>pLDDT is the confidence of this predicted structure. When it moves the score, the model is using “this fold looks reliable,” and on some sets that travels with solubility. Leaving it in the explicit vector keeps that dependence visible.</p>
-  <h2>What to keep in view</h2>
-<p>On your own data, the structure and the label have to belong to the same sequence. Separate the contribution of pLDDT from composition and GRAVY, and you can see which term the model is mainly using.</p>
-  <h2>Where this points</h2>
-<p>Property prediction can split “what is in the sequence,” “what the fold looks like,” and “how confident this fold is.” After solubility, other expression-related labels can be checked along the same three roads.</p>
+<section class="project-section">
+  <h2>Three Views and a Reproducible Pipeline</h2>
+  <p>
+    ProtSolM feeds sequence, learned 3D structure, and explicit biophysical descriptors into a multimodal fusion head. Evaluation is conducted on PDBSol alongside an ExternalTest hold-out split, with ESMFold predicted structures for both benchmarks hosted on <a href="https://huggingface.co/datasets/tyang816/ProtSolM_ESMFold_PDB" target="_blank" rel="noopener noreferrer">Hugging Face</a>. Custom datasets (a PDB structure paired with a CSV table) run through the exact same three-script pipeline:
+  </p>
+  <div class="project-table-wrap">
+    <table class="project-table project-table--prose">
+      <thead>
+        <tr>
+          <th>Modality / Stage</th>
+          <th>Components &amp; Entry Points</th>
+          <th>Role in ProtSolM</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Sequence view</td>
+          <td>Residue-level chain context</td>
+          <td>Captures evolutionary and sequential patterns along the polypeptide</td>
+        </tr>
+        <tr>
+          <td>Structure view</td>
+          <td><a href="{{ '/blogs/protssn/' | relative_url }}">ProtSSN</a> encoding (fine-tuned from <code>k20_h512</code> by default)</td>
+          <td>Encodes local 3D geometric context around each residue</td>
+        </tr>
+        <tr>
+          <td>Explicit chemistry &amp; fold-quality view</td>
+          <td>Composition, GRAVY, secondary-structure composition, hydrogen bonds, exposed-residue fraction, pLDDT, and related descriptors</td>
+          <td>Keeps biophysical properties and fold confidence directly measurable outside black-box embeddings</td>
+        </tr>
+        <tr>
+          <td>Workflow scripts</td>
+          <td><code>get_feature.py</code> → <code>run_ft.py</code> → <code>eval.py</code></td>
+          <td>Runs feature extraction, fine-tuning, and evaluation on PDBSol, ExternalTest, or custom PDB/CSV inputs</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    When applying the pipeline to custom proteins, the input structure and experimental label must correspond to the exact same sequence so structural encodings and explicit descriptors stay aligned with the target assay.
+  </p>
+</section>
+
+<section class="project-section">
+  <h2>Keeping Fold Confidence Visible</h2>
+  <p>
+    The core experimental comparison pits sequence-only baselines against the full multimodal fusion of sequence, 3D fold, and explicit chemistry (with full numerical gains reported in the IEEE BIBM 2024 result tables).
+  </p>
+  <p>
+    Just as important as the benchmark comparison is attribution clarity. Because pLDDT measures the confidence of a predicted fold rather than a direct chemical property, a solubility model can implicitly lean on "this predicted fold looks reliable"—a signal that correlates with solubility on certain datasets. Keeping pLDDT inside the explicit feature vector—separate from amino-acid composition and GRAVY—exposes that dependence directly, letting researchers verify whether a prediction is driven by surface chemistry or by fold confidence.
+  </p>
+</section>
+
+<section class="project-section">
+  <h2>Extending the Three-View Split</h2>
+  <p>
+    Treating protein property prediction as three explicit questions—what is in the sequence, what does the fold look like, and how confident is that fold—gives multimodal models a cleaner diagnostic contract. Beyond solubility, the same three-view framing extends naturally to other expression- and manufacturability-related properties where sequence, structure, and fold reliability interact.
+  </p>
 </section>
 
 <section class="project-section">
   <h2>Citation</h2>
   <p>If you use ProtSolM, please cite:</p>
   <div class="project-cite">
-{% raw %}<pre><code>@inproceedings{tan2024protsolm,
+<pre><code>@inproceedings{tan2024protsolm,
   title={Protsolm: Protein solubility prediction with multi-modal features},
   author={Tan, Yang and Zheng, Jia and Hong, Liang and Zhou, Bingxin},
   booktitle={2024 IEEE International Conference on Bioinformatics and Biomedicine (BIBM)},
   pages={223--232},
   year={2024},
   organization={IEEE}
-}</code></pre>{% endraw %}
+}</code></pre>
   </div>
 </section>
