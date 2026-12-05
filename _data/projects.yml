@@ -48,12 +48,12 @@
   category: agents
   venue: arXiv 2026
   venue_zh: arXiv 2026
-  post_title: "Biophysical reasoning sharply rewrote the ranked mutations"
-  post_title_zh: "生物物理推理大幅改写了已经排好的突变"
+  post_title: "Rank the Library, Reason Over the Shortlist"
+  post_title_zh: "先排文库，再推理短名单"
   tagline: Rank-and-Reason multi-agent mutation selection
   tagline_zh: Rank-and-Reason 多智能体突变筛选
-  summary: "VenusRAR ensembles protein language models to Spearman 0.551 on ProteinGym, then an agent panel audits the shortlist. Top-5 hit rate on ProteinGym-DMS99 rose by up to 367%. Those are different metrics."
-  summary_zh: "VenusRAR 把蛋白质语言模型集成到 ProteinGym Spearman 0.551，再由智能体小组审计短名单。ProteinGym-DMS99 的 Top-5 命中率最高提高约 367%。这是两个不同的指标。"
+  summary: "VenusRAR separates library-wide mutation ranking from biophysical shortlist auditing—lifting ProteinGym Spearman from ~0.518 to ~0.551, and Top-5 hit rate by up to 367% on ProteinGym-DMS99."
+  summary_zh: "VenusRAR 把全库突变排序和生物物理短名单审计拆开。ProteinGym 的 Spearman 从约 0.518 提到约 0.551，ProteinGym-DMS99 的 Top-5 命中率最高提高 367%。"
   url: /blogs/venusrar/
   url_zh: /zh/blogs/venusrar/
   paper: https://arxiv.org/abs/2602.00197

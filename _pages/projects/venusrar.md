@@ -1,6 +1,6 @@
 ---
 permalink: /blogs/venusrar/
-title: "Biophysical reasoning sharply rewrote the ranked mutations"
+title: "Rank the Library, Reason Over the Shortlist"
 layout: default
 project: venusrar
 section: overview
@@ -11,45 +11,91 @@ redirect_from:
 - /projects/venusrar/
 - /pub/venusrar/
 - /project/venusrar/
-description: 'VenusRAR (Rank-and-Reason): multi-agent collaboration for zero-shot
-  protein mutation prediction (arXiv:2602.00197).'
+description: 'VenusRAR separates library-wide mutation ranking from biophysical shortlist auditing—lifting ProteinGym Spearman from ~0.518 to ~0.551, boosting Top-5 hit rate by up to 367% on ProteinGym-DMS99, and achieving a 46.7% positive rate on Cas12i3.'
 ---
 
 <header class="project-hero">
   <p class="project-kicker">Agents · arXiv 2026</p>
-  <h1>Biophysical reasoning sharply rewrote the ranked mutations</h1>
+  <h1>Rank the Library, Reason Over the Shortlist</h1>
   <p class="project-lede">
-    Rank-Stage moves Spearman from about 0.518 to about 0.551. Reason-Stage moves the shortlist: Top-5 hit rate on ProteinGym-DMS99 rose by up to 367%.
+    VenusRAR separates library-wide mutation ranking from biophysical shortlist auditing—lifting ProteinGym Spearman from ~0.518 to ~0.551, boosting Top-5 hit rate by up to 367% on ProteinGym-DMS99, and achieving a 46.7% positive rate on Cas12i3.
   </p>
   <p class="project-authors">
     Yang Tan<sup>*</sup>, Yuanxi Yu<sup>*</sup>, Can Wu, Bozitao Zhong, Mingchen Li, Guisheng Fan, Jiankang Zhu, Yafeng Liang, Nanqing Dong, Liang Hong
     <br><span style="font-size:0.9em;">(* equal contribution)</span>
   </p>
   <div class="project-cta">
-    <a class="project-btn project-btn--primary" href="https://arxiv.org/abs/2602.00197" target="_blank" rel="noopener noreferrer">arXiv</a>
+    <a class="project-btn project-btn--primary" href="https://arxiv.org/abs/2602.00197" target="_blank" rel="noopener noreferrer">arXiv (2602.00197)</a>
     <a class="project-btn project-btn--ghost" href="https://github.com/ai4protein/VenusRAR" target="_blank" rel="noopener noreferrer">Code</a>
     <a class="project-btn project-btn--ghost" href="https://proteingym.org/benchmarks" target="_blank" rel="noopener noreferrer">ProteinGym</a>
   </div>
 </header>
 
-<section class="project-section" id="story">
-  <h2>Background</h2>
-<p>A mutation scorer can post a high correlation over a whole library and still put a large substitution at a buried site near the top. The correlation is taken over every mutant. The ten you would synthesize this week are a much shorter list.</p>
-  <h2>Why this way</h2>
-<p>So the work splits in two. First a group of protein language models ranks the library. Then a panel looks at the top of that list with geometry and packing, and writes the reason down. The first stage answers who ranks higher overall. The second answers which few are worth making.</p>
-  <h2>The pain, and why it matters</h2>
-<p>The pain is the manual review that still sits between a high score and a design you can run. It is slow, and each person brings a different standard. The point is to make that review a second stage you can run again, so the hit rate on the shortlist and the correlation on the library stop sharing one number.</p>
-  <h2>What was done</h2>
-<p>Rank-Stage pools context-aware model signals with a computational expert and a virtual biologist. Reason-Stage is an agent panel that checks geometric and structural constraints and writes the chain of thought. <a href="{{ '/blogs/venusrem/' | relative_url }}">VenusREM</a>, <a href="{{ '/blogs/prosst/' | relative_url }}">ProSST</a>, and <a href="{{ '/blogs/protssn/' | relative_url }}">ProtSSN</a> feed the first stage. The loop can also run through <a href="{{ '/blogs/venusfactory2/' | relative_url }}">VenusFactory2</a>.</p>
+<p>
+  A mutation scorer can post a strong correlation across an entire deep mutational scanning library and still place a bulky substitution inside a buried core near the top of the list. That mismatch reflects a basic gap between benchmarks and wet-lab reality: Spearman correlation evaluates thousands of variants at once, whereas an experimental team only synthesizes a handful of designs next week.
+</p>
+<p>
+  Today, that gap is bridged by manual triage. Before ordering DNA, a researcher inspects top-scoring candidates in a structure viewer, checks packing and geometry, and discards obvious structural failures. That review is slow, subjective, and impossible to reproduce across projects. VenusRAR (Rank-and-Reason) turns this informal second pass into an explicit, repeatable stage—decoupling global library ordering from top-k synthesis selection so the two objectives stop competing inside a single score.
+</p>
 
-  <h2>What came of it</h2>
-<p>On ProteinGym, Rank-Stage reaches Spearman about 0.551, against about 0.518 for the prior VenusREM-class baseline. On ProteinGym-DMS99, Reason-Stage lifts Top-5 hit rate by up to 367%. On Cas12i3, 30 mutants were tested, 14 were positive, 46.7%, including activity gains of 4.23× and 5.05×.</p>
-  <h2>The analysis</h2>
-<p>The 0.551 says the full library is ordered more cleanly. The 367% says the top of the shortlist hits more often. The two numbers describe two stages. The wet-lab round is one nuclease: the shortlist contained real activity gains, and thirty designs show how dense that round was.</p>
-  <h2>What to keep in view</h2>
-<p>When you tell the result, say which stage you mean. The library uses Spearman. The few you would synthesize use hit rate. The fold-changes belong to the Cas12i3 round.</p>
-  <h2>Where this points</h2>
-<p>A ranking model and a structural constraint can split the job. Later systems can keep “how accurate is the library” and “do we make these five” as two steps, and keep the geometric reason from the second step for the next round of experiments.</p>
+<section class="project-section">
+  <h2>Two Stages, Two Distinct Jobs</h2>
+  <p>
+    VenusRAR splits zero-shot mutation prediction into two collaborative multi-agent stages, and can also run directly inside <a href="{{ '/blogs/venusfactory2/' | relative_url }}">VenusFactory2</a>:
+  </p>
+  <ol>
+    <li><strong>Rank-Stage (Library-Wide Ordering).</strong> Context-aware signals from pretrained protein models—<a href="{{ '/blogs/venusrem/' | relative_url }}">VenusREM</a>, <a href="{{ '/blogs/prosst/' | relative_url }}">ProSST</a>, and <a href="{{ '/blogs/protssn/' | relative_url }}">ProtSSN</a>—are pooled through collaboration between a computational expert and a virtual biologist. This stage focuses strictly on ordering the full mutational landscape as cleanly as possible.</li>
+    <li><strong>Reason-Stage (Biophysical Shortlist Auditing).</strong> Once a ranking exists, a multi-agent panel inspects the top candidates against geometric and packing constraints, re-evaluating whether high-scoring mutations actually make structural sense. Rather than outputting an opaque rescore, the panel produces an explicit chain of thought documenting the biophysical rationale behind each decision.</li>
+  </ol>
+</section>
+
+<section class="project-section">
+  <h2>Benchmarks and Wet-Lab Validation</h2>
+  <p>
+    Because each stage optimizes a different decision in the engineering loop, we evaluate them with stage-matched metrics—Spearman correlation for full-library ranking, Top-5 hit rate for shortlist precision, and experimental fold-changes for wet-lab validation:
+  </p>
+  <div class="project-table-wrap">
+    <table class="project-table project-table--prose">
+      <thead>
+        <tr>
+          <th>Stage</th>
+          <th>Benchmark / Target</th>
+          <th>Metric</th>
+          <th>Result</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Rank-Stage</td>
+          <td>ProteinGym</td>
+          <td>Library-wide Spearman</td>
+          <td>~0.551 (up from ~0.518 for prior VenusREM-class baseline)</td>
+        </tr>
+        <tr>
+          <td>Reason-Stage</td>
+          <td>ProteinGym-DMS99</td>
+          <td>Top-5 hit rate</td>
+          <td>Up to +367% lift over uncalibrated shortlists</td>
+        </tr>
+        <tr>
+          <td>End-to-End Wet Lab</td>
+          <td>Cas12i3 nuclease</td>
+          <td>Experimental hit rate &amp; activity</td>
+          <td>14 / 30 positive (46.7%), including 4.23× and 5.05× activity gains</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    The wet-lab campaign on the Cas12i3 nuclease tests whether cleaner top-of-list selection translates under tight experimental budgets. Testing a compact batch of 30 ranked-and-audited mutants yielded 14 positive variants—nearly half the plate—with top designs reaching 4.23× and 5.05× activity gains. While a single nuclease campaign does not stand in for every protein family, it demonstrates that biophysical auditing concentrates real functional hits inside a small synthesis budget.
+  </p>
+</section>
+
+<section class="project-section">
+  <h2>Keeping Selection Auditable Across Rounds</h2>
+  <p>
+    Separating statistical scoring from structural reasoning gives protein engineering workflows a cleaner contract. Future systems do not have to force one scalar score to answer both "how well is the whole library ordered?" and "which five mutants should we synthesize on Monday?" Just as important, recording the geometric rationale from the Reason-Stage turns every design cycle into structured memory that can guide the next round of experiments.
+  </p>
 </section>
 
 <section class="project-section">
