@@ -1,6 +1,6 @@
 ---
 permalink: /blogs/venusx/
-title: "Protein function was opened up at residue, fragment, and domain scale"
+title: "Separating Family Recognition from Fine-Grained Protein Function"
 layout: default
 project: venusx
 section: overview
@@ -11,15 +11,14 @@ redirect_from:
 - /projects/venusx/
 - /pub/venusx/
 - /project/venusx/
-description: 'VenusX: Unlocking Fine-Grained Functional Understanding of Proteins
-  (ICLR 2026).'
+description: 'VenusX benchmarks protein function across residue, fragment, and pairwise scales—explicitly separating mixed-family recognition from cross-family generalization.'
 ---
 
 <header class="project-hero">
   <p class="project-kicker">ICLR 2026</p>
-  <h1>Protein function was opened up at residue, fragment, and domain scale</h1>
+  <h1>Separating Family Recognition from Fine-Grained Protein Function</h1>
   <p class="project-lede">
-    A whole-protein label can look fine while the catalytic residues are wrong. VenusX scores residue, fragment, and pairwise tasks under splits that do and do not share families.
+    A model can predict the right whole-protein label while missing the catalytic residues entirely. VenusX benchmarks protein function across residue, fragment, and pairwise scales—explicitly separating mixed-family recognition from cross-family generalization.
   </p>
   <p class="project-authors">
     Yang Tan, Wenrui Gou, Bozitao Zhong, Huiqun Yu, Liang Hong, Bingxin Zhou
@@ -32,28 +31,75 @@ description: 'VenusX: Unlocking Fine-Grained Functional Understanding of Protein
   </div>
 </header>
 
-<section class="project-section" id="story">
-  <h2>Background</h2>
-<p>Many protein benchmarks hand a model one label for the whole chain. The model can recognize the family and still mark the catalytic residues wrong. In the biology, function often sits at one site, one stretch, or a local match, rather than in a single class for the chain.</p>
-  <h2>Why this way</h2>
-<p>So the evaluation splits at those scales. At a residue, is this an active site, a binding site, a conserved site, a motif, or a domain. At a fragment, what role does the stretch have. In a pairing task, the model does not have to name the function. It only says how close two pieces are. The split then separates “is the family still in the training set” from everything else.</p>
-  <h2>The pain, and why it matters</h2>
-<p>The pain is that one average accuracy stirs these skills together. A model can score well by remembering the family and look as if it understood the function. The point is to leave a separate number for local transfer, for family recognition, and for local matching, so the next change to a model has a skill attached to it.</p>
-  <h2>What was done</h2>
-<p>VenusX names each set by task, annotation, and split. <code>VenusX_Res_Act_MF50</code> is residue-level, active-site, mixed-family, clustered at 50% fragment similarity. Cross-family splits keep train and test families apart. Mixed-family splits share them. MF50 is the fragment multi-class split. F50 and P50 are pairwise similarity at fragment and protein level. Annotations come mostly from InterPro, with BioLiP and SAbDab on some binding and epitope sets. The tables are on the <a href="{{ '/blogs/venusx/leaderboard/' | relative_url }}">leaderboard page</a>.</p>
+<p>
+  Standard protein function benchmarks typically assign a single label to an entire polypeptide chain. Under that setup, a model can score well simply by recognizing which homologous family a sequence belongs to—even while failing to pinpoint the catalytic residues driving the chemistry. Biologically, however, function rarely lives uniformly across a whole chain; it sits at specific active sites, conserved stretches, or local structural matches.
+</p>
+<p>
+  When a benchmark collapses these distinct capabilities into a single headline average, family memorization masks poor local transfer. VenusX unpacks functional evaluation across granular biological scales and explicit generalization splits, attaching separate, interpretable measurements to family recognition, local transfer, and pairwise matching.
+</p>
 
-<figure class="project-figure">
-  <img src="{{ '/images/papers/venusx.png' | relative_url }}" alt="VenusX framework: residue, fragment, and pairwise functional tasks" loading="lazy">
-  <figcaption>VenusX evaluates fine-grained functional understanding across residue, fragment, and pairwise similarity settings.</figcaption>
-</figure>
-  <h2>What came of it</h2>
-<p>On the hard cross-family residue tasks and on fragment MF50, structure-aware models such as SaProt lead. On the easier mixed-family residue tasks, sequence models such as Ankh and ESM2 lead. On F50 active-site matching, ESM-IF and Foldseek lead.</p>
-  <h2>The analysis</h2>
-<p>The pattern lines up with the split. While the family is still in the training split, recognizing it is enough for a sequence model. Once the family is removed, structure carries the local transfer. Pairing asks whether two local pieces correspond, and structure and alignment methods come forward. Average the cross-family number with the mixed-family number and that line disappears.</p>
-  <h2>What to keep in view</h2>
-<p>Before you read a number, read the split in the dataset name. Compare models inside one column. A cross-family number and a mixed-family number answer different questions.</p>
-  <h2>Where this points</h2>
-<p>Later protein models can report “recognized the family” and “found the residues that do the chemistry” as separate lines. VenusX is the set of rulers that keeps those lines apart.</p>
+<section class="project-section">
+  <h2>Three Biological Scales, Two Generalization Regimes</h2>
+  <p>
+    VenusX decomposes functional understanding along two axes: spatial granularity and family overlap.
+  </p>
+  <ul>
+    <li><strong>Residue-level tasks</strong> test whether a model can localize exact biochemical features—active sites, binding sites, conserved sites, motifs, and domains.</li>
+    <li><strong>Fragment-level tasks</strong> (MF50, the fragment multi-class split) evaluate what functional role a local sequence stretch performs.</li>
+    <li><strong>Pairwise similarity tasks</strong> ask how closely two local fragments (F50) or full proteins (P50) correspond functionally, without requiring the model to name an explicit class label.</li>
+  </ul>
+  <p>
+    Across these settings, dataset splits isolate whether the test protein's family was already seen during training: mixed-family splits share families between train and test, whereas cross-family splits hold test families strictly disjoint. Every dataset name encodes its exact task, annotation, and split directly—for example, <code>VenusX_Res_Act_MF50</code> denotes residue-level (Res), active-site (Act), mixed-family evaluation clustered at 50% fragment similarity. Annotations are curated primarily from InterPro, complemented by BioLiP and SAbDab for binding and epitope subsets, with full results published on the <a href="{{ '/blogs/venusx/leaderboard/' | relative_url }}">Leaderboard</a> page.
+  </p>
+  <figure class="project-figure">
+    <img src="{{ '/images/papers/venusx.png' | relative_url }}" alt="The VenusX framework" loading="lazy">
+    <figcaption>The VenusX framework. VenusX evaluates fine-grained functional understanding across residue-level localization, fragment-level multi-class classification, and pairwise similarity matching under both mixed-family and cross-family splits.</figcaption>
+  </figure>
+</section>
+
+<section class="project-section">
+  <h2>What the Splits Reveal About Model Families</h2>
+  <p>
+    Keeping generalization regimes separate exposes a sharp architectural divide that vanishes under pooled averages:
+  </p>
+  <div class="project-table-wrap">
+    <table class="project-table project-table--prose">
+      <thead>
+        <tr>
+          <th>Evaluation Regime</th>
+          <th>Leading Models</th>
+          <th>What Drives Performance</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Mixed-family residue tasks</td>
+          <td>Ankh, ESM2 (sequence models)</td>
+          <td>When homologous families remain in the training set, sequence-based family recognition carries most of the signal.</td>
+        </tr>
+        <tr>
+          <td>Cross-family residue tasks &amp; fragment MF50</td>
+          <td>SaProt (structure-aware models)</td>
+          <td>Once shared families are removed, structural context becomes essential for local functional transfer.</td>
+        </tr>
+        <tr>
+          <td>F50 active-site matching</td>
+          <td>ESM-IF, Foldseek (inverse folding &amp; structural alignment)</td>
+          <td>Direct geometric and structural correspondence dominates when matching local catalytic environments across proteins.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Because mixed-family and cross-family splits test fundamentally different capabilities, averaging them together erases this boundary. Reading the split directly from each dataset name—and comparing models strictly within the same column—prevents family memorization from being mistaken for local mechanistic transfer.
+  </p>
+</section>
+
+<section class="project-section">
+  <h2>Separate Rulers for Separate Capabilities</h2>
+  <p>
+    Progress in protein foundation models is easier to diagnose when "did the model recognize the family?" and "did it locate the residues performing the chemistry?" are reported on separate lines. VenusX provides the benchmark rulers to keep those capabilities distinct as architectures evolve.
+  </p>
 </section>
 
 <section class="project-section">

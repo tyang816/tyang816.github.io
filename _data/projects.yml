@@ -66,12 +66,12 @@
   category: benchmark
   venue: ICLR 2026
   venue_zh: ICLR 2026
-  post_title: "Protein function was opened up at residue, fragment, and domain scale"
-  post_title_zh: "蛋白质功能被大规模拆开，按残基、片段和结构域测试"
+  post_title: "Separating Family Recognition from Fine-Grained Protein Function"
+  post_title_zh: "把家族识别和细粒度蛋白功能拆开"
   tagline: Unlocking fine-grained functional understanding of proteins
   tagline_zh: 解锁蛋白质细粒度功能理解
-  summary: "VenusX keeps local function separate from whole-protein labels. Cross-family residue tasks stay hard. Mixed-family residue tasks, and some pairing tasks, look much easier."
-  summary_zh: "VenusX 把局部功能和整条蛋白的标签拆开。跨家族残基任务仍然难。混家族残基任务，以及一部分配对任务，看起来容易得多。"
+  summary: "VenusX benchmarks protein function across residue, fragment, and pairwise scales, separating mixed-family recognition from cross-family generalization."
+  summary_zh: "VenusX 在残基、片段和配对三个尺度上评测蛋白质功能，并把混家族识别和跨家族泛化明确拆开。"
   url: /blogs/venusx/
   url_zh: /zh/blogs/venusx/
   leaderboard: /blogs/venusx/leaderboard/
