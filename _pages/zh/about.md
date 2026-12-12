@@ -108,3 +108,9 @@ author_profile: true
 - *2025.11 - 至今*，<a class="exp-org" href="https://www.matwings.com/" target="_blank" rel="noopener noreferrer"><img class="exp-logo exp-logo--mono" src="{{ '/images/logos/matwings.svg' | relative_url }}" alt="">上海天鹜科技有限公司</a>，智能体研发负责人
 - *2023.09 - 2025.06*，<a class="exp-org" href="https://www.shlab.org.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo exp-logo--mono" src="{{ '/images/logos/shlab.webp' | relative_url }}" alt="">上海人工智能实验室</a>，科学智能算法实习生
 - *2023.07 - 2023.08*，<a class="exp-org" href="https://www.sciai.com.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo exp-logo--mono" src="{{ '/images/logos/sjtu-cq.svg' | relative_url }}" alt="">沪渝人工智能研究院</a>，大模型开发实习生
+
+<span class='anchor' id='-links'></span>
+
+## 🔗 友链
+{:.home-section}
+- <a href="https://jiajunyu1999.github.io/" target="_blank" rel="noopener noreferrer">Jiajun Yu</a>
