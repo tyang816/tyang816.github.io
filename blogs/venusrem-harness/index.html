@@ -9,18 +9,19 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="style.css?v=4">
-  <script src="data.js?v=4"></script>
-  <script src="app.js?v=4" defer></script>
+  <link rel="stylesheet" href="style.css?v=11">
+  <script src="data.js?v=11"></script>
+  <script src="app.js?v=11" defer></script>
 </head>
 <body>
-<a class="skip-link" href="#leaderboard">Skip to leaderboard</a>
+<a class="skip-link" href="#gains">Skip to harness gains</a>
 <header class="topbar">
   <a class="brand" href="index.html" aria-label="VenusREM-Harness home">
     <img src="assets/favicon.svg" alt="">
     <span class="brand-copy"><span class="brand-name">VenusREM</span><span class="brand-tag">Harness</span></span>
   </a>
   <nav aria-label="Primary navigation">
+    <a href="#gains">Harness gains</a>
     <a href="#leaderboard">Leaderboard</a>
     <a href="#about">Method</a>
     <a href="#cite">Citation</a>
@@ -52,6 +53,7 @@
       </header>
 
       <nav class="post-contents" aria-label="Article contents">
+        <a href="#gains">Harness gains</a>
         <a href="#leaderboard">Leaderboard</a>
         <a href="#results">Results</a>
         <a href="#about">Method</a>
@@ -70,46 +72,61 @@
       <article><b>3.1M</b><span>measured variants</span></article>
     </div>
 
-    <section class="post-section board-block" id="leaderboard">
+    <section class="post-section board-block" id="gains">
       <div class="post-heading">
-        <h2>Leaderboard</h2>
+        <h2>Harness gains</h2>
       </div>
-      <p class="board-intro">Rankings follow the paper tables. ProteinGym lists the substitution comparison across models and functional categories. VenusMutHub and VenusViroHub rank every evaluated model by Spearman, NDCG, AUC, MCC, or top-variant recall. Top cells in each column are highlighted.</p>
+      <p class="board-intro">Each point is one model: raw score on the x-axis, harness score on the y-axis. Points above the diagonal improved.</p>
 
-      <div class="controls" aria-label="Leaderboard controls">
-        <div class="control">
-          <label>Dataset</label>
-          <div class="seg" id="datasetSeg"></div>
+      <div class="controls" aria-label="Harness gains controls">
+        <div class="control-row">
+          <div class="control">
+            <label>Dataset</label>
+            <div class="seg" id="datasetSeg"></div>
+          </div>
+          <div class="control" id="categoryControl">
+            <label>Category</label>
+            <div class="seg" id="categorySeg"></div>
+          </div>
         </div>
-        <div class="control">
-          <label>View</label>
-          <div class="seg" id="viewSeg"></div>
-        </div>
-        <div class="control" id="categoryControl">
-          <label>Category</label>
-          <div class="seg" id="categorySeg"></div>
-        </div>
-        <div class="control">
-          <label for="metric">Metric</label>
-          <select id="metric"></select>
-        </div>
-        <div class="control">
-          <label>Modality</label>
-          <div class="type-filters" id="typeFilters"></div>
+        <div class="control-row">
+          <div class="control">
+            <label>Modality</label>
+            <div class="type-filters" id="typeFilters"></div>
+          </div>
+          <div class="control">
+            <label>Metric</label>
+            <div class="seg" id="metricSeg"></div>
+          </div>
         </div>
       </div>
 
       <p class="result-meta" id="caption">Loading…</p>
 
-      <figure class="figure-card" aria-label="Leaderboard chart">
+      <figure class="figure-card" aria-label="Raw versus harness scatter plot">
         <h3 id="figureTitle">Primary scores</h3>
         <div class="figure-chart" id="figureChart"></div>
         <p class="figure-note" id="figureNote"></p>
       </figure>
+    </section>
 
+    <section class="post-section board-block" id="leaderboard">
+      <div class="post-heading">
+        <h2>Leaderboard</h2>
+      </div>
+      <p class="board-intro">Scores across every category. ProteinGym compares published models with VenusREM2. VenusMutHub and VenusViroHub compare each model's original score with VenusREM2.</p>
+      <div class="controls" aria-label="Leaderboard controls">
+        <div class="control-row">
+          <div class="control">
+            <label>Dataset</label>
+            <div class="seg" id="datasetSegBoard"></div>
+          </div>
+        </div>
+      </div>
+      <p class="result-meta" id="tableCaption">Loading…</p>
       <div class="tablewrap">
         <table id="board">
-          <caption class="sr-only">VenusREM-Harness benchmark results</caption>
+          <caption class="sr-only">Full leaderboard across all categories</caption>
           <thead></thead>
           <tbody></tbody>
         </table>
@@ -167,6 +184,7 @@
       </div>
       <footer class="post-footer">
         <p class="post-footer-links">
+          <a href="#gains">Harness gains</a><span>·</span>
           <a href="#leaderboard">Leaderboard</a><span>·</span>
           <a href="https://arxiv.org/abs/2609.34654">Paper</a><span>·</span>
           <a href="https://arxiv.org/pdf/2609.34654">PDF</a><span>·</span>
