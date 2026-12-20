@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>VenusREM-Harness · Zero-Shot Mutation Fitness Ranking</title>
+  <meta name="description" content="VenusREM-Harness recalibrates frozen protein foundation model scores with evolutionary and structural evidence. VenusREM2 reaches 0.556 Average Spearman on ProteinGym.">
+  <link rel="canonical" href="https://tyang816.github.io/blogs/venusrem-harness/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css?v=1">
+  <script src="data.js?v=1"></script>
+  <script src="app.js?v=1" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#leaderboard">Skip to leaderboard</a>
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="VenusREM-Harness home">
+    <img src="assets/favicon.svg" alt="">
+    <span class="brand-copy"><span class="brand-name">VenusREM</span><span class="brand-tag">Harness</span></span>
+  </a>
+  <nav aria-label="Primary navigation">
+    <a href="#leaderboard">Leaderboard</a>
+    <a href="#about">Method</a>
+    <a href="#cite">Citation</a>
+  </nav>
+  <div class="toplinks">
+    <a href="https://arxiv.org/pdf/2609.34654" target="_blank" rel="noopener">Paper</a>
+    <a href="https://github.com/ai4protein/VenusREM-Harness" target="_blank" rel="noopener">Code ↗</a>
+    <a href="https://proteingym.org/benchmarks" target="_blank" rel="noopener">ProteinGym ↗</a>
+  </div>
+</header>
+
+<main id="about">
+  <article class="research-post page">
+      <header class="post-header">
+        <p class="post-date">Zero-shot fitness prediction</p>
+        <div class="post-title-row">
+          <h1>VenusREM-Harness: A General Harness for Protein Foundation Model Fitness Prediction</h1>
+          <a class="post-paper-link" href="https://arxiv.org/pdf/2609.34654" target="_blank" rel="noopener">Full Paper →</a>
+        </div>
+        <p class="post-byline"><a href="https://tyang816.github.io" target="_blank" rel="noopener">Yang Tan</a><sup>1,2*</sup>, Qijia Tian<sup>1*</sup>, Gangyu Sun<sup>1</sup>, Bozitao Zhong<sup>1</sup>, Mingchen Li<sup>1</sup>, Yuanxi Yu<sup>1</sup>, Nanqing Dong<sup>2,3†</sup>, and Liang Hong<sup>1,3†</sup></p>
+        <p class="post-affiliations">
+          <sup>1</sup>Shanghai Jiao Tong University
+          <span aria-hidden="true">·</span>
+          <sup>2</sup>Shanghai Innovation Institute
+          <span aria-hidden="true">·</span>
+          <sup>3</sup>Shanghai Artificial Intelligence Laboratory
+        </p>
+        <p class="post-affiliations-note">* Equal contribution. † Corresponding authors.</p>
+      </header>
+
+      <nav class="post-contents" aria-label="Article contents">
+        <a href="#leaderboard">Leaderboard</a>
+        <a href="#results">Results</a>
+        <a href="#about">Method</a>
+        <a href="#cite">Citation</a>
+      </nav>
+
+      <section class="post-lede">
+        <p>VenusREM2 ranks first on ProteinGym with Average Spearman 0.556, 0.038 above the previous best. The same harness lifts every one of 71 frozen model configurations on ProteinGym, VenusMutHub, and VenusViroHub.</p>
+        <p>Weights stay frozen. After a backbone scores substitutions, VenusREM-Harness mixes family MSA evidence by model uncertainty, corrects shared amino-acid background bias, and shrinks unreliable or solvent-exposed sites.</p>
+      </section>
+
+    <div class="stat-row">
+      <article><b>0.556</b><span>ProteinGym Average Spearman</span></article>
+      <article><b>71 / 71</b><span>configurations improved</span></article>
+      <article><b>1,211</b><span>assays across 3 benchmarks</span></article>
+      <article><b>3.1M</b><span>measured variants</span></article>
+    </div>
+
+    <section class="post-section board-block" id="leaderboard">
+      <div class="post-heading">
+        <h2>Leaderboard</h2>
+      </div>
+      <p class="board-intro">Rankings follow the paper tables. Switch among ProteinGym, VenusMutHub, and VenusViroHub; sort by Spearman, NDCG, AUC, MCC, or top-variant recall. Harness view ranks calibrated scores. Paired view shows Raw versus harness for the same checkpoint. Official ProteinGym compares VenusREM2 with public substitution baselines. Top cells in each column are highlighted.</p>
+
+      <div class="controls" aria-label="Leaderboard controls">
+        <div class="control">
+          <label>Dataset</label>
+          <div class="seg" id="datasetSeg"></div>
+        </div>
+        <div class="control">
+          <label>View</label>
+          <div class="seg" id="viewSeg"></div>
+        </div>
+        <div class="control" id="categoryControl">
+          <label>Category</label>
+          <div class="seg" id="categorySeg"></div>
+        </div>
+        <div class="control">
+          <label for="metric">Metric</label>
+          <select id="metric"></select>
+        </div>
+        <div class="control">
+          <label>Modality</label>
+          <div class="type-filters" id="typeFilters"></div>
+        </div>
+      </div>
+
+      <p class="result-meta" id="caption">Loading…</p>
+
+      <figure class="figure-card" aria-label="Leaderboard chart">
+        <h3 id="figureTitle">Primary scores</h3>
+        <div class="figure-chart" id="figureChart"></div>
+        <p class="figure-note" id="figureNote"></p>
+      </figure>
+
+      <div class="tablewrap">
+        <table id="board">
+          <caption class="sr-only">VenusREM-Harness benchmark results</caption>
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+      <section class="post-section" id="results">
+        <h2>What the three boards show</h2>
+        <p>On ProteinGym, VenusREM2 is first in all five functional categories and in every taxon, MSA-depth, and mutation-depth split. The uncalibrated six-member ProSST ensemble scores 0.524; the harness raises it to 0.556.</p>
+        <p>VenusMutHub is a different ranking problem: inverse-folding models lead after calibration, with ProteinMPNN v_48_020 at 0.271 assay-macro Spearman. VenusViroHub is virus-only and disjoint from ProteinGym; SaProt 650M-PDB masked readout leads at 0.320 hierarchical Spearman. Immune-escape assays stay near zero for every model.</p>
+      </section>
+
+    <div class="task-flow">
+      <article>
+        <span>01</span>
+        <h3>ProteinGym</h3>
+        <p>217 substitution assays. Primary score is official Average Spearman. VenusREM2: 0.556.</p>
+      </article>
+      <article>
+        <span>02</span>
+        <h3>VenusMutHub</h3>
+        <p>905 assays across stability, activity, PPI, selectivity, and DTI binding. Assay-macro means.</p>
+      </article>
+      <article>
+        <span>03</span>
+        <h3>VenusViroHub</h3>
+        <p>89 viral assays, 616,690 substitutions, no ProteinGym overlap. Phenotype–protein hierarchy.</p>
+      </article>
+    </div>
+
+      <section class="post-section" id="method">
+        <h2>A readout around frozen models</h2>
+        <p>Protein foundation models inherit corpus-wide amino-acid preferences. Family alignments record what a given site actually tolerates. VenusREM-Harness keeps the backbone frozen and rewrites the score field.</p>
+        <p>Adaptive MSA fusion sets the family share from site entropy, wild-type support, and model–MSA agreement, then rescales that share to the two score fields. Coherence-gated calibration removes the protein-wide background only when native scores align with that background. Structural attenuation shrinks sites that are more exposed or less confident than the protein average, without flipping mutation contrasts. VenusREM2 averages z-scored harness outputs from six ProSST vocabularies.</p>
+      </section>
+
+      <div class="post-citation" id="cite">
+        <p>
+          <strong>Citation</strong>
+          Yang Tan, Qijia Tian, Gangyu Sun, Bozitao Zhong, Mingchen Li, Yuanxi Yu, Nanqing Dong, and Liang Hong.
+          A General Harness for Protein Foundation Model Fitness Prediction.
+          2026.
+          <a href="https://arxiv.org/abs/2609.34654">https://arxiv.org/abs/2609.34654</a>
+        </p>
+        <pre class="bibtex">@misc{tan2026venusremharness,
+  title         = {A General Harness for Protein Foundation Model Fitness Prediction},
+  author        = {Yang Tan and Qijia Tian and Gangyu Sun and Bozitao Zhong and Mingchen Li and Yuanxi Yu and Nanqing Dong and Liang Hong},
+  year          = {2026},
+  eprint        = {2609.34654},
+  archivePrefix = {arXiv},
+  primaryClass  = {q-bio.QM},
+  url           = {https://arxiv.org/abs/2609.34654}
+}</pre>
+      </div>
+      <footer class="post-footer">
+        <p class="post-footer-links">
+          <a href="#leaderboard">Leaderboard</a><span>·</span>
+          <a href="https://arxiv.org/abs/2609.34654">Paper</a><span>·</span>
+          <a href="https://arxiv.org/pdf/2609.34654">PDF</a><span>·</span>
+          <a href="https://github.com/ai4protein/VenusREM-Harness">Code</a><span>·</span>
+          <a href="https://proteingym.org/benchmarks">ProteinGym</a>
+        </p>
+      </footer>
+  </article>
+</main>
+</body>
+</html>

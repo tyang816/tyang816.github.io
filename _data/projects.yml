@@ -7,16 +7,18 @@
   slug: venusrem-harness
   image: "/images/papers/venusrem-harness.png"
   category: fitness
-  venue: arXiv 2026
-  venue_zh: arXiv 2026
-  post_title: "Lifting Zero-Shot Mutation Prediction Without Retraining"
+  venue: 2026
+  venue_zh: 2026
+  post_title: "VenusREM-Harness: A General Harness for Protein Foundation Model Fitness Prediction"
   post_title_zh: "不重新训练，抬高零样本突变预测"
   tagline: A general harness for protein foundation model fitness prediction
   tagline_zh: 蛋白质基础模型适应度预测的通用增强框架
-  summary: "A model-agnostic evolutionary and structural harness that improves 71 out of 71 protein model settings across 3.1 million mutations."
+  summary: "VenusREM2 reaches 0.556 Average Spearman on ProteinGym. The harness improves all 71 frozen model settings across ProteinGym, VenusMutHub, and VenusViroHub."
   summary_zh: "一套不依赖具体模型的进化与结构校正。在约 310 万个突变上，71 种蛋白质模型设置全部提高。"
   url: /blogs/venusrem-harness/
   url_zh: /zh/blogs/venusrem-harness/
+  leaderboard: /blogs/venusrem-harness/
+  leaderboard_zh: /blogs/venusrem-harness/
   paper: https://arxiv.org/abs/2609.34654
   code: https://github.com/ai4protein/VenusREM-Harness
   read_min: 8
