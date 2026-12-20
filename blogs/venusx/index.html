@@ -3,13 +3,56 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>VenusX · Fine-Grained Protein Understanding Benchmark</title>
-  <meta name="description" content="VenusX is a large-scale benchmark for residue-, fragment-, and pair-level protein functional understanding. Interactive ICLR 2026 leaderboard.">
+  <title>VenusX: Fine-Grained Protein Function Benchmark and ICLR 2026 Leaderboard</title>
+  <meta name="description" content="VenusX is an ICLR 2026 benchmark for fine-grained protein function understanding at residue, fragment, and pair level, with mixed-family and cross-family splits and an interactive leaderboard.">
+  <meta name="keywords" content="VenusX, protein function prediction, fine-grained protein understanding, protein benchmark, residue-level annotation, fragment-level classification, pairwise protein similarity, protein language model, ICLR 2026, InterPro, BioLiP, SAbDab">
+  <meta name="author" content="Yang Tan">
+  <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://tyang816.github.io/blogs/venusx/">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="https://tyang816.github.io/blogs/venusx/">
+  <link rel="alternate" hreflang="zh-CN" href="https://tyang816.github.io/zh/blogs/venusx/">
+  <link rel="alternate" hreflang="x-default" href="https://tyang816.github.io/blogs/venusx/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yang Tan">
+  <meta property="og:title" content="VenusX: Fine-Grained Protein Function Benchmark and ICLR 2026 Leaderboard">
+  <meta property="og:description" content="VenusX evaluates residue-, fragment-, and pair-level protein functional understanding, with mixed-family and cross-family generalization splits.">
+  <meta property="og:url" content="https://tyang816.github.io/blogs/venusx/">
+  <meta property="og:image" content="https://tyang816.github.io/images/papers/venusx.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="VenusX: Fine-Grained Protein Function Benchmark">
+  <meta name="twitter:description" content="ICLR 2026 VenusX benchmark and leaderboard for residue, fragment, and pair-level protein function.">
+  <meta name="twitter:image" content="https://tyang816.github.io/images/papers/venusx.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "VenusX: Unlocking Fine-Grained Functional Understanding of Proteins",
+    "name": "VenusX",
+    "description": "VenusX is an ICLR 2026 benchmark for fine-grained protein function understanding at residue, fragment, and pair level.",
+    "url": "https://tyang816.github.io/blogs/venusx/",
+    "image": "https://tyang816.github.io/images/papers/venusx.png",
+    "inLanguage": "en",
+    "datePublished": "2026-01",
+    "author": [
+      {"@type": "Person", "name": "Yang Tan"},
+      {"@type": "Person", "name": "Wenrui Gou"},
+      {"@type": "Person", "name": "Bozitao Zhong"},
+      {"@type": "Person", "name": "Huiqun Yu"},
+      {"@type": "Person", "name": "Liang Hong"},
+      {"@type": "Person", "name": "Bingxin Zhou"}
+    ],
+    "keywords": "VenusX, protein function prediction, fine-grained protein understanding, protein benchmark, ICLR 2026",
+    "about": ["protein function prediction", "protein benchmark", "fine-grained protein understanding"],
+    "sameAs": "https://openreview.net/forum?id=zcmL592XRG"
+  }
+  </script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/shashengwan.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/shashengwan.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/shashengwan.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=7">
   <script src="data.js?v=3"></script>
   <script src="app.js?v=3" defer></script>
 </head>
@@ -17,16 +60,16 @@
 <a class="skip-link" href="#leaderboard">Skip to leaderboard</a>
 <header class="topbar">
   <a class="brand" href="index.html" aria-label="VenusX home">
-    <img src="assets/favicon.svg" alt="">
     <span class="brand-copy"><span class="brand-name">Venus</span><span class="brand-tag">X</span></span>
   </a>
   <nav aria-label="Primary navigation">
-    <a href="#about">About</a>
+    <a href="#about">Overview</a>
     <a href="#tasks">Tasks</a>
     <a href="#leaderboard">Leaderboard</a>
+    <a href="#cite">Citation</a>
   </nav>
   <div class="toplinks">
-    <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/49c1879ae366644ce2c17fb39ddea982-Paper-Conference.pdf" target="_blank" rel="noopener">Paper</a>
+    <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/49c1879ae366644ce2c17fb39ddea982-Paper-Conference.pdf" target="_blank" rel="noopener">Paper ↗</a>
     <a href="https://github.com/ai4protein/VenusX" target="_blank" rel="noopener">Code ↗</a>
     <a href="https://huggingface.co/collections/AI4Protein/venusx-dataset" target="_blank" rel="noopener">Data ↗</a>
   </div>
@@ -52,13 +95,6 @@
         </p>
         <p class="post-affiliations-note">* Equal contribution. † Corresponding authors.</p>
       </header>
-
-      <nav class="post-contents" aria-label="Article contents">
-        <a href="#about">Overview</a>
-        <a href="#tasks">Tasks</a>
-        <a href="#leaderboard">Leaderboard</a>
-        <a href="#cite">Citation</a>
-      </nav>
 
       <section class="post-lede">
         <p>Protein function is rarely a whole-molecule property. Catalysis, binding, conservation, motifs, domains, and epitopes are decided by residues and local fragments. VenusX is the first large-scale benchmark built to test whether protein models actually see those parts.</p>

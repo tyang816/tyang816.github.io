@@ -92,6 +92,7 @@ button, select, input { font: inherit; }
   font-size: 13.5px;
   font-weight: 500;
   padding-top: 2px;
+  white-space: nowrap;
 }
 .topbar nav a:hover { color: var(--ink); }
 .topbar nav a[aria-current="page"] { color: var(--ink); border-color: var(--accent); }
@@ -103,6 +104,7 @@ button, select, input { font: inherit; }
   font-size: 12.5px;
   font-weight: 600;
 }
+.toplinks a { white-space: nowrap; }
 .toplinks a:hover { color: var(--accent-ink); }
 
 .page {
@@ -159,18 +161,6 @@ button, select, input { font: inherit; }
   color: var(--faint);
   font-size: 11px;
 }
-
-.post-contents {
-  padding: 16px 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 21px;
-  border-bottom: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 11.5px;
-  font-weight: 600;
-}
-.post-contents a:hover { color: var(--accent-ink); }
 
 .post-lede { width: 100%; max-width: none; min-width: 0; padding: 47px 0 5px; }
 .post-lede > p, .post-section > p {
@@ -517,6 +507,7 @@ td.best { background: #e5eff4 !important; color: var(--best); font-weight: 700; 
 }
 .source-link { color: var(--accent-ink); font-weight: 700; }
 
+#about, #cite { scroll-margin-top: 80px; }
 .post-citation {
   width: 100%;
   max-width: none;
@@ -581,16 +572,20 @@ td.best { background: #e5eff4 !important; color: var(--best); font-weight: 700; 
 @media (max-width: 720px) {
   .figure-axis span:not(.is-first):not(.is-last) { display: none; }
 }
-@media (max-width: 650px) {
+@media (max-width: 780px) {
   .topbar {
     height: auto;
     min-height: 58px;
     flex-wrap: wrap;
     padding-top: 10px;
+    gap: 10px 14px;
   }
-  .brand { width: 100%; }
-  .topbar nav { height: 38px; order: 3; width: 100%; gap: 14px; }
-  .toplinks { position: absolute; right: 16px; top: 17px; }
+  .brand { width: auto; max-width: 100%; }
+  .topbar nav { height: auto; min-height: 38px; order: 3; width: 100%; gap: 12px 14px; flex-wrap: wrap; }
+  .toplinks { position: static; margin-left: auto; }
+  .post-section, #about, #cite { scroll-margin-top: 118px; }
+}
+@media (max-width: 650px) {
   .post-header { padding-top: 44px; }
   .post-title-row { display: block; }
   .post-header h1 { font-size: 34px; }

@@ -3,10 +3,10 @@
   if (!DATA) return;
 
   const TYPE_COLOR = {
-    structure: "#9b5d2e",
-    inverse: "#9c5b4d",
-    masked: "#3d7a78",
-    ar: "#6b5b8a",
+    structure: "#2878b5",
+    inverse: "#3a923a",
+    masked: "#e1812c",
+    ar: "#c33c54",
     evo: "#4e7492",
     other: "#7a736b",
   };
@@ -14,6 +14,7 @@
 
   const state = {
     dataset: "proteingym",
+    boardDataset: "proteingym",
     category: "overall",
     metric: "spearman",
     hiddenTypes: new Set(),
@@ -31,6 +32,8 @@
     }[c]));
 
   const datasetOf = () => DATA.datasets.find((d) => d.id === state.dataset) || DATA.datasets[0];
+  const boardDatasetOf = () => DATA.datasets.find((d) => d.id === state.boardDataset) || DATA.datasets[0];
+  const boardCategoriesOf = () => boardDatasetOf().boardCategories || boardDatasetOf().categories;
   const metricLabel = () => DATA.metrics.find((m) => m.id === state.metric)?.label || state.metric;
   const categoryLabel = () =>
     datasetOf().categories.find((c) => c.id === state.category)?.label || state.category;
@@ -57,7 +60,9 @@
 
   const ensureState = () => {
     if (state.dataset === "official") state.dataset = "proteingym";
+    if (state.boardDataset === "official") state.boardDataset = "proteingym";
     if (!DATA.datasets.some((d) => d.id === state.dataset)) state.dataset = "proteingym";
+    if (!DATA.datasets.some((d) => d.id === state.boardDataset)) state.boardDataset = "proteingym";
     if (state.metric !== "spearman") state.category = "overall";
     const cats = datasetOf().categories;
     if (!cats.some((c) => c.id === state.category)) state.category = "overall";
@@ -76,14 +81,25 @@
 
   const isVenusREM2 = (row) => row.highlight || row.model === "VenusREM2";
 
+  const modelNote = (row) => {
+    if (isVenusREM2(row)) return "Sequence–structure–evolution";
+    if (row.typeLabel) return row.typeLabel;
+    if (row.type === "inverse") return "Inverse folding";
+    if (row.type === "structure") return "Structure-aware";
+    if (row.type === "masked") return "Masked LM";
+    if (row.type === "ar") return "Autoregressive LM";
+    if (row.type === "evo") return "Evolution";
+    return "";
+  };
+
   const tableScore = (row, category) => {
-    if (state.dataset === "proteingym") return row.scores[category];
-    const block = row.spearman[state.dataset];
+    if (state.boardDataset === "proteingym") return row.scores[category];
+    const block = row.spearman[state.boardDataset];
     return isVenusREM2(row) ? block.vrh[category] : block.raw[category];
   };
 
   const tableRows = () => {
-    const rows = state.dataset === "proteingym" ? DATA.officialProteinGym : DATA.configs;
+    const rows = state.boardDataset === "proteingym" ? DATA.officialProteinGym : DATA.configs;
     return [...rows].sort((a, b) => {
       const av = tableScore(a, "overall");
       const bv = tableScore(b, "overall");
@@ -121,7 +137,7 @@
     ensureState();
     const datasetItems = DATA.datasets.map((d) => ({ id: d.id, label: d.label }));
     renderSeg(document.getElementById("datasetSeg"), datasetItems, state.dataset);
-    renderSeg(document.getElementById("datasetSegBoard"), datasetItems, state.dataset);
+    renderSeg(document.getElementById("datasetSegBoard"), datasetItems, state.boardDataset);
 
     const catWrap = document.getElementById("categoryControl");
     catWrap.hidden = state.metric !== "spearman";
@@ -152,19 +168,6 @@
     return ticks;
   };
 
-  const paretoFront = (points) => {
-    const sorted = [...points].sort((a, b) => a.raw - b.raw || a.vrh - b.vrh);
-    const front = [];
-    let best = -Infinity;
-    for (let i = sorted.length - 1; i >= 0; i -= 1) {
-      if (sorted[i].vrh > best + 1e-12) {
-        front.push(sorted[i]);
-        best = sorted[i].vrh;
-      }
-    }
-    return front.reverse();
-  };
-
   const renderChart = (rows) => {
     const points = rows
       .map((r) => {
@@ -174,13 +177,7 @@
         return { row: r, raw, vrh, delta: vrh - raw };
       })
       .filter(Boolean);
-    const front = paretoFront(points);
-    const frontIds = new Set(front.map((p) => p.row.id));
-    const improved = points.filter((p) => p.delta > 0).length;
-    const meanDelta = points.length ? points.reduce((s, p) => s + p.delta, 0) / points.length : 0;
     const bestRaw = points.length ? Math.max(...points.map((p) => p.raw)) : 0;
-    const bestHarness = points.length ? Math.max(...points.map((p) => p.vrh)) : 0;
-    const beatBestRaw = points.filter((p) => p.vrh > bestRaw + 1e-12).length;
 
     const vals = points.flatMap((p) => [p.raw, p.vrh]);
     let lo = vals.length ? Math.min(...vals) : 0;
@@ -225,21 +222,11 @@
       })
       .join("");
 
-    const frontLine =
-      front.length > 1
-        ? `<polyline fill="none" stroke="#2d3337" stroke-width="1.8" points="${front
-            .map((p) => `${xOf(p.raw).toFixed(1)},${yOf(p.vrh).toFixed(1)}`)
-            .join(" ")}"/>`
-        : "";
-
     const labeledPoints = [];
     const bestPoint = [...points].sort((a, b) => b.vrh - a.vrh)[0];
     const maxGain = [...points].sort((a, b) => b.delta - a.delta)[0];
     if (bestPoint) labeledPoints.push(bestPoint);
     if (maxGain && maxGain.row.id !== bestPoint?.row.id) labeledPoints.push(maxGain);
-    front.forEach((p) => {
-      if (!labeledPoints.some((q) => q.row.id === p.row.id)) labeledPoints.push(p);
-    });
     const placed = [];
     const labelMarkup = labeledPoints
       .map((p) => {
@@ -310,14 +297,9 @@
         const x = xOf(p.raw);
         const y = yOf(p.vrh);
         const color = TYPE_COLOR[p.row.type] || "#7a736b";
-        const r = frontIds.has(p.row.id) ? 6.2 : 4.6;
-        const ring = frontIds.has(p.row.id)
-          ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9.2" fill="none" stroke="#2d3337" stroke-width="1.3"/>`
-          : "";
         return `<g class="scatter-point" tabindex="0" data-id="${esc(p.row.id)}" data-model="${esc(p.row.model)}" data-raw="${fmt(p.raw)}" data-vrh="${fmt(p.vrh)}" data-delta="${fmtDelta(p.delta)}">
-          ${ring}
           <circle class="hit" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" fill="transparent"/>
-          <circle class="dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${color}" stroke="#fffefa" stroke-width="1.2"/>
+          <circle class="dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.6" fill="${color}" stroke="#fffefa" stroke-width="1.2"/>
         </g>`;
       })
       .join("");
@@ -326,12 +308,6 @@
     document.getElementById("figureTitle").textContent =
       `${datasetOf().label} · ${metric} · ${state.metric === "spearman" ? categoryLabel() : "Overall"}`;
     document.getElementById("figureChart").innerHTML = `
-      <div class="scatter-stats">
-        <span><b>${improved} / ${points.length}</b> improved</span>
-        <span>mean Δ <b>${fmtDelta(meanDelta)}</b></span>
-        <span>best harness <b>${fmt(bestHarness)}</b></span>
-        <span><b>${beatBestRaw}</b> beat the best raw score</span>
-      </div>
       <svg class="scatter-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter plot of raw versus harness ${esc(metric)}">
         <rect class="plot-bg" x="${pad.l}" y="${pad.t}" width="${plotW}" height="${plotH}" fill="#fffefa" stroke="#e2dbd2"/>
         ${liftBand}
@@ -339,7 +315,6 @@
         ${diag}
         ${ref}
         ${stems}
-        ${frontLine}
         ${dots}
         ${labelMarkup}
         <text class="axis-label" x="${pad.l + plotW / 2}" y="${H - 12}" text-anchor="middle">Raw ${esc(metric)}</text>
@@ -349,7 +324,6 @@
       <div class="scatter-legend">
         <span class="is-diag"><i></i>No change</span>
         <span class="is-stem"><i></i>Harness gain</span>
-        <span class="is-front"><i></i>Pareto front</span>
         <span class="is-ref"><i></i>Best raw score</span>
       </div>`;
     document.getElementById("figureNote").textContent =
@@ -397,6 +371,7 @@
       points.forEach((n) => n.classList.remove("is-active"));
     };
     const openRank = (el) => {
+      if (state.boardDataset !== state.dataset) return;
       const idx = tableRows().findIndex((r) => r.model === el.dataset.model || r.id === el.dataset.id);
       if (idx < 0) return;
       state.page = Math.floor(idx / PAGE_SIZE) + 1;
@@ -424,7 +399,7 @@
 
   const renderTable = (rows) => {
     const table = document.getElementById("board");
-    const cats = datasetOf().categories;
+    const cats = boardCategoriesOf();
     const cols = [
       { key: "rank", label: "#", klass: "col-rank" },
       { key: "model", label: "Model", klass: "col-model" },
@@ -442,13 +417,13 @@
     const start = pageStart(rows);
     table.tBodies[0].innerHTML = pageRows(rows)
       .map((r, i) => {
-        const sub = r.readout ? `${r.typeLabel} · ${r.readout}` : r.typeLabel;
+        const sub = modelNote(r);
         const star = isVenusREM2(r) ? " ★" : "";
         const cells = cats
           .map((c) => {
             const v = tableScore(r, c.id);
             const isBest = v != null && v === best[c.id];
-            const klass = c.id === "overall" ? "col-mean score-cell" : "col-num";
+            const klass = c.id === "overall" ? "col-mean" : "col-num";
             return `<td class="${klass}${isBest ? " best" : ""}">${fmt(v)}</td>`;
           })
           .join("");
@@ -466,17 +441,19 @@
     const extra = state.metric === "spearman" ? categoryLabel() : metricLabel();
     document.getElementById("caption").textContent =
       `${ds.label} · ${ds.assays} assays · ${extra} · ${rows.length} models`;
+    const boardDs = boardDatasetOf();
     const board = tableRows();
     const note =
-      state.dataset === "proteingym"
+      state.boardDataset === "proteingym"
         ? "ProteinGym leaderboard across all categories. VenusREM2 is the new model."
-        : `${ds.label} original scores across all categories, compared with VenusREM2.`;
+        : `${boardDs.label} original scores across all categories, compared with VenusREM2.`;
     document.getElementById("tableCaption").textContent = `${note} ${board.length} models.`;
   };
 
   const syncUrl = () => {
     const url = new URL(location.href);
     url.searchParams.set("dataset", state.dataset);
+    url.searchParams.set("board", state.boardDataset);
     url.searchParams.set("metric", state.metric);
     url.searchParams.set("category", state.category);
     url.searchParams.delete("view");
@@ -522,6 +499,8 @@
   const readUrl = () => {
     const q = new URLSearchParams(location.search);
     if (q.get("dataset")) state.dataset = q.get("dataset");
+    if (q.get("board")) state.boardDataset = q.get("board");
+    else if (q.get("dataset")) state.boardDataset = q.get("dataset");
     if (q.get("metric")) state.metric = q.get("metric");
     if (q.get("category")) state.category = q.get("category");
     if (q.get("page")) state.page = Math.max(1, parseInt(q.get("page"), 10) || 1);
@@ -538,16 +517,18 @@
     readUrl();
     ensureState();
 
-    const pickDataset = (btn) => {
+    bindSeg(document.getElementById("datasetSeg"), (btn) => {
       state.dataset = btn.dataset.id;
       state.hiddenTypes.clear();
       state.category = "overall";
       state.metric = "spearman";
+      render();
+    });
+    bindSeg(document.getElementById("datasetSegBoard"), (btn) => {
+      state.boardDataset = btn.dataset.id;
       state.page = 1;
       render();
-    };
-    bindSeg(document.getElementById("datasetSeg"), pickDataset);
-    bindSeg(document.getElementById("datasetSegBoard"), pickDataset);
+    });
     bindSeg(document.getElementById("categorySeg"), (btn) => {
       state.category = btn.dataset.id;
       state.metric = "spearman";

@@ -3,37 +3,84 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>A General Harness for Protein Foundation Model Fitness Prediction</title>
-  <meta name="description" content="VenusREM-Harness recalibrates frozen protein foundation model scores with evolutionary and structural evidence. VenusREM2 reaches 0.556 Average Spearman on ProteinGym.">
+  <title>VenusREM-Harness: Zero-Shot Protein Fitness Prediction with Protein Foundation Models</title>
+  <meta name="description" content="VenusREM-Harness is a training-free harness for zero-shot protein fitness prediction with frozen protein foundation models. VenusREM2 reaches 0.556 Average Spearman on ProteinGym. The page also introduces VenusViroHub.">
+  <meta name="keywords" content="VenusREM-Harness, VenusREM2, VenusViroHub, VenusMutHub, ProteinGym, protein fitness, zero-shot fitness, protein foundation model, mutation effect prediction, protein language model, inverse folding">
+  <meta name="author" content="Yang Tan">
+  <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://tyang816.github.io/blogs/venusrem-harness/">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="https://tyang816.github.io/blogs/venusrem-harness/">
+  <link rel="alternate" hreflang="zh-CN" href="https://tyang816.github.io/zh/blogs/venusrem-harness/">
+  <link rel="alternate" hreflang="x-default" href="https://tyang816.github.io/blogs/venusrem-harness/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yang Tan">
+  <meta property="og:title" content="VenusREM-Harness: Zero-Shot Protein Fitness Prediction with Protein Foundation Models">
+  <meta property="og:description" content="VenusREM-Harness recalibrates frozen protein foundation models for zero-shot protein fitness prediction. VenusREM2 reaches 0.556 on ProteinGym. Includes VenusViroHub.">
+  <meta property="og:url" content="https://tyang816.github.io/blogs/venusrem-harness/">
+  <meta property="og:image" content="https://tyang816.github.io/images/papers/venusrem-harness.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="VenusREM-Harness: Zero-Shot Protein Fitness Prediction">
+  <meta name="twitter:description" content="A general harness for protein foundation model fitness prediction. VenusREM2, ProteinGym, VenusMutHub, and VenusViroHub.">
+  <meta name="twitter:image" content="https://tyang816.github.io/images/papers/venusrem-harness.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "A General Harness for Protein Foundation Model Fitness Prediction",
+    "name": "VenusREM-Harness",
+    "description": "VenusREM-Harness is a training-free harness for zero-shot protein fitness prediction with frozen protein foundation models. VenusREM2 reaches 0.556 Average Spearman on ProteinGym.",
+    "url": "https://tyang816.github.io/blogs/venusrem-harness/",
+    "image": "https://tyang816.github.io/images/papers/venusrem-harness.png",
+    "inLanguage": "en",
+    "datePublished": "2026-09",
+    "author": [
+      {"@type": "Person", "name": "Yang Tan"},
+      {"@type": "Person", "name": "Qijia Tian"},
+      {"@type": "Person", "name": "Bingxin Zhou"},
+      {"@type": "Person", "name": "Gangyu Sun"},
+      {"@type": "Person", "name": "Bozitao Zhong"},
+      {"@type": "Person", "name": "Mingchen Li"},
+      {"@type": "Person", "name": "Yuanxi Yu"},
+      {"@type": "Person", "name": "Nanqing Dong"},
+      {"@type": "Person", "name": "Liang Hong"}
+    ],
+    "keywords": "VenusREM-Harness, VenusREM2, VenusViroHub, protein fitness, zero-shot fitness, protein foundation model",
+    "about": ["protein fitness", "zero-shot fitness prediction", "protein foundation model", "VenusViroHub"],
+    "sameAs": "https://arxiv.org/abs/2609.34654"
+  }
+  </script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/shashengwan.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/shashengwan.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/shashengwan.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="style.css?v=11">
-  <script src="data.js?v=11"></script>
-  <script src="app.js?v=11" defer></script>
+  <link rel="stylesheet" href="style.css?v=23">
+  <script src="data.js?v=14"></script>
+  <script src="app.js?v=21" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#gains">Skip to harness gains</a>
 <header class="topbar">
   <a class="brand" href="index.html" aria-label="VenusREM-Harness home">
-    <img src="assets/favicon.svg" alt="">
     <span class="brand-copy"><span class="brand-name">VenusREM</span><span class="brand-tag">Harness</span></span>
   </a>
   <nav aria-label="Primary navigation">
     <a href="#gains">Harness gains</a>
     <a href="#leaderboard">Leaderboard</a>
-    <a href="#about">Method</a>
+    <a href="#results">Results</a>
+    <a href="#virohub">VenusViroHub</a>
+    <a href="#method">Method</a>
     <a href="#cite">Citation</a>
   </nav>
   <div class="toplinks">
-    <a href="https://arxiv.org/pdf/2609.34654" target="_blank" rel="noopener">Paper</a>
+    <a href="https://arxiv.org/pdf/2609.34654" target="_blank" rel="noopener">Paper ↗</a>
     <a href="https://github.com/ai4protein/VenusREM-Harness" target="_blank" rel="noopener">Code ↗</a>
     <a href="https://proteingym.org/benchmarks" target="_blank" rel="noopener">ProteinGym ↗</a>
   </div>
 </header>
 
-<main id="about">
+<main>
   <article class="research-post page">
       <header class="post-header">
         <p class="post-date">Zero-shot fitness prediction</p>
@@ -52,17 +99,15 @@
         <p class="post-affiliations-note">* Equal contribution. † Corresponding authors.</p>
       </header>
 
-      <nav class="post-contents" aria-label="Article contents">
-        <a href="#gains">Harness gains</a>
-        <a href="#leaderboard">Leaderboard</a>
-        <a href="#results">Results</a>
-        <a href="#about">Method</a>
-        <a href="#cite">Citation</a>
-      </nav>
-
       <section class="post-lede">
-        <p>VenusREM2 ranks first on ProteinGym with Average Spearman 0.556, 0.038 above the previous best. The same harness lifts every one of 71 frozen model configurations on ProteinGym, VenusMutHub, and VenusViroHub.</p>
-        <p>Weights stay frozen. After a backbone scores substitutions, VenusREM-Harness mixes family MSA evidence by model uncertainty, corrects shared amino-acid background bias, and shrinks unreliable or solvent-exposed sites.</p>
+        <p>Inspired by the harnesses used around large language models, we built VenusREM-Harness. It is a training-free inference layer for fitness prediction: the protein foundation model stays frozen, and the harness recalibrates its substitution scores.</p>
+        <p>After a backbone scores the mutants, the harness mixes in family MSA evidence when the model is uncertain, corrects shared amino-acid preferences, and shrinks scores at unreliable or solvent-exposed sites.</p>
+        <p>The paper makes three contributions.</p>
+        <ul class="contrib-list">
+          <li><strong>VenusREM-Harness.</strong> Adaptive MSA fusion, gated background correction, and structural weighting in one framework for frozen protein foundation models. Across ProteinGym, VenusMutHub, and VenusViroHub — 1,211 assays and 3.1 million measured variants — all 71 configurations improve Spearman correlation, with an average gain of 0.073.</li>
+          <li><strong>VenusViroHub.</strong> A viral protein dataset for community benchmarking and for studies of immune escape and other viral phenotypes. It contains 616,690 substitutions from 89 assays, covering 18 virus types, 52 wild-type sequences, and seven phenotypes.</li>
+          <li><strong>VenusREM2.</strong> The harness applied to six ProSST checkpoints. The ensemble sets a new state of the art on the official ProteinGym comparison, with Average Spearman 0.556 (+0.038). After model inference, array operations make MSA counting 62.3× faster and mutation scoring 20.7× faster than the original VenusREM loops.</li>
+        </ul>
       </section>
 
     <div class="stat-row">
@@ -136,32 +181,121 @@
 
       <section class="post-section" id="results">
         <h2>What the three boards show</h2>
-        <p>On ProteinGym, VenusREM2 is first in all five functional categories and in every taxon, MSA-depth, and mutation-depth split. The uncalibrated six-member ProSST ensemble scores 0.524; the harness raises it to 0.556.</p>
-        <p>VenusMutHub is a different ranking problem: inverse-folding models lead after calibration, with ProteinMPNN v_48_020 at 0.271 assay-macro Spearman. VenusViroHub is virus-only and disjoint from ProteinGym; SaProt 650M-PDB masked readout leads at 0.320 hierarchical Spearman. Immune-escape assays stay near zero for every model.</p>
+        <p>On <a href="https://proteingym.org/" target="_blank" rel="noopener">ProteinGym</a>, VenusREM2 is first in all five functional categories and in every taxon, MSA-depth, and mutation-depth split. The uncalibrated six-member ProSST ensemble scores 0.524; the harness raises it to 0.556.</p>
+        <p><a href="https://doi.org/10.1016/j.apsb.2025.03.028" target="_blank" rel="noopener">VenusMutHub</a> is a different ranking problem: inverse-folding models lead after calibration, with ProteinMPNN v_48_020 at 0.271 assay-macro Spearman. <a href="#virohub">VenusViroHub</a> is virus-only and disjoint from ProteinGym; SaProt 650M-PDB masked readout leads at 0.320 hierarchical Spearman. Immune-escape assays stay near zero for every model.</p>
       </section>
 
     <div class="task-flow">
       <article>
         <span>01</span>
-        <h3>ProteinGym</h3>
+        <h3><a href="https://proteingym.org/" target="_blank" rel="noopener">ProteinGym</a></h3>
         <p>217 substitution assays. Primary score is Average Spearman. VenusREM2: 0.556.</p>
+        <p class="card-links">
+          <a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/cac723e5ff29f65e3fcbb0739ae91bee-Abstract-Datasets_and_Benchmarks.html" target="_blank" rel="noopener">Paper ↗</a>
+          <a href="https://proteingym.org/" target="_blank" rel="noopener">Website ↗</a>
+        </p>
       </article>
       <article>
         <span>02</span>
-        <h3>VenusMutHub</h3>
+        <h3><a href="https://doi.org/10.1016/j.apsb.2025.03.028" target="_blank" rel="noopener">VenusMutHub</a></h3>
         <p>905 assays across stability, activity, PPI, selectivity, and DTI binding. Assay-macro means.</p>
+        <p class="card-links">
+          <a href="https://doi.org/10.1016/j.apsb.2025.03.028" target="_blank" rel="noopener">Paper ↗</a>
+        </p>
       </article>
       <article>
         <span>03</span>
-        <h3>VenusViroHub</h3>
+        <h3><a href="#virohub">VenusViroHub</a></h3>
         <p>89 viral assays, 616,690 substitutions, no ProteinGym overlap. Phenotype–protein hierarchy.</p>
+        <p class="card-links">
+          <a href="#virohub">Dataset notes</a>
+        </p>
       </article>
     </div>
 
+      <section class="post-section" id="virohub">
+        <h2>VenusViroHub</h2>
+        <p>VenusViroHub is the viral mutation benchmark curated for this paper. It complements ProteinGym’s broad deep mutational scanning coverage and VenusMutHub’s small-scale biochemical measurements. The collection is virus-only, and no retained assay repeats a measurement already present in ProteinGym or VenusMutHub.</p>
+        <p>Each assay was rebuilt from published mutant-level measurements and its wild-type sequence. Residue numbering follows the experimental construct, and score directions were standardized so that a larger value is a more favorable outcome for the reported phenotype. Missing scores, unmappable mutations, wild-type mismatches, and duplicate records were removed. Wild-type controls remain in the data files and are excluded from every evaluation metric.</p>
+
+        <div class="stat-row">
+          <article><b>89</b><span>viral DMS assays</span></article>
+          <article><b>52</b><span>wild-type sequences</span></article>
+          <article><b>18</b><span>virus types</span></article>
+          <article><b>616,690</b><span>single substitutions</span></article>
+        </div>
+
+        <h3>Source and coverage</h3>
+        <p>Candidate assays came from public data portals, repositories, cited studies, and recent literature. Retention required a quantitative single-substitution table, a recoverable wild-type sequence, mappable numbering, and about 400 or more substitutions after quality control. Assays were distinguished by study, virus strain, protein or scanned region, and phenotype.</p>
+        <p>The collection covers 18 virus types. Named viruses in the assay tables include HIV-1, influenza A, SARS-CoV-2, related bat coronaviruses, human coronavirus 229E, Zika, Nipah, Lassa, rabies, RSV, chikungunya, coxsackievirus B3, enterovirus A, and hepatitis B. SARS-CoV-2 accounts for 38 of the 89 assays. After quality control the files keep 642,737 rows: 616,690 substitutions and 26,047 wild-type controls.</p>
+
+        <h3>Phenotype distribution</h3>
+        <p>Seven phenotype groups cover immune escape, cell entry, receptor binding, expression, viral fitness, stability, and activity. Immune escape and cell entry are kept as separate groups, with 21 and 18 assays.</p>
+        <div class="tablewrap plain-table">
+          <table>
+            <caption class="sr-only">VenusViroHub phenotype composition after quality control</caption>
+            <thead>
+              <tr>
+                <th>Phenotype</th>
+                <th class="num">Assays</th>
+                <th class="num">Substitutions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Immune escape</td><td class="num">21</td><td class="num">148,468</td></tr>
+              <tr><td>Cell entry</td><td class="num">18</td><td class="num">189,048</td></tr>
+              <tr><td>Binding</td><td class="num">17</td><td class="num">90,245</td></tr>
+              <tr><td>Expression</td><td class="num">15</td><td class="num">58,120</td></tr>
+              <tr><td>Fitness</td><td class="num">15</td><td class="num">114,287</td></tr>
+              <tr><td>Stability</td><td class="num">2</td><td class="num">11,187</td></tr>
+              <tr><td>Activity</td><td class="num">1</td><td class="num">5,335</td></tr>
+              <tr><td>Total</td><td class="num">89</td><td class="num">616,690</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Evaluation</h3>
+        <p>The primary score is hierarchical Spearman. Assays are averaged within each protein and phenotype, then proteins within each phenotype, then the seven phenotypes. This keeps densely assayed proteins from dominating the board. Immune-escape assays remain near zero for every model.</p>
+        <p>Sources, processing records, and evaluation code are released with the paper: <a href="https://arxiv.org/abs/2609.34654" target="_blank" rel="noopener">arXiv ↗</a>, <a href="https://github.com/ai4protein/VenusREM-Harness" target="_blank" rel="noopener">GitHub ↗</a>, and <a href="https://huggingface.co/datasets/AI4Protein/VenusREM-Harness" target="_blank" rel="noopener">Hugging Face ↗</a>.</p>
+      </section>
+
       <section class="post-section" id="method">
-        <h2>A readout around frozen models</h2>
-        <p>Protein foundation models inherit corpus-wide amino-acid preferences. Family alignments record what a given site actually tolerates. VenusREM-Harness keeps the backbone frozen and rewrites the score field.</p>
-        <p>Adaptive MSA fusion sets the family share from site entropy, wild-type support, and model–MSA agreement, then rescales that share to the two score fields. Coherence-gated calibration removes the protein-wide background only when native scores align with that background. Structural attenuation shrinks sites that are more exposed or less confident than the protein average, without flipping mutation contrasts. VenusREM2 averages z-scored harness outputs from six ProSST vocabularies.</p>
+        <h2>Method</h2>
+        <p>VenusREM-Harness is a training-free readout around a frozen protein foundation model. The backbone still scores every substitution. The harness then rewrites that score field with family MSA evidence, a gated correction for shared amino-acid preferences, and structural weights from solvent exposure and local confidence.</p>
+
+        <div class="task-flow method-flow">
+          <article>
+            <span>01</span>
+            <h3>Adaptive MSA fusion</h3>
+            <p>Mix model scores with family frequencies. The MSA share rises when the model is uncertain or disagrees with the alignment, then is rescaled to the two score ranges.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Gated background correction</h3>
+            <p>Estimate the protein-wide amino-acid background from the raw model scores. Subtract it only when positions repeatedly follow that same preference.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Structural weighting</h3>
+            <p>Shrink mutation effects at sites that are more solvent-exposed or less confident than the protein average, without flipping the sign of a substitution.</p>
+          </article>
+        </div>
+
+        <h3>Frozen scores and family evidence</h3>
+        <p>Each configuration keeps its original scoring interface. Masked models score one masked wild-type residue at a time. Sequence and structure models can score the unmasked wild type in one pass. Autoregressive and inverse-folding models use teacher-forced wild-type context. The harness never updates model weights.</p>
+        <p>Family evidence comes from homologs aligned to the wild type. Amino-acid counts at each position become frequencies, then a log-softmax score matrix. If no usable MSA is available, the MSA weight is zero and the remaining corrections still run.</p>
+
+        <h3>Adaptive MSA fusion</h3>
+        <p>A fixed blend, such as the VenusREM weight of 0.8, treats every protein and model the same. VenusREM-Harness instead sets the MSA weight for each protein and backbone. The weight increases when the model assigns low probability to wild-type residues, or when model scores disagree with the MSA. Site entropy decides which of those two signals matters more: low entropy leans on wild-type support, high entropy leans on model–MSA agreement. The two score fields are then rescaled so the more variable field does not dominate the mix.</p>
+
+        <h3>Coherence-gated background correction</h3>
+        <p>Foundation models share amino-acid preferences that can come from the training corpus rather than the site. The harness estimates that background from the raw model scores across the protein, standardizes it, and subtracts it from the model contribution. The correction is gated by coherence: it is stronger when positions repeatedly favor the same amino acids as the background, and it is turned off when that agreement is absent. The MSA contribution is left intact.</p>
+
+        <h3>Structural weighting and variant scores</h3>
+        <p>After fusion and background correction, each substitution is compared with the wild-type residue. Two structural measurements then shrink the effect when a site is less reliable than the rest of the protein. Relative solvent accessibility marks exposed residues, which often tolerate substitutions more readily. pLDDT marks local confidence in a predicted structure; experimental structures skip this term. Sites above the protein average on either measure receive a smaller weight. A multi-mutant score is the sum of its substitution scores.</p>
+
+        <h3>VenusREM2</h3>
+        <p>VenusREM2 applies the same harness to six ProSST checkpoints whose structure vocabularies use 20, 128, 512, 1024, 2048, and 4096 tokens. Each checkpoint keeps its own fusion weight and background correction, while the MSA and structure inputs are shared. Checkpoint scores are z-scored within the assay and averaged. The uncalibrated ensemble scores 0.524 Average Spearman on ProteinGym; the harness raises it to 0.556.</p>
       </section>
 
       <div class="post-citation" id="cite">
@@ -186,6 +320,7 @@
         <p class="post-footer-links">
           <a href="#gains">Harness gains</a><span>·</span>
           <a href="#leaderboard">Leaderboard</a><span>·</span>
+          <a href="#virohub">VenusViroHub</a><span>·</span>
           <a href="https://arxiv.org/abs/2609.34654">Paper</a><span>·</span>
           <a href="https://arxiv.org/pdf/2609.34654">PDF</a><span>·</span>
           <a href="https://github.com/ai4protein/VenusREM-Harness">Code</a><span>·</span>
