@@ -433,6 +433,40 @@ select:hover { border-color: var(--accent); }
 .figure-axis span.is-first.is-last { transform: none; }
 .figure-note { margin: 10px 2px 0; color: var(--muted); font-size: 12px; }
 
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin: 12px 0 0;
+}
+.pager button {
+  min-width: 34px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.pager button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent-ink); }
+.pager button[aria-current="page"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.pager button:disabled { opacity: 0.4; cursor: default; }
+.pager .pager-status {
+  margin-right: auto;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
 .tablewrap {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;

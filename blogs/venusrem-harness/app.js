@@ -20,7 +20,9 @@
     sortKey: "score",
     sortDir: -1,
     hiddenTypes: new Set(),
+    page: 1,
   };
+  const PAGE_SIZE = 10;
 
   const esc = (value) =>
     String(value ?? "").replace(/[&<>"']/g, (c) => ({
@@ -188,7 +190,7 @@
     const axisMax = Math.min(1, Math.ceil(Math.max(max, 0.05) * 20) / 20);
     const span = Math.max(axisMax - min, 0.001);
     const ticks = [min, (min + axisMax) / 2, axisMax];
-    const chartRows = rows.slice(0, 14);
+    const chartRows = pageRows(rows);
     const body = chartRows
       .map((r) => {
         const v = valueOf(r, chartKey);
@@ -220,8 +222,14 @@
     document.getElementById("figureChart").innerHTML =
       `${body}<div class="figure-axis-row"><div class="figure-label" aria-hidden="true"></div><div class="figure-axis">${axis}</div><div class="figure-value" aria-hidden="true"></div></div>`;
     document.getElementById("figureNote").textContent =
-      rows.length > 14 ? `Showing the top 14 of ${rows.length} models on the current sort.` : "Higher is better. Color encodes model modality.";
+      rows.length > PAGE_SIZE
+        ? `Showing models ${pageStart(rows) + 1}–${Math.min(pageStart(rows) + PAGE_SIZE, rows.length)} of ${rows.length} on the current sort.`
+        : "Higher is better. Color encodes model modality.";
   };
+
+  const pageCount = (rows) => Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+  const pageStart = (rows) => (Math.min(state.page, pageCount(rows)) - 1) * PAGE_SIZE;
+  const pageRows = (rows) => rows.slice(pageStart(rows), pageStart(rows) + PAGE_SIZE);
 
   const renderTable = (rows) => {
     const table = document.getElementById("board");
@@ -267,11 +275,12 @@
     });
 
     table.tHead.innerHTML = `<tr>${cols.map(th).join("")}</tr>`;
-    table.tBodies[0].innerHTML = rows
+    const start = pageStart(rows);
+    table.tBodies[0].innerHTML = pageRows(rows)
       .map((r, i) => {
         const cells = cols
           .map((c) => {
-            if (c.key === "rank") return `<td class="col-rank">${i + 1}</td>`;
+            if (c.key === "rank") return `<td class="col-rank">${start + i + 1}</td>`;
             if (c.key === "model") {
               const sub = r.readout ? `${r.typeLabel} · ${r.readout}` : r.typeLabel;
               const star = r.highlight ? " ★" : "";
@@ -303,6 +312,7 @@
           state.category = "overall";
           state.sortKey = "score";
         }
+        state.page = 1;
         render();
       });
     });
@@ -327,16 +337,41 @@
     url.searchParams.set("view", state.view);
     url.searchParams.set("metric", state.metric);
     url.searchParams.set("category", state.category);
+    if (state.page > 1) url.searchParams.set("page", String(state.page));
+    else url.searchParams.delete("page");
     history.replaceState(null, "", url);
+  };
+
+  const renderPager = (rows) => {
+    const pager = document.getElementById("pager");
+    const pages = pageCount(rows);
+    if (state.page > pages) state.page = pages;
+    if (pages <= 1) {
+      pager.hidden = true;
+      pager.innerHTML = "";
+      return;
+    }
+    pager.hidden = false;
+    const buttons = [];
+    buttons.push(`<span class="pager-status">${pageStart(rows) + 1}–${Math.min(pageStart(rows) + PAGE_SIZE, rows.length)} / ${rows.length}</span>`);
+    buttons.push(`<button type="button" data-page="${state.page - 1}" ${state.page <= 1 ? "disabled" : ""}>Prev</button>`);
+    for (let i = 1; i <= pages; i += 1) {
+      buttons.push(`<button type="button" data-page="${i}" ${i === state.page ? 'aria-current="page"' : ""}>${i}</button>`);
+    }
+    buttons.push(`<button type="button" data-page="${state.page + 1}" ${state.page >= pages ? "disabled" : ""}>Next</button>`);
+    pager.innerHTML = buttons.join("");
   };
 
   const render = () => {
     ensureState();
     renderControls();
     const rows = sortRows(currentRows());
+    if (state.page > pageCount(rows)) state.page = pageCount(rows);
+    if (state.page < 1) state.page = 1;
     renderChart(rows);
     renderTable(rows);
     renderCaption(rows);
+    renderPager(rows);
     syncUrl();
   };
 
@@ -346,6 +381,7 @@
     if (q.get("view")) state.view = q.get("view");
     if (q.get("metric")) state.metric = q.get("metric");
     if (q.get("category")) state.category = q.get("category");
+    if (q.get("page")) state.page = Math.max(1, parseInt(q.get("page"), 10) || 1);
   };
 
   const setNav = () => {
@@ -369,12 +405,14 @@
       state.view = state.dataset === "proteingym" ? "board" : "harness";
       state.sortKey = "score";
       state.sortDir = -1;
+      state.page = 1;
       render();
     });
     bindSeg(document.getElementById("viewSeg"), (btn) => {
       state.view = btn.dataset.id;
       state.sortKey = state.view === "paired" ? "vrh" : "score";
       state.sortDir = -1;
+      state.page = 1;
       render();
     });
     bindSeg(document.getElementById("categorySeg"), (btn) => {
@@ -382,6 +420,7 @@
       state.metric = "spearman";
       state.sortKey = "score";
       state.sortDir = -1;
+      state.page = 1;
       render();
     });
     document.getElementById("metric").addEventListener("change", (e) => {
@@ -389,6 +428,7 @@
       if (state.metric !== "spearman") state.category = "overall";
       state.sortKey = "score";
       state.sortDir = -1;
+      state.page = 1;
       render();
     });
     document.getElementById("typeFilters").addEventListener("click", (e) => {
@@ -397,6 +437,13 @@
       const id = btn.dataset.type;
       if (state.hiddenTypes.has(id)) state.hiddenTypes.delete(id);
       else state.hiddenTypes.add(id);
+      state.page = 1;
+      render();
+    });
+    document.getElementById("pager").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-page]");
+      if (!btn || btn.disabled) return;
+      state.page = Number(btn.dataset.page);
       render();
     });
     window.addEventListener("hashchange", setNav);
