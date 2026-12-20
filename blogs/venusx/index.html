@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>VenusX · Fine-Grained Protein Understanding Benchmark</title>
+  <meta name="description" content="VenusX is a large-scale benchmark for residue-, fragment-, and pair-level protein functional understanding. Interactive ICLR 2026 leaderboard.">
+  <link rel="canonical" href="https://tyang816.github.io/blogs/venusx/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="data.js?v=3"></script>
+  <script src="app.js?v=3" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#leaderboard">Skip to leaderboard</a>
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="VenusX home">
+    <img src="assets/favicon.svg" alt="">
+    <span class="brand-copy"><span class="brand-name">Venus</span><span class="brand-tag">X</span></span>
+  </a>
+  <nav aria-label="Primary navigation">
+    <a href="#about">About</a>
+    <a href="#tasks">Tasks</a>
+    <a href="#leaderboard">Leaderboard</a>
+  </nav>
+  <div class="toplinks">
+    <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/49c1879ae366644ce2c17fb39ddea982-Paper-Conference.pdf" target="_blank" rel="noopener">Paper</a>
+    <a href="https://github.com/ai4protein/VenusX" target="_blank" rel="noopener">Code ↗</a>
+    <a href="https://huggingface.co/collections/AI4Protein/venusx-dataset" target="_blank" rel="noopener">Data ↗</a>
+  </div>
+</header>
+
+<main id="about">
+  <article class="research-post page">
+      <header class="post-header">
+        <p class="post-date">ICLR 2026</p>
+        <div class="post-title-row">
+          <h1>VenusX: Unlocking Fine-Grained Functional Understanding of Proteins</h1>
+          <a class="post-paper-link" href="https://proceedings.iclr.cc/paper_files/paper/2026/file/49c1879ae366644ce2c17fb39ddea982-Paper-Conference.pdf" target="_blank" rel="noopener">Full Paper →</a>
+        </div>
+        <p class="post-byline"><a href="https://tyang816.github.io" target="_blank" rel="noopener">Yang Tan</a><sup>1,2,4*</sup>, Wenrui Gou<sup>3*</sup>, Bozitao Zhong<sup>1</sup>, Huiqun Yu<sup>3</sup>, Liang Hong<sup>1,4†</sup>, and Bingxin Zhou<sup>1†</sup></p>
+        <p class="post-affiliations">
+          <sup>1</sup>Shanghai Jiao Tong University
+          <span aria-hidden="true">·</span>
+          <sup>2</sup>Shanghai Innovation Institute
+          <span aria-hidden="true">·</span>
+          <sup>3</sup>East China University of Science and Technology
+          <span aria-hidden="true">·</span>
+          <sup>4</sup>Shanghai Matwings Technology Co., Ltd.
+        </p>
+        <p class="post-affiliations-note">* Equal contribution. † Corresponding authors.</p>
+      </header>
+
+      <nav class="post-contents" aria-label="Article contents">
+        <a href="#about">Overview</a>
+        <a href="#tasks">Tasks</a>
+        <a href="#leaderboard">Leaderboard</a>
+        <a href="#cite">Citation</a>
+      </nav>
+
+      <section class="post-lede">
+        <p>Protein function is rarely a whole-molecule property. Catalysis, binding, conservation, motifs, domains, and epitopes are decided by residues and local fragments. VenusX is the first large-scale benchmark built to test whether protein models actually see those parts.</p>
+        <p>The benchmark covers three task families and six annotation types, with more than 878,000 curated samples from InterPro, BioLiP, and SAbDab. Mixed-family and cross-family splits at 50 / 70 / 90% identity separate in-distribution recall from out-of-family generalization.</p>
+      </section>
+
+      <section class="post-section" id="tasks">
+        <h2>Three resolutions, one question</h2>
+        <p>Each VenusX task asks a model to recover function below the protein label. Residue tasks are imbalanced binary classification. Fragment tasks assign InterPro families to contiguous regions. Pair tasks score whether two proteins or fragments share a family, without training.</p>
+      </section>
+
+    <div class="task-flow">
+      <article>
+        <span>01</span>
+        <h3>Residue</h3>
+        <p>Mark active, binding, conserved, motif, domain, or epitope residues. Primary metric is AUPR, with precision, recall, F1-positive, and macro-F1.</p>
+      </article>
+      <article>
+        <span>02</span>
+        <h3>Fragment</h3>
+        <p>Classify functional fragments into InterPro families. Primary metrics are accuracy and macro-F1; we also report precision, recall, and MCC.</p>
+      </article>
+      <article>
+        <span>03</span>
+        <h3>Pair</h3>
+        <p>Rank same-family vs different-family pairs from embeddings or alignments. Metric is AUC (%) on F50 fragment and P50 protein settings.</p>
+      </article>
+    </div>
+    <div class="stat-row">
+      <article><b>878k+</b><span>curated samples</span></article>
+      <article><b>56</b><span>named datasets</span></article>
+      <article><b>7</b><span>annotation targets</span></article>
+      <article><b>18</b><span>baseline methods</span></article>
+    </div>
+
+    <section class="post-section board-block" id="leaderboard">
+      <div class="post-heading">
+        <h2>Leaderboard</h2>
+      </div>
+      <p class="board-intro">Numbers follow the ICLR 2026 paper. Aggregate view averages the primary metric across targets in the current split. Detail view opens every reported metric for one target. Top cells in each column are highlighted. Cross-family residue prediction remains the hardest setting: the best active-site AUPR drops from 0.873 in-distribution to 0.185 out-of-family.</p>
+
+      <div class="controls" aria-label="Leaderboard controls">
+        <div class="control">
+          <label>Task</label>
+          <div class="seg" id="taskSeg"></div>
+        </div>
+        <div class="control">
+          <label>Split</label>
+          <div class="seg" id="splitSeg"></div>
+        </div>
+        <div class="control">
+          <label>View</label>
+          <div class="seg" id="viewSeg"></div>
+        </div>
+        <div class="control" id="targetControl" hidden>
+          <label>Target</label>
+          <div class="seg" id="targetSeg"></div>
+        </div>
+        <div class="control">
+          <label for="metric">Metric</label>
+          <select id="metric"></select>
+        </div>
+        <div class="control">
+          <label>Modality</label>
+          <div class="type-filters" id="typeFilters"></div>
+        </div>
+      </div>
+
+      <p class="result-meta" id="caption">Loading…</p>
+
+      <figure class="figure-card" aria-label="Leaderboard chart">
+        <h3 id="figureTitle">Primary scores</h3>
+        <div class="figure-chart" id="figureChart"></div>
+        <p class="figure-note" id="figureNote"></p>
+      </figure>
+
+      <div class="tablewrap">
+        <table id="board">
+          <caption class="sr-only">VenusX benchmark results</caption>
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+      <div class="post-citation" id="cite">
+        <p>
+          <strong>Citation</strong>
+          Yang Tan, Wenrui Gou, Bozitao Zhong, Huiqun Yu, Liang Hong, and Bingxin Zhou.
+          VenusX: Unlocking Fine-Grained Functional Understanding of Proteins.
+          In <em>The Fourteenth International Conference on Learning Representations</em>, 2026.
+          <a href="https://openreview.net/forum?id=zcmL592XRG">https://openreview.net/forum?id=zcmL592XRG</a>
+        </p>
+        <pre class="bibtex">@inproceedings{tan2026venusx,
+  title     = {{VenusX}: Unlocking Fine-Grained Functional Understanding of Proteins},
+  author    = {Yang Tan and Wenrui Gou and Bozitao Zhong and Huiqun Yu and Liang Hong and Bingxin Zhou},
+  booktitle = {The Fourteenth International Conference on Learning Representations},
+  year      = {2026},
+  url       = {https://openreview.net/forum?id=zcmL592XRG}
+}</pre>
+      </div>
+      <footer class="post-footer">
+        <p class="post-footer-links">
+          <a href="#leaderboard">Leaderboard</a><span>·</span>
+          <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/49c1879ae366644ce2c17fb39ddea982-Abstract-Conference.html">Paper</a><span>·</span>
+          <a href="https://openreview.net/forum?id=zcmL592XRG">OpenReview</a><span>·</span>
+          <a href="https://github.com/ai4protein/VenusX">Code</a><span>·</span>
+          <a href="https://huggingface.co/collections/AI4Protein/venusx-dataset">Data</a><span>·</span>
+          <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/49c1879ae366644ce2c17fb39ddea982-Paper-Conference.pdf">PDF</a>
+        </p>
+      </footer>
+  </article>
+</main>
+</body>
+</html>

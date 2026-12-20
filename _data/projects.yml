@@ -66,11 +66,11 @@
   category: benchmark
   venue: ICLR 2026
   venue_zh: ICLR 2026
-  post_title: "Separating Family Recognition from Fine-Grained Protein Function"
+  post_title: "VenusX: Unlocking Fine-Grained Functional Understanding of Proteins"
   post_title_zh: "把家族识别和细粒度蛋白功能拆开"
   tagline: Unlocking fine-grained functional understanding of proteins
   tagline_zh: 解锁蛋白质细粒度功能理解
-  summary: "VenusX benchmarks protein function across residue, fragment, and pairwise scales, separating mixed-family recognition from cross-family generalization."
+  summary: "VenusX is a large-scale benchmark for residue-, fragment-, and pair-level protein functional understanding, with an interactive ICLR 2026 leaderboard."
   summary_zh: "VenusX 在残基、片段和配对三个尺度上评测蛋白质功能，并把混家族识别和跨家族泛化明确拆开。"
   url: /blogs/venusx/
   url_zh: /zh/blogs/venusx/

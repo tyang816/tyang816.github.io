@@ -27,7 +27,7 @@ redirect_from:
     <a class="project-btn project-btn--primary" href="https://openreview.net/forum?id=zcmL592XRG" target="_blank" rel="noopener noreferrer">论文</a>
     <a class="project-btn project-btn--ghost" href="https://github.com/ai4protein/VenusX" target="_blank" rel="noopener noreferrer">代码</a>
     <a class="project-btn project-btn--ghost" href="https://huggingface.co/collections/AI4Protein/venusx-dataset" target="_blank" rel="noopener noreferrer">数据集</a>
-    <a class="project-btn project-btn--ghost" href="{{ '/blogs/venusx/leaderboard/' | relative_url }}">排行榜</a>
+    <a class="project-btn project-btn--ghost" href="{{ '/blogs/venusx/' | relative_url }}#leaderboard">排行榜</a>
   </div>
 </header>
 
@@ -49,7 +49,7 @@ redirect_from:
     <li><strong>配对相似性任务</strong>问两段局部片段（F50）或两条完整蛋白（P50）在功能上有多接近，不要求模型说出明确的类别标签。</li>
   </ul>
   <p>
-    这些设定里，数据划分用来隔离测试蛋白的家族在训练时是否已经见过：混家族划分让训练集和测试集共享家族，跨家族划分则让测试家族与训练严格不相交。每个数据集的名字直接写明任务、注释和划分。例如 <code>VenusX_Res_Act_MF50</code> 表示残基级（Res）、活性位点（Act）、按 50% 片段相似度聚类的混家族评测。注释主要整理自 InterPro，结合位点和表位子集再由 BioLiP 和 SAbDab 补充。完整结果发在<a href="{{ '/blogs/venusx/leaderboard/' | relative_url }}">排行榜</a>页。
+    这些设定里，数据划分用来隔离测试蛋白的家族在训练时是否已经见过：混家族划分让训练集和测试集共享家族，跨家族划分则让测试家族与训练严格不相交。每个数据集的名字直接写明任务、注释和划分。例如 <code>VenusX_Res_Act_MF50</code> 表示残基级（Res）、活性位点（Act）、按 50% 片段相似度聚类的混家族评测。注释主要整理自 InterPro，结合位点和表位子集再由 BioLiP 和 SAbDab 补充。完整结果发在<a href="{{ '/blogs/venusx/' | relative_url }}#leaderboard">排行榜</a>页。
   </p>
   <figure class="project-figure">
     <img src="{{ '/images/papers/venusx.png' | relative_url }}" alt="VenusX 框架" loading="lazy">
