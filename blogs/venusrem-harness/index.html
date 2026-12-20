@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>VenusREM-Harness · Zero-Shot Mutation Fitness Ranking</title>
+  <title>A General Harness for Protein Foundation Model Fitness Prediction</title>
   <meta name="description" content="VenusREM-Harness recalibrates frozen protein foundation model scores with evolutionary and structural evidence. VenusREM2 reaches 0.556 Average Spearman on ProteinGym.">
   <link rel="canonical" href="https://tyang816.github.io/blogs/venusrem-harness/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="style.css?v=1">
-  <script src="data.js?v=1"></script>
-  <script src="app.js?v=1" defer></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="data.js?v=3"></script>
+  <script src="app.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#leaderboard">Skip to leaderboard</a>
@@ -37,10 +37,10 @@
       <header class="post-header">
         <p class="post-date">Zero-shot fitness prediction</p>
         <div class="post-title-row">
-          <h1>VenusREM-Harness: A General Harness for Protein Foundation Model Fitness Prediction</h1>
+          <h1>A General Harness for Protein Foundation Model Fitness Prediction</h1>
           <a class="post-paper-link" href="https://arxiv.org/pdf/2609.34654" target="_blank" rel="noopener">Full Paper →</a>
         </div>
-        <p class="post-byline"><a href="https://tyang816.github.io" target="_blank" rel="noopener">Yang Tan</a><sup>1,2*</sup>, Qijia Tian<sup>1*</sup>, Gangyu Sun<sup>1</sup>, Bozitao Zhong<sup>1</sup>, Mingchen Li<sup>1</sup>, Yuanxi Yu<sup>1</sup>, Nanqing Dong<sup>2,3†</sup>, and Liang Hong<sup>1,3†</sup></p>
+        <p class="post-byline"><a href="https://tyang816.github.io" target="_blank" rel="noopener">Yang Tan</a><sup>1,2*</sup>, Qijia Tian<sup>1*</sup>, Bingxin Zhou<sup>1*†</sup>, Gangyu Sun<sup>1</sup>, Bozitao Zhong<sup>1</sup>, Mingchen Li<sup>1</sup>, Yuanxi Yu<sup>1</sup>, Nanqing Dong<sup>2,3†</sup>, and Liang Hong<sup>1,3†</sup></p>
         <p class="post-affiliations">
           <sup>1</sup>Shanghai Jiao Tong University
           <span aria-hidden="true">·</span>
@@ -74,7 +74,7 @@
       <div class="post-heading">
         <h2>Leaderboard</h2>
       </div>
-      <p class="board-intro">Rankings follow the paper tables. Switch among ProteinGym, VenusMutHub, and VenusViroHub; sort by Spearman, NDCG, AUC, MCC, or top-variant recall. Harness view ranks calibrated scores. Paired view shows Raw versus harness for the same checkpoint. Official ProteinGym compares VenusREM2 with public substitution baselines. Top cells in each column are highlighted.</p>
+      <p class="board-intro">Rankings follow the paper tables. ProteinGym lists the substitution comparison across models and functional categories. VenusMutHub and VenusViroHub rank every evaluated model by Spearman, NDCG, AUC, MCC, or top-variant recall. Top cells in each column are highlighted.</p>
 
       <div class="controls" aria-label="Leaderboard controls">
         <div class="control">
@@ -126,7 +126,7 @@
       <article>
         <span>01</span>
         <h3>ProteinGym</h3>
-        <p>217 substitution assays. Primary score is official Average Spearman. VenusREM2: 0.556.</p>
+        <p>217 substitution assays. Primary score is Average Spearman. VenusREM2: 0.556.</p>
       </article>
       <article>
         <span>02</span>
@@ -149,14 +149,14 @@
       <div class="post-citation" id="cite">
         <p>
           <strong>Citation</strong>
-          Yang Tan, Qijia Tian, Gangyu Sun, Bozitao Zhong, Mingchen Li, Yuanxi Yu, Nanqing Dong, and Liang Hong.
+          Yang Tan, Qijia Tian, Bingxin Zhou, Gangyu Sun, Bozitao Zhong, Mingchen Li, Yuanxi Yu, Nanqing Dong, and Liang Hong.
           A General Harness for Protein Foundation Model Fitness Prediction.
           2026.
           <a href="https://arxiv.org/abs/2609.34654">https://arxiv.org/abs/2609.34654</a>
         </p>
         <pre class="bibtex">@misc{tan2026venusremharness,
   title         = {A General Harness for Protein Foundation Model Fitness Prediction},
-  author        = {Yang Tan and Qijia Tian and Gangyu Sun and Bozitao Zhong and Mingchen Li and Yuanxi Yu and Nanqing Dong and Liang Hong},
+  author        = {Yang Tan and Qijia Tian and Bingxin Zhou and Gangyu Sun and Bozitao Zhong and Mingchen Li and Yuanxi Yu and Nanqing Dong and Liang Hong},
   year          = {2026},
   eprint        = {2609.34654},
   archivePrefix = {arXiv},

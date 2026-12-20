@@ -19,7 +19,7 @@ description: 一套不依赖具体模型的进化与结构校正。在约 310 �
     一套不依赖具体模型的进化与结构校正。在约 310 万个突变上，71 种蛋白质模型设置全部提高。
   </p>
   <p class="project-authors">
-    Yang Tan, Qijia Tian, Gangyu Sun, Bozitao Zhong, Mingchen Li, Yuanxi Yu, Nanqing Dong, Liang Hong
+    Yang Tan, Qijia Tian, Bingxin Zhou, Gangyu Sun, Bozitao Zhong, Mingchen Li, Yuanxi Yu, Nanqing Dong, Liang Hong
   </p>
   <div class="project-cta">
     <a class="project-btn project-btn--primary" href="https://arxiv.org/abs/2609.34654" target="_blank" rel="noopener noreferrer">论文</a>
@@ -113,7 +113,7 @@ description: 一套不依赖具体模型的进化与结构校正。在约 310 �
   <div class="project-cite">
 {% raw %}<pre><code>@misc{tan2026venusremharness,
   title={A General Harness for Protein Foundation Model Fitness Prediction},
-  author={Tan, Yang and Tian, Qijia and Sun, Gangyu and Zhong, Bozitao and Li, Mingchen and Yu, Yuanxi and Dong, Nanqing and Hong, Liang},
+  author={Tan, Yang and Tian, Qijia and Zhou, Bingxin and Sun, Gangyu and Zhong, Bozitao and Li, Mingchen and Yu, Yuanxi and Dong, Nanqing and Hong, Liang},
   year={2026},
   eprint={2609.34654},
   archivePrefix={arXiv},

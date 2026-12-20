@@ -31,15 +31,17 @@
       "'": "&#39;",
     }[c]));
 
+  const isProteinGym = () => state.dataset === "proteingym";
   const datasetOf = () => DATA.datasets.find((d) => d.id === state.dataset) || DATA.datasets[0];
   const metricLabel = () => DATA.metrics.find((m) => m.id === state.metric)?.label || state.metric;
   const categoryLabel = () =>
     datasetOf().categories.find((c) => c.id === state.category)?.label || state.category;
 
+  const sourceRows = () => (isProteinGym() ? DATA.officialProteinGym : DATA.configs);
+
   const typesFor = () => {
     const seen = new Map();
-    const rows = state.dataset === "official" ? DATA.officialProteinGym : DATA.configs;
-    rows.forEach((r) => {
+    sourceRows().forEach((r) => {
       if (!seen.has(r.type)) seen.set(r.type, r.typeLabel);
     });
     return TYPE_ORDER.filter((id) => seen.has(id)).map((id) => ({ id, label: seen.get(id) }));
@@ -51,24 +53,21 @@
   };
 
   const ensureState = () => {
-    if (state.dataset !== "official" && !DATA.datasets.some((d) => d.id === state.dataset)) {
-      state.dataset = "proteingym";
-    }
-    if (state.dataset === "official") {
-      state.view = "official";
+    if (state.dataset === "official") state.dataset = "proteingym";
+    if (!DATA.datasets.some((d) => d.id === state.dataset)) state.dataset = "proteingym";
+    if (isProteinGym()) {
+      state.view = "board";
       state.metric = "spearman";
-      const cats = DATA.datasets[0].categories;
-      if (!cats.some((c) => c.id === state.category)) state.category = "overall";
-    } else {
-      if (state.view === "official") state.view = "harness";
-      if (state.metric !== "spearman") state.category = "overall";
-      const cats = datasetOf().categories;
-      if (!cats.some((c) => c.id === state.category)) state.category = "overall";
+    } else if (state.view === "board" || state.view === "official") {
+      state.view = "harness";
     }
+    if (state.metric !== "spearman") state.category = "overall";
+    const cats = datasetOf().categories;
+    if (!cats.some((c) => c.id === state.category)) state.category = "overall";
   };
 
   const scoreOf = (row) => {
-    if (state.dataset === "official") return row.scores[state.category];
+    if (isProteinGym()) return row.scores[state.category];
     if (state.metric === "spearman") {
       const block = row.spearman[state.dataset];
       return state.view === "raw" ? block.raw[state.category] : block.vrh[state.category];
@@ -86,12 +85,7 @@
     return row.metrics[state.dataset][state.metric].vrh;
   };
 
-  const currentRows = () => {
-    if (state.dataset === "official") {
-      return DATA.officialProteinGym.filter((r) => !state.hiddenTypes.has(r.type));
-    }
-    return DATA.configs.filter((r) => !state.hiddenTypes.has(r.type));
-  };
+  const currentRows = () => sourceRows().filter((r) => !state.hiddenTypes.has(r.type));
 
   const valueOf = (row, key) => {
     if (key === "score") return scoreOf(row);
@@ -100,11 +94,11 @@
     if (key === "delta") return vrhOf(row) - rawOf(row);
     if (key.startsWith("c:")) {
       const cat = key.slice(2);
-      if (state.dataset === "official") return row.scores[cat];
+      if (isProteinGym()) return row.scores[cat];
       const block = row.spearman[state.dataset];
       return state.view === "raw" ? block.raw[cat] : block.vrh[cat];
     }
-    if (DATA.metrics.some((m) => m.id === key) && state.dataset !== "official") {
+    if (!isProteinGym() && DATA.metrics.some((m) => m.id === key)) {
       const block = row.metrics[state.dataset][key];
       return state.view === "raw" ? block.raw : block.vrh;
     }
@@ -144,35 +138,33 @@
 
   const renderControls = () => {
     ensureState();
-    renderSeg(document.getElementById("datasetSeg"), [
-      ...DATA.datasets.map((d) => ({ id: d.id, label: d.label })),
-      { id: "official", label: "ProteinGym official" },
-    ], state.dataset);
+    renderSeg(
+      document.getElementById("datasetSeg"),
+      DATA.datasets.map((d) => ({ id: d.id, label: d.label })),
+      state.dataset
+    );
 
-    const views =
-      state.dataset === "official"
-        ? [{ id: "official", label: "Public board" }]
-        : [
-            { id: "harness", label: "Harness" },
-            { id: "raw", label: "Raw" },
-            { id: "paired", label: "Raw vs harness" },
-          ];
-    renderSeg(document.getElementById("viewSeg"), views, state.view);
+    const viewWrap = document.getElementById("viewSeg").closest(".control");
+    viewWrap.hidden = isProteinGym();
+    if (!isProteinGym()) {
+      renderSeg(document.getElementById("viewSeg"), [
+        { id: "harness", label: "Harness" },
+        { id: "raw", label: "Raw" },
+        { id: "paired", label: "Raw vs harness" },
+      ], state.view);
+    }
 
-    const cats = state.dataset === "official" ? DATA.datasets[0].categories : datasetOf().categories;
     const catWrap = document.getElementById("categoryControl");
-    catWrap.hidden = state.dataset !== "official" && state.metric !== "spearman";
-    renderSeg(document.getElementById("categorySeg"), cats, state.category);
+    catWrap.hidden = !isProteinGym() && state.metric !== "spearman";
+    renderSeg(document.getElementById("categorySeg"), datasetOf().categories, state.category);
 
     const metric = document.getElementById("metric");
-    metric.innerHTML = (state.dataset === "official"
-      ? [{ id: "spearman", label: "Spearman" }]
-      : DATA.metrics
-    )
+    const metricWrap = metric.closest(".control");
+    metricWrap.hidden = isProteinGym();
+    metric.innerHTML = DATA.metrics
       .map((m) => `<option value="${esc(m.id)}">${esc(m.label)}</option>`)
       .join("");
-    metric.value = state.dataset === "official" ? "spearman" : state.metric;
-    metric.disabled = state.dataset === "official";
+    metric.value = isProteinGym() ? "spearman" : state.metric;
 
     document.getElementById("typeFilters").innerHTML = typesFor()
       .map((t) => {
@@ -189,7 +181,7 @@
   };
 
   const renderChart = (rows) => {
-    const chartKey = state.view === "paired" ? "vrh" : "score";
+    const chartKey = state.view === "paired" && !isProteinGym() ? "vrh" : "score";
     const values = rows.map((r) => valueOf(r, chartKey)).filter((v) => v != null);
     const max = values.length ? Math.max(...values) : 1;
     const min = Math.min(0, values.length ? Math.min(...values) : 0);
@@ -202,9 +194,8 @@
         const v = valueOf(r, chartKey);
         const color = TYPE_COLOR[r.type] || "#7a736b";
         const pct = v == null ? 0 : ((v - min) / span) * 100;
-        const label = r.readout ? `${r.model}` : r.model;
         return `<div class="figure-row">
-          <div class="figure-label"><i style="--dot:${color}"></i><span>${esc(label)}</span></div>
+          <div class="figure-label"><i style="--dot:${color}"></i><span>${esc(r.model)}</span></div>
           <div class="figure-track"><div class="figure-bar" style="width:${Math.max(pct, 0).toFixed(2)}%;background:${color}"></div></div>
           <div class="figure-value">${fmt(v)}</div>
         </div>`;
@@ -218,11 +209,13 @@
         return `<span class="${(edge + last).trim()}" style="left:${left.toFixed(2)}%">${t.toFixed(2)}</span>`;
       })
       .join("");
-    const titleBits = [
-      state.dataset === "official" ? "ProteinGym official" : datasetOf().label,
-      state.view === "paired" ? "Harness" : state.view === "raw" ? "Raw" : metricLabel(),
-      state.metric === "spearman" || state.dataset === "official" ? categoryLabel() : metricLabel(),
-    ];
+    const titleBits = isProteinGym()
+      ? [datasetOf().label, "Spearman", categoryLabel()]
+      : [
+          datasetOf().label,
+          state.view === "paired" ? "Harness" : state.view === "raw" ? "Raw" : metricLabel(),
+          state.metric === "spearman" ? categoryLabel() : metricLabel(),
+        ];
     document.getElementById("figureTitle").textContent = titleBits.filter(Boolean).join(" · ");
     document.getElementById("figureChart").innerHTML =
       `${body}<div class="figure-axis-row"><div class="figure-label" aria-hidden="true"></div><div class="figure-axis">${axis}</div><div class="figure-value" aria-hidden="true"></div></div>`;
@@ -238,7 +231,7 @@
     };
 
     let cols;
-    if (state.view === "paired" && state.dataset !== "official") {
+    if (!isProteinGym() && state.view === "paired") {
       cols = [
         { key: "rank", label: "#", klass: "col-rank" },
         { key: "model", label: "Model", klass: "col-model" },
@@ -246,12 +239,11 @@
         { key: "vrh", label: "Harness", klass: "col-mean" },
         { key: "delta", label: "Δ", klass: "col-num" },
       ];
-    } else if (state.dataset === "official" || state.metric === "spearman") {
-      const cats = state.dataset === "official" ? DATA.datasets[0].categories : datasetOf().categories;
+    } else if (isProteinGym() || state.metric === "spearman") {
       cols = [
         { key: "rank", label: "#", klass: "col-rank" },
         { key: "model", label: "Model", klass: "col-model" },
-        ...cats.map((c) => ({
+        ...datasetOf().categories.map((c) => ({
           key: `c:${c.id}`,
           label: c.label,
           klass: c.id === "overall" ? "col-mean" : "col-num",
@@ -317,12 +309,12 @@
   };
 
   const renderCaption = (rows) => {
-    if (state.dataset === "official") {
+    const ds = datasetOf();
+    if (isProteinGym()) {
       document.getElementById("caption").textContent =
-        `ProteinGym official substitutions · ${categoryLabel()} · ${rows.length} models`;
+        `${ds.label} · ${ds.assays} assays · ${categoryLabel()} · ${rows.length} models`;
       return;
     }
-    const ds = datasetOf();
     const view = { harness: "Harness", raw: "Raw", paired: "Raw vs harness" }[state.view];
     const extra = state.metric === "spearman" ? categoryLabel() : metricLabel();
     document.getElementById("caption").textContent =
@@ -374,7 +366,7 @@
       state.hiddenTypes.clear();
       state.category = "overall";
       state.metric = "spearman";
-      state.view = state.dataset === "official" ? "official" : "harness";
+      state.view = state.dataset === "proteingym" ? "board" : "harness";
       state.sortKey = "score";
       state.sortDir = -1;
       render();
