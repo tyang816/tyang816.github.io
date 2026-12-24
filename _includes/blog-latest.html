@@ -1,6 +1,6 @@
 {% comment %}
   Latest blog entries. The blog is the project list in _data/projects.yml.
-  Homepage passes limit=3. Entries with listed: false stay out.
+  Both homepages use the default limit. Entries with listed: false stay out.
 {% endcomment %}
 {% assign page_lang = page.lang | default: site.lang | default: "en" %}
 {% assign is_zh = false %}
@@ -14,7 +14,7 @@
   {% assign blog_all = site.data.i18n.en.blog_all | default: "All posts" %}
   {% assign blog_index = "/blogs/" %}
 {% endif %}
-{% assign blog_cap = include.limit | default: 3 | plus: 0 %}
+{% assign blog_cap = include.limit | default: 5 | plus: 0 %}
 {% assign blog_sorted = site.data.projects | sort: "date" | reverse %}
 {% assign blog_total = 0 %}
 {% for p in blog_sorted %}

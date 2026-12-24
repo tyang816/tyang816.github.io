@@ -47,7 +47,7 @@ author_profile: true
 ## ✍️ 博客
 {:.home-section}
 
-{% include blog-latest.html limit=3 %}
+{% include blog-latest.html %}
 
 <span class='anchor' id='-selected-publications'></span>
 

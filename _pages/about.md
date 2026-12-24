@@ -56,7 +56,7 @@ I have published over 20 papers in the field of AI4Bio such as [***NeurIPS***](h
 ## ✍️ Blogs
 {:.home-section}
 
-{% include blog-latest.html limit=3 %}
+{% include blog-latest.html %}
 
 <span class='anchor' id='-selected-publications'></span>
 
