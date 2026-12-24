@@ -6,19 +6,24 @@
     "pdf": "https://arxiv.org/pdf/2602.00197v2",
     "cite": "tan2026rankandreason",
     "category": "q-bio.QM",
-    "area": ["Zero-shot prediction", "零样本预测"],
+    "area": ["AI agents and wet-lab validation", "多智能体与湿实验验证"],
     "links": [
-      ["global", "Ranking", "全库排序"],
+      ["evidence", "Wet lab", "湿实验"],
       ["budget", "Shortlists", "前几名"],
-      ["evidence", "Validation", "实验验证"],
-      ["context", "Context", "结果解读"]
+      ["global", "Ranking", "全库排序"],
+      ["context", "Takeaways", "结果解读"]
     ],
     "stat": [
-      ["217", "ProteinGym assays", "ProteinGym 评测集"],
-      ["0.551", "Mean Spearman ρ", "平均秩相关系数"],
-      ["31", "DMS99 assays", "DMS99 评测集"],
-      ["14 / 30", "Above wild type in one assay", "单次实验中活性高于野生型"]
+      ["46.7%", "Wet-lab hit rate", "湿实验阳性率"],
+      ["14 / 30", "Hits among candidates tested", "阳性数 / 实测候选数"],
+      ["5.05×", "Variant A vs. wild type", "变体 A 的相对活性"],
+      ["4.23×", "Variant B vs. wild type", "变体 B 的相对活性"]
     ],
+    "assay": {
+      "total": 30,
+      "counts": [[1, 14], [2, 3], [4, 2]],
+      "activity": [["Wild type", "野生型", "1.00"], ["Variant A", "变体 A", "5.05"], ["Variant B", "变体 B", "4.23"]]
+    },
     "authors": ["Yang Tan", "Yuanxi Yu", "Can Wu", "Bozitao Zhong", "Mingchen Li", "Guisheng Fan", "Jiankang Zhu", "Yafeng Liang", "Nanqing Dong", "Liang Hong"],
     "plots": {
       "global": {

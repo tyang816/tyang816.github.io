@@ -1,0 +1,37 @@
+{% assign assay = site.data.venus_studies.venusrar.assay %}
+{% assign is_cn = false %}{% if page.lang == 'zh-CN' %}{% assign is_cn = true %}{% endif %}
+<figure class="figure-card rar-assay" aria-labelledby="assay-title">
+  <h3 id="assay-title">{% if is_cn %}Cas12i3 湿实验结果{% else %}Cas12i3 wet-lab results{% endif %}</h3>
+  <div class="assay-panels">
+    <fieldset>
+      <legend>{% if is_cn %}有多少个候选超过这条线？{% else %}How many candidates cleared the cutoff?{% endif %}</legend>
+      <div class="assay-switch">
+        {% for pair in assay.counts %}
+          {% assign pct = pair[1] | times: 100.0 | divided_by: assay.total | round: 1 %}
+          <input type="radio" id="cutoff-{{ pair[0] }}" name="assay-cutoff" aria-describedby="count-{{ pair[0] }}" {% if forloop.first %}checked{% endif %}>
+          <label for="cutoff-{{ pair[0] }}">&gt; {{ pair[0] }}×</label>
+          <span class="assay-view" id="count-{{ pair[0] }}">
+            <span class="assay-count">{{ pair[1] }} / {{ assay.total }} · {{ pct }}%</span>
+            <span class="assay-dots" aria-hidden="true">
+              {% for i in (1..assay.total) %}<span{% if i <= pair[1] %} class="hit"{% endif %}></span>{% endfor %}
+            </span>
+          </span>
+        {% endfor %}
+      </div>
+    </fieldset>
+    <div class="assay-bars">
+      <h4>{% if is_cn %}活性最高的两个变体与野生型对照{% else %}The two strongest variants and the wild type{% endif %}</h4>
+      {% for item in assay.activity %}
+        <div class="assay-bar">
+          <span>{% if is_cn %}{{ item[1] }}{% else %}{{ item[0] }}{% endif %}</span>
+          <span class="assay-scale" aria-hidden="true"><span style="width:{{ item[2] | times: 100.0 | divided_by: 6 | round: 3 }}%"></span></span>
+          <strong>{{ item[2] }}×</strong>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+  <figcaption class="figure-note">
+    {% if is_cn %}每个圆点代表一个实测候选，实心点表示超过所选门槛。论文将超过野生型活性（1×）定义为阳性。2× 和 4× 两档是根据图 4b 另行统计的结果。{% else %}Each dot represents one tested candidate. Filled dots clear the selected cutoff. The paper defines a hit as activity above wild type (1×). Counts above 2× and 4× were read from the bars in Figure 4b.{% endif %}
+    <a href="{{ site.data.venus_studies.venusrar.pdf }}#page=8">{% if is_cn %}论文图 4{% else %}Figure 4{% endif %}</a>
+  </figcaption>
+</figure>

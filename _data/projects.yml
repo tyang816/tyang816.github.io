@@ -72,8 +72,8 @@
   post_title_zh: "Rank-and-Reason: Multi-Agent Collaboration Accelerates Zero-Shot Protein Mutation Prediction"
   tagline: Rank-and-Reason multi-agent mutation selection
   tagline_zh: Rank-and-Reason 多智能体突变筛选
-  summary: "VenusRAR on ProteinGym. Compare global rankings across 217 assays, then see how often a second round of reasoning helps on 31 densely measured assays."
-  summary_zh: "VenusRAR 在 217 组评测中的平均秩相关系数为 0.551。换到测量更完整的 31 组数据，再看排在最前面的结果，推理带来的变化有多大？"
+  summary: "Of 30 Cas12i3 variants chosen by the VenusRAR agents, 14 beat wild type in the lab (46.7%). The two strongest measured 5.05× and 4.23× wild-type activity."
+  summary_zh: "VenusRAR 多个智能体共同选出的 30 个 Cas12i3 变体中，14 个在湿实验里活性超过野生型，阳性率为 46.7%。其中两个变体的实测活性分别达到野生型的 5.05 倍和 4.23 倍。"
   url: /blogs/venusrar/
   url_zh: /zh/blogs/venusrar/
   paper: https://arxiv.org/abs/2602.00197
