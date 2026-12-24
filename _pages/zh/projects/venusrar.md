@@ -1,114 +1,54 @@
 ---
 permalink: /zh/blogs/venusrar/
-title: "先排文库，再推理短名单"
-layout: default
+title: "Rank-and-Reason: Multi-Agent Collaboration Accelerates Zero-Shot Protein Mutation Prediction"
+layout: venus-study
 project: venusrar
 section: overview
 lang: zh-CN
 alt_url: /blogs/venusrar/
-author_profile: true
-description: VenusRAR 把全库突变排序和生物物理短名单审计拆开。ProteinGym 的 Spearman 从约 0.518 提到约 0.551，ProteinGym-DMS99 的 Top-5 命中率最高提高 367%，Cas12i3 上阳性率 46.7%。
+description: "VenusRAR 在 217 组评测中的平均秩相关系数为 0.551。换到测量更完整的 31 组数据，再看排在最前面的结果，推理带来的变化有多大？"
+keywords: ["VenusRAR","Rank-and-Reason","ProteinGym","DMS99","zero-shot prediction"]
 redirect_from:
 - /zh/projects/venusrar/
 - /zh/pub/venusrar/
 - /zh/project/venusrar/
 ---
 
-<header class="project-hero">
-  <p class="project-kicker">智能体 · arXiv 2026</p>
-  <h1>先排文库，再推理短名单</h1>
-  <p class="project-lede">
-    VenusRAR 把全库突变排序和生物物理短名单审计拆开。ProteinGym 的 Spearman 从约 0.518 提到约 0.551，ProteinGym-DMS99 的 Top-5 命中率最高提高 367%，Cas12i3 上阳性率 46.7%。
-  </p>
-  <p class="project-authors">
-    Yang Tan<sup>*</sup>, Yuanxi Yu<sup>*</sup>, Can Wu, Bozitao Zhong, Mingchen Li, Guisheng Fan, Jiankang Zhu, Yafeng Liang, Nanqing Dong, Liang Hong
-    <br><span style="font-size:0.9em;">（* 共同一作）</span>
-  </p>
-  <div class="project-cta">
-    <a class="project-btn project-btn--primary" href="https://arxiv.org/abs/2602.00197" target="_blank" rel="noopener noreferrer">arXiv (2602.00197)</a>
-    <a class="project-btn project-btn--ghost" href="https://github.com/ai4protein/VenusRAR" target="_blank" rel="noopener noreferrer">代码</a>
-    <a class="project-btn project-btn--ghost" href="https://proteingym.org/benchmarks" target="_blank" rel="noopener noreferrer">ProteinGym</a>
-  </div>
-</header>
-
-<p>
-  突变打分器可以在整份深度突变扫描文库上给出很强的相关，同时仍把一个体积很大的替换排进埋藏核心、靠近名单顶部。这种错位来自基准和湿实验之间的基本差距：Spearman 相关一次评估成千上万个变体，而实验团队下周只会合成少数几个设计。
-</p>
-<p>
-  今天，这段差距靠人工分诊来补。下单 DNA 之前，研究者在结构查看器里检查高分候选，核对堆积和几何，丢掉明显的结构失败。这种审查慢、主观，而且没法在不同项目之间复现。VenusRAR（Rank-and-Reason）把这道非正式的第二遍检查变成明确、可重复的阶段：把全库排序和 top-k 合成选择拆开，让这两个目标不再挤在同一个分数里互相争。
-</p>
-
-<section class="project-section">
-  <h2>两个阶段，两件不同的事</h2>
-  <p>
-    VenusRAR 把零样本突变预测拆成两个协作的多智能体阶段，也可以直接在 <a href="{{ '/zh/blogs/venusfactory2/' | relative_url }}">VenusFactory2</a> 里跑：
-  </p>
-  <ol>
-    <li><strong>Rank-Stage（全库排序）。</strong>来自预训练蛋白质模型的上下文信号——<a href="{{ '/zh/blogs/venusrem/' | relative_url }}">VenusREM</a>、<a href="{{ '/zh/blogs/prosst/' | relative_url }}">ProSST</a> 和 <a href="{{ '/zh/blogs/protssn/' | relative_url }}">ProtSSN</a>——由计算专家和虚拟生物学家协作汇总。这一阶段只关心一件事：把整个突变景观排得尽可能干净。</li>
-    <li><strong>Reason-Stage（生物物理短名单审计）。</strong>排序出来之后，多智能体小组按几何和堆积约束检查顶部候选，重新评估高分突变在结构上是否说得通。小组不给出一份看不透的重打分，而是写出明确的思维链，记下每个决定背后的生物物理理由。</li>
-  </ol>
+<section class="post-lede" id="overview">
+  <p>假设一场比赛有一万人参加。你猜中了前五名，却把后面几千人的名次弄得一团糟。我几乎排对了整张表，唯独漏了冠军。谁预测得更好？</p>
+  <p>做 VenusRAR 时，我们遇到的就是这个问题。ProteinGym 常用 Spearman 秩相关系数衡量整张排名表和实验结果有多接近。可实验室拿到表格，最先看的往往只有前几行。我们想知道，大语言模型在这两个地方分别帮了多少忙。</p>
 </section>
 
-<section class="project-section">
-  <h2>基准和湿实验验证</h2>
-  <p>
-    每个阶段优化的是工程循环里不同的决定，所以我们用和阶段匹配的指标来评估：全库排序用 Spearman 相关，短名单精度用 Top-5 命中率，湿实验验证用实验倍数。
-  </p>
-  <div class="project-table-wrap">
-    <table class="project-table project-table--prose">
-      <thead>
-        <tr>
-          <th>阶段</th>
-          <th>基准或对象</th>
-          <th>指标</th>
-          <th>结果</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Rank-Stage</td>
-          <td>ProteinGym</td>
-          <td>全库 Spearman</td>
-          <td>约 0.551（此前 VenusREM 一级基线约 0.518）</td>
-        </tr>
-        <tr>
-          <td>Reason-Stage</td>
-          <td>ProteinGym-DMS99</td>
-          <td>Top-5 命中率</td>
-          <td>相对未校正短名单最高提高 +367%</td>
-        </tr>
-        <tr>
-          <td>端到端湿实验</td>
-          <td>Cas12i3 核酸酶</td>
-          <td>实验命中率与活性</td>
-          <td>30 个里 14 个阳性（46.7%），含 4.23× 和 5.05× 的活性提高</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <p>
-    Cas12i3 核酸酶上的湿实验，检验的是在实验预算很紧时，更干净的名单顶部能不能兑现。一批 30 个经过排序和审计的突变里，14 个是阳性，将近半块板，其中最好的设计达到 4.23 倍和 5.05 倍的活性提高。一轮核酸酶实验不能代表每一个蛋白家族，但它说明生物物理审计能把真实的功能命中集中进一份很小的合成预算。
-  </p>
+{% include venus-figure.html id="stats" %}
+
+<section class="post-section" id="global">
+  <h2>0.551 这个分数，哪些功劳该算给大语言模型？</h2>
+  <p>先看两条基线。在 ProteinGym 的 217 组数据上，直接让 DeepSeek-Reasoner 预测，平均秩相关系数只有 0.159。换成已有的蛋白质模型，VenusREM 和 AIDO-Protein-RAG 都能达到 0.518。</p>
+  <p>我们把六个专业模型的分数等权平均，已经能得到 0.542。在 VenusRAR 的第一阶段 Rank，语言模型会参考当前蛋白质的背景信息，判断各个模型的意见该占多大分量。这样得到的平均相关系数是 0.551。</p>
+  {% include venus-figure.html id="global" title="15 种方法在 ProteinGym 上的秩相关系数" note="选择功能类别查看各项排名。全局列沿用论文报告的平均值。深蓝色标出 VenusRAR 的两种设置。切到稳定性一栏，两者会交换位置。" source="表 1" p=5 %}
+  <p>把 0.518 和 0.551 放在一起，很容易把 0.033 的差距都算到语言模型头上。但从单个模型换成等权平均，分数已经高了 0.024。保留同一组六个模型，只换一种办法综合它们的意见，差距是 0.009。分开看，结合这类任务从 0.478 升到 0.497，稳定性却从 0.661 略降到 0.658。</p>
+  <p>换一款语言模型来做判断呢？<a href="https://arxiv.org/pdf/2602.00197v2#page=18">附录表 11</a> 里，五款模型的全局分数从 0.543 到 0.551，最高的恰好是前面单独预测只得了 0.159 的 DeepSeek-Reasoner。让它自己排，和请它权衡六个专业模型的意见，考的是两种能力。</p>
+  <p class="figure-note">核对数据时我发现，表 1 和表 11 里，等权平均和 DeepSeek-Reasoner 两行的“表达”与“生物体适应度”数值顺序相反。上图按表 1 绘制，两表的全局分数一致。</p>
 </section>
 
-<section class="project-section">
-  <h2>让每一轮选择都可审计</h2>
-  <p>
-    把统计打分和结构推理分开，给蛋白质工程流程一份更干净的约定。以后的系统不必强迫一个标量分数同时回答「整库排得怎么样？」和「周一该合成哪五个突变？」。同样重要的是，记下 Reason-Stage 的几何理由，会把每一轮设计变成结构化的记忆，用来指导下一次实验。
-  </p>
+<section class="post-section" id="budget">
+  <h2>只看前十名，会得到同一个结论吗？</h2>
+  <p>要知道模型有没有漏掉真正的前五名，先得知道哪些变体排在前五。如果大量变体没有实验记录，这个问题就很难回答。我们从 217 组数据里挑出 31 组，要求单点突变的测量覆盖率超过 99%。这也是 ProteinGym-DMS99 名字里“99”的来历。</p>
+  <p>在这批数据上，我们把 Rank 给出的名单和第二阶段 Reason 复核后的名单放在一起比较。两份名单一样长。Hit 5 看实测前五名有多少被找回，Top 5% 看入选者中有多少属于实测前 5%，Max 只看名单里表现最好的一个。</p>
+  {% include venus-figure.html id="budget" title="同一款语言模型，复核前后差多少？" note="图中显示论文表 13 的均值，单位为 %。虚线是六个模型等权平均的基线。Max 先在各组内把实测分数缩放到 0 到 1，再换算成百分数。各项的含义不同，切换时横轴会调整。" source="表 13" p=19 %}
+  <p>选 DeepSeek-Reasoner，看 Hit 5。名单长度为 10 时，Rank 得到 1.29%，Reason 得到 2.58%。把长度改为 40，方向反了，复核前是 5.38%，复核后是 4.73%。这时候再把指标切到 Max，分数又从 68.42 升到了 69.50。</p>
+  <p>这几件事可以同时发生。举个简化的例子，一份名单里有实测第二、第三名，另一份只找到了第一名。按 Hit 5 算，第一份找回了五个中的两个，第二份只找回了一个。按 Max 算，第二份名单里有冠军。</p>
+  <p>把表中的五款语言模型和四种名单长度逐一配对，我数了一遍。复核后，Max 的 20 个均值全部提高。换成 Hit 5，15 个提高，3 个降低，2 个在表中精度下相同。各组反复用到了相同的实验数据，这些计数只能描述变化方向。</p>
 </section>
 
-<section class="project-section">
-  <h2>引用</h2>
-  <div class="project-cite">
-{% raw %}<pre><code>@misc{tan2026venusrar,
-  title={Rank-and-Reason: Multi-Agent Collaboration Accelerates Zero-Shot Protein Mutation Prediction},
-  author={Tan, Yang and Yu, Yuanxi and Wu, Can and Zhong, Bozitao and Li, Mingchen and Fan, Guisheng and Zhu, Jiankang and Liang, Yafeng and Dong, Nanqing and Hong, Liang},
-  year={2026},
-  eprint={2602.00197},
-  archivePrefix={arXiv},
-  primaryClass={q-bio.QM},
-  url={https://arxiv.org/abs/2602.00197}
-}</code></pre>{% endraw %}
-  </div>
+<section class="post-section" id="evidence">
+  <h2>14 个阳性，回答了另一个问题</h2>
+  <p>在 Cas12i3 的实验中，30 个候选里有 14 个的活性高于野生型，比例为 46.7%。这里的门槛是超过野生型。前面算 Hit 5 时，门槛是进入整组实测结果的前五名。两个百分数不能放在同一列比较。</p>
+  <p>这次实验给了我们一个真实的阳性数。要把其中几个归功于第二阶段，还得知道只采用第一阶段名单时能有几个。单看这 30 个结果，回答不了这个问题。<a href="https://arxiv.org/pdf/2602.00197v2#page=8">图 4</a> 展示了实验结果。</p>
+</section>
+
+<section class="post-section" id="context">
+  <h2>为什么我会把两张成绩单都留下来</h2>
+  <p>如果只看全库的平均值，0.542 和 0.551 非常接近。如果只挑一个最漂亮的相对涨幅，又很容易忽略基线有多低。我更愿意把问题问得具体一点。整张表排得准吗？排在前面的那几个里，最好的一个怎么样？还有多少真正的前五名被漏掉了？</p>
+  <p>在 <a href="/zh/blogs/baground/">BaGround 的抗体盲测</a>里，我们也碰到了类似的分歧。一个模型可以很好地排完整张表，却把第一个阳性排在第十二名。读到这样的结果，我会先问一句，实验室当时能测几个？</p>
 </section>

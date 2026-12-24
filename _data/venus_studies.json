@@ -1,0 +1,701 @@
+{
+  "venusrar": {
+    "equal_authors": 2,
+    "year": 2026,
+    "identifier": "arXiv:2602.00197",
+    "pdf": "https://arxiv.org/pdf/2602.00197v2",
+    "cite": "tan2026rankandreason",
+    "category": "q-bio.QM",
+    "area": ["Zero-shot prediction", "零样本预测"],
+    "links": [
+      ["global", "Ranking", "全库排序"],
+      ["budget", "Shortlists", "前几名"],
+      ["evidence", "Validation", "实验验证"],
+      ["context", "Context", "结果解读"]
+    ],
+    "stat": [
+      ["217", "ProteinGym assays", "ProteinGym 评测集"],
+      ["0.551", "Mean Spearman ρ", "平均秩相关系数"],
+      ["31", "DMS99 assays", "DMS99 评测集"],
+      ["14 / 30", "Above wild type in one assay", "单次实验中活性高于野生型"]
+    ],
+    "authors": ["Yang Tan", "Yuanxi Yu", "Can Wu", "Bozitao Zhong", "Mingchen Li", "Guisheng Fan", "Jiankang Zhu", "Yafeng Liang", "Nanqing Dong", "Liang Hong"],
+    "plots": {
+      "global": {
+        "type": "single",
+        "decimals": 3,
+        "top": 0.7,
+        "cols": ["Overall", "Activity", "Binding", "Expression", "Organismal fitness", "Stability"],
+        "zh": ["全局", "活性", "结合", "表达", "生物体适应度", "稳定性"],
+        "groups": [
+          {
+            "label": "ProteinGym · Spearman ρ",
+            "rows": [
+              ["ProGen3-3B", 0.392, 0.41, 0.287, 0.428, 0.4, 0.438],
+              ["ESM-C", 0.406, 0.423, 0.315, 0.408, 0.36, 0.526],
+              ["ESM2-650M", 0.414, 0.425, 0.337, 0.415, 0.368, 0.523],
+              ["ProtSSN-Ensemble", 0.449, 0.466, 0.366, 0.449, 0.396, 0.568],
+              ["SaProt-AF650M", 0.457, 0.458, 0.378, 0.488, 0.366, 0.592],
+              ["ProSST-2048", 0.507, 0.476, 0.455, 0.53, 0.431, 0.653],
+              ["MSA-Transformer", 0.432, 0.473, 0.329, 0.446, 0.419, 0.492],
+              ["GEMME", 0.455, 0.482, 0.383, 0.438, 0.452, 0.519],
+              ["TranceptEVE-L", 0.456, 0.487, 0.376, 0.457, 0.459, 0.5],
+              ["S3F-MSA", 0.496, 0.502, 0.44, 0.479, 0.477, 0.581],
+              ["AIDO-Protein-RAG", 0.518, 0.517, 0.426, 0.522, 0.491, 0.635],
+              ["VenusREM", 0.518, 0.495, 0.454, 0.533, 0.459, 0.65],
+              ["DeepSeek-Reasoner", 0.159, 0.149, 0.149, 0.158, 0.154, 0.187],
+              ["VenusRAR-Ensemble", 0.542, 0.533, 0.478, 0.556, 0.485, 0.661],
+              ["VenusRAR-Rank", 0.551, 0.539, 0.497, 0.558, 0.505, 0.658]
+            ]
+          }
+        ]
+      },
+      "budget": {
+        "type": "pair",
+        "decimals": 2,
+        "cols": ["Rank", "Reason"],
+        "groups": [
+          {
+            "label": "N = 10 · Hit 5",
+            "base": 0.65,
+            "rows": [
+              ["GPT-5-mini", 1.29, 2.15],
+              ["GLM-4.5-Flash", 1.81, 2.42],
+              ["Qwen3-8B", 1, 1.61],
+              ["DeepSeek-Chat", 0.86, 2.37],
+              ["DeepSeek-Reasoner", 1.29, 2.58]
+            ]
+          },
+          {
+            "label": "N = 10 · Hit 10",
+            "base": 0.97,
+            "rows": [
+              ["GPT-5-mini", 1.29, 1.94],
+              ["GLM-4.5-Flash", 1.56, 2.18],
+              ["Qwen3-8B", 1.16, 1.45],
+              ["DeepSeek-Chat", 1.08, 1.83],
+              ["DeepSeek-Reasoner", 1.4, 1.94]
+            ]
+          },
+          {
+            "label": "N = 10 · Hit 30",
+            "base": 1.29,
+            "rows": [
+              ["GPT-5-mini", 1.58, 1.68],
+              ["GLM-4.5-Flash", 1.67, 1.64],
+              ["Qwen3-8B", 1.4, 1.59],
+              ["DeepSeek-Chat", 1.51, 1.72],
+              ["DeepSeek-Reasoner", 1.69, 1.61]
+            ]
+          },
+          {
+            "label": "N = 10 · Top 1%",
+            "base": 1.94,
+            "rows": [
+              ["GPT-5-mini", 2.47, 3.12],
+              ["GLM-4.5-Flash", 3.12, 3.47],
+              ["Qwen3-8B", 2.56, 3.15],
+              ["DeepSeek-Chat", 2.37, 3.23],
+              ["DeepSeek-Reasoner", 2.75, 3.12]
+            ]
+          },
+          {
+            "label": "N = 10 · Top 5%",
+            "base": 12.58,
+            "rows": [
+              ["GPT-5-mini", 13.76, 15.38],
+              ["GLM-4.5-Flash", 14.49, 12.99],
+              ["Qwen3-8B", 15.41, 16.94],
+              ["DeepSeek-Chat", 12.8, 14.62],
+              ["DeepSeek-Reasoner", 14.95, 14.62]
+            ]
+          },
+          {
+            "label": "N = 10 · Top 10%",
+            "base": 24.19,
+            "rows": [
+              ["GPT-5-mini", 24.09, 24.28],
+              ["GLM-4.5-Flash", 24.67, 21.7],
+              ["Qwen3-8B", 25.58, 27.9],
+              ["DeepSeek-Chat", 24.09, 24.95],
+              ["DeepSeek-Reasoner", 26.13, 24.95]
+            ]
+          },
+          {
+            "label": "N = 10 · Max",
+            "base": 57.12,
+            "rows": [
+              ["GPT-5-mini", 58.2, 59.5],
+              ["GLM-4.5-Flash", 57.62, 58.99],
+              ["Qwen3-8B", 58.38, 59.51],
+              ["DeepSeek-Chat", 58.71, 60.24],
+              ["DeepSeek-Reasoner", 58.14, 58.77]
+            ]
+          },
+          {
+            "label": "N = 20 · Hit 5",
+            "base": 1.29,
+            "rows": [
+              ["GPT-5-mini", 3.01, 3.44],
+              ["GLM-4.5-Flash", 2.31, 2.1],
+              ["Qwen3-8B", 1.31, 1.94],
+              ["DeepSeek-Chat", 3.01, 3.01],
+              ["DeepSeek-Reasoner", 3.12, 3.39]
+            ]
+          },
+          {
+            "label": "N = 20 · Hit 10",
+            "base": 1.61,
+            "rows": [
+              ["GPT-5-mini", 2.58, 2.58],
+              ["GLM-4.5-Flash", 2.14, 2.1],
+              ["Qwen3-8B", 1.65, 1.94],
+              ["DeepSeek-Chat", 2.69, 2.58],
+              ["DeepSeek-Reasoner", 2.8, 2.5]
+            ]
+          },
+          {
+            "label": "N = 20 · Hit 30",
+            "base": 2.37,
+            "rows": [
+              ["GPT-5-mini", 2.62, 2.62],
+              ["GLM-4.5-Flash", 2.57, 2.34],
+              ["Qwen3-8B", 2.54, 2.55],
+              ["DeepSeek-Chat", 2.72, 2.44],
+              ["DeepSeek-Reasoner", 2.58, 2.72]
+            ]
+          },
+          {
+            "label": "N = 20 · Top 1%",
+            "base": 2.26,
+            "rows": [
+              ["GPT-5-mini", 2.53, 2.63],
+              ["GLM-4.5-Flash", 2.13, 1.9],
+              ["Qwen3-8B", 2.11, 2.42],
+              ["DeepSeek-Chat", 2.58, 2.58],
+              ["DeepSeek-Reasoner", 2.47, 2.58]
+            ]
+          },
+          {
+            "label": "N = 20 · Top 5%",
+            "base": 12.58,
+            "rows": [
+              ["GPT-5-mini", 12.85, 14.09],
+              ["GLM-4.5-Flash", 12.42, 11.46],
+              ["Qwen3-8B", 13, 14.3],
+              ["DeepSeek-Chat", 13.33, 13.34],
+              ["DeepSeek-Reasoner", 13.87, 14.03]
+            ]
+          },
+          {
+            "label": "N = 20 · Top 10%",
+            "base": 25.48,
+            "rows": [
+              ["GPT-5-mini", 22.74, 23.77],
+              ["GLM-4.5-Flash", 22.1, 20.24],
+              ["Qwen3-8B", 23.54, 24.52],
+              ["DeepSeek-Chat", 23.44, 24.03],
+              ["DeepSeek-Reasoner", 23.71, 24.19]
+            ]
+          },
+          {
+            "label": "N = 20 · Max",
+            "base": 59.75,
+            "rows": [
+              ["GPT-5-mini", 63.18, 64.14],
+              ["GLM-4.5-Flash", 61.05, 61.12],
+              ["Qwen3-8B", 62.47, 64.04],
+              ["DeepSeek-Chat", 63.56, 63.76],
+              ["DeepSeek-Reasoner", 64.19, 64.3]
+            ]
+          },
+          {
+            "label": "N = 30 · Hit 5",
+            "base": 1.29,
+            "rows": [
+              ["GPT-5-mini", 3.66, 3.87],
+              ["GLM-4.5-Flash", 3.45, 3.55],
+              ["Qwen3-8B", 1.99, 2.91],
+              ["DeepSeek-Chat", 3.66, 3.87],
+              ["DeepSeek-Reasoner", 4.09, 4.52]
+            ]
+          },
+          {
+            "label": "N = 30 · Hit 10",
+            "base": 1.61,
+            "rows": [
+              ["GPT-5-mini", 3.12, 3.34],
+              ["GLM-4.5-Flash", 2.79, 2.74],
+              ["Qwen3-8B", 2.15, 2.66],
+              ["DeepSeek-Chat", 3.12, 3.34],
+              ["DeepSeek-Reasoner", 3.76, 4.19]
+            ]
+          },
+          {
+            "label": "N = 30 · Hit 30",
+            "base": 3.01,
+            "rows": [
+              ["GPT-5-mini", 3.76, 3.91],
+              ["GLM-4.5-Flash", 3.75, 3.69],
+              ["Qwen3-8B", 3.31, 3.74],
+              ["DeepSeek-Chat", 3.76, 3.8],
+              ["DeepSeek-Reasoner", 4.09, 4.41]
+            ]
+          },
+          {
+            "label": "N = 30 · Top 1%",
+            "base": 1.51,
+            "rows": [
+              ["GPT-5-mini", 2.22, 2.33],
+              ["GLM-4.5-Flash", 2, 1.86],
+              ["Qwen3-8B", 1.88, 2.34],
+              ["DeepSeek-Chat", 2.33, 2.4],
+              ["DeepSeek-Reasoner", 2.33, 2.4]
+            ]
+          },
+          {
+            "label": "N = 30 · Top 5%",
+            "base": 11.72,
+            "rows": [
+              ["GPT-5-mini", 12.65, 13.08],
+              ["GLM-4.5-Flash", 12.12, 11.05],
+              ["Qwen3-8B", 12, 12.74],
+              ["DeepSeek-Chat", 13.08, 12.98],
+              ["DeepSeek-Reasoner", 13.24, 13.19]
+            ]
+          },
+          {
+            "label": "N = 30 · Top 10%",
+            "base": 22.8,
+            "rows": [
+              ["GPT-5-mini", 23.05, 23.19],
+              ["GLM-4.5-Flash", 22.1, 20.75],
+              ["Qwen3-8B", 22, 22.77],
+              ["DeepSeek-Chat", 23.25, 23.44],
+              ["DeepSeek-Reasoner", 23.33, 22.65]
+            ]
+          },
+          {
+            "label": "N = 30 · Max",
+            "base": 62.22,
+            "rows": [
+              ["GPT-5-mini", 65.89, 65.96],
+              ["GLM-4.5-Flash", 64.17, 65.23],
+              ["Qwen3-8B", 64.53, 66.58],
+              ["DeepSeek-Chat", 65.87, 65.92],
+              ["DeepSeek-Reasoner", 66.25, 68.42]
+            ]
+          },
+          {
+            "label": "N = 40 · Hit 5",
+            "base": 1.29,
+            "rows": [
+              ["GPT-5-mini", 4.52, 4.09],
+              ["GLM-4.5-Flash", 4.11, 4.52],
+              ["Qwen3-8B", 2.15, 3.23],
+              ["DeepSeek-Chat", 4.73, 4.73],
+              ["DeepSeek-Reasoner", 5.38, 4.73]
+            ]
+          },
+          {
+            "label": "N = 40 · Hit 10",
+            "base": 1.94,
+            "rows": [
+              ["GPT-5-mini", 3.55, 4.08],
+              ["GLM-4.5-Flash", 3.53, 2.69],
+              ["Qwen3-8B", 2.4, 2.9],
+              ["DeepSeek-Chat", 3.76, 3.98],
+              ["DeepSeek-Reasoner", 4.41, 4.84]
+            ]
+          },
+          {
+            "label": "N = 40 · Hit 30",
+            "base": 3.76,
+            "rows": [
+              ["GPT-5-mini", 4.41, 4.52],
+              ["GLM-4.5-Flash", 4.57, 4.57],
+              ["Qwen3-8B", 4.08, 4.17],
+              ["DeepSeek-Chat", 4.48, 4.8],
+              ["DeepSeek-Reasoner", 4.84, 5.05]
+            ]
+          },
+          {
+            "label": "N = 40 · Top 1%",
+            "base": 1.85,
+            "rows": [
+              ["GPT-5-mini", 1.93, 2.18],
+              ["GLM-4.5-Flash", 1.91, 1.87],
+              ["Qwen3-8B", 1.69, 2.02],
+              ["DeepSeek-Chat", 2.07, 2.23],
+              ["DeepSeek-Reasoner", 2.15, 2.31]
+            ]
+          },
+          {
+            "label": "N = 40 · Top 5%",
+            "base": 11.77,
+            "rows": [
+              ["GPT-5-mini", 12.28, 12.15],
+              ["GLM-4.5-Flash", 11.77, 11.21],
+              ["Qwen3-8B", 11.41, 11.74],
+              ["DeepSeek-Chat", 12.36, 12.63],
+              ["DeepSeek-Reasoner", 12.66, 12.1]
+            ]
+          },
+          {
+            "label": "N = 40 · Top 10%",
+            "base": 23.95,
+            "rows": [
+              ["GPT-5-mini", 22.72, 22.58],
+              ["GLM-4.5-Flash", 21.78, 21.11],
+              ["Qwen3-8B", 21.79, 22.18],
+              ["DeepSeek-Chat", 23.2, 23.76],
+              ["DeepSeek-Reasoner", 23.55, 23.15]
+            ]
+          },
+          {
+            "label": "N = 40 · Max",
+            "base": 65.78,
+            "rows": [
+              ["GPT-5-mini", 66.79, 67.84],
+              ["GLM-4.5-Flash", 66.14, 66.61],
+              ["Qwen3-8B", 65.71, 67.24],
+              ["DeepSeek-Chat", 67.3, 67.67],
+              ["DeepSeek-Reasoner", 68.42, 69.5]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "venusfactory": {
+    "equal_authors": 3,
+    "year": 2025,
+    "identifier": "ACL 2025 · System Demonstrations",
+    "pdf": "https://aclanthology.org/2025.acl-demo.23.pdf",
+    "cite": "tan-etal-2025-venusfactory",
+    "category": "",
+    "area": ["Protein language models", "蛋白质语言模型"],
+    "links": [
+      ["tasks", "Tasks", "任务对比"],
+      ["sizes", "Parameters", "参数量"],
+      ["system", "System", "系统设计"],
+      ["reading", "Results", "结果解读"]
+    ],
+    "stat": [
+      ["4", "Protein language models compared", "参与比较的蛋白质语言模型"],
+      ["22", "Evaluation datasets", "评测数据集"],
+      ["3", "Training strategies", "训练方式"],
+      ["236", "Reported task scores", "论文报告的任务得分"]
+    ],
+    "authors": ["Yang Tan", "Chen Liu", "Jingyuan Gao", "Banghao Wu", "Mingchen Li", "Ruilin Wang", "Lingrong Zhang", "Huiqun Yu", "Guisheng Fan", "Liang Hong", "Bingxin Zhou"],
+    "plots": {
+      "tasks": {
+        "type": "multi",
+        "decimals": 2,
+        "top": 100,
+        "cols": ["Freeze", "LoRA", "SES-Adapter"],
+        "groups": [
+          {
+            "label": "DeepLoc2Multi",
+            "metric": "F₁ max",
+            "rows": [
+              ["ESM2-650M", 81.22, 81.74, 80],
+              ["Ankh-Large", 79.51, 76.39, 81.11],
+              ["ProtBert", 77.85, 43.25, 78.85],
+              ["ProtT5-XL-U50", 82.5, 81.94, 82.89]
+            ]
+          },
+          {
+            "label": "DeepLocBinary",
+            "metric": "Accuracy",
+            "rows": [
+              ["ESM2-650M", 90.97, 93.4, 93.5],
+              ["Ankh-Large", 90.34, 93.69, 92.71],
+              ["ProtBert", 87.85, 92.3, 92.71],
+              ["ProtT5-XL-U50", 91.78, 93.11, 92.71]
+            ]
+          },
+          {
+            "label": "DeepLocMulti",
+            "metric": "Accuracy",
+            "rows": [
+              ["ESM2-650M", 80.63, 83.04, 82.9],
+              ["Ankh-Large", 80.53, 83.04, 82.93],
+              ["ProtBert", 74.54, 78.59, 77.57],
+              ["ProtT5-XL-U50", 81.18, 84.06, 85.19]
+            ]
+          },
+          {
+            "label": "DeepSol",
+            "metric": "Accuracy",
+            "rows": [
+              ["ESM2-650M", 66.52, 74.41, 75.51],
+              ["Ankh-Large", 64.82, 74.06, 73.16],
+              ["ProtBert", 66.32, 75.81, 74.76],
+              ["ProtT5-XL-U50", 69.22, 74.86, 75.26]
+            ]
+          },
+          {
+            "label": "DeepSoluE",
+            "metric": "Accuracy",
+            "rows": [
+              ["ESM2-650M", 54.58, 54.23, 54.23],
+              ["Ankh-Large", 55.52, 55.19, 55.13],
+              ["ProtBert", 53.55, 55.32, 54.94],
+              ["ProtT5-XL-U50", 55.13, 54.03, 54.94]
+            ]
+          },
+          {
+            "label": "ProtSolM",
+            "metric": "Accuracy",
+            "rows": [
+              ["ESM2-650M", 64.63, 64.3, 65.88],
+              ["Ankh-Large", 64.4, 66.71, 66.59],
+              ["ProtBert", 61.79, 62.34, 62.34],
+              ["ProtT5-XL-U50", 66.08, 65.17, 67.59]
+            ]
+          },
+          {
+            "label": "eSOL",
+            "metric": "Spearman ρ × 100",
+            "rows": [
+              ["ESM2-650M", 73.16, 74.15, 72.47],
+              ["Ankh-Large", 71.49, 76.16, 69.12],
+              ["ProtBert", 69.59, 66.22, 67.07],
+              ["ProtT5-XL-U50", 73.22, 72.77, 73.11]
+            ]
+          },
+          {
+            "label": "EC",
+            "metric": "F₁ max",
+            "rows": [
+              ["ESM2-650M", 84.32, 85.15, 84.8],
+              ["Ankh-Large", 85.14, 75.58, 86.03],
+              ["ProtBert", 70.08, 76.41, 76.56],
+              ["ProtT5-XL-U50", 82.57, 87.35, 84.56]
+            ]
+          },
+          {
+            "label": "GO-BP",
+            "metric": "F₁ max",
+            "rows": [
+              ["ESM2-650M", 48.36, 48.31, 46.63],
+              ["Ankh-Large", 45.9, 28.68, 47.54],
+              ["ProtBert", 42.04, 24.52, 41.47],
+              ["ProtT5-XL-U50", 48.84, 46.4, 49.49]
+            ]
+          },
+          {
+            "label": "GO-CC",
+            "metric": "F₁ max",
+            "rows": [
+              ["ESM2-650M", 57.74, 46.09, 52.59],
+              ["Ankh-Large", 54.7, 38.15, 49.64],
+              ["ProtBert", 54.55, 31.61, 49.52],
+              ["ProtT5-XL-U50", 59.07, 56.55, 56.86]
+            ]
+          },
+          {
+            "label": "GO-MF",
+            "metric": "F₁ max",
+            "rows": [
+              ["ESM2-650M", 63.99, 66.42, 63.38],
+              ["Ankh-Large", 61.29, 48.62, 64.48],
+              ["ProtBert", 52.31, 16.09, 54.58],
+              ["ProtT5-XL-U50", 64.39, 67.35, 65.11]
+            ]
+          },
+          {
+            "label": "PETA-CHS",
+            "metric": "Spearman ρ × 100",
+            "rows": [
+              ["ESM2-650M", 26.68, 35.66, null],
+              ["Ankh-Large", 32.33, 37.48, null],
+              ["ProtBert", 13.49, 19.22, null],
+              ["ProtT5-XL-U50", 37.58, 43.84, null]
+            ]
+          },
+          {
+            "label": "PETA-LGK",
+            "metric": "Spearman ρ × 100",
+            "rows": [
+              ["ESM2-650M", 27.74, 30.17, null],
+              ["Ankh-Large", 41.23, 36.27, null],
+              ["ProtBert", 20.5, 10.56, null],
+              ["ProtT5-XL-U50", 38.78, 27.06, null]
+            ]
+          },
+          {
+            "label": "PETA-TEM",
+            "metric": "Spearman ρ × 100",
+            "rows": [
+              ["ESM2-650M", 13.93, 30.37, null],
+              ["Ankh-Large", 20.33, 20.52, null],
+              ["ProtBert", 15.51, 14.09, null],
+              ["ProtT5-XL-U50", 31.1, 34.68, null]
+            ]
+          },
+          {
+            "label": "FLIP-AAV (sampled)",
+            "metric": "Spearman ρ × 100",
+            "rows": [
+              ["ESM2-650M", 70.58, 93.75, null],
+              ["Ankh-Large", 69.23, 93.89, null],
+              ["ProtBert", 65.96, 94.05, null],
+              ["ProtT5-XL-U50", 63.62, 94.09, null]
+            ]
+          },
+          {
+            "label": "FLIP-GB1 (sampled)",
+            "metric": "Spearman ρ × 100",
+            "rows": [
+              ["ESM2-650M", 71.48, 93.96, null],
+              ["Ankh-Large", 76.32, 94.6, null],
+              ["ProtBert", 67.26, 94.41, null],
+              ["ProtT5-XL-U50", 75.52, 95.13, null]
+            ]
+          },
+          {
+            "label": "TAPE Stability",
+            "metric": "Spearman ρ × 100",
+            "rows": [
+              ["ESM2-650M", 68.33, 78.16, null],
+              ["Ankh-Large", 67.54, 62.95, null],
+              ["ProtBert", 65.35, 75.11, null],
+              ["ProtT5-XL-U50", 74.5, 83.5, null]
+            ]
+          },
+          {
+            "label": "TAPE Fluorescence",
+            "metric": "Spearman ρ × 100",
+            "rows": [
+              ["ESM2-650M", 45.32, 50.69, null],
+              ["Ankh-Large", 52.5, 68.13, null],
+              ["ProtBert", 43.73, 42.85, null],
+              ["ProtT5-XL-U50", 48.46, 66, null]
+            ]
+          },
+          {
+            "label": "SortingSignal",
+            "metric": "F₁ max",
+            "rows": [
+              ["ESM2-650M", 88.72, 90.09, 90.83],
+              ["Ankh-Large", 84.41, 87.63, 91.35],
+              ["ProtBert", 84.83, 87.22, 90.94],
+              ["ProtT5-XL-U50", 88.17, 89.13, 91.35]
+            ]
+          },
+          {
+            "label": "MetalIonBinding",
+            "metric": "Accuracy",
+            "rows": [
+              ["ESM2-650M", 67.82, 73.38, 68.87],
+              ["Ankh-Large", 75.49, 74.07, 78.35],
+              ["ProtBert", 66.77, 68.42, 67.97],
+              ["ProtT5-XL-U50", 75.79, 76.69, 74.14]
+            ]
+          },
+          {
+            "label": "DeepET-Topt",
+            "metric": "Spearman ρ × 100",
+            "rows": [
+              ["ESM2-650M", 67.15, 60.59, 68.22],
+              ["Ankh-Large", 64.31, 64.84, 63.71],
+              ["ProtBert", 64.83, 64.82, 64.84],
+              ["ProtT5-XL-U50", 69.15, 67.42, 70.7]
+            ]
+          },
+          {
+            "label": "Thermostability",
+            "metric": "Spearman ρ × 100",
+            "rows": [
+              ["ESM2-650M", 68.85, 70.8, 66.32],
+              ["Ankh-Large", 66.52, 69.68, 69.21],
+              ["ProtBert", 65.58, 67.05, 66.68],
+              ["ProtT5-XL-U50", 69.15, 68.46, 69.71]
+            ]
+          }
+        ],
+        "initial": 3
+      },
+      "sizes": {
+        "type": "multi",
+        "decimals": 2,
+        "cols": ["Freeze", "LoRA", "SES-Adapter"],
+        "groups": [
+          {
+            "label": "Parameters (M)",
+            "zh": "可训练参数量（百万）",
+            "rows": [
+              ["ESM2-650M", 1.66, 3.67, 14.86],
+              ["Ankh-Large", 2.38, 5.31, 21.71],
+              ["ProtBert", 1.06, 2.53, 9.52],
+              ["ProtT5-XL-U50", 1.05, 4, 9.71]
+            ]
+          },
+          {
+            "label": "Share (%)",
+            "zh": "占总参数的比例（%）",
+            "rows": [
+              ["ESM2-650M", 0.25, 0.56, 2.23],
+              ["Ankh-Large", 0.21, 0.46, 1.85],
+              ["ProtBert", 0.25, 0.6, 2.22],
+              ["ProtT5-XL-U50", 0.09, 0.33, 0.8]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "venusfactory2": {
+    "equal_authors": 3,
+    "year": 2026,
+    "identifier": "arXiv:2603.27303",
+    "pdf": "https://arxiv.org/pdf/2603.27303v1",
+    "cite": "tan2026selfevolving",
+    "category": "cs.AI",
+    "area": ["AI agents for science", "科研智能体"],
+    "links": [
+      ["agent", "Scores", "评测结果"],
+      ["score", "Judging", "评分方式"],
+      ["tools", "Tools", "工具扩展"],
+      ["cases", "Cases", "案例分析"]
+    ],
+    "stat": [
+      ["148", "Expert-reviewed prompts", "专家审定的评测题"],
+      ["12", "Systems compared", "参与评测的系统"],
+      ["30", "Project-level prompts", "项目级问题"],
+      ["78.8", "Project-level weighted score", "项目级加权得分"]
+    ],
+    "authors": ["Yang Tan", "Lingrong Zhang", "Mingchen Li", "Yuanxi Yu", "Bozitao Zhong", "Bingxin Zhou", "Nanqing Dong", "Liang Hong"],
+    "plots": {
+      "agent": {
+        "type": "single",
+        "decimals": 1,
+        "top": 100,
+        "cols": ["Question", "Task", "Project"],
+        "zh": ["问答", "任务", "项目"],
+        "order": 2,
+        "groups": [
+          {
+            "label": "VenusAgentEval",
+            "rows": [
+              ["VenusFactory2", 88.8, 74.7, 78.8],
+              ["GPT-5.2", 50.4, 44.3, 39.6],
+              ["GPT-4o-mini", 43.8, 47.1, 25],
+              ["DeepSeek-V3.2-Thinking", 60.2, 69.4, 65.6],
+              ["DeepSeek-V3.1", 64.9, 67.2, 18.2],
+              ["DeepSeek-Chat", 63.1, 60.7, 66.4],
+              ["Claude 4.5 Sonnet Thinking", 52.3, 58.1, 54.8],
+              ["Claude 3.7 Sonnet", 63.4, 61.9, 71.8],
+              ["Gemini 3 Pro", 67.1, 71.2, 63.1],
+              ["Gemini 2.5 Pro", 57.5, 57.2, 69.3],
+              ["ProtAgent", 21.7, 22.9, 40],
+              ["SciToolAgent", 16.8, 15.1, 36.7]
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

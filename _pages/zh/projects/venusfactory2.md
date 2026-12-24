@@ -1,132 +1,60 @@
 ---
 permalink: /zh/blogs/venusfactory2/
-title: "蛋白发现与定向进化，由网页智能体来编排"
-layout: default
+title: "Self-evolving AI agents for protein discovery and directed evolution"
+layout: venus-study
 project: venusfactory2
 section: overview
 lang: zh-CN
 alt_url: /blogs/venusfactory2/
-author_profile: true
-description: VenusFactory2 把数据、生物信息学工具和 Venus / Prot* 模型家族放到免费的网页智能体、playground 和 API 后面，把多步计算蛋白质设计变成在浏览器里就能完成的流程。
+description: "VenusFactory2 在 VenusAgentEval 项目级评测中得到 78.8 分。比较 12 个系统在三类问题上的表现，看看评审怎样打分，以及分数能说明什么。"
+keywords: ["VenusFactory2","VenusAgentEval","AI agents","protein discovery","directed evolution"]
 redirect_from:
 - /zh/projects/venusfactory2/
 - /zh/pub/venusfactory2/
 - /zh/project/venusfactory2/
 ---
 
-<header class="project-hero">
-  <p class="project-kicker">平台 · arXiv 2026</p>
-  <h1>蛋白发现与定向进化，由网页智能体来编排</h1>
-  <p class="project-lede">
-    VenusFactory2 把数据、生物信息学工具和 Venus / Prot* 模型家族放到免费的网页智能体、playground 和 API 后面，把多步计算蛋白质设计变成在浏览器里就能完成的流程。
-  </p>
-  <p class="project-authors">
-    Yang Tan, Lingrong Zhang, Mingchen Li, Yuanxi Yu, Bozitao Zhong, Bingxin Zhou, Nanqing Dong, Liang Hong
-  </p>
-  <div class="project-cta">
-    <a class="project-btn project-btn--primary" href="https://venusfactory.bio" target="_blank" rel="noopener noreferrer">网页演示</a>
-    <a class="project-btn project-btn--ghost" href="https://arxiv.org/abs/2603.27303" target="_blank" rel="noopener noreferrer">技术报告</a>
-    <a class="project-btn project-btn--ghost" href="https://github.com/ai4protein/VenusFactory2" target="_blank" rel="noopener noreferrer">代码</a>
-  </div>
-</header>
-
-<p>
-  纸面上，计算定向进化看起来是一条直线：取出序列和结构，选定打分模型，枚举变体，给候选排序，再决定合成什么。实际做的时候，这一圈很少能干净地开始。
-</p>
-<p>
-  此前的 <a href="{{ '/zh/blogs/venusfactory/' | relative_url }}">VenusFactory</a> 工具包把检索和微调收进了同一个仓库，但要跑起来，仍然得配置本地环境、准备 GPU、对上检查点名称，再从 README 的脚本里翻。对做湿实验的生物学家来说，挡住他们的是这层安装成本，而不是基准上差两个点。模型更准，也抹不掉研究者拿到第一个能用的分数之前花掉的那些小时。
-</p>
-<p>
-  <a href="https://venusfactory.bio" target="_blank" rel="noopener noreferrer">VenusFactory2</a> 把做模型的人和跑实验的人之间的空隙补上。它不再发另一套本地栈，而是把整段发现和进化循环放进浏览器：playground、API，以及直接接到数据、工具和预训练模型上的自主智能体，不需要本地 GPU。
-</p>
-
-<section class="project-section">
-  <h2>把模型对上问题</h2>
-  <p>
-    蛋白质工程智能体有用，是因为它把每个生物学问题送到对的机制上。VenusFactory2 不把每条提示都当成同一种打分任务，而是把 Venus 和 Prot* 家族里各管一段信号、各处在流程不同阶段的专用模型接在一起：
-  </p>
-  <div class="project-table-wrap">
-    <table class="project-table project-table--prose">
-      <thead>
-        <tr>
-          <th>工具</th>
-          <th>主要作用</th>
-          <th>信号与机制</th>
-          <th>在循环中的阶段</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><a href="{{ '/zh/blogs/venusx/' | relative_url }}">VenusX</a></td>
-          <td>局部功能预测</td>
-          <td>残基尺度的功能性质</td>
-          <td>发现与注释</td>
-        </tr>
-        <tr>
-          <td><a href="{{ '/zh/blogs/venusrem/' | relative_url }}">VenusREM</a></td>
-          <td>零样本突变打分</td>
-          <td>序列 + 深度多序列比对（MSA）</td>
-          <td>变体排序（深 MSA）</td>
-        </tr>
-        <tr>
-          <td><a href="{{ '/zh/blogs/prosst/' | relative_url }}">ProSST</a></td>
-          <td>序列–结构适应度打分</td>
-          <td>序列配上离散结构词</td>
-          <td>变体排序（看结构）</td>
-        </tr>
-        <tr>
-          <td><a href="{{ '/zh/blogs/protssn/' | relative_url }}">ProtSSN</a></td>
-          <td>无需比对的适应度打分</td>
-          <td>序列 + 几何结构适配器（不需要 MSA）</td>
-          <td>变体排序（浅比对或无比对）</td>
-        </tr>
-        <tr>
-          <td><a href="{{ '/zh/blogs/venusrar/' | relative_url }}">VenusRAR</a></td>
-          <td>排序之后的短名单审计</td>
-          <td>初排之后的候选核对</td>
-          <td>合成前的最终选择</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+<section class="post-lede" id="overview">
+  <p>VenusAgentEval 里有 30 道项目级的题，VenusFactory2 得了 78.8 分。那它独立做完了多少个项目？</p>
+  <p>光看 78.8，算不出来。</p>
+  <p>假如你把同一个研究问题交给两位同学，一位给了一份很完整的计划，另一位还附上了查到的文献、实际跑过的代码和对结果的解释。你大概能判断哪份回答更有说服力。至于项目最后能不能做成，还得等实验结果。读这篇论文时，我想把这两件事分开讲。</p>
 </section>
 
-<section class="project-section">
-  <h2>真正的瓶颈是调用顺序</h2>
-  <p>
-    把模型放到网页界面后面并不难；让它们按可靠的顺序被调用才难。在实验室里，预测一个局部功能标签，和给一个点突变打分，导向的是完全不同的实验决定。家族 MSA 很浅时还去调用依赖比对的打分器，或者候选排序还不存在就先跑审计工具，都会把流程的逻辑打断。
-  </p>
-  <p>
-    这是我们看得最紧的失败方式：智能体把工具顺序搞错时，它仍然可以交回一份看起来完整、写得很齐的报告，却悄悄跳过了研究者真正需要的那一步。所以智能体的价值，较少在于把一个个检查点包起来，更多在于把用户的实验问题和正确的工具链、执行顺序对齐。
-  </p>
+{% include venus-figure.html id="stats" %}
+
+<section class="post-section" id="agent">
+  <h2>题目越复杂，分差就越大吗？</h2>
+  <p>我们先让四个语言模型拟了 400 道题，初筛后留下 200 道，再由三位生物学博士独立审核。最后的 148 道题分成三组。58 道问答题侧重查清一件事，60 道任务题要求串起几步分析，剩下 30 道项目题还要考虑研究计划和前后约束。</p>
+  {% include venus-figure.html id="agent" title="12 个系统在三类题上各得了多少分？" note="选中一个模型，再切换题目类型，就能跟着它看排名。三组用的是不同的题，分数取自论文图 1d。" source="图 1d" p=2 %}
+  <p>VenusFactory2 和第二名差得最多的是问答题，88.8 对 67.1，差了 21.7 分。到了任务题，Gemini 3 Pro 追到只差 3.5 分。项目题的第二名换成了 Claude 3.7 Sonnet，差距是 7 分。</p>
+  <p>再点一下 DeepSeek-V3.1。它在任务题上得了 67.2 分，项目题只得了 18.2 分。可同一张图里，DeepSeek-Chat 却从 60.7 升到 66.4。两组题的内容不同，要弄明白前一个模型究竟在哪一步出了问题，还得翻回具体的回答。</p>
+  <p>这里还藏着一个比较条件。九个通用模型答题时关闭了外网访问。另两个智能体 ProtAgent 和 SciToolAgent 虽然接入了和 VenusFactory2 相同的计算工具库，但按<a href="https://arxiv.org/pdf/2603.27303v1#page=15">论文方法部分</a>的描述，它们用 GPT-4o 做推理，VenusFactory2 用的是 Claude 3.7 Sonnet。要量出分工协作本身的贡献，我还想看一组连底层模型也相同的对照。</p>
 </section>
 
-<section class="project-section">
-  <h2>仓库和网页系统，以及接下来</h2>
-  <p>
-    <a href="{{ '/zh/blogs/venusfactory/' | relative_url }}">VenusFactory</a> 和 VenusFactory2 是互补的，不是互相替换。VenusFactory 仍是开源仓库，给希望从数据整理一直做到模型微调、并且完全在本地掌控的研究者。VenusFactory2 是建在这套基础上的网页系统，用来立刻、交互地跑起来。
-  </p>
-  <p>
-    往后，我们关注的是透明、可审计的编排。智能体不该只是为问题选对工具，还应该留下它为什么这样选的明确记录。研究者在浏览器里走完一轮设计之后，应该能直接点进底层模型自己的页面，核对每一个分数到底是怎么产生的。
-  </p>
-</section>
-
-<section class="project-section">
-  <h2>引用</h2>
-  <p>如果使用 VenusFactory2，请引用技术报告：</p>
-  <div class="project-cite">
-{% raw %}<pre><code>@misc{tan2026venusfactory2,
-  title={Self-evolving AI agents for protein discovery and directed evolution},
-  author={Tan, Yang and Zhang, Lingrong and Li, Mingchen and Yu, Yuanxi and Zhong, Bozitao and Zhou, Bingxin and Dong, Nanqing and Hong, Liang},
-  year={2026},
-  eprint={2603.27303},
-  archivePrefix={arXiv},
-  primaryClass={q-bio.QM},
-  url={https://arxiv.org/abs/2603.27303}
-}</code></pre>{% endraw %}
+<section class="post-section" id="score">
+  <h2>赢一场，能拿多少分？</h2>
+  <p>每道题都让 12 个系统作答，再把答案两两配对。第一位评审由 GPT-4o-mini 担任，它先逐项写出判断依据，检查科学事实、证据和推理能否对得上。另一位评审再根据这些意见判定哪一份更好。</p>
+  <p>每个系统都要和另外 11 个比。先数它赢了几场，按胜场排出这一题的名次，再用名次给胜场打个折。第一名的胜场全部计入，第四名只计入四分之三。最后再对同类题目的加权得分取平均。</p>
+  <div class="figure-card rank-demo" hidden>
+    <label for="judge-rank">拖动名次，看看胜场按多大比例计入</label>
+    <input id="judge-rank" type="range" min="1" max="12" value="4" step="1">
+    <output id="rank-result" for="judge-rank" aria-live="polite"></output>
+    <div class="meter" aria-hidden="true"><span id="rank-meter"></span></div>
+    <p class="figure-note">这里仅演示排名权重。实际得分还要乘以胜场数。<a href="https://arxiv.org/pdf/2603.27303v1#page=15">公式 4</a></p>
   </div>
-  <p>
-    ACL Demo 工具包论文见
-    <a href="{{ '/zh/blogs/venusfactory/' | relative_url }}">VenusFactory</a> 页面。
-  </p>
+  <p>现在可以回到开头了。假设 12 份回答都漏掉了一项关键证据，两两比较仍然可以排出第一名。反过来，即便几份回答都够好，评审也会在它们之间分出高下。所以 78.8 分说明了 VenusFactory2 在这组对手中的相对表现。拿它乘以 30 去估算做成了多少个项目，就把相对得分当成了完成率。</p>
+</section>
+
+<section class="post-section" id="tools">
+  <h2>题目里的“自我进化”，到底变了什么？</h2>
+  <p>在 <a href="/zh/blogs/venusfactory/">第一版 VenusFactory</a> 里，研究者知道要做什么分析，再去选相应的工具。第二版遇到的问题往往更早一步。研究者描述了想弄清的事，现有工具能回答的却只是其中一部分。剩下的怎么办？</p>
+  <p>论文里有个很直观的例子。系统收到一项致敏性预测需求，检查工具库时发现缺了这个功能。机器学习智能体为此写了程序，把得到的预测模型封装成可重复调用的工具。下一个人再问同类问题，工具库里就多了一个选项。这是标题里 <em>self-evolving</em> 的具体含义。负责对话的语言模型本身没有因此更新权重。</p>
+  <p>另外三个角色也各有分工。负责项目的智能体要找研究者问清楚限制条件，计算生物学智能体要核对现有工具能回答哪些问题。最后，负责审阅的智能体拿着运行日志和结果，一项项检查报告里的说法。对我来说，最值得保留的是这份记录。有了它，读者能查到报告里的一句话究竟来自哪一次计算。</p>
+</section>
+
+<section class="post-section" id="cases">
+  <h2>找回一个已知答案，能证明什么？</h2>
+  <p><a href="https://arxiv.org/pdf/2603.27303v1#page=4">图 2</a> 里有两个例子。第一个例子里，系统找回了已有研究报道的 PET 水解酶 KbPETase。因为事先知道答案，我们有办法核对它有没有找到目标。如果把这件事写成发现了一种新酶，读者就会高估这次验证的范围。</p>
+  <p>第二个例子里，研究者关心的是 VHH 抗体多处变化同时出现时的表现，手头的工具却只给出了单处变化的分数。系统补上了一段分析，论文再把预测与已有实验数据对照。这个案例让我看到，工具确实可以运行成功，同时只回答了原问题的一半。</p>
+  <p>所以再看那 30 道项目题，我最想多读一页材料。挑一道题，把最初的要求、实际跑出的结果和最后写进报告的结论并排放好。看看从哪一句开始，作者还欠读者一个实验。</p>
 </section>

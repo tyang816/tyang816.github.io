@@ -1,0 +1,83 @@
+---
+layout: null
+---
+{% assign zh = false %}{% assign loc = 0 %}
+{% assign home = '/' %}{% assign hub = '/blogs/' %}
+{% if page.lang == 'zh-CN' %}{% assign zh = true %}{% assign loc = 1 %}{% assign home = '/zh/' %}{% assign hub = '/zh/blogs/' %}{% endif %}
+{% assign study = site.data.venus_studies[page.project] %}
+{% assign paper = site.data.projects | where: 'slug', page.project | first %}
+<!doctype html>
+<html lang="{{ page.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include seo.html %}
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="{{ '/blogs/venusrem-harness/style.css' | relative_url }}?v=23">
+  <link rel="stylesheet" href="{{ '/assets/css/venus-study.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/venus-study.js' | relative_url }}"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#overview">{% if zh %}跳到正文{% else %}Skip to article{% endif %}</a>
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="brand-name">{{ paper.name }}</span></a>
+    <nav aria-label="{% if zh %}文章目录{% else %}Sections{% endif %}">
+      {% for link in study.links %}
+      <a href="#{{ link[0] }}">{% if zh %}{{ link[2] }}{% else %}{{ link[1] }}{% endif %}</a>
+      {% endfor %}
+      <a href="#cite">{% if zh %}引用{% else %}Cite{% endif %}</a>
+    </nav>
+    <div class="toplinks">
+      <a href="{{ paper.paper }}" target="_blank" rel="noopener">{% if zh %}论文{% else %}Paper{% endif %} ↗</a>
+      <a href="{{ paper.code }}" target="_blank" rel="noopener">{% if zh %}代码{% else %}Code{% endif %} ↗</a>
+      <a class="language" href="{{ page.alt_url | relative_url }}" hreflang="{% if zh %}en{% else %}zh-CN{% endif %}" lang="{% if zh %}en{% else %}zh-CN{% endif %}">{% if zh %}EN{% else %}中文{% endif %}</a>
+    </div>
+  </header>
+  <main>
+    <article class="research-post page">
+      <header class="post-header">
+        <p class="post-date">{{ study.area[loc] }} · {{ study.identifier }}</p>
+        <div class="post-title-row">
+          <h1 lang="en">{{ page.title | escape }}</h1>
+          <a class="post-paper-link" href="{{ study.pdf }}" target="_blank" rel="noopener">{% if zh %}论文全文{% else %}Full paper{% endif %} →</a>
+        </div>
+        <p class="post-byline">
+          {% for name in study.authors %}<span lang="en">{% if forloop.first %}<a href="{{ home | relative_url }}">{{ name }}</a>{% else %}{{ name }}{% endif %}{% if forloop.index <= study.equal_authors %}<sup>*</sup>{% endif %}{% unless forloop.last %},{% endunless %}</span>{% endfor %}
+          <span class="author-note">* {% if zh %}共同第一作者{% else %}Equal contribution{% endif %}</span>
+        </p>
+      </header>
+      {{ content }}
+      <section class="post-citation" id="cite">
+        <p><strong>{% if zh %}引用{% else %}Citation{% endif %}</strong>
+          {{ study.authors | join: ', ' }}. <cite lang="en">{{ page.title | escape }}</cite>.
+          <a href="{{ paper.paper }}">{{ study.identifier }}</a>.
+        </p>
+        <pre class="bibtex" lang="en">@{% if study.year == 2025 %}inproceedings{% else %}misc{% endif %}{{ '{' }}{{ study.cite }},
+  title = { {{- page.title | escape -}} },
+  author = { {{- study.authors | join: ' and ' -}} },
+  year = { {{- study.year -}} },
+{% if study.year == 2025 %}  booktitle = {Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 3: System Demonstrations)},
+  pages = {230--241},
+  publisher = {Association for Computational Linguistics},
+  doi = {10.18653/v1/2025.acl-demo.23},
+{% else %}  eprint = { {{- study.identifier | remove: 'arXiv:' -}} },
+  archivePrefix = {arXiv},
+  primaryClass = { {{- study.category -}} },
+{% endif %}  url = { {{- paper.paper -}} }
+}</pre>
+      </section>
+      <footer class="post-footer">
+        <p class="post-footer-links">
+          <a href="{{ hub | relative_url }}">{% if zh %}全部博客{% else %}All blogs{% endif %}</a><span>·</span>
+          <a href="{{ study.pdf }}">PDF</a><span>·</span>
+          <a href="{{ paper.code }}">GitHub</a><span>·</span>
+          {% if paper.demo %}<a href="{{ paper.demo }}">{% if zh %}在线平台{% else %}Web app{% endif %}</a>
+          {% else %}<a href="https://proteingym.org/benchmarks">ProteinGym</a>{% endif %}
+        </p>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

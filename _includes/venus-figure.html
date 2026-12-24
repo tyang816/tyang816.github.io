@@ -1,0 +1,26 @@
+{% assign vs = site.data.venus_studies[page.project] %}
+{% assign cn = false %}{% if page.lang == 'zh-CN' %}{% assign cn = true %}{% endif %}
+{% if include.id == 'stats' %}
+<div class="stat-row">
+  {% for stat in vs.stat %}<article><b>{{ stat[0] }}</b><span>{% if cn %}{{ stat[2] }}{% else %}{{ stat[1] }}{% endif %}</span></article>{% endfor %}
+</div>
+{% else %}
+{% assign chart = vs.plots[include.id] %}
+{% assign cols = chart.cols %}{% if cn and chart.zh %}{% assign cols = chart.zh %}{% endif %}
+<figure class="figure-card study-chart" data-plot="{{ include.id }}" data-type="{{ chart.type }}" data-decimals="{{ chart.decimals }}" data-limit="{{ chart.top }}" data-start="{{ chart.initial | default: 0 }}" data-order="{{ chart.order | default: 0 }}">
+  <h3 id="title-{{ include.id }}">{{ include.title }}</h3>
+  {% for group in chart.groups %}
+  {% assign group_label = group.label %}{% if cn and group.zh %}{% assign group_label = group.zh %}{% endif %}
+  <div class="tablewrap study-data" data-label="{{ group_label }}" data-metric="{{ group.metric }}" data-base="{{ group.base }}" tabindex="0" role="region" aria-label="{{ group_label }}">
+    <table>
+      <caption>{{ group_label }}{% if group.metric %} · {{ group.metric }}{% endif %}{% if group.base %} · Ensemble {{ group.base }}{% endif %}</caption>
+      <thead><tr><th scope="col">{% if cn %}模型{% else %}Model{% endif %}</th>{% for col in cols %}<th scope="col">{{ col }}</th>{% endfor %}</tr></thead>
+      <tbody>
+      {% for row in group.rows %}<tr><th scope="row">{{ row[0] | escape }}</th>{% for v in row offset:1 %}<td>{% if v == nil %}—{% else %}{{ v }}{% endif %}</td>{% endfor %}</tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endfor %}
+  <figcaption class="figure-note">{{ include.note }} <a href="{{ vs.pdf }}#page={{ include.p }}">{{ include.source }}</a></figcaption>
+</figure>
+{% endif %}

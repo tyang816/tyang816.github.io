@@ -1,114 +1,54 @@
 ---
 permalink: /blogs/venusrar/
-title: "Rank the Library, Reason Over the Shortlist"
-layout: default
+title: "Rank-and-Reason: Multi-Agent Collaboration Accelerates Zero-Shot Protein Mutation Prediction"
+layout: venus-study
 project: venusrar
 section: overview
 lang: en
 alt_url: /zh/blogs/venusrar/
-author_profile: true
+description: "VenusRAR on ProteinGym. Compare global rankings across 217 assays, then see how often a second round of reasoning helps on 31 densely measured assays."
+keywords: ["VenusRAR","Rank-and-Reason","ProteinGym","DMS99","zero-shot prediction"]
 redirect_from:
 - /projects/venusrar/
 - /pub/venusrar/
 - /project/venusrar/
-description: 'VenusRAR separates library-wide mutation ranking from biophysical shortlist auditing—lifting ProteinGym Spearman from ~0.518 to ~0.551, boosting Top-5 hit rate by up to 367% on ProteinGym-DMS99, and achieving a 46.7% positive rate on Cas12i3.'
 ---
 
-<header class="project-hero">
-  <p class="project-kicker">Agents · arXiv 2026</p>
-  <h1>Rank the Library, Reason Over the Shortlist</h1>
-  <p class="project-lede">
-    VenusRAR separates library-wide mutation ranking from biophysical shortlist auditing—lifting ProteinGym Spearman from ~0.518 to ~0.551, boosting Top-5 hit rate by up to 367% on ProteinGym-DMS99, and achieving a 46.7% positive rate on Cas12i3.
-  </p>
-  <p class="project-authors">
-    Yang Tan<sup>*</sup>, Yuanxi Yu<sup>*</sup>, Can Wu, Bozitao Zhong, Mingchen Li, Guisheng Fan, Jiankang Zhu, Yafeng Liang, Nanqing Dong, Liang Hong
-    <br><span style="font-size:0.9em;">(* equal contribution)</span>
-  </p>
-  <div class="project-cta">
-    <a class="project-btn project-btn--primary" href="https://arxiv.org/abs/2602.00197" target="_blank" rel="noopener noreferrer">arXiv (2602.00197)</a>
-    <a class="project-btn project-btn--ghost" href="https://github.com/ai4protein/VenusRAR" target="_blank" rel="noopener noreferrer">Code</a>
-    <a class="project-btn project-btn--ghost" href="https://proteingym.org/benchmarks" target="_blank" rel="noopener noreferrer">ProteinGym</a>
-  </div>
-</header>
-
-<p>
-  A mutation scorer can post a strong correlation across an entire deep mutational scanning library and still place a bulky substitution inside a buried core near the top of the list. That mismatch reflects a basic gap between benchmarks and wet-lab reality: Spearman correlation evaluates thousands of variants at once, whereas an experimental team only synthesizes a handful of designs next week.
-</p>
-<p>
-  Today, that gap is bridged by manual triage. Before ordering DNA, a researcher inspects top-scoring candidates in a structure viewer, checks packing and geometry, and discards obvious structural failures. That review is slow, subjective, and impossible to reproduce across projects. VenusRAR (Rank-and-Reason) turns this informal second pass into an explicit, repeatable stage—decoupling global library ordering from top-k synthesis selection so the two objectives stop competing inside a single score.
-</p>
-
-<section class="project-section">
-  <h2>Two Stages, Two Distinct Jobs</h2>
-  <p>
-    VenusRAR splits zero-shot mutation prediction into two collaborative multi-agent stages, and can also run directly inside <a href="{{ '/blogs/venusfactory2/' | relative_url }}">VenusFactory2</a>:
-  </p>
-  <ol>
-    <li><strong>Rank-Stage (Library-Wide Ordering).</strong> Context-aware signals from pretrained protein models—<a href="{{ '/blogs/venusrem/' | relative_url }}">VenusREM</a>, <a href="{{ '/blogs/prosst/' | relative_url }}">ProSST</a>, and <a href="{{ '/blogs/protssn/' | relative_url }}">ProtSSN</a>—are pooled through collaboration between a computational expert and a virtual biologist. This stage focuses strictly on ordering the full mutational landscape as cleanly as possible.</li>
-    <li><strong>Reason-Stage (Biophysical Shortlist Auditing).</strong> Once a ranking exists, a multi-agent panel inspects the top candidates against geometric and packing constraints, re-evaluating whether high-scoring mutations actually make structural sense. Rather than outputting an opaque rescore, the panel produces an explicit chain of thought documenting the biophysical rationale behind each decision.</li>
-  </ol>
+<section class="post-lede" id="overview">
+  <p>Suppose you predict the top five finishers in a race of ten thousand people but get much of the field out of order. I predict the field almost perfectly and miss the winner. Which of us made the better prediction?</p>
+  <p>That question came up when we built VenusRAR. On ProteinGym, Spearman’s rank correlation measures how closely a model orders the full set of variants. In the lab, someone might read only the first ten rows. We wanted to know where a language model helped in each evaluation.</p>
 </section>
 
-<section class="project-section">
-  <h2>Benchmarks and Wet-Lab Validation</h2>
-  <p>
-    Because each stage optimizes a different decision in the engineering loop, we evaluate them with stage-matched metrics—Spearman correlation for full-library ranking, Top-5 hit rate for shortlist precision, and experimental fold-changes for wet-lab validation:
-  </p>
-  <div class="project-table-wrap">
-    <table class="project-table project-table--prose">
-      <thead>
-        <tr>
-          <th>Stage</th>
-          <th>Benchmark / Target</th>
-          <th>Metric</th>
-          <th>Result</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Rank-Stage</td>
-          <td>ProteinGym</td>
-          <td>Library-wide Spearman</td>
-          <td>~0.551 (up from ~0.518 for prior VenusREM-class baseline)</td>
-        </tr>
-        <tr>
-          <td>Reason-Stage</td>
-          <td>ProteinGym-DMS99</td>
-          <td>Top-5 hit rate</td>
-          <td>Up to +367% lift over uncalibrated shortlists</td>
-        </tr>
-        <tr>
-          <td>End-to-End Wet Lab</td>
-          <td>Cas12i3 nuclease</td>
-          <td>Experimental hit rate &amp; activity</td>
-          <td>14 / 30 positive (46.7%), including 4.23× and 5.05× activity gains</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <p>
-    The wet-lab campaign on the Cas12i3 nuclease tests whether cleaner top-of-list selection translates under tight experimental budgets. Testing a compact batch of 30 ranked-and-audited mutants yielded 14 positive variants—nearly half the plate—with top designs reaching 4.23× and 5.05× activity gains. While a single nuclease campaign does not stand in for every protein family, it demonstrates that biophysical auditing concentrates real functional hits inside a small synthesis budget.
-  </p>
+{% include venus-figure.html id="stats" %}
+
+<section class="post-section" id="global">
+  <h2>How much of the 0.551 can we credit to the language model?</h2>
+  <p>Across 217 ProteinGym assays, DeepSeek-Reasoner on its own averaged a Spearman correlation of 0.159. Two protein models, VenusREM and AIDO-Protein-RAG, each scored 0.518.</p>
+  <p>We got to 0.542 simply by giving six specialist models equal weight. In the first stage of VenusRAR, called Rank, a language model considers what is known about the protein when deciding how much weight to give each specialist. The average reached 0.551.</p>
+  {% include venus-figure.html id="global" title="Rank correlation for 15 methods on ProteinGym" note="Choose a functional category to reorder the chart. Overall uses the paper’s reported average. The two VenusRAR entries are in dark blue. Switch to stability and they trade places." source="Table 1" p=5 %}
+  <p>The gap from 0.518 to 0.551 is 0.033. It would be easy to credit all of that to the language model. But moving from the single baseline to an equal-weight ensemble already accounts for 0.024 of the observed gap. Holding the six specialists fixed gives a closer comparison. The two ways of combining their scores differ by 0.009.</p>
+  <p>Binding went from 0.478 to 0.497. Stability went the other way, from 0.661 to 0.658. What if we change the language model? In <a href="https://arxiv.org/pdf/2602.00197v2#page=18">Appendix Table 11</a>, the five models averaged between 0.543 and 0.551. The one at the top was DeepSeek-Reasoner, the same model that scored 0.159 on its own. Deciding how much to trust six specialists tests a different skill from making the prediction alone.</p>
+  <p class="figure-note">A note on the data. For the equal-weight ensemble and DeepSeek-Reasoner, Tables 1 and 11 give the expression and organismal fitness values in opposite orders. The chart follows Table 1. Both tables agree on the overall scores.</p>
 </section>
 
-<section class="project-section">
-  <h2>Keeping Selection Auditable Across Rounds</h2>
-  <p>
-    Separating statistical scoring from structural reasoning gives protein engineering workflows a cleaner contract. Future systems do not have to force one scalar score to answer both "how well is the whole library ordered?" and "which five mutants should we synthesize on Monday?" Just as important, recording the geometric rationale from the Reason-Stage turns every design cycle into structured memory that can guide the next round of experiments.
-  </p>
+<section class="post-section" id="budget">
+  <h2>What changes when we only count the first ten rows?</h2>
+  <p>To know whether a model missed the best five variants, we need to know which five were best. Sparse measurements make that difficult. We kept the 31 assays in which more than 99% of single substitutions had been measured. That coverage threshold gives ProteinGym-DMS99 its name.</p>
+  <p>We compared two lists of the same length. Rank gives the initial order. Reason revisits the choices in a second round of review. Hit 5 measures recovery of the five best measured variants. Top 5% asks what fraction of the list falls in the top five percent of the assay. Max looks at the single best result on the list.</p>
+  {% include venus-figure.html id="budget" title="What did a second review change?" note="Values are means in percent. The dashed line gives the equal-weight ensemble baseline. Max uses scores scaled from zero to one within each assay, displayed as percentages. The axis adjusts to the selected comparison." source="Table 13" p=19 %}
+  <p>Follow DeepSeek-Reasoner on Hit 5. With ten places, the score went from 1.29% to 2.58% after review. With forty, it went from 5.38% down to 4.73%. Keep the list at forty and switch to Max. That score rose from 68.42 to 69.50.</p>
+  <p>Imagine that one shortlist includes the runners who finished second and third. Another includes the winner and nobody else in the top five. The first list recovers two of the top five. The second recovers only one, but it wins on Max.</p>
+  <p>I counted the changes across all five language models and four list sizes in Table 13. All 20 reported means improved on Max. On Hit 5, 15 rose, three fell and two were unchanged at the precision shown. These comparisons reuse the same assays, so the count describes a pattern across settings.</p>
 </section>
 
-<section class="project-section">
-  <h2>Citation</h2>
-  <div class="project-cite">
-{% raw %}<pre><code>@misc{tan2026venusrar,
-  title={Rank-and-Reason: Multi-Agent Collaboration Accelerates Zero-Shot Protein Mutation Prediction},
-  author={Tan, Yang and Yu, Yuanxi and Wu, Can and Zhong, Bozitao and Li, Mingchen and Fan, Guisheng and Zhu, Jiankang and Liang, Yafeng and Dong, Nanqing and Hong, Liang},
-  year={2026},
-  eprint={2602.00197},
-  archivePrefix={arXiv},
-  primaryClass={q-bio.QM},
-  url={https://arxiv.org/abs/2602.00197}
-}</code></pre>{% endraw %}
-  </div>
+<section class="post-section" id="evidence">
+  <h2>What did the 14 experimental hits establish?</h2>
+  <p>In the Cas12i3 experiment, 14 of 30 candidates showed higher activity than the wild type. That gives a positive rate of 46.7%. The experimental threshold was wild-type activity. Hit 5 sets the bar at the five best measured results in an entire assay. The two percentages have different denominators and different meanings.</p>
+  <p>The experiment gave us a count of positives. To attribute any of those positives to the second review, we would also need the outcome for a Rank-only list of the same size. The 30 measurements alone cannot tell us that. See <a href="https://arxiv.org/pdf/2602.00197v2#page=8">Figure 4</a> for the experimental results.</p>
+</section>
+
+<section class="post-section" id="context">
+  <h2>Why I would keep both scorecards</h2>
+  <p>Looking only at the overall averages, 0.542 and 0.551 seem close. Quoting the largest relative improvement can hide how small the starting number was. I want to know how well the model ordered the field, how good its best pick was and how many of the top five it missed.</p>
+  <p>We ran into the same issue in the <a href="/blogs/baground/">BaGround blind screen</a>. A model could rank the library well yet put its first binder at number twelve. My first question when I see a result like that is how many places the lab had.</p>
 </section>

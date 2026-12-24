@@ -1,127 +1,53 @@
 ---
 permalink: /blogs/venusfactory/
-title: "Unifying Protein Data Retrieval and Language Model Fine-Tuning"
-layout: default
+title: "VenusFactory: An Integrated System for Protein Engineering with Data Retrieval and Language Model Fine-Tuning"
+layout: venus-study
 project: venusfactory
 section: overview
 lang: en
 alt_url: /zh/blogs/venusfactory/
-author_profile: true
+description: "VenusFactory compares four protein language models on 22 datasets. Explore how freezing, LoRA and SES-Adapter change the scores and parameter counts."
+keywords: ["VenusFactory","ACL 2025","protein language models","LoRA","SES-Adapter"]
 redirect_from:
 - /projects/venusfactory/
 - /pub/venusfactory/
 - /project/venusfactory/
-description: 'VenusFactory closes the engineering gap between a released checkpoint and a reproducible experiment—bringing 40+ datasets and 40+ protein language models into one unified toolkit.'
 ---
 
-<header class="project-hero">
-  <p class="project-kicker">ACL Demo 2025</p>
-  <h1>Unifying Protein Data Retrieval and Language Model Fine-Tuning</h1>
-  <p class="project-lede">
-    VenusFactory closes the engineering gap between a released checkpoint and a reproducible experiment—bringing 40+ datasets and 40+ protein language models into one unified toolkit.
-  </p>
-  <p class="project-authors">
-    Yang Tan, Chen Liu, Jingyuan Gao, Banghao Wu, Mingchen Li, Ruilin Wang, Lingrong Zhang, Huiqun Yu, Guisheng Fan, Liang Hong, Bingxin Zhou
-  </p>
-  <div class="project-cta">
-    <a class="project-btn project-btn--primary" href="https://aclanthology.org/2025.acl-demo.23/" target="_blank" rel="noopener noreferrer">Paper</a>
-    <a class="project-btn project-btn--ghost" href="https://venusfactory.bio" target="_blank" rel="noopener noreferrer">Demo</a>
-    <a class="project-btn project-btn--ghost" href="https://github.com/ai4protein/VenusFactory" target="_blank" rel="noopener noreferrer">Code</a>
-    <a class="project-btn project-btn--ghost" href="https://venusfactory.bio" target="_blank" rel="noopener noreferrer">VenusFactory2</a>
-  </div>
-</header>
-
-<p>
-  Releasing a model checkpoint rarely finishes the handoff. Anyone trying to build on a published protein language model still has to track down the underlying datasets, reconstruct the evaluation splits, and rewrite boilerplate training loops from scratch. That repetitive setup work is where both computational researchers and wet-lab biologists lose momentum—every new protein task turns into a fresh engineering project before any modeling actually begins.
-</p>
-<p>
-  <a href="https://github.com/ai4protein/VenusFactory" target="_blank" rel="noopener noreferrer">VenusFactory</a>, presented at the ACL 2025 System Demonstrations, eliminates that friction by turning fragmented glue code into a single reusable pipeline. Covering 40+ datasets and 40+ protein language models, it provides the shared plumbing that powers workflows across <a href="{{ '/blogs/venusx/' | relative_url }}">VenusX</a>, <a href="{{ '/blogs/venusrem/' | relative_url }}">VenusREM</a>, <a href="{{ '/blogs/prosst/' | relative_url }}">ProSST</a>, and <a href="{{ '/blogs/protssn/' | relative_url }}">ProtSSN</a>.
-</p>
-
-<section class="project-section">
-  <h2>Three Engineering Jobs, One Shared Pipeline</h2>
-  <p>
-    Instead of maintaining separate scripts for every benchmark and checkpoint, VenusFactory consolidates the end-to-end local workflow into three coupled modules:
-  </p>
-  <div class="project-table-wrap">
-    <table class="project-table project-table--prose">
-      <thead>
-        <tr>
-          <th>Module</th>
-          <th>What It Standardizes</th>
-          <th>How You Run It</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Data Retrieval</td>
-          <td>Pulls structured datasets directly for target protein tasks</td>
-          <td>Unified task configuration</td>
-        </tr>
-        <tr>
-          <td>Standardized Benchmarking</td>
-          <td>Runs evaluations under one shared split convention so runs differ cleanly by model and task</td>
-          <td>Reproducible benchmark scripts</td>
-        </tr>
-        <tr>
-          <td>Modular Fine-Tuning</td>
-          <td>Adapts 40+ pretrained PLMs without rewriting training loops</td>
-          <td>Command-line interface or no-code Gradio UI</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <p>
-    The dual interface balances accessibility with control: the no-code Gradio view exposes the standard configuration switches needed to move from data to a trained model quickly, while the repository scripts preserve the finer-grained flags required to reproduce paper-level setups.
-  </p>
-  <figure class="project-figure">
-    <img src="{{ '/images/papers/venusfactory.png' | relative_url }}" alt="VenusFactory" loading="lazy">
-    <figcaption>VenusFactory. An integrated protein engineering system uniting data retrieval, standardized benchmarking, and modular PLM fine-tuning across 40+ datasets and 40+ pretrained models.</figcaption>
-  </figure>
+<section class="post-lede" id="overview">
+  <p>Freeze the ESM2 backbone and train the prediction head, and you get 66.52% accuracy on DeepSol. With LoRA the score rises to 74.41%. If that were the only result I saw, I would be inclined to recommend fine-tuning.</p>
+  <p>Now look a few columns to the right in the same table. On GO-CC, the same change takes ESM2 from 57.74 to 46.09 on maximum F₁. All three other backbones in the paper show the same reversal.</p>
+  <p>When we built VenusFactory, we wanted to make comparisons like this easier to check. A claim that fine-tuning helps immediately raises two questions for me. On which datasets? And does the result hold when I change the model? We brought data retrieval, training and evaluation into one open-source toolkit to make those questions easier to answer.</p>
 </section>
 
-<section class="project-section">
-  <h2>Built for Breadth and Comparability</h2>
-  <p>
-    VenusFactory is deliberately engineered as infrastructure rather than a single-task leaderboard chase. The highest published score for any individual task naturally remains tied to that task's original specialized paper. What the "40+ datasets and 40+ models" footprint delivers instead is reach and comparability: one researcher can move across dozens of protein tasks through configuration rather than rebuilding pipelines from zero, and compare models on equal footing under shared split conventions.
-  </p>
+{% include venus-figure.html id="stats" %}
+
+<section class="post-section" id="tasks">
+  <h2>Ask the same question on a different dataset</h2>
+  <p>DeepSol asks whether a protein is soluble. GO-CC asks which cellular components are associated with a protein and allows multiple answers. They use different metrics. I start by comparing training methods within a dataset and then check whether the ordering survives a change of task.</p>
+  {% include venus-figure.html id="tasks" title="Four backbones across 22 datasets" note="Switch from DeepSol to GO-CC and follow the bars for each backbone. Accuracy and maximum F₁ are percentages. Spearman correlations are multiplied by 100. Seven datasets report only Freeze and LoRA. Dashes indicate missing results." source="Tables 2 and 3" p=4 %}
+  <p>Even a second solubility dataset can change the answer. On DeepSol, LoRA beats Freeze for all four models. On DeepSoluE, the only model that gains is ProtBert, from 53.55 to 55.32. For ESM2 the difference is small, 54.58 versus 54.23. I would want to see that 0.35-point gap over several random seeds before drawing a conclusion.</p>
+  <p>I paired the LoRA and Freeze entries for every backbone and dataset in the two tables. LoRA scored higher in 56 of 88 comparisons and lower in 32. Counting wins preserves the direction of the change across unlike metrics. It also gives a fraction of a point the same weight as a double-digit gain.</p>
 </section>
 
-<section class="project-section">
-  <h2>From Local Toolkit to Browser Agent</h2>
-  <p>
-    Standardizing retrieval, benchmarking, and fine-tuning into a single local pipe sets up the next step: running protein discovery and directed evolution without installing a local stack at all. That browser-native experience now lives at <a href="https://venusfactory.bio" target="_blank" rel="noopener noreferrer">venusfactory.bio</a> as <a href="{{ '/blogs/venusfactory2/' | relative_url }}">VenusFactory2</a>.
-  </p>
-  <p>
-    Both systems remain active for different needs—VenusFactory serves researchers who want full local control over data, splits, and fine-tuning via <a href="https://github.com/ai4protein/VenusFactory" target="_blank" rel="noopener noreferrer">ai4protein/VenusFactory</a>, while VenusFactory2 orchestrates discovery and evolution through a web agent. When referencing our work, please cite this ACL 2025 Demo paper for the open-source toolkit, and the <a href="{{ '/blogs/venusfactory2/' | relative_url }}">2026 technical report</a> for the web agent.
-  </p>
+<section class="post-section" id="sizes">
+  <h2>Why does a frozen model still have a million trainable parameters?</h2>
+  <p>Take ESM2-650M. Freeze holds the pretrained weights fixed. The prediction head still learns, accounting for 1.66 million trainable parameters in Table 7. LoRA adds trainable weights inside the model, bringing the count to 3.67 million. SES-Adapter also processes structural information and has 14.86 million trainable parameters in this comparison.</p>
+  {% include venus-figure.html id="sizes" title="How many parameters change during training?" note="Switch between millions of trainable parameters and their share of each model’s total. These counts come from the paper. Memory use and runtime also depend on sequence length and structural processing." source="Table 7" p=11 %}
+  <p>With ProtT5-XL-U50, LoRA trains 4.00 million parameters. That is more than for ESM2, yet its share is smaller, 0.33% versus 0.56%. Both statements are true. The denominator changes with the backbone.</p>
+  <p>There is another wrinkle. SES-Adapter receives structural information in these experiments. A gap between it and LoRA includes differences in the inputs as well as the adaptation method. Isolating the contribution of structure would take a separate controlled comparison.</p>
 </section>
 
-<section class="project-section">
-  <h2>Citation</h2>
-  <p>If you use VenusFactory, please cite the ACL Demo paper:</p>
-  <div class="project-cite">
-{% raw %}<pre><code>@inproceedings{tan-etal-2025-venusfactory,
-    title = "{V}enus{F}actory: An Integrated System for Protein Engineering with Data Retrieval and Language Model Fine-Tuning",
-    author = "Tan, Yang  and
-      Liu, Chen  and
-      Gao, Jingyuan  and
-      Wu, Banghao  and
-      Li, Mingchen  and
-      Wang, Ruilin  and
-      Zhang, Lingrong  and
-      Yu, Huiqun  and
-      Fan, Guisheng  and
-      Hong, Liang  and
-      Zhou, Bingxin",
-    booktitle = "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 3: System Demonstrations)",
-    month = jul,
-    year = "2025",
-    address = "Vienna, Austria",
-    publisher = "Association for Computational Linguistics",
-    url = "https://aclanthology.org/2025.acl-demo.23/",
-    doi = "10.18653/v1/2025.acl-demo.23",
-    pages = "230--241"
-}</code></pre>{% endraw %}
-  </div>
+<section class="post-section" id="system">
+  <h2>Which version of the data did we use?</h2>
+  <p>Two papers can both report a localization result and be answering different questions. DeepLocBinary has two classes. DeepLocMulti has several and requires one answer. DeepLoc2Multi allows several labels per protein. The first two report accuracy, the last reports maximum F₁, and their test sets contain 1,728, 2,742 and 2,744 examples, respectively.</p>
+  <p>Those details appear in <a href="https://aclanthology.org/2025.acl-demo.23.pdf#page=12">Appendix Table 8</a>. They determine how to read the main results. VenusFactory keeps the data splits, labels and evaluation conventions together for each task. Its command line and graphical interface share those conventions.</p>
+  <p>One protein can also have multiple records. UniProt provides sequences and annotations, RCSB PDB archives experimental structures, AlphaFold DB provides predicted structures, and InterPro describes families and domains. Bringing retrieval into the toolkit makes it easier to trace an input back to its source when results disagree.</p>
+</section>
+
+<section class="post-section" id="reading">
+  <h2>Why show four models when the toolkit supports over forty?</h2>
+  <p>At the time of the ACL 2025 paper, VenusFactory supported over forty protein language models and over forty datasets. The main results cover four backbones and 22 datasets. The first set of numbers describes the software. The second describes the comparisons we actually ran and plotted here.</p>
+  <p>Coming back to these results, the column I most want to keep is GO-CC. Whenever I see an improvement on a new task, it reminds me to ask how far a frozen backbone would have gone.</p>
+  <p>With <a href="/blogs/venusfactory2/">VenusFactory2</a> we took up a different question. If a researcher supplies only a question, can an agent work out what evidence is needed and check the answer?</p>
 </section>

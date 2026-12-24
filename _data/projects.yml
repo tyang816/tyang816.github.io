@@ -48,12 +48,12 @@
   category: platform
   venue: arXiv 2026
   venue_zh: arXiv 2026
-  post_title: "Protein Discovery and Directed Evolution, Orchestrated by a Web Agent"
-  post_title_zh: "蛋白发现与定向进化，由网页智能体来编排"
+  post_title: "Self-evolving AI agents for protein discovery and directed evolution"
+  post_title_zh: "Self-evolving AI agents for protein discovery and directed evolution"
   tagline: Self-evolving agents for protein discovery
   tagline_zh: 面向蛋白发现的自演进智能体平台
-  summary: "VenusFactory2 places data, bioinformatics tooling, and the Venus / Prot* model families behind a free web agent, playground, and API."
-  summary_zh: "VenusFactory2 把数据、生物信息学工具和 Venus / Prot* 模型家族放到免费的网页智能体、playground 和 API 后面。"
+  summary: "VenusFactory2 scored 78.8 on the project tier of VenusAgentEval. Compare 12 systems across 148 prompts and see how pairwise judging shapes the result."
+  summary_zh: "VenusFactory2 在 VenusAgentEval 项目级评测中得到 78.8 分。比较 12 个系统在三类问题上的表现，看看评审怎样打分，以及分数能说明什么。"
   url: /blogs/venusfactory2/
   url_zh: /zh/blogs/venusfactory2/
   paper: https://arxiv.org/abs/2603.27303
@@ -68,12 +68,12 @@
   category: agents
   venue: arXiv 2026
   venue_zh: arXiv 2026
-  post_title: "Rank the Library, Reason Over the Shortlist"
-  post_title_zh: "先排文库，再推理短名单"
+  post_title: "Rank-and-Reason: Multi-Agent Collaboration Accelerates Zero-Shot Protein Mutation Prediction"
+  post_title_zh: "Rank-and-Reason: Multi-Agent Collaboration Accelerates Zero-Shot Protein Mutation Prediction"
   tagline: Rank-and-Reason multi-agent mutation selection
   tagline_zh: Rank-and-Reason 多智能体突变筛选
-  summary: "VenusRAR separates library-wide mutation ranking from biophysical shortlist auditing—lifting ProteinGym Spearman from ~0.518 to ~0.551, and Top-5 hit rate by up to 367% on ProteinGym-DMS99."
-  summary_zh: "VenusRAR 把全库突变排序和生物物理短名单审计拆开。ProteinGym 的 Spearman 从约 0.518 提到约 0.551，ProteinGym-DMS99 的 Top-5 命中率最高提高 367%。"
+  summary: "VenusRAR on ProteinGym. Compare global rankings across 217 assays, then see how often a second round of reasoning helps on 31 densely measured assays."
+  summary_zh: "VenusRAR 在 217 组评测中的平均秩相关系数为 0.551。换到测量更完整的 31 组数据，再看排在最前面的结果，推理带来的变化有多大？"
   url: /blogs/venusrar/
   url_zh: /zh/blogs/venusrar/
   paper: https://arxiv.org/abs/2602.00197
@@ -148,12 +148,12 @@
   category: platform
   venue: ACL Demo 2025
   venue_zh: ACL Demo 2025
-  post_title: "Unifying Protein Data Retrieval and Language Model Fine-Tuning"
-  post_title_zh: "把蛋白质数据检索和语言模型微调统一起来"
+  post_title: "VenusFactory: An Integrated System for Protein Engineering with Data Retrieval and Language Model Fine-Tuning"
+  post_title_zh: "VenusFactory: An Integrated System for Protein Engineering with Data Retrieval and Language Model Fine-Tuning"
   tagline: An integrated system for protein engineering
   tagline_zh: 蛋白工程一体化系统
-  summary: "VenusFactory closes the engineering gap between a released checkpoint and a reproducible experiment—bringing 40+ datasets and 40+ protein language models into one unified toolkit."
-  summary_zh: "VenusFactory 补上从放出的检查点到可复现实验之间的工程缺口，把 40 多个数据集和 40 多个蛋白质语言模型收进同一套工具。"
+  summary: "VenusFactory compares four protein language models on 22 datasets. Explore how freezing, LoRA and SES-Adapter change the scores and parameter counts."
+  summary_zh: "同样是 LoRA，为什么在 DeepSol 上四个模型都涨分，到了 GO-CC 又都掉分？对照 VenusFactory 论文里 22 个数据集的结果和可训练参数量。"
   url: /blogs/venusfactory/
   url_zh: /zh/blogs/venusfactory/
   paper: https://aclanthology.org/2025.acl-demo.23/
