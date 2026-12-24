@@ -1,0 +1,74 @@
+---
+layout: null
+---
+{% assign zh = false %}
+{% if page.lang == 'zh-CN' %}{% assign zh = true %}{% endif %}
+{% assign bg = site.data.baground %}
+{% assign paper = site.data.projects | where: "slug", page.project | first %}
+{% if zh %}{% assign home = '/zh/' %}{% assign blog = '/zh/blogs/' %}
+{% else %}{% assign home = '/' %}{% assign blog = '/blogs/' %}{% endif %}
+<!doctype html>
+<html lang="{{ page.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {% include seo.html %}
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="{{ '/blogs/venusrem-harness/style.css' | relative_url }}?v=23">
+  <link rel="stylesheet" href="{{ '/assets/css/baground.css' | relative_url }}?v=2">
+  <script defer src="{{ '/assets/js/baground.js' | relative_url }}?v=2"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#tasks">{% if zh %}跳到各项任务{% else %}Skip to benchmark tasks{% endif %}</a>
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="brand-copy"><span class="brand-name">BaGround</span><span class="brand-tag">Benchmark</span></span></a>
+    <nav aria-label="{% if zh %}文章导航{% else %}Sections{% endif %}">
+      <a href="#tasks">{% if zh %}任务图表{% else %}Task charts{% endif %}</a>
+      <a href="#leaderboard">{% if zh %}排行榜{% else %}Leaderboard{% endif %}</a>
+      <a href="#results">{% if zh %}结果分析{% else %}Results{% endif %}</a>
+      <a href="#datasets">{% if zh %}数据集{% else %}Datasets{% endif %}</a>
+      <a href="#method">{% if zh %}方法{% else %}Method{% endif %}</a>
+      <a href="#cite">{% if zh %}引用{% else %}Citation{% endif %}</a>
+    </nav>
+    <div class="toplinks">
+      <a href="{{ paper.paper }}" target="_blank" rel="noopener">{% if zh %}论文{% else %}Paper{% endif %} ↗</a>
+      <a href="{{ paper.code }}" target="_blank" rel="noopener">{% if zh %}代码{% else %}Code{% endif %} ↗</a>
+      <a class="language" href="{{ page.alt_url | relative_url }}" hreflang="{% if zh %}en{% else %}zh-CN{% endif %}">{% if zh %}EN{% else %}中文{% endif %}</a>
+    </div>
+  </header>
+  <main>
+    <article class="research-post page">
+      {% include baground-header.html %}
+      {{ content }}
+      <section class="post-citation" id="cite">
+        <p><strong>{% if zh %}引用{% else %}Citation{% endif %}</strong>
+          {{ bg.authors | map: "name" | join: ", " }}.
+          <cite>{{ bg.title }}</cite>. 2026.
+          <a href="{{ paper.paper }}">arXiv:2612.21346</a>
+        </p>
+        <pre class="bibtex">@misc{tan2026baground,
+  title         = { {{- bg.title -}} },
+  author        = { {{- bg.authors | map: "name" | join: " and " -}} },
+  year          = {2026},
+  eprint        = {2612.21346},
+  archivePrefix = {arXiv},
+  primaryClass  = {q-bio.BM},
+  url           = { {{- paper.paper -}} }
+}</pre>
+      </section>
+      <footer class="post-footer">
+        <p class="post-footer-links">
+          <a href="{{ blog | relative_url }}">{% if zh %}全部博客{% else %}All blogs{% endif %}</a><span>·</span>
+          <a href="#leaderboard">{% if zh %}排行榜{% else %}Leaderboard{% endif %}</a><span>·</span>
+          <a href="{{ paper.paper }}">arXiv</a><span>·</span>
+          <a href="https://arxiv.org/pdf/2612.21346v1">PDF</a><span>·</span>
+          <a href="{{ paper.code }}">GitHub</a><span>·</span>
+          <a href="https://github.com/SpiriteinTech/AbGround">AbGround</a>
+        </p>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

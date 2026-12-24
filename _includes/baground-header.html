@@ -1,0 +1,15 @@
+<header class="post-header">
+  <p class="post-date">{% if zh %}大语言模型评测 · 抗体与抗原结合预测{% else %}LLM evaluation · Antibody binding prediction{% endif %}</p>
+  <div class="post-title-row">
+    <h1>{{ page.title }}</h1>
+    <a class="post-paper-link" href="https://arxiv.org/pdf/2612.21346v1" target="_blank" rel="noopener">{% if zh %}论文全文{% else %}Full Paper{% endif %} →</a>
+  </div>
+  <p class="post-byline">
+    {% for a in bg.authors %}<span>{% if forloop.first %}<a href="{{ home | relative_url }}">{{ a.name }}</a>{% else %}{{ a.name }}{% endif %}<sup>{{ a.affiliation }}</sup>{% unless forloop.last %}, {% endunless %}</span>{% endfor %}
+  </p>
+  <details class="institutions">
+    <summary>{% if zh %}作者单位{% else %}Affiliations{% endif %} ({{ bg.institutions.size }})</summary>
+    <div class="post-affiliations">{% for institution in bg.institutions %}<span><sup>{{ forloop.index }}</sup> {{ institution }}</span>{% endfor %}</div>
+  </details>
+  <p class="post-affiliations-note">{% if zh %}† 项目负责人　* 通讯作者{% else %}† Project leader. &nbsp; * Corresponding authors.{% endif %}</p>
+</header>

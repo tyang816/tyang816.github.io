@@ -1,0 +1,175 @@
+# BaGround v1 (arXiv:2612.21346). Preserve precision, censored values and missing entries.
+title: Benchmarking large language models for antibody binding prediction with BaGround
+authors:
+  - {name: "Yang Tan", affiliation: "1,2,3,†"}
+  - {name: "Gangyu Sun", affiliation: "1,2"}
+  - {name: "Fan Jiang", affiliation: "1,2"}
+  - {name: "Dongxin Ye", affiliation: "1,3,5"}
+  - {name: "Jiajun Yu", affiliation: "1,3,6"}
+  - {name: "Jin Su", affiliation: "7"}
+  - {name: "Juncheng Qian", affiliation: "8"}
+  - {name: "Yukun Zhang", affiliation: "1,2"}
+  - {name: "Zhixing Zhang", affiliation: "12"}
+  - {name: "Bozitao Zhong", affiliation: "1,2"}
+  - {name: "Qijia Tian", affiliation: "2"}
+  - {name: "Zijie Huang", affiliation: "9"}
+  - {name: "Fang Wu", affiliation: "10"}
+  - {name: "Lei Bai", affiliation: "4"}
+  - {name: "Weiran Huang", affiliation: "2,3,4"}
+  - {name: "Tianfan Fu", affiliation: "4,11"}
+  - {name: "Yu Kang", affiliation: "3,6"}
+  - {name: "Tianlei Ying", affiliation: "3,8"}
+  - {name: "Stan Z. Li", affiliation: "7"}
+  - {name: "Liang Hong", affiliation: "2,4"}
+  - {name: "Nanqing Dong", affiliation: "3,4,*"}
+  - {name: "Yuanxi Yu", affiliation: "1,2,*"}
+institutions:
+  - "Shanghai Spiritein Technology Co., Ltd."
+  - "Shanghai Jiao Tong University"
+  - "Shanghai Innovation Institute"
+  - "Shanghai Artificial Intelligence Laboratory"
+  - "University of Electronic Science and Technology of China"
+  - "Zhejiang University"
+  - "Westlake University"
+  - "Fudan University"
+  - "Center for Excellence in Molecular Cell Science, Chinese Academy of Sciences"
+  - "Stanford University"
+  - "Nanjing University"
+  - "East China University of Science and Technology"
+boards:
+  - id: screen
+    label: Blind screens
+    zh: 盲测
+    columns: ["IL-7Rα PR-AUC (%)", "Hits@10", "Hits@20", "Hits@30", "IL-7Rα Acc. (%)", "PD-L1 Acc. (%)"]
+    columns_zh: ["IL-7Rα PR-AUC (%)", "前 10 命中", "前 20 命中", "前 30 命中", "IL-7Rα 准确率 (%)", "PD-L1 准确率 (%)"]
+    note: "Hits are expected IL-7Rα binders in each shortlist. PD-L1 had no binders, so accuracy measures how often a model correctly rejected a candidate. A dash indicates incomplete coverage."
+    note_zh: "命中数指 IL-7Rα 排名前 10、20、30 的候选中预计能结合的抗体数。PD-L1 全是阴性，准确率表示模型正确排除阴性的比例。横线表示数据不全。"
+  - id: patent
+    label: Patents
+    zh: 专利
+    columns: ["Top 1 (%)", "Top 5 (%)", "Top 10 (%)", "Pair win (%)", "Swap win (%)", "Affinity ρ", "Larger margin (%)"]
+    columns_zh: ["Top 1 (%)", "Top 5 (%)", "Top 10 (%)", "二选一胜率 (%)", "换抗原后 (%)", "亲和力 ρ", "原抗原分差更大 (%)"]
+    note: "Top K measures recovery in lists of 50. Pair wins compare the patent antibody with one decoy. The last column measures how often the patent antibody’s lead was larger with the original antigen, counting ties as half. A dash means untested. NC means a constant score."
+    note_zh: "Top K 表示专利抗体进入 50 个候选中前 K 名的比例。换抗原后的胜率只表示模型偏好。最后一列比较更换抗原前后的分差，平局计半分。横线表示未测，NC 表示分数恒定，无法计算相关系数。"
+  - id: retest
+    label: Retests
+    zh: 文献复测
+    columns: ["Within-target AP (%)", "Literature Acc. (%)", "Retest Acc. (%)", "1 in 5 (%)"]
+    columns_zh: ["靶点内 AP (%)", "文献准确率 (%)", "复测准确率 (%)", "五选一 (%)"]
+    note: "AP is averaged over seven targets with both outcomes. Accuracy uses the same 123 predictions with different labels. The 1-in-5 task covers seven confirmed binders across three targets."
+    note_zh: "AP 取 7 个同时有阳性和阴性的靶点的平均值。两列准确率用同一批 123 个预测，分别与文献、复测结果比对。五选一任务只覆盖 3 个靶点的 7 个阳性。"
+  - id: sequence
+    label: Sequences
+    zh: 序列
+    columns: ["Antigen ID (%)", "Target from antibody (%)", "Epitope hit (%)", "Matched random (%)", "CDR-H3 (%)"]
+    columns_zh: ["抗原识别 (%)", "由抗体推断靶点 (%)", "表位命中率 (%)", "表位随机基线 (%)", "CDR-H3 (%)"]
+    note: "The four tasks use different test sets. Each random epitope baseline matches the number of positions that model reported for each antigen and prompt."
+    note_zh: "四项任务各用一组样本。表位的随机基线按每个模型在每条抗原、每种问法下实际报出的位置数计算。"
+# Tables S32 and S33. Hits@K = 9 × recall (%) from Table S10 / 100. Margin wins from S14.
+# Sequence (%) from S17 and S15: antigen ID, target from antibody, epitope hit, matched random, CDR-H3.
+# Values follow the column order above. An omitted panel has no results for that model.
+models:
+  - name: Astra 6.3
+    family: llm
+    screen: ["7.5", "0.58", "0.88", "1.27", "7.1", "4.1"]
+    retest: ["54.9", "8.9", "3.8", "0.0"]
+    patent: ["0.1", "0.1", "0.1", "49.9", "50.1", "-0.020", "49.8"]
+    sequence: [66.7, 0.0, 38.0, 42.6, 24.4]
+  - name: Kimi K3.1 Pro
+    family: llm
+    screen: ["5.3", "0.54", "0.87", "1.12", "7.4", "1.0"]
+    retest: ["64.0", "82.7", "37.9", "14.4"]
+    patent: ["0.6", "2.2", "4.1", "51.7", "49.7", "0.074", "50.9"]
+    sequence: [71.1, 0.7, 40.0, 44.8, 21.4]
+  - name: DeepSeek V4.1 Flash
+    family: llm
+    screen: ["5.3", "0.45", "1.01", "1.58", "11.0", "0.0"]
+    retest: ["60.6", "61.2", "26.8", "12.4"]
+    patent: ["0.6", "1.2", "1.4", "49.8", "50.5", "-0.037", "49.4"]
+    sequence: [58.5, 0.7, 41.3, 49.9, 25.6]
+  - name: Doubao Seed 2.1 Pro
+    family: llm
+    screen: ["6.1", "0.44", "1.40", "2.12", "8.7", "1.9"]
+    retest: ["60.8", "86.2", "32.0", "14.3"]
+    patent: ["1.0", "4.4", "5.3", "50.3", "50.5", "-0.100", "50.1"]
+    sequence: [41.5, 0.2, 40.7, 52.8, 20.2]
+  - name: MiniMax-M4
+    family: llm
+    screen: ["5.2", "0.39", "0.78", "1.23", "12.1", "5.1"]
+    retest: ["60.2", "69.9", "48.5", "12.8"]
+    patent: ["0.9", "4.8", "14.4", "53.0", "51.1", "0.011", "50.8"]
+    sequence: [35.6, 0.7, 35.3, 49.2, 25.0]
+  - name: Grok 4.7
+    family: llm
+    screen: ["3.8", "0.38", "0.76", "1.13", "3.6", "3.2"]
+    retest: ["53.8", "0.0", "0.5", "0.0"]
+    patent: ["0.0", "0.0", "0.0", "50.0", "50.0", "NC", "50.0"]
+    sequence: [59.3, 0.3, 4.7, 5.2, 19.0]
+  - name: Hunyuan Hy4
+    family: llm
+    screen: ["4.9", "0.36", "0.80", "1.06", "18.3", "2.9"]
+    retest: ["66.9", "63.7", "49.1", "25.6"]
+    patent: ["0.7", "3.6", "10.9", "49.0", "52.2", "0.041", "48.5"]
+    sequence: [84.4, 0.3, 38.0, 46.4, 20.8]
+  - name: Gemini 4 Carbon
+    family: llm
+    screen: ["3.3", "0.17", "0.35", "0.53", "45.9", "58.1"]
+    retest: ["62.0", "1.6", "22.5", "<0.1"]
+    patent: ["5.3", "5.7", "5.7", "51.0", "49.8", "0.057", "50.2"]
+    sequence: [85.9, 3.6, 52.0, 53.5, 17.3]
+  - name: Fable 5.2
+    family: llm
+    screen: ["3.4", "0.05", "0.31", "0.33", "87.9", "62.5"]
+    retest: ["61.6", "9.2", "62.9", "27.0"]
+    patent: ["42.1", "65.9", "79.3", "91.9", "76.1", "0.077", "70.8"]
+    sequence: [100.0, 14.2, 60.0, 54.8, 38.7]
+  - name: GLM 5.4
+    family: llm
+    screen: ["4.0", "0.00", "0.33", "0.70", "35.7", "21.6"]
+    retest: ["61.4", "11.7", "25.5", "0.3"]
+    patent: ["0.8", "1.4", "1.7", "50.3", "50.1", "-0.007", "50.1"]
+    sequence: [30.4, 0.0, 37.3, 44.3, 9.5]
+  - name: MiMo-V2.6-Pro
+    family: llm
+    screen: ["4.3", "0.00", "0.19", "0.60", "25.2", "5.7"]
+    retest: ["58.6", "55.3", "29.3", "12.6"]
+    patent: ["0.9", "2.5", "3.6", "49.5", "49.8", "-0.022", "49.6"]
+    sequence: [35.6, 0.2, 42.0, 52.6, 15.5]
+  - name: Qwen4-Max
+    family: llm
+    screen: ["3.5", "0.00", "0.00", "0.24", "54.0", "28.3"]
+    retest: ["60.4", "14.9", "46.1", "8.2"]
+    patent: ["1.8", "4.8", "6.0", "50.6", "51.2", "0.062", "49.0"]
+    sequence: [77.0, 0.5, 48.0, 52.3, 19.6]
+  - name: AlphaFold 3
+    family: pfm
+    screen: ["19.2", "2.00", "2.00", "5.00", "42.1", "—"]
+    retest: ["68.1", "61.0", "48.8", "16.9"]
+  - name: Mol-1
+    family: pfm
+    screen: ["28.7", "2.00", "5.00", "6.00", "49.8", "45.7"]
+    retest: ["63.9", "74.8", "43.1", "31.2"]
+  - name: Boltz-2
+    family: pfm
+    screen: ["11.6", "1.00", "2.00", "2.00", "24.4", "2.9"]
+    retest: ["62.2", "97.6", "38.2", "21.5"]
+    patent: ["3.1", "16.9", "31.7", "53.2", "—", "-0.042", "—"]
+  - name: Protenix
+    family: pfm
+    screen: ["16.3", "0.00", "3.00", "7.00", "36.7", "34.3"]
+    retest: ["65.1", "74.8", "36.6", "20.0"]
+  - name: IntelliFold v2
+    family: pfm
+    patent: ["25.3", "42.1", "51.9", "69.8", "—", "0.059", "—"]
+  - name: Protenix-v1
+    family: pfm
+    patent: ["23.1", "35.9", "47.0", "69.5", "—", "-0.026", "—"]
+  - name: Protenix-v2
+    family: pfm
+    patent: ["29.5", "44.7", "55.2", "65.5", "—", "0.015", "—"]
+  - name: OpenFold3
+    family: pfm
+    patent: ["12.3", "23.6", "32.6", "60.4", "—", "-0.013", "—"]
+  - name: AlphaFold-Multimer
+    family: pfm
+    patent: ["13.3", "24.4", "34.9", "59.7", "—", "-0.016", "—"]

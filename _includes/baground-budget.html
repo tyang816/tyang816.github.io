@@ -1,0 +1,117 @@
+{% assign zh = false %}
+{% if page.lang == "zh-CN" %}{% assign zh = true %}{% endif %}
+{% assign bg = site.data.baground %}
+<div class="stat-row">
+  <article><b>12</b><span>{% if zh %}通用大语言模型{% else %}general-purpose LLMs{% endif %}</span></article>
+  <article><b>136</b><span>{% if zh %}结合任务覆盖的靶点{% else %}targets across binding tasks{% endif %}</span></article>
+  <article><b>46 / 123</b><span>{% if zh %}文献抗体在复测中确认结合{% else %}published designs confirmed on retest{% endif %}</span></article>
+  <article><b>9 / 221</b><span>{% if zh %}IL-7Rα 盲测中确认结合{% else %}binders in the IL-7Rα blind screen{% endif %}</span></article>
+</div>
+
+<section class="post-section board-block" id="tasks">
+  <h2>{% if zh %}模型在各项任务上的表现{% else %}How the models compare{% endif %}</h2>
+  <nav class="task-links" aria-label="{% if zh %}跳到图表{% else %}Jump to a chart{% endif %}" hidden>
+    <div class="task-index">
+      <a href="#top1"><b>01</b>{% if zh %}专利五十选一{% else %}1 in 50 selection{% endif %}</a>
+      <a href="#affinity"><b>02</b>{% if zh %}亲和力排序{% else %}Affinity correlation{% endif %}</a>
+      <a href="#antigen"><b>03</b>{% if zh %}抗原识别{% else %}Antigen identification{% endif %}</a>
+      <a href="#target"><b>04</b>{% if zh %}由抗体推断靶点{% else %}Target from antibody{% endif %}</a>
+      <a href="#epitope"><b>05</b>{% if zh %}表位预测{% else %}Epitope prediction{% endif %}</a>
+      <a href="#residue"><b>06</b>{% if zh %}CDR-H3 残基预测{% else %}CDR-H3 next residue{% endif %}</a>
+      <a href="#five"><b>07</b>{% if zh %}复测五选一{% else %}1 in 5 selection{% endif %}</a>
+      <a href="#budget"><b>08</b>{% if zh %}IL-7Rα 盲测{% else %}IL-7Rα screen{% endif %}</a>
+    </div>
+    <div class="task-more">
+      <strong>{% if zh %}对照分析{% else %}Additional analyses{% endif %}</strong>
+      <a href="#labels">{% if zh %}文献与复测{% else %}Published vs. retested{% endif %}</a>
+      <a href="#ap">{% if zh %}靶点内排序{% else %}Within-target ranking{% endif %}</a>
+      <a href="#swap">{% if zh %}更换抗原{% else %}Antigen swap{% endif %}</a>
+      <a href="#margin">{% if zh %}分差变化{% else %}Score margins{% endif %}</a>
+      <a href="#pdl1">{% if zh %}PD-L1 盲测{% else %}PD-L1 screen{% endif %}</a>
+      <a href="#il7ra">{% if zh %}IL-7Rα 分类{% else %}IL-7Rα classification{% endif %}</a>
+    </div>
+  </nav>
+  <h3 id="patent">{% if zh %}从 50 个候选里找出专利抗体{% else %}Finding one patent antibody among 50 candidates{% endif %}</h3>
+  <p>{% if zh %}给模型 50 个候选，只看它的第一选择，Fable 在 42.1% 的名单中选对了。把范围放宽到前十名，Fable 的命中率升到 79.3%。Gemini 的变化很小，从 5.3% 升到 5.7%。随机选十个就有 20% 的机会选中。{% else %}Fable put the patent antibody first on 42.1% of the lists. Allowing ten picks raised its hit rate to 79.3%. Gemini barely moved, from 5.3% to 5.7%. Ten random picks would recover the patent antibody 20% of the time.{% endif %}</p>
+  <figure class="figure-card comparison" data-comparison="patent" hidden></figure>
+  <p>{% if zh %}找到了专利抗体，模型能分清哪一个结合得更强吗？在另外 495 条有亲和力测量值的记录上，Fable 的分数和实测值之间的秩相关系数只有 0.077，已经是所有模型里最高的。{% else %}Could the models also tell which antibodies bound more tightly? On a separate set of 495 affinity measurements, Fable had the highest rank correlation of any model at just 0.077.{% endif %}</p>
+  <h3 id="retest">{% if zh %}同一批预测，换一份答案{% else %}Scoring the same predictions twice{% endif %}</h3>
+  <p>{% if zh %}这 123 个抗体在文献里都被报道为阳性，独立复测只确认了 46 个。豆包按文献算在大语言模型里排第一，按复测结果算，排到了第六。Fable 的准确率则从 9.2% 升到 62.9%。{% else %}All 123 antibodies were reported to bind, but only 46 did so on retest. Doubao went from first among LLMs under the published labels to sixth under the retest labels. Fable’s accuracy rose from 9.2% to 62.9%.{% endif %}</p>
+  <figure class="figure-card comparison" data-comparison="retest" hidden></figure>
+  <p>{% if zh %}换成五选一，每组只有一个复测阳性，其余四个在文献里的亲和力都比它高。12 款 LLM 里，只有 Fable 和混元的平均命中率超过随机选择的 20%。这道题看起来有 12,138 组，背后反复用到的阳性其实只有 7 个。{% else %}In the one-in-five test, all four negatives had stronger published affinities than the one confirmed binder. Only Fable and Hunyuan beat the 20% random baseline among LLMs. The 12,138 lists reused just seven binders.{% endif %}</p>
+</section>
+
+<section class="post-section board-block" id="budget">
+  <h2>{% if zh %}IL-7Rα 盲测{% else %}Blinded screening on IL-7Rα{% endif %}</h2>
+  <p class="board-intro">{% if zh %}每个点代表一个模型。越靠右，整批抗体的排序越好。越靠上，在给定的实验名额内能找到的阳性越多。试着把名额从 10 改成 30，看看 Protenix 的位置。{% else %}Each point is a model. Further right means a better ranking across the library. Higher means more binders in the shortlist. Watch what happens to Protenix when the budget rises from 10 to 30.{% endif %}</p>
+  <div class="controls" hidden>
+    <div class="control-row">
+      <div class="control">
+        <label id="budget-label">{% if zh %}实验名额{% else %}Shortlist size{% endif %}</label>
+        <div class="seg" role="group" aria-labelledby="budget-label">
+          {% for k in (1..3) %}<button type="button" data-k="{{ k | times: 10 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">Top {{ k | times: 10 }}</button>{% endfor %}
+        </div>
+      </div>
+      <div class="control">
+        <label id="family-label">{% if zh %}模型类型{% else %}Model family{% endif %}</label>
+        <div class="type-filters" role="group" aria-labelledby="family-label">
+          <button class="type-chip" type="button" data-family="llm" aria-pressed="true"><i></i>{% if zh %}大语言模型{% else %}LLMs{% endif %}</button>
+          <button class="type-chip" type="button" data-family="pfm" aria-pressed="true"><i></i>{% if zh %}折叠模型{% else %}Folding models{% endif %}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <figure class="figure-card" hidden>
+    <h3 id="chart-heading"></h3>
+    <div class="figure-chart" role="group" aria-labelledby="chart-heading"></div>
+    <div class="figure-readout" aria-live="polite"></div>
+    <figcaption class="figure-note">{% if zh %}横轴为平均精度（PR-AUC），纵轴为预计命中数。虚线表示随机抽取的期望值。同分时平分剩余名额，大语言模型取三种提示词的平均值。点选模型查看数据。{% else %}The x-axis shows average precision (PR-AUC). The y-axis shows expected hits. The dashed line marks random selection. Ties split the remaining slots equally. LLM results average three prompts. Select a point to inspect its scores.{% endif %}</figcaption>
+  </figure>
+  <p>{% if zh %}随机选 10 个，平均能选中 0.41 个。大语言模型中最好的 GPT-6.3 Astra 平均选中 0.58 个，三种问法分别得到 0.32、1.00 和 0.41。AlphaFold 3 和 Mol-1 各选中 2 个。Protenix 的第一个阳性排在第 12 名，前十名里一个也没有，前三十名里却有 7 个。{% else %}A random shortlist of ten yields 0.41 binders on average. GPT-6.3 Astra led the LLMs at 0.58, with 0.32, 1.00 and 0.41 across prompts. AlphaFold 3 and Mol-1 each found two. Protenix placed its first binder at rank 12, missing all nine at ten slots and recovering seven at thirty.{% endif %}</p>
+</section>
+
+<section class="post-section board-block" id="leaderboard">
+  <h2>{% if zh %}模型排行榜{% else %}Leaderboard{% endif %}</h2>
+  <p class="board-intro">{% if zh %}各任务单独排名。切换数据集，点击列名可重新排序。{% else %}Compare models within a task. Choose a dataset and select a column to rank by that metric.{% endif %}</p>
+  <div class="controls" hidden>
+    <div class="control-row">
+      <div class="control">
+        <label id="dataset-label">{% if zh %}数据集{% else %}Dataset{% endif %}</label>
+        <div class="seg" role="group" aria-labelledby="dataset-label">
+          {% for b in bg.boards %}<button type="button" data-board="{{ b.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{% if zh %}{{ b.zh }}{% else %}{{ b.label }}{% endif %}</button>{% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+  {% for b in bg.boards %}
+  <div id="panel-{{ b.id }}" class="score-panel">
+    {% assign columns = b.columns %}{% if zh %}{% assign columns = b.columns_zh %}{% endif %}
+    <p class="result-meta">{% if zh %}{{ b.note_zh }}{% else %}{{ b.note }}{% endif %}</p>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="{% if zh %}{{ b.zh }}{% else %}{{ b.label }}{% endif %}">
+      <table>
+        <caption class="sr-only">{% if zh %}{{ b.zh }}{% else %}{{ b.label }}{% endif %}</caption>
+        <thead><tr>
+          <th scope="col" class="col-rank">#</th>
+          <th scope="col" class="col-model">{% if zh %}模型{% else %}Model{% endif %}</th>
+          {% for col in columns %}<th scope="col" class="sortable">{{ col }}</th>{% endfor %}
+        </tr></thead>
+        <tbody>
+        {% assign n = 0 %}
+        {% for row in bg.models %}
+          {% assign scores = row[b.id] %}
+          {% if scores %}
+          {% assign n = n | plus: 1 %}
+          <tr data-family="{{ row.family }}" data-name="{{ row.name }}">
+            <td class="col-rank">{{ n }}</td>
+            <td class="col-model model-cell"><i></i>{{ row.name }}<small>{% if row.family == 'llm' %}LLM{% elsif zh %}折叠模型{% else %}Folding model{% endif %}</small></td>
+            {% for value in scores %}<td class="col-num">{{ value | escape }}</td>{% endfor %}
+          </tr>
+          {% endif %}
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% endfor %}
+  <nav id="pager" class="pager" hidden aria-label="{% if zh %}排行榜分页{% else %}Leaderboard pages{% endif %}"></nav>
+</section>

@@ -2,6 +2,24 @@
 # category: llm | plm | agents | fitness | benchmark | platform
 # date: YYYY-MM (used for newest-first sorting on the hub)
 
+- name: BaGround
+  name_zh: BaGround
+  slug: baground
+  category: benchmark
+  venue: arXiv 2026
+  venue_zh: arXiv 2026
+  post_title: "Benchmarking large language models for antibody binding prediction with BaGround"
+  post_title_zh: "用 BaGround 评测大语言模型的抗体结合预测能力"
+  tagline: Benchmarking large language models for antibody binding prediction with BaGround
+  tagline_zh: 用 BaGround 评估大语言模型预测抗体与抗原结合的能力
+  summary: "BaGround compares 12 LLMs with protein folding models across 136 targets. Explore the patent, independent retest and blind screening results."
+  summary_zh: "在 136 个靶点上比较 12 款大语言模型与蛋白质折叠模型。查看专利、独立复测和盲测的模型排名。"
+  url: /blogs/baground/
+  url_zh: /zh/blogs/baground/
+  paper: https://arxiv.org/abs/2612.21346
+  code: https://github.com/SpiriteinTech/BaGround
+  read_min: 7
+  date: 2026-12
 - name: VenusREM-Harness
   name_zh: VenusREM-Harness
   slug: venusrem-harness
