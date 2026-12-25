@@ -11,7 +11,10 @@
   };
   const family = name => name.startsWith('VenusRAR') || name === 'VenusFactory2';
   function chart(fig) {
-    const {plot,type,decimals,limit,start,order} = fig.dataset;
+    const {plot,type,decimals,limit,start,order,focus,scales,lower,trend} = fig.dataset;
+    const axes = scales ? scales.split(',').map(Number) : [];
+    const lowerIsBetter = () => lower !== '' && Number(lower) === sort;
+    const highlight = name => focus ? name.startsWith(focus) : family(name);
     const panels = many(fig,'.study-data');
     const cols = many(panels[0],'thead th').slice(1).map(n=>n.textContent);
     const datasets = panels.map(panel=>({
@@ -75,7 +78,7 @@
     } else if (panels.length>1) {
       choice(plot==='sizes'?t('统计方式','Units'):t('评测数据集','Dataset'),datasets.map(g=>g.label),index,i=>{index=i;},plot==='sizes');
     }
-    if (single) choice(plot==='agent'?t('问题层级','Tier'):t('评测类别','Category'),cols,sort,i=>{sort=i;},cols.length===3);
+    if (single) choice(plot==='agent'?t('问题层级','Tier'):t('评测指标','Metric'),cols,sort,i=>{sort=i;},cols.length===3);
     choice(t('显示','View'),[t('图表','Chart'),t('数据表','Table')],0,i=>{mode=i?'table':'chart';},true);
 
     function inspect() {
@@ -95,13 +98,51 @@
       readout.textContent=item.name+'  ·  '+detail;
     }
 
+    // K is an ordered set of experimental conditions, not a continuous x-axis.
+    function drawTrend(group) {
+      const rows = group.rows.slice(0,Number(trend));
+      const values = rows.map(r=>r.scores[sort]);
+      const lo = Math.min(...values), hi = Math.max(...values);
+      const range = hi-lo || 1;
+      const w = Math.max(244, canvas.clientWidth), h = w<500 ? 200 : 244;
+      const x = i => 24 + (w-48)*i/(rows.length-1);
+      const y = v => 30 + (hi-v)/range*(h-84);
+      const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+      svg.setAttribute('viewBox','0 0 '+w+' '+h);
+      svg.setAttribute('width','100%');
+      svg.setAttribute('role','img');
+      svg.setAttribute('aria-label',cols[sort]+' · '+rows.map(r=>r.name+' '+fmt(r.scores[sort])).join(', '));
+      function add(tag,attrs,text) {
+        const el=document.createElementNS(svg.namespaceURI,tag);
+        for (const [key,value] of Object.entries(attrs)) el.setAttribute(key,value);
+        if (text!=null) el.textContent=text;
+        svg.append(el);
+      }
+      add('polyline',{points:values.map((v,i)=>x(i)+','+y(v)).join(' '),stroke:'#376d98','stroke-width':2,fill:'none'});
+      rows.forEach((r,i)=>{
+        const color=highlight(r.name)?'#a35426':'#376d98';
+        const size=w<500?10:12;
+        const label={x:x(i),fill:color,'text-anchor':'middle','font-size':size};
+        add('circle',{cx:x(i),cy:y(values[i]),r:highlight(r.name)?5:3.5,fill:color});
+        add('text',{...label,y:h-21},r.name.slice(2));
+        if(w>400 || i%2===0 || i===rows.length-1) {
+          add('text',{...label,y:y(values[i])+(w<=400&&i===rows.length-1?19:-12)},String(values[i]));
+        }
+      });
+      canvas.append(svg);
+    }
+
     function draw() {
       const group=datasets[index];
       const tabular=mode==='table';
       for (const data of datasets) data.panel.hidden = !tabular || data!==group;
       canvas.hidden=readout.hidden=tabular;
       const rows=group.rows.slice();
-      if (single) rows.sort((a,b)=>b.scores[sort]-a.scores[sort]);
+      if (single) rows.sort((a,b)=>{
+        const left=a.scores[sort], right=b.scores[sort];
+        if (left==null || right==null) return Number(left==null)-Number(right==null);
+        return lowerIsBetter() ? left-right : right-left;
+      });
       for (const row of rows) {
         many(row.tr,'td').forEach((td,i)=>{
           td.textContent=fmt(row.scores[i]);
@@ -112,11 +153,12 @@
       const reference = group.base ? Number(group.base) : null;
       const peak = Math.max(reference,...rows.flatMap(r=>r.scores));
       const step = peak <= 4 ? 1 : peak <= 20 ? 2 : 4;
-      const maximum = Number(limit) || Math.ceil(peak/step)*step;
+      const maximum = axes[sort] || Number(limit) || Math.ceil(peak/step)*step;
       key.replaceChildren();
       let units = group.metric || group.label;
       if (plot==='agent') units=t('加权得分','Weighted score');
       if (paired) units+=' (%)';
+      if (axes.length) units+=' · '+(lowerIsBetter()?t('越低越好','Lower is better'):t('越高越好','Higher is better'));
       key.append(node('strong',null,units));
       if (!single && !tabular) {
         cols.forEach((name,i)=>{
@@ -126,6 +168,7 @@
       if (reference!=null) key.append(node('span','reference',t('等权平均 ','Equal weights ')+fmt(reference)));
       if (tabular) return;
       canvas.replaceChildren();
+      if (trend) drawTrend(group);
       const pct = n => n/maximum*100+'%';
       const axis=node('div','score-row axis');
       const ticks=node('div','ticks');
@@ -141,8 +184,12 @@
         b.append(node('span','row-name',row.name));
         const bars=node('span','bar-tracks'), values=node('span','bar-values');
         row.scores.forEach((value,i)=>{
-          if ((single && i!==sort) || value==null) return;
-          const color = 'series-'+(single ? (family(row.name)?0:3) : i);
+          if (single && i!==sort) return;
+          if (value==null) {
+            if (single) values.append(node('span','series-3','—'));
+            return;
+          }
+          const color = 'series-'+(single ? (highlight(row.name)?0:3) : i);
           const bar=node('span','value-bar '+color);
           bar.style.width=pct(value);
           bars.append(bar);
@@ -160,6 +207,15 @@
       inspect();
     }
     draw();
+    if (trend && typeof ResizeObserver==='function') {
+      let width = canvas.clientWidth;
+      new ResizeObserver(()=>{
+        if (canvas.clientWidth && canvas.clientWidth!==width) {
+          width=canvas.clientWidth;
+          draw();
+        }
+      }).observe(canvas);
+    }
   }
   many(document,'.study-chart').forEach(chart);
   const slider=document.getElementById('judge-rank');

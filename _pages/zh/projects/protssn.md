@@ -1,136 +1,51 @@
 ---
 permalink: /zh/blogs/protssn/
-title: "不靠比对，预测生物活性与热稳定性"
-layout: default
+title: "Semantical and geometrical protein encoding toward enhanced bioactivity and thermostability"
+layout: venus-study
 project: protssn
 section: overview
 lang: zh-CN
 alt_url: /blogs/protssn/
-author_profile: true
-mathjax: true
-description: ProtSSN 把 ESM2 的序列语义和等变三维几何接在一起，在完全不用 MSA 的情况下给突变打分。只要结构在手，2023 年 12 月的九模型快照在 ProteinGym v1.0 上 Spearman 约 0.449。
+description: "ProtSSN 在两项热稳定性评测中领先，为什么在 ProteinGym 的稳定性一栏却排不到第一？比较 30 种配置，再看结构来源对结果的影响。"
+keywords: ["ProtSSN","eLife","ProteinGym","protein stability","geometric learning"]
 redirect_from:
 - /zh/projects/protssn/
 - /zh/pub/protssn/
 - /zh/project/protssn/
 ---
 
-<header class="project-hero">
-  <p class="project-kicker">eLife 2025 · 序列–结构 · 零样本</p>
-  <h1>不靠比对，预测生物活性与热稳定性</h1>
-  <p class="project-lede">
-    ProtSSN 把 ESM2 的序列语义和等变三维几何接在一起，在完全不用 MSA 的情况下给突变打分。只要结构在手，2023 年 12 月的九模型快照在 ProteinGym v1.0 上 Spearman 约 0.449。
-  </p>
-  <p class="project-authors">
-    Yang Tan, Bingxin Zhou, Lirong Zheng, Guisheng Fan, Liang Hong
-  </p>
-  <div class="project-cta">
-    <a class="project-btn project-btn--primary" href="https://elifesciences.org/articles/98033" target="_blank" rel="noopener noreferrer">论文</a>
-    <a class="project-btn project-btn--ghost" href="https://github.com/ai4protein/ProtSSN" target="_blank" rel="noopener noreferrer">代码</a>
-    <a class="project-btn project-btn--ghost" href="https://huggingface.co/tyang816/ProtSSN" target="_blank" rel="noopener noreferrer">模型</a>
-    <a class="project-btn project-btn--ghost" href="{{ '/blogs/protssn/leaderboard/' | relative_url }}">排行榜</a>
-    <a class="project-btn project-btn--ghost" href="https://proteingym.org/benchmarks" target="_blank" rel="noopener noreferrer">ProteinGym</a>
-  </div>
-</header>
-
-<p>
-  很多零样本突变打分器，本质上是比对统计：某个氨基酸在同源家族的这个位点上很少出现，分数就下降。这对采样很深的家族很有效，但孤儿蛋白、工程骨架，或者来不及做深度多序列比对（MSA）的快速筛选，就会失效。比对深度一旦卡住整条流程，定向进化还没开始就停住了。
-</p>
-<p>
-  ProtSSN 问的是一个直接的问题：如果模型根本不看比对，单靠序列语义和局部三维几何，能不能给生物活性和热稳定性排序？ProtSSN 用 ESM2 负责序列语义，用等变图神经网络（EGNN）作用在局部 $C_\alpha$ 结构图上。它在 CATH 结构域上做氨基酸去噪训练，从序列上下文和三维空间邻居一起恢复被遮住的残基身份。野生型结构一到手，单点突变就可以马上排序，不用等同源搜索做完。
-</p>
-
-<section class="project-section">
-  <h2>检查点与推理流水线</h2>
-  <p>
-    ProtSSN 在 <a href="https://huggingface.co/tyang816/ProtSSN" target="_blank" rel="noopener noreferrer">Hugging Face</a> 上放出九个预训练检查点，覆盖三种邻域大小（$k \in \{10, 20, 30\}$）和三种隐藏维度（$h \in \{512, 768, 1280\}$），单模型默认是 <code>k20_h512</code>。给定野生型 PDB 和突变表，模型用对数似然比给每个变体打分：
-  </p>
-  <div class="project-table-wrap">
-    <table class="project-table project-table--prose">
-      <thead>
-        <tr>
-          <th>组件</th>
-          <th>入口 / 资源</th>
-          <th>在流水线中的作用</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>预训练权重</td>
-          <td>Hugging Face 上的 9 个检查点（$k = 10/20/30 \times h = 512/768/1280$）</td>
-          <td>单模型默认是 <code>k20_h512</code></td>
-        </tr>
-        <tr>
-          <td>文库生成</td>
-          <td><code>src/build_sav.py</code></td>
-          <td>没有实验表时，枚举全部单点替换</td>
-        </tr>
-        <tr>
-          <td>单模型打分</td>
-          <td><code>zeroshot_predict.py</code></td>
-          <td>由野生型 PDB 和突变表计算零样本对数似然比</td>
-        </tr>
-        <tr>
-          <td>集成打分</td>
-          <td><code>zeroshot_predict.py --use_ensemble</code></td>
-          <td>把九个检查点的预测汇总起来</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <figure class="project-figure">
-    <img src="{{ '/images/papers/protssn.png' | relative_url }}" alt="ProtSSN 总览" loading="lazy">
-    <figcaption>ProtSSN 总览。ProtSSN 把 ESM2 序列编码器和作用在局部 $C_\alpha$ 图上的 EGNN 结构适配器接在一起，做端到端、不比对的零样本适应度预测。</figcaption>
-  </figure>
+<section class="post-lede" id="overview">
+  <p>翻开 ProtSSN 论文的第一张表，先看 ΔTm 和 ΔΔG 两列。最高分都来自 ProtSSN。再往右读，同一张表里还有一列叫 Stability，排第一的却是 ESM-IF1。</p>
+  <p>三列都和蛋白质稳定性有关。为什么结论会变？要弄明白这件事，得先看三列分数各自来自哪些实验。</p>
 </section>
 
-<section class="project-section">
-  <h2>基准，以及后来被怎么用</h2>
-  <p>
-    在 2023 年 12 月的 README 快照里，九模型 ProtSSN 集成在 <a href="https://proteingym.org/benchmarks" target="_blank" rel="noopener noreferrer">ProteinGym</a> v1.0 上 Spearman 约 0.449，完全不用 MSA。深度突变扫描之外，热稳定性另外在 $\Delta T_m$ 和 $\Delta\Delta G$ 基准上评过（完整结果在 eLife 论文里，和 ProteinGym DMS 集成快照不是同一个数）。
-  </p>
-  <p>
-    推理只依赖一份结构，开箱就能跑，不用先做比对预处理。同一批预训练检查点因此直接进了下游流程：CytoTape 的单体再设计、VenusMutHub 的小规模实验打分，以及 <a href="{{ '/zh/blogs/venusfactory2/' | relative_url }}">VenusFactory2</a> 里不比对的那条路径。
-  </p>
+{% include venus-figure.html id="stats" %}
+
+<section class="post-section" id="stability">
+  <h2>同一张表里的三种“稳定性”</h2>
+  <p>ΔTm 记录熔解温度的变化，ΔΔG 记录自由能的变化。论文分别整理了 66 组和 36 组实验。ProteinGym 的 Stability 则是另一批深度突变扫描实验按功能分组后的一个子集。三列都用 Spearman 秩相关系数，但各自要排的名单不同。</p>
+  {% include venus-figure.html id="stability" title="30 种模型配置在不同实验上的表现" note="蓝色标出 ProtSSN 单模型和集成版本。横线表示原表缺少这一项。ΔTm 与 ΔΔG 来自两套独立评测，其他六列是 ProteinGym v1 的总体和分项结果。" source="表 1" %}
+  <p>先点一下 ProtSSN Ensemble。ΔTm 一栏是 0.425，ΔΔG 是 0.440。后者还略低于单模型的 0.442。切到 ProteinGym 稳定性，ESM-IF1 得到 0.624，ProtSSN 集成是 0.568。再看 ProteinGym 总体，两者的顺序又反了，分别是 0.422 和 0.451。</p>
+  <p>旧版博客里还有一个 0.449。它来自 2023 年 12 月项目记录的榜单快照。这里把图表和正文统一到 eLife 正式论文的表 1，方便逐行复核。</p>
 </section>
 
-<section class="project-section">
-  <h2>ProtSSN 在模型家族里的位置</h2>
-  <p>
-    ProtSSN 不靠比对的表现，和 <a href="{{ '/zh/blogs/venusrem/' | relative_url }}">VenusREM</a> 靠检索带来的提高，是互补的，不是互相替代：单靠局部几何已经能有竞争力地给突变排序；同源数据在手时，再加上深度进化比对，成绩还能再往上走。在 Venus / Prot* 这一套里，选哪个模型，对应你手上有什么输入：
-  </p>
-  <ul>
-    <li><strong>有结构，没有深比对</strong> → ProtSSN（局部 $C_\alpha$ 几何适配器，严格不用 MSA）。</li>
-    <li><strong>结构被离散成词，放进完整的 Transformer</strong> → <a href="{{ '/zh/blogs/prosst/' | relative_url }}">ProSST</a>（序列和结构一起分词）。</li>
-    <li><strong>有深度同源比对</strong> → VenusREM（把检索到的 MSA 上下文直接融进零样本分数）。</li>
-  </ul>
-  <p>
-    实际做起来，突变筛选就成了两种速度：早期设计轮可以用 ProtSSN 从结构立刻排出候选；深度比对到了之后，再交给检索增强的打分。
-  </p>
+<section class="post-section" id="geometry">
+  <h2>一个残基有两群邻居</h2>
+  <p>把一条氨基酸序列写在纸上，某个位置的左右邻居一目了然。等它折叠起来，原本相隔很远的位置也可能挨到一起。序列中的上下文和空间里的邻居都在描述同一个残基，只是从不同的角度看它。</p>
+  <p>我们先用 ESM2 表示序列上下文，再把空间相邻的残基连成图。图网络处理相对几何关系。把整个蛋白质转一个角度，相对位置向量会跟着转，模型对同一个变体的判断应该保持一致。这是等变性在这里的意义。</p>
+  <p>ProtSSN 在给新蛋白质打分时不需要另做多序列比对。模型在预训练时已经从大量序列学到了规律。“不用比对”描述的是预测时需要提供什么信息。</p>
 </section>
 
-<section class="project-section">
-  <h2>引用</h2>
-  <p>
-    Tan et al. Semantical and geometrical protein encoding toward enhanced bioactivity and thermostability. <em>eLife</em> 2025;13:RP98033. <a href="https://doi.org/10.7554/eLife.98033" target="_blank" rel="noopener noreferrer">doi: 10.7554/eLife.98033</a>.
-  </p>
-  <div class="project-cite">
-<pre><code>@article{tan2025protssn,
-  article_type = {journal},
-  title = {Semantical and geometrical protein encoding toward enhanced bioactivity and thermostability},
-  author = {Tan, Yang and Zhou, Bingxin and Zheng, Lirong and Fan, Guisheng and Hong, Liang},
-  editor = {Koo, Peter and Cui, Qiang},
-  volume = 13,
-  year = 2025,
-  month = {may},
-  pub_date = {2025-05-02},
-  pages = {RP98033},
-  citation = {eLife 2025;13:RP98033},
-  doi = {10.7554/eLife.98033},
-  url = {https://doi.org/10.7554/eLife.98033},
-  journal = {eLife},
-  issn = {2050-084X},
-  publisher = {eLife Sciences Publications, Ltd},
-}</code></pre>
-  </div>
+<section class="post-section" id="structures">
+  <h2>如果把结构换成另一份预测呢？</h2>
+  <p>有时我们拿到的是两份坐标。它们对应同一条序列，一份来自 AlphaFold2，一份来自 ESMFold。如果模型真在读几何信息，换一份结构会带来多大变化？</p>
+  {% include venus-figure.html id="fold" title="换结构来源，保持打分模型不变" note="四组对照来自表 2。前两行是参照模型，后九行是 ProtSSN 的不同配置。每一行只比较两种结构来源下报告的秩相关系数。" source="表 2" %}
+  <p>以 k20_h512 为例。相互作用这一组，换结构后分数从 0.406 变成 0.371，差了 0.035。催化这一组从 0.449 到 0.439，差了 0.010。换成 ESM-IF1，在同一组相互作用数据上，差距是 0.092。</p>
+  <p>还可以看一个反例。表 2 的 ΔΔG 一栏里，ESM-IF1 用 ESMFold 结构时反而得分更高。这里比较的是下游排名，不能据此给两种折叠方法排一个通用的高低。</p>
+</section>
+
+<section class="post-section" id="reading">
+  <h2>为什么要把结构来源和模型名一起写？</h2>
+  <p>如果只告诉我“稳定性得了 0.568”，我连该翻哪张表都不知道。现在我会写全，ProtSSN 集成在 ProteinGym v1 稳定性子集上的 Spearman 是 0.568。只多写了几个词，比较对象就清楚了。</p>
+  <p>后来我们尝试了另一种表达几何的方式。<a href="/zh/blogs/prosst/">ProSST</a> 把局部形状压成离散的词，再让语言模型读这些词。到了 <a href="/zh/blogs/venusrem/">VenusREM</a>，我们又把同源家族的信息加了回来。这几篇各自改变了一件事，合在一起看，更容易分清模型在预测时究竟看到了什么。</p>
 </section>

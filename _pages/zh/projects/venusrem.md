@@ -1,125 +1,51 @@
 ---
 permalink: /zh/blogs/venusrem/
-title: "把进化检索写进零样本突变打分"
-layout: default
+title: "From high-throughput evaluation to wet-lab studies: advancing mutation effect prediction with a retrieval-enhanced model"
+layout: venus-study
 project: venusrem
 section: overview
 lang: zh-CN
 alt_url: /blogs/venusrem/
-author_profile: true
-description: VenusREM 在同一个零样本打分循环里，把预训练的序列–结构 logits 和检索到的多序列比对融合在一起。脚本里的 --alpha 0 用来单独关掉检索。2025 年 4 月，它在 ProteinGym Substitution 上排第一。
+description: "VenusREM 的 10 个实测候选中，8 个活性提高，3 个同时改善了热稳定性。只看 ProteinGym 排名，能猜到这些结果吗？"
+keywords: ["VenusREM","ProteinGym","retrieval","wet-lab validation"]
 redirect_from:
 - /zh/projects/venusrem/
 - /zh/pub/venusrem/
 - /zh/project/venusrem/
 ---
 
-<header class="project-hero">
-  <p class="project-kicker">ISMB/ECCB 2025 · Bioinformatics</p>
-  <h1>把进化检索写进零样本突变打分</h1>
-  <p class="project-lede">
-    VenusREM 在同一个零样本打分循环里，把预训练的序列–结构 logits 和检索到的多序列比对融合在一起。脚本里的 <code>--alpha 0</code> 用来单独关掉检索。2025 年 4 月，它在 ProteinGym Substitution 上排第一。
-  </p>
-  <p class="project-authors">
-    Yang Tan, Ruilin Wang, Banghao Wu, Liang Hong, Bingxin Zhou
-  </p>
-  <div class="project-cta">
-    <a class="project-btn project-btn--primary" href="https://academic.oup.com/bioinformatics/article/41/Supplement_1/i401/8199374" target="_blank" rel="noopener noreferrer">论文</a>
-    <a class="project-btn project-btn--ghost" href="https://github.com/ai4protein/VenusREM" target="_blank" rel="noopener noreferrer">代码</a>
-    <a class="project-btn project-btn--ghost" href="https://huggingface.co/datasets/AI4Protein/VenusREM" target="_blank" rel="noopener noreferrer">数据集</a>
-    <a class="project-btn project-btn--ghost" href="https://proteingym.org/benchmarks" target="_blank" rel="noopener noreferrer">ProteinGym</a>
-    <a class="project-btn project-btn--ghost" href="{{ '/blogs/venusrem/leaderboard/' | relative_url }}">排行榜</a>
-  </div>
-</header>
-
-<p>
-  序列模型和结构模型已经可以在没有实验监督的情况下给点突变打分：<a href="{{ '/zh/blogs/protssn/' | relative_url }}">ProtSSN</a> 不靠比对抓住局部几何，<a href="{{ '/zh/blogs/prosst/' | relative_url }}">ProSST</a> 则把局部结构离散成词，和序列放在一起建模。但在真实的蛋白质工程里，研究者手边往往还有第三份高信号材料：一份深度多序列比对（MSA），记下这个家族在每个位点上进化实际容许什么。把这份进化记录留在外面，打分器就只能凭一条序列和一个折叠来判断突变。
-</p>
-<p>
-  VenusREM 补上这个缺口，并且严格保持零样本：不用实验数据做微调。检索到的进化统计作为一项明确的重加权，在同一次计算里和预训练模型的 logits 融合。打分脚本把 <code>--alpha 0</code> 做成内置的消融开关：关掉 MSA 重加权，就干净地回到 ProSST 式的分数。于是「有检索」和「没有检索」是同一条流水线里可以直接比较的两份输出，包括带进湿实验的那份候选排序。
-</p>
-
-<section class="project-section">
-  <h2>打分流水线里有什么</h2>
-  <p>
-    跑 VenusREM 需要野生型序列、一份可靠的结构、一份同源比对，以及目标突变列表。仓库把这些输入组织成一条轻量、可脚本化的流水线（预处理好的 ProteinGym v1 数据包在<a href="https://huggingface.co/datasets/AI4Protein/VenusREM" target="_blank" rel="noopener noreferrer">数据集</a>里）：
-  </p>
-  <div class="project-table-wrap">
-    <table class="project-table project-table--prose">
-      <thead>
-        <tr>
-          <th>组件</th>
-          <th>格式 / 工具</th>
-          <th>在流水线中的作用</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>结构词</td>
-          <td>在可信的三维结构上运行 <code>get_struc_seq.py</code></td>
-          <td>把局部结构上下文编码成离散词</td>
-        </tr>
-        <tr>
-          <td>检索到的比对</td>
-          <td>用 JackHMMER 对 UniRef100（EVCouplings 的 <code>.a2m</code>），或 ColabFold 的 <code>.a3m</code></td>
-          <td>提供位点上的同源家族频率</td>
-        </tr>
-        <tr>
-          <td>突变表</td>
-          <td>实验测定表，或用 <code>get_sav.py</code> 做全单点扫描</td>
-          <td>划定要打分的替换空间</td>
-        </tr>
-        <tr>
-          <td>零样本打分</td>
-          <td><code>compute_fitness.py</code>（<code>--alpha 0</code> 关闭 MSA 重加权）</td>
-          <td>把 PLM logits 和 MSA 上下文融合，或跑无比对的对照</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <figure class="project-figure">
-    <img src="{{ '/images/papers/venusrem.png' | relative_url }}" alt="VenusREM 总览" loading="lazy">
-    <figcaption>VenusREM 总览。VenusREM 把预训练蛋白质语言模型的 logits 和检索到的 MSA 上下文融合，为零样本适应度预测给点突变打分。</figcaption>
-  </figure>
+<section class="post-lede" id="overview">
+  <p>如果同事问我，VenusREM 挑出的 10 个候选里，有几个在实验室里表现更好，我会先问一句，你关心的是活性，还是活性和热稳定性得一起提高？</p>
+  <p>只看活性，答案是 <strong>8 个</strong>。两项都看，答案是 <strong>3 个</strong>。这是同一批实验。我们在论文里花了不少篇幅讲排行榜，回过头看，我觉得这两个数更值得先讲。</p>
 </section>
 
-<section class="project-section">
-  <h2>在 ProteinGym 上把增益单独拆出来</h2>
-  <p>
-    在 ProteinGym 的偏差校正汇总协议下，带上完整检索的分数让 VenusREM 在 2025 年 4 月的 ProteinGym Substitution 上排第一。公开基准会持续更新，实时名次请直接看 <a href="https://proteingym.org/benchmarks" target="_blank" rel="noopener noreferrer">ProteinGym</a>；项目<a href="{{ '/blogs/venusrem/leaderboard/' | relative_url }}">排行榜</a>则记录家族内部的受控比较。
-  </p>
-  <p>
-    这个基准跃升有信息量，是因为对照就在同一个脚本里。把 <code>--alpha</code> 从 0 拨到完整检索，可以看出增益直接来自把同源比对上下文写进 logits，而不是换成另一个无关架构，或在新数据上重新训练。
-  </p>
+{% include venus-figure.html id="stats" %}
+
+<section class="post-section" id="lab">
+  <h2>同样是 10 个候选，为什么会有两种答案？</h2>
+  <p>我们在一组 DNA 聚合酶实验里评估了 VenusREM 给出的候选。论文图 3d 和 3e 并排放了两张图。第一张看活性，第二张看热稳定性。两张图都拿实验的起始模板 C3 做参照。</p>
+  {% include venusrem-results.html %}
+  <p>8 个活性提高的候选里，有 3 个的热稳定性也提高了。如果问“在活性提高的候选中，有多大比例两项都好”，答案变成了 3/8。这里用 3/10，是因为我们从实验一开始就把全部十个名额算了进去。</p>
+  <p>这十个样本来自同一个研究对象。80% 描述的是这次实验中活性提高的比例。换一种蛋白质，或者换一个判定标准，结果都可能不同。</p>
 </section>
 
-<section class="project-section">
-  <h2>结构是否可信、MSA 浅不浅，以及接下来</h2>
-  <p>
-    VenusREM 同时依赖结构词和同源计数，所以什么时候该用它，有两条实际边界：
-  </p>
-  <ul>
-    <li><strong>结构质量要紧。</strong>VenusREM 需要一份你信任的折叠；不准确的结构会给出看起来很有把握、其实会误导的结构词。</li>
-    <li><strong>比对深度决定用哪个模型。</strong>蛋白家族有深 MSA 时，VenusREM 最合适。比对很浅或根本没有时，流程应退回到 <a href="{{ '/zh/blogs/protssn/' | relative_url }}">ProtSSN</a> 这种靠几何、不比对的打分。</li>
-  </ul>
-  <p>
-    把检索绑在单个打分器里，证明了显式进化融合的价值，也直接指向下一步：把比对调整从这一个模型里拿出来，让它能套到任意冻结的蛋白质基础模型上。那个与具体模型无关的解耦设计，就是后来的 <a href="{{ '/zh/blogs/venusrem-harness/' | relative_url }}">VenusREM-Harness</a>。
-  </p>
+<section class="post-section" id="ranking">
+  <h2>总榜第一，也会在多数单项里拿不到第一</h2>
+  <p>把视野放大到 ProteinGym。论文图 2a 统计了 217 组实验里每个模型排第几。VenusREM 的平均 Spearman 最高，拿到单组第一的次数是 49。换句话说，其余 168 组都另有模型排在它前面。</p>
+  {% include venus-figure.html id="rem" title="19 个模型在 ProteinGym 上的排名" note="切到活性，再切到稳定性，看看 VenusREM 和 ProSST 的相对位置。这里保留论文表 1 的模型和数值，以蓝色标出 VenusREM。" source="表 1" %}
+  <p>我会先对照 VenusREM 和 <a href="/zh/blogs/prosst/">ProSST</a>。全局分数是 0.518 和 0.507，相差 0.011。活性一栏的差距扩大到 0.023。到了稳定性，ProSST 反而以 0.653 略高于 VenusREM 的 0.649。结合、表达和生物体适应度三栏又是另一组差距。</p>
+  <p>Spearman 衡量预测顺序和实测顺序有多接近。它需要整张表，无法从中直接读出，排在前面的十个里有几个会超过起始模板。</p>
 </section>
 
-<section class="project-section">
-  <h2>引用</h2>
-  <p>如果使用 VenusREM，请引用：</p>
-  <div class="project-cite">
-<pre><code>@article{tan2025venusrem,
-    author = {Tan, Yang and Wang, Ruilin and Wu, Banghao and Hong, Liang and Zhou, Bingxin},
-    title = {From high-throughput evaluation to wet-lab studies: advancing mutation effect prediction with a retrieval-enhanced model},
-    journal = {Bioinformatics},
-    volume = {41},
-    number = {Supplement_1},
-    pages = {i401-i409},
-    year = {2025},
-    doi = {10.1093/bioinformatics/btaf189}
-}</code></pre>
-  </div>
+<section class="post-section" id="retrieval">
+  <h2>检索到底补了什么？</h2>
+  <p>想象两个在结构里看起来很相似的位置。只看附近的形状，它们没什么分别。再去看同一家族已有的序列，一个位置在不同成员中几乎没变过，另一个位置却出现过好几种氨基酸。后一份信息来自这个家族的历史。</p>
+  <p>ProSST 在预训练中学过序列和结构的关系。VenusREM 还会在预测时查阅当前蛋白质的同源序列比对。这也解释了为什么我们称它为零样本预测。家族序列提供了额外信息，但模型没有拿目标实验的活性标签来微调。</p>
+  <p>要单独看检索的影响，<a href="https://academic.oup.com/bioinformatics/article/41/Supplement_1/i401/8199374">图 2b</a> 比总榜更合适。作者在随机抽出的 10% 验证子集上比较了不同的检索设置。几条曲线中有相当一段靠得很近。表 1 里的 0.011 是两套系统在完整基准上的差距，两张图回答的问题不同。</p>
+</section>
+
+<section class="post-section" id="limits">
+  <h2>把两个结果放在一起读</h2>
+  <p>如果现在有人问我，检索究竟多找到了几个阳性，前面的 8/10 仍然回答不了。我们知道最终名单的实测结果，却没有在相同条件下再测一份关闭检索后选出的名单。</p>
+  <p>后来做 <a href="/zh/blogs/venusrar/">VenusRAR</a> 时，我们又碰到了这个问题。那篇文章把名单长度、找回实测前五名的比例和最好的单个结果拆开来讲。再往后，<a href="/zh/blogs/venusrem-harness/">VenusREM-Harness</a> 把比较对象扩展到 71 种配置。每个点都保留同一模型校正前后的两份成绩，这样就可以直接看哪一类模型从校正中受益。</p>
 </section>

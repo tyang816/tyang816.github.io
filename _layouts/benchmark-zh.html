@@ -1,0 +1,22 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include seo.html %}
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  {% assign root = page.alt_url | relative_url %}
+  <link rel="stylesheet" href="{{ root }}style.css?v={{ page.style_version }}">
+  <link rel="stylesheet" href="{{ '/assets/css/benchmark-zh.css' | relative_url }}">
+  <script src="{{ root }}data.js?v={{ page.data_version }}"></script>
+  <script src="{{ root }}app.js?v={{ page.app_version }}" defer></script>
+</head>
+<body id="top">
+{{ content }}
+</body>
+</html>

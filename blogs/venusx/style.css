@@ -600,3 +600,23 @@ td.best { background: #e5eff4 !important; color: var(--best); font-weight: 700; 
   .figure-label { font-size: 11px; }
   .figure-value { width: 4.4em; font-size: 11px; }
 }
+@media (max-width: 720px) {
+  figure.figure-card { margin-inline: 0; }
+  .post-header h1 { overflow-wrap: anywhere; }
+  .stat-row { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stat-row article { min-width: 0; }
+  .topbar nav { overflow-x: auto; flex-wrap: nowrap; }
+  .topbar nav a { flex-shrink: 0; }
+  .control .seg { max-width: 100%; flex-wrap: wrap; }
+  .control { min-width: 0; max-width: 100%; }
+  .figure-label span { white-space: normal; overflow-wrap: anywhere; }
+  .figure-row { padding-block: 4px; }
+  .post-title-row { display: block; }
+}
+@media (max-width: 440px) {
+  .topbar { padding-inline: 10px; gap: 6px; }
+  .toplinks { gap: 6px; }
+  .toplinks a { font-size: 11px; }
+  .brand-name { font-size: 14px; }
+  .brand-tag { font-size: 11px; }
+}

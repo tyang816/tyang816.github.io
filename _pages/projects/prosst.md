@@ -1,129 +1,52 @@
 ---
 permalink: /blogs/prosst/
-title: "Turning Local Protein Structure Into Discrete Language Tokens"
-layout: default
+title: "ProSST: Protein Language Modeling with Quantized Structure and Disentangled Attention"
+layout: venus-study
 project: prosst
 section: overview
 lang: en
 alt_url: /zh/blogs/prosst/
-author_profile: true
 redirect_from:
 - /projects/prosst/
 - /pub/prosst/
 - /project/prosst/
-description: 'ProSST quantizes local 3D geometry into per-residue structure tokens and models them alongside amino-acid sequences via disentangled attention—bringing structure natively into masked language model pretraining.'
+description: "A larger structural vocabulary helped ProSST predict masked residues. Why did downstream performance peak at 2,048 tokens? Explore three tables from the NeurIPS paper."
+keywords: ["ProSST","NeurIPS 2024","structure tokens","disentangled attention"]
 ---
 
-<header class="project-hero">
-  <p class="project-kicker">NeurIPS 2024 · Sequence–Structure · Masked Language Modeling</p>
-  <h1>Turning Local Protein Structure Into Discrete Language Tokens</h1>
-  <p class="project-lede">
-    ProSST quantizes local 3D geometry into per-residue structure tokens and models them alongside amino-acid sequences via disentangled attention—bringing structure natively into masked language model pretraining.
-  </p>
-  <p class="project-authors">
-    Mingchen Li<sup>*</sup>, Yang Tan<sup>*</sup>, Xinzhu Ma, Bozitao Zhong, Huiqun Yu, Ziyi Zhou, Wanli Ouyang, Bingxin Zhou, Pan Tan, Liang Hong
-    <br><span style="font-size:0.9em;">(* equal contribution)</span>
-  </p>
-  <div class="project-cta">
-    <a class="project-btn project-btn--primary" href="https://proceedings.neurips.cc/paper_files/paper/2024/file/3ed57b293db0aab7cc30c44f45262348-Paper-Conference.pdf" target="_blank" rel="noopener noreferrer">Paper</a>
-    <a class="project-btn project-btn--ghost" href="https://github.com/ai4protein/ProSST" target="_blank" rel="noopener noreferrer">Code</a>
-    <a class="project-btn project-btn--ghost" href="https://huggingface.co/AI4Protein/ProSST-2048" target="_blank" rel="noopener noreferrer">Model</a>
-    <a class="project-btn project-btn--ghost" href="{{ '/blogs/prosst/leaderboard/' | relative_url }}">Leaderboard</a>
-  </div>
-</header>
-
-<p>
-  For years, protein language models saw only primary amino-acid strings. When 3D structure entered the picture, it typically arrived as continuous coordinates or an auxiliary graph bolted onto a transformer built to process discrete tokens. Because the two modalities did not speak the same language, structural information remained awkward to integrate directly into standard masked language model (MLM) pretraining.
-</p>
-<p>
-  ProSST, presented at NeurIPS 2024, bridges that divide by turning local geometry into vocabulary. Given a PDB or AlphaFold structure, a structure quantizer assigns one discrete token per residue—matching the amino-acid sequence token for token—so a single masked language model can pretrain jointly over both streams.
-</p>
-
-<section class="project-section">
-  <h2>Quantized Structure and Disentangled Attention</h2>
-  <p>
-    Rather than fusing sequence and structure prematurely into a single entangled embedding, ProSST keeps the two streams explicit through disentangled attention. Sequence patterns and local geometric patterns interact across layers while remaining separable—allowing downstream ablations to ask directly whether sequence context or 3D geometry drove a prediction.
-  </p>
-  <p>
-    The quantizer exposes six structure vocabulary sizes (20, 128, 512, 1024, 2048, and 4096), acting as a resolution knob over local geometry: smaller codebooks discard fine geometric detail, while larger ones become harder to estimate reliably. Across zero-shot mutation tasks, <a href="https://huggingface.co/AI4Protein/ProSST-2048" target="_blank" rel="noopener noreferrer">ProSST-2048</a> provides the recommended starting point.
-  </p>
-  <div class="project-table-wrap">
-    <table class="project-table project-table--prose">
-      <thead>
-        <tr>
-          <th>Component</th>
-          <th>Configuration / Details</th>
-          <th>Role in ProSST</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Structure quantizer</td>
-          <td><code>SSTPredictor</code> on PDB or AlphaFold models (<code>vocab_size</code>: 20, 128, 512, 1024, 2048, 4096)</td>
-          <td>Discretizes local 3D neighborhoods into per-residue structure tokens</td>
-        </tr>
-        <tr>
-          <td>Language model</td>
-          <td>MLM with disentangled attention (default: <code>AI4Protein/ProSST-2048</code>)</td>
-          <td>Jointly models amino-acid and structure streams while keeping them separable</td>
-        </tr>
-        <tr>
-          <td>Zero-shot scoring</td>
-          <td>Log-likelihood ratio against the wild-type residue</td>
-          <td>Scores mutations directly with no experimental assay fine-tuning</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <figure class="project-figure">
-    <img src="{{ '/images/papers/prosst.png' | relative_url }}" alt="ProSST overview" loading="lazy">
-    <figcaption>ProSST overview. ProSST couples discrete structure tokens with amino-acid sequences under a Masked LM objective and disentangled attention.</figcaption>
-  </figure>
+<section class="post-lede" id="overview">
+  <p>If we wrote a protein’s three-dimensional structure as a string of words, how many words would we need?</p>
+  <p>When we doubled the ProSST structural vocabulary from 2,048 to 4,096, validation perplexity fell from 9.033 to 8.880. From the training logs alone I would have picked the larger vocabulary. Then we ran the downstream evaluations. DeepLoc accuracy and all three ProteinGym metrics slipped a little. We went with <strong>2,048</strong>.</p>
 </section>
 
-<section class="project-section">
-  <h2>Quick Start</h2>
-  <p>
-    Always quantize input structures using the exact vocabulary size the target checkpoint was trained on—for example, pairing <code>structure_vocab_size=2048</code> with <code>AI4Protein/ProSST-2048</code>:
-  </p>
-  <div class="project-cite">
-<pre><code>from prosst.structure.get_sst_seq import SSTPredictor
-from transformers import AutoModelForMaskedLM, AutoTokenizer
+{% include venus-figure.html id="stats" %}
 
-# 1. Quantize local structure (vocab options: 20, 128, 512, 1024, 2048, 4096)
-predictor = SSTPredictor(structure_vocab_size=2048)
-result = predictor.predict_from_pdb("example.pdb")
-# -&gt; [407, 998, 1841, 1421, ...]
-
-# 2. Load the matching ProSST checkpoint
-model = AutoModelForMaskedLM.from_pretrained(
-    "AI4Protein/ProSST-2048", trust_remote_code=True
-)
-tokenizer = AutoTokenizer.from_pretrained(
-    "AI4Protein/ProSST-2048", trust_remote_code=True
-)</code></pre>
-  </div>
+<section class="post-section" id="vocabulary">
+  <h2>Start with a vocabulary of one</h2>
+  <p>Amino acids next to each other in a sequence appear next to each other on the page. Once the protein folds, residues dozens of positions apart can become neighbors. ProSST gives each position a second token that describes the shape of its local neighborhood. Similar shapes can share a token.</p>
+  <p>My favorite control is K = 1. Every position gets the same structural token. The model gets an extra symbol to read, but that symbol cannot distinguish any two shapes. Spearman correlation on ProteinGym was 0.390, close to the 0.392 we measured without any structure tokens.</p>
+  {% include venus-figure.html id="vocab" title="From zero to 4,096 structural tokens" note="The line connects the eight K settings at equal intervals in experiment order. The bars also include Foldseek and DSSP. Lower perplexity is better. DeepLoc scores are the reported mean accuracies." source="Table 3" p=9 %}
+  <p>The first big change came between 1 and 20 tokens, when correlation rose from 0.390 to 0.438. The steps after that were uneven. Going from 128 to 512 added 0.002, while going from 1,024 to 2,048 added 0.019.</p>
+  <p>Now switch to perplexity. The curve keeps falling. During pretraining the model has to recover hidden amino acids. Getting better at that task needn’t make it better at ordering variants by experimental outcome. The 0.006 gap between the two largest vocabularies is a useful reason to keep the choice of 2,048 specific to this comparison.</p>
 </section>
 
-<section class="project-section">
-  <h2>A Structure-Aware Base for Downstream Models</h2>
-  <p>
-    ProSST's core contribution is bringing local 3D geometry cleanly into discrete token pretraining. On its own, the pretrained checkpoints score mutations zero-shot without assay fine-tuning and plug directly into the <a href="{{ '/blogs/venusfactory2/' | relative_url }}">VenusFactory2</a> workflow.
-  </p>
-  <p>
-    Just as importantly, turning local structure into tunable-resolution tokens creates a structure-aware foundation that later methods can extend inside the same attention framework—for example, <a href="{{ '/blogs/venusrem/' | relative_url }}">VenusREM</a>, which builds on this base by adding retrieved evolutionary alignments to achieve its April 2025 lead on ProteinGym Substitution.
-  </p>
+<section class="post-section" id="attention">
+  <h2>How should a model read two strings at once?</h2>
+  <p>Each position in ProSST has an amino acid and a structural token. When two positions interact, the model can ask several questions. How do their amino acids relate? Does the amino acid at one position fit the structural context at the other? How far apart are they in the sequence?</p>
+  <p>We score these relationships separately. That’s the disentangled attention in the paper’s title. Table 4 removes one part of the calculation at a time and measures what changes.</p>
+  {% include venus-figure.html id="attention" title="Which relationships matter for which scores?" note="R, S and P denote residue, structure and position. A minus sign marks the interaction removed, with PE denoting positional encoding. The full model is blue. Rows reorder with the metric." source="Table 4" p=9 %}
+  <p>Removing positional encoding took Spearman from 0.504 to 0.095. Standard self-attention gave 0.401. There are exceptions worth keeping in view. Removing the structure-to-residue interaction lowered Spearman to 0.475, yet NDCG edged up from 0.777 to 0.779.</p>
 </section>
 
-<section class="project-section">
-  <h2>Citation</h2>
-  <p>If you use ProSST, please cite:</p>
-  <div class="project-cite">
-<pre><code>@inproceedings{li2024prosst,
-  title={ProSST: Protein Language Modeling with Quantized Structure and Disentangled Attention},
-  author={Li, Mingchen and Tan, Yang and Ma, Xinzhu and Zhong, Bozitao and Yu, Huiqun and Zhou, Ziyi and Ouyang, Wanli and Zhou, Bingxin and Tan, Pan and Hong, Liang},
-  booktitle={Advances in Neural Information Processing Systems},
-  year={2024}
-}</code></pre>
-  </div>
+<section class="post-section" id="bench">
+  <h2>A different metric puts a different model first</h2>
+  <p>Spearman considers the ordering of the whole list. NDCG gives more weight to results near the top. Top-recall asks how many of the true high performers the model recovered. A single set of predictions can look quite different through each of those measures.</p>
+  {% include venus-figure.html id="protein" title="Twenty model settings, three measures of ranking" note="These are the ProteinGym results from the NeurIPS 2024 paper. Asterisks mark ensemble versions as in the original table. Select a row and switch metrics to follow one model." source="Table 1" p=7 %}
+  <p>ProSST led on Spearman at 0.504 and top-recall at 0.239. Select NDCG and Tranception-EVE moves to the top at 0.786. Whenever I describe a model as the best one here, I have to name the column.</p>
+</section>
+
+<section class="post-section" id="transfer">
+  <h2>Why did we go back to six vocabulary sizes?</h2>
+  <p>For a single model I would pick 2,048. Later, in <a href="/blogs/venusrem-harness/">VenusREM-Harness</a>, we used six different ProSST vocabulary sizes together in VenusREM2. Knowing which individual model scores highest tells us little about whether the models make the same mistakes.</p>
+  <p>In our earlier work on <a href="/blogs/protssn/">ProtSSN</a>, a graph network worked directly with spatial neighbors. In ProSST, we gave those neighborhoods names the language model could read. I like putting the two papers side by side to see where the same structural information enters each model.</p>
 </section>

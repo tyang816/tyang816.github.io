@@ -2,6 +2,48 @@
   const DATA = window.VENUSX;
   if (!DATA) return;
 
+  const zh = document.documentElement.lang === "zh-CN";
+  const labelsZH = {
+    "Model": "模型",
+    "Ref": "来源",
+    "Mean": "平均",
+    "AUPR": "AUPR",
+    "Prec.": "精确率",
+    "Precision": "精确率",
+    "Recall": "召回率",
+    "Accuracy": "准确率",
+    "Acc.": "准确率",
+    "Cross": "跨家族",
+    "Cross-family": "跨家族",
+    "Mixed-family · MF50": "混合家族 · MF50",
+    "Mixed-family · MP50": "混合家族 · MP50",
+    "Fragment · F50": "片段 · F50",
+    "Protein · P50": "蛋白质 · P50",
+    "Mixed-family · MP70": "混合家族 · MP70",
+    "Mixed-family · MP90": "混合家族 · MP90",
+    "Sequence–structure": "序列与结构",
+    "Sequence-only": "纯序列",
+    "Structure-only": "纯结构",
+    "Alignment": "比对",
+    "Encoder–decoder": "编码器–解码器",
+    "Aggregate": "汇总",
+    "Detail": "单项",
+    "Residue": "残基",
+    "Fragment": "片段",
+    "Pair": "配对",
+    "Residue-level": "残基层面",
+    "Fragment-level": "片段层面",
+    "Pairwise": "配对",
+    "Act": "活性位点",
+    "BindI": "结合（InterPro）",
+    "BindB": "结合（BioLiP）",
+    "Evo": "保守位点",
+    "Motif": "基序",
+    "Dom": "结构域",
+    "Epi": "表位",
+  };
+  const local = (value) => zh ? (labelsZH[value] ?? value) : value;
+
   const TYPE_COLOR = {
     sequence: "#3d7a78",
     seq_structure: "#9b5d2e",
@@ -128,7 +170,7 @@
     if (state.view === "aggregate") {
       const p = primaryOf(boardsOf());
       return [
-        { id: "mean", label: `Mean ${p}` },
+        { id: "mean", label: zh ? `平均 ${local(p)}` : `Mean ${p}` },
         ...targetsFor().map((t) => ({ id: `t:${t.id}`, label: t.label })),
       ];
     }
@@ -137,6 +179,8 @@
   };
 
   const ensureState = () => {
+    if (!DATA.boards.some(b => b.task === state.task)) state.task = "residue";
+    if (!["aggregate", "detail"].includes(state.view)) state.view = "aggregate";
     const splits = splitsFor(state.task);
     if (!splits.some((s) => s.id === state.split)) state.split = splits[0]?.id || "cross";
     const targets = targetsFor();
@@ -212,7 +256,7 @@
     el.innerHTML = items
       .map(
         (item) =>
-          `<button type="button" data-key="${esc(key)}" data-id="${esc(item.id)}" aria-pressed="${item.id === current}">${esc(item.label)}</button>`
+          `<button type="button" data-key="${esc(key)}" data-id="${esc(item.id)}" aria-pressed="${item.id === current}">${esc(local(item.label))}</button>`
       )
       .join("");
   };
@@ -235,14 +279,14 @@
 
     const metric = document.getElementById("metric");
     const options = metricOptions();
-    metric.innerHTML = options.map((m) => `<option value="${esc(m.id)}">${esc(m.label)}</option>`).join("");
+    metric.innerHTML = options.map((m) => `<option value="${esc(m.id)}">${esc(local(m.label))}</option>`).join("");
     metric.value = state.metric;
 
     const types = typesFor();
     document.getElementById("typeFilters").innerHTML = types
       .map((t) => {
         const on = !state.hiddenTypes.has(t.id);
-        return `<button type="button" class="type-chip" data-type="${esc(t.id)}" aria-pressed="${on}" style="--chip:${TYPE_COLOR[t.id]}"><i></i>${esc(t.label)}</button>`;
+        return `<button type="button" class="type-chip" data-type="${esc(t.id)}" aria-pressed="${on}" style="--chip:${TYPE_COLOR[t.id]}"><i></i>${esc(local(t.label))}</button>`;
       })
       .join("");
   };
@@ -250,7 +294,7 @@
   const sortHead = (key, label) => {
     const on = state.sortKey === key;
     const arrow = on ? (state.sortDir < 0 ? "↓" : "↑") : "";
-    return `<button type="button" data-sort="${esc(key)}" ${on ? 'data-sorted="1"' : ""} aria-label="Sort by ${esc(label)}">${esc(label)}${arrow ? `<span class="sort-mark">${arrow}</span>` : ""}</button>`;
+    return `<button type="button" data-sort="${esc(key)}" ${on ? 'data-sorted="1"' : ""} aria-label="${zh ? "按此列排序" : "Sort by"} ${esc(local(label))}">${esc(local(label))}${arrow ? `<span class="sort-mark">${arrow}</span>` : ""}</button>`;
   };
 
   const renderChart = (rows, metricKey, metricLabel) => {
@@ -289,11 +333,12 @@
 
     document.getElementById("figureTitle").textContent =
       state.view === "aggregate"
-        ? `${metricLabel} across ${targetsFor().length} targets`
-        : `${currentBoard().targetLabel} · ${metricLabel}`;
+        ? (zh ? `${local(metricLabel)} · ${targetsFor().length} 个目标` : `${metricLabel} across ${targetsFor().length} targets`)
+        : `${local(currentBoard().targetLabel)} · ${local(metricLabel)}`;
     document.getElementById("figureChart").innerHTML =
       `${body}<div class="figure-axis-row"><div class="figure-label" aria-hidden="true"></div><div class="figure-axis">${axis}</div><div class="figure-value" aria-hidden="true"></div></div>`;
     document.getElementById("figureNote").textContent =
+      zh ? (rows.length > 14 ? `共 ${rows.length} 个模型，图中显示当前排序的前 14 个。` : "分数越高越好，颜色表示模型类型。") :
       rows.length > 14 ? `Showing the top 14 of ${rows.length} models on the current sort.` : "Higher is better. Color encodes model modality.";
   };
 
@@ -301,7 +346,7 @@
     const table = document.getElementById("board");
     const th = (c) => {
       const klass = c.klass;
-      const label = c.key === "rank" || c.key === "ref" ? esc(c.label) : sortHead(c.key, c.label);
+      const label = c.key === "rank" || c.key === "ref" ? esc(local(c.label)) : sortHead(c.key, c.label);
       return `<th class="sortable ${klass}" scope="col">${label}</th>`;
     };
     if (state.view === "aggregate") {
@@ -325,7 +370,7 @@
             .map((c) => {
               if (c.key === "rank") return `<td class="col-rank">${i + 1}</td>`;
               if (c.key === "model") {
-                return `<td class="col-model model-cell" style="--dot:${TYPE_COLOR[r.type]}"><i></i>${esc(r.model)}<small>${esc(r.typeLabel)}</small></td>`;
+                return `<td class="col-model model-cell" style="--dot:${TYPE_COLOR[r.type]}"><i></i>${esc(r.model)}<small>${esc(local(r.typeLabel))}</small></td>`;
               }
               if (c.key === "ref") {
                 const href = MODEL_REF[r.model];
@@ -359,7 +404,7 @@
             .map((c) => {
               if (c.key === "rank") return `<td class="col-rank">${i + 1}</td>`;
               if (c.key === "model") {
-                return `<td class="col-model model-cell" style="--dot:${TYPE_COLOR[r.type]}"><i></i>${esc(r.model)}<small>${esc(r.typeLabel)}</small></td>`;
+                return `<td class="col-model model-cell" style="--dot:${TYPE_COLOR[r.type]}"><i></i>${esc(r.model)}<small>${esc(local(r.typeLabel))}</small></td>`;
               }
               if (c.key === "ref") {
                 const href = MODEL_REF[r.model];
@@ -394,20 +439,40 @@
     const task = { residue: "Residue-level", fragment: "Fragment-level", pair: "Pairwise" }[state.task];
     const extra =
       state.view === "detail"
-        ? `${currentBoard().targetLabel} (${currentBoard().source})`
-        : `${targetsFor().length} targets`;
+        ? `${local(currentBoard().targetLabel)} (${currentBoard().source})`
+        : (zh ? `${targetsFor().length} 个目标` : `${targetsFor().length} targets`);
     document.getElementById("caption").textContent =
-      `${task} · ${split} · ${extra} · ${rows.length} models`;
+      zh ? `${local(task)} · ${local(split)} · ${extra} · ${rows.length} 个模型` : `${task} · ${split} · ${extra} · ${rows.length} models`;
   };
+
+  // Only carry chart state across languages, never unrelated query parameters.
+  const language = document.querySelector(".topbar .language");
+  const syncLanguage = () => {
+    if (!language) return;
+    const target = new URL(language.href);
+    const args = new URLSearchParams(location.search);
+    target.search = "";
+    for (const key of ["task", "split", "view", "target", "metric", "sort", "dir", "hide"]) {
+      if (args.has(key)) target.searchParams.set(key, args.get(key));
+    }
+    target.hash = location.hash;
+    language.href = target.href;
+  };
+  window.addEventListener("hashchange", syncLanguage);
 
   const syncUrl = () => {
     const url = new URL(location.href);
     url.searchParams.set("task", state.task);
     url.searchParams.set("split", state.split);
     url.searchParams.set("view", state.view);
-    if (state.view === "detail") url.searchParams.set("target", state.target);
-    else url.searchParams.delete("target");
+    url.searchParams.set("target", state.target);
+    url.searchParams.set("metric", state.metric);
+    url.searchParams.set("sort", state.sortKey);
+    url.searchParams.set("dir", state.sortDir > 0 ? "asc" : "desc");
+    if (state.hiddenTypes.size) url.searchParams.set("hide", [...state.hiddenTypes].join(","));
+    else url.searchParams.delete("hide");
     history.replaceState(null, "", url);
+    syncLanguage();
   };
 
   const render = () => {
@@ -427,7 +492,7 @@
       ? (state.metric || "mean")
       : (state.metric || currentBoard()?.primary || "AUPR");
     const metricLabel = state.view === "aggregate"
-      ? (metricKey === "mean" ? `Mean ${primaryOf(boardsOf())}` : targetsFor().find((t) => `t:${t.id}` === metricKey)?.label || metricKey)
+      ? (metricKey === "mean" ? (zh ? `平均 ${local(primaryOf(boardsOf()))}` : `Mean ${primaryOf(boardsOf())}`) : targetsFor().find((t) => `t:${t.id}` === metricKey)?.label || metricKey)
       : metricKey;
     renderChart(rows, metricKey, metricLabel);
     renderTable(rows);
@@ -437,10 +502,15 @@
 
   const readUrl = () => {
     const q = new URLSearchParams(location.search);
+    state.hiddenTypes = new Set((q.get("hide") || "").split(",").filter(id => TYPE_ORDER.includes(id)));
     if (q.get("task")) state.task = q.get("task");
     if (q.get("split")) state.split = q.get("split");
     if (q.get("view")) state.view = q.get("view");
     if (q.get("target")) state.target = q.get("target");
+    state.metric = q.get("metric");
+    ensureState();
+    state.sortKey = q.get("sort") === "model" ? "model" : state.metric;
+    state.sortDir = q.get("dir") === "asc" ? 1 : -1;
   };
 
   const setNav = () => {
@@ -452,9 +522,6 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     readUrl();
-    ensureState();
-    state.metric = state.view === "aggregate" ? "mean" : currentBoard()?.primary;
-    state.sortKey = state.metric;
 
     bindSeg(document.getElementById("taskSeg"), (btn) => {
       state.task = btn.dataset.id;

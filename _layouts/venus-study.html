@@ -16,8 +16,8 @@ layout: null
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="{{ '/blogs/venusrem-harness/style.css' | relative_url }}?v=23">
-  <link rel="stylesheet" href="{{ '/assets/css/venus-study.css' | relative_url }}">
-  <script defer src="{{ '/assets/js/venus-study.js' | relative_url }}"></script>
+  <link rel="stylesheet" href="{{ '/assets/css/venus-study.css' | relative_url }}?v=2">
+  <script defer src="{{ '/assets/js/venus-study.js' | relative_url }}?v=2"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#overview">{% if zh %}跳到正文{% else %}Skip to article{% endif %}</a>
@@ -41,11 +41,11 @@ layout: null
         <p class="post-date">{{ study.area[loc] }} · {{ study.identifier }}</p>
         <div class="post-title-row">
           <h1 lang="en">{{ page.title | escape }}</h1>
-          <a class="post-paper-link" href="{{ study.pdf }}" target="_blank" rel="noopener">{% if zh %}论文全文{% else %}Full paper{% endif %} →</a>
+          <a class="post-paper-link" href="{{ study.pdf | default: study.full }}" target="_blank" rel="noopener">{% if zh %}论文全文{% else %}Full paper{% endif %} →</a>
         </div>
         <p class="post-byline">
-          {% for name in study.authors %}<span lang="en">{% if forloop.first %}<a href="{{ home | relative_url }}">{{ name }}</a>{% else %}{{ name }}{% endif %}{% if forloop.index <= study.equal_authors %}<sup>*</sup>{% endif %}{% unless forloop.last %},{% endunless %}</span>{% endfor %}
-          <span class="author-note">* {% if zh %}共同第一作者{% else %}Equal contribution{% endif %}</span>
+          {% for name in study.authors %}<span lang="en">{% if name == "Yang Tan" %}<a href="{{ home | relative_url }}">{{ name }}</a>{% else %}{{ name }}{% endif %}{% if study.equal_authors and forloop.index <= study.equal_authors %}<sup>*</sup>{% endif %}{% unless forloop.last %},{% endunless %}</span>{% endfor %}
+          {% if study.equal_authors %}<span class="author-note">* {% if zh %}共同第一作者{% else %}Equal contribution{% endif %}</span>{% endif %}
         </p>
       </header>
       {{ content }}
@@ -54,7 +54,7 @@ layout: null
           {{ study.authors | join: ', ' }}. <cite lang="en">{{ page.title | escape }}</cite>.
           <a href="{{ paper.paper }}">{{ study.identifier }}</a>.
         </p>
-        <pre class="bibtex" lang="en">@{% if study.year == 2025 %}inproceedings{% else %}misc{% endif %}{{ '{' }}{{ study.cite }},
+        <pre class="bibtex" lang="en">{% if study.bibtex %}{{ study.bibtex | escape }}{% else %}@{% if study.year == 2025 %}inproceedings{% else %}misc{% endif %}{{ '{' }}{{ study.cite }},
   title = { {{- page.title | escape -}} },
   author = { {{- study.authors | join: ' and ' -}} },
   year = { {{- study.year -}} },
@@ -66,14 +66,15 @@ layout: null
   archivePrefix = {arXiv},
   primaryClass = { {{- study.category -}} },
 {% endif %}  url = { {{- paper.paper -}} }
-}</pre>
+}{% endif %}</pre>
       </section>
       <footer class="post-footer">
         <p class="post-footer-links">
           <a href="{{ hub | relative_url }}">{% if zh %}全部博客{% else %}All blogs{% endif %}</a><span>·</span>
-          <a href="{{ study.pdf }}">PDF</a><span>·</span>
+          {% if study.pdf %}<a href="{{ study.pdf }}">PDF</a>{% else %}<a href="{{ study.full }}">{% if zh %}论文全文{% else %}Full paper{% endif %}</a>{% endif %}<span>·</span>
           <a href="{{ paper.code }}">GitHub</a><span>·</span>
-          {% if paper.demo %}<a href="{{ paper.demo }}">{% if zh %}在线平台{% else %}Web app{% endif %}</a>
+          {% if paper.leaderboard %}<a href="{% if zh %}{{ paper.leaderboard_zh | default: paper.leaderboard | relative_url }}{% else %}{{ paper.leaderboard | relative_url }}{% endif %}">{% if zh %}排行榜{% else %}Leaderboard{% endif %}</a>
+          {% elsif paper.demo %}<a href="{{ paper.demo }}">{% if zh %}在线平台{% else %}Web app{% endif %}</a>
           {% else %}<a href="https://proteingym.org/benchmarks">ProteinGym</a>{% endif %}
         </p>
       </footer>

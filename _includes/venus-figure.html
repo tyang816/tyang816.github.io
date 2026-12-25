@@ -7,7 +7,7 @@
 {% else %}
 {% assign chart = vs.plots[include.id] %}
 {% assign cols = chart.cols %}{% if cn and chart.zh %}{% assign cols = chart.zh %}{% endif %}
-<figure class="figure-card study-chart" data-plot="{{ include.id }}" data-type="{{ chart.type }}" data-decimals="{{ chart.decimals }}" data-limit="{{ chart.top }}" data-start="{{ chart.initial | default: 0 }}" data-order="{{ chart.order | default: 0 }}">
+<figure class="figure-card study-chart" data-plot="{{ include.id }}" data-focus="{{ chart.focus }}" data-scales="{{ chart.scales | join: ',' }}" data-lower="{{ chart.lower }}" data-trend="{{ chart.trend }}" data-type="{{ chart.type }}" data-decimals="{{ chart.decimals }}" data-limit="{{ chart.top }}" data-start="{{ chart.initial | default: 0 }}" data-order="{{ chart.order | default: 0 }}">
   <h3 id="title-{{ include.id }}">{{ include.title }}</h3>
   {% for group in chart.groups %}
   {% assign group_label = group.label %}{% if cn and group.zh %}{% assign group_label = group.zh %}{% endif %}
@@ -21,6 +21,6 @@
     </table>
   </div>
   {% endfor %}
-  <figcaption class="figure-note">{{ include.note }} <a href="{{ vs.pdf }}#page={{ include.p }}">{{ include.source }}</a></figcaption>
+  <figcaption class="figure-note">{{ include.note }} <a href="{% if chart.source %}{{ chart.source }}{% else %}{{ vs.pdf }}#page={{ include.p }}{% endif %}">{{ include.source }}</a></figcaption>
 </figure>
 {% endif %}

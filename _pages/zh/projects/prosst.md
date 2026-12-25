@@ -1,129 +1,52 @@
 ---
 permalink: /zh/blogs/prosst/
-title: "把局部蛋白质结构变成离散的语言词"
-layout: default
+title: "ProSST: Protein Language Modeling with Quantized Structure and Disentangled Attention"
+layout: venus-study
 project: prosst
 section: overview
 lang: zh-CN
 alt_url: /blogs/prosst/
-author_profile: true
-description: ProSST 把局部三维几何量化成每个残基一个结构词，再用解耦注意力和氨基酸序列放在一起建模，让结构原生进入掩码语言模型的预训练。
+description: "把结构词表从 2,048 扩到 4,096，预训练困惑度继续下降，下游指标却回落了。用三张交互图拆开看词表和注意力各起了什么作用。"
+keywords: ["ProSST","NeurIPS 2024","structure tokens","disentangled attention"]
 redirect_from:
 - /zh/projects/prosst/
 - /zh/pub/prosst/
 - /zh/project/prosst/
 ---
 
-<header class="project-hero">
-  <p class="project-kicker">NeurIPS 2024 · 序列–结构 · 掩码语言建模</p>
-  <h1>把局部蛋白质结构变成离散的语言词</h1>
-  <p class="project-lede">
-    ProSST 把局部三维几何量化成每个残基一个结构词，再用解耦注意力和氨基酸序列放在一起建模，让结构原生进入掩码语言模型的预训练。
-  </p>
-  <p class="project-authors">
-    Mingchen Li<sup>*</sup>, Yang Tan<sup>*</sup>, Xinzhu Ma, Bozitao Zhong, Huiqun Yu, Ziyi Zhou, Wanli Ouyang, Bingxin Zhou, Pan Tan, Liang Hong
-    <br><span style="font-size:0.9em;">（* 共同一作）</span>
-  </p>
-  <div class="project-cta">
-    <a class="project-btn project-btn--primary" href="https://proceedings.neurips.cc/paper_files/paper/2024/file/3ed57b293db0aab7cc30c44f45262348-Paper-Conference.pdf" target="_blank" rel="noopener noreferrer">论文</a>
-    <a class="project-btn project-btn--ghost" href="https://github.com/ai4protein/ProSST" target="_blank" rel="noopener noreferrer">代码</a>
-    <a class="project-btn project-btn--ghost" href="https://huggingface.co/AI4Protein/ProSST-2048" target="_blank" rel="noopener noreferrer">模型</a>
-    <a class="project-btn project-btn--ghost" href="{{ '/blogs/prosst/leaderboard/' | relative_url }}">排行榜</a>
-  </div>
-</header>
-
-<p>
-  多年以来，蛋白质语言模型只看见一级氨基酸字符串。三维结构进来时，通常是连续坐标，或者一块辅助图，接在一个为离散词建造的 Transformer 上。两种模态说的不是同一种语言，结构信息就很难直接进标准的掩码语言模型（MLM）预训练。
-</p>
-<p>
-  ProSST 在 NeurIPS 2024 上展示，把局部几何变成词表，从而跨过这条缝。给定 PDB 或 AlphaFold 结构，结构量化器给每个残基分配一个离散词，和氨基酸序列一一对齐，于是同一个掩码语言模型可以在两路上联合预训练。
-</p>
-
-<section class="project-section">
-  <h2>量化后的结构，和解耦注意力</h2>
-  <p>
-    ProSST 不把序列和结构过早融进一个缠在一起的嵌入，而是用解耦注意力让两路保持明确。序列模式和局部几何模式在层与层之间相互作用，同时仍然可分，下游消融可以直接问：是序列上下文还是三维几何推动了这次预测。
-  </p>
-  <p>
-    量化器给出六种结构词表大小（20、128、512、1024、2048、4096），相当于局部几何的分辨率旋钮：码本更小，细的几何细节会被丢掉；码本更大，就更难估稳。在零样本突变任务上，<a href="https://huggingface.co/AI4Protein/ProSST-2048" target="_blank" rel="noopener noreferrer">ProSST-2048</a> 是建议的起点。
-  </p>
-  <div class="project-table-wrap">
-    <table class="project-table project-table--prose">
-      <thead>
-        <tr>
-          <th>组件</th>
-          <th>配置 / 细节</th>
-          <th>在 ProSST 里的作用</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>结构量化器</td>
-          <td>在 PDB 或 AlphaFold 模型上运行 <code>SSTPredictor</code>（<code>vocab_size</code>：20、128、512、1024、2048、4096）</td>
-          <td>把局部三维邻域离散成每个残基一个结构词</td>
-        </tr>
-        <tr>
-          <td>语言模型</td>
-          <td>带解耦注意力的 MLM（默认：<code>AI4Protein/ProSST-2048</code>）</td>
-          <td>联合建模氨基酸流和结构流，同时保持两者可分</td>
-        </tr>
-        <tr>
-          <td>零样本打分</td>
-          <td>相对野生型残基的对数似然比</td>
-          <td>不做实验微调，直接给突变打分</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <figure class="project-figure">
-    <img src="{{ '/images/papers/prosst.png' | relative_url }}" alt="ProSST 总览" loading="lazy">
-    <figcaption>ProSST 总览。ProSST 在掩码语言模型目标和解耦注意力下，把离散结构词和氨基酸序列接在一起。</figcaption>
-  </figure>
+<section class="post-lede" id="overview">
+  <p>如果把蛋白质的三维结构写成一串词，词表多大才够用？</p>
+  <p>我们把 ProSST 的结构词表从 2,048 扩到 4,096，预训练困惑度从 9.033 降到 8.880。只看训练日志，我会选后一个模型。但把它们拿到下游任务上，DeepLoc 准确率和 ProteinGym 的三项指标全都低了一点。论文最后用的是 <strong>2,048</strong>。</p>
 </section>
 
-<section class="project-section">
-  <h2>快速开始</h2>
-  <p>
-    量化输入结构时，词表大小必须和目标检查点训练时用的完全一致。例如 <code>structure_vocab_size=2048</code> 配 <code>AI4Protein/ProSST-2048</code>：
-  </p>
-  <div class="project-cite">
-<pre><code>from prosst.structure.get_sst_seq import SSTPredictor
-from transformers import AutoModelForMaskedLM, AutoTokenizer
+{% include venus-figure.html id="stats" %}
 
-# 1. Quantize local structure (vocab options: 20, 128, 512, 1024, 2048, 4096)
-predictor = SSTPredictor(structure_vocab_size=2048)
-result = predictor.predict_from_pdb("example.pdb")
-# -&gt; [407, 998, 1841, 1421, ...]
-
-# 2. Load the matching ProSST checkpoint
-model = AutoModelForMaskedLM.from_pretrained(
-    "AI4Protein/ProSST-2048", trust_remote_code=True
-)
-tokenizer = AutoTokenizer.from_pretrained(
-    "AI4Protein/ProSST-2048", trust_remote_code=True
-)</code></pre>
-  </div>
+<section class="post-section" id="vocabulary">
+  <h2>先看词表里只有一个词的时候</h2>
+  <p>序列里相邻的氨基酸，在纸上挨着写。蛋白质折叠后，序列上隔了几十个位置的两个残基也可能靠得很近。ProSST 给每个位置配了一个结构词，用它概括这个位置周围的三维形状。相似的局部形状可以共用一个词。</p>
+  <p>如果词表大小 K 等于 1，每个位置都会拿到同一个词。这是我最喜欢的一组对照。模型读到了额外的符号，却靠它区分不了任何两种形状。此时 ProteinGym 的 Spearman 是 0.390，和完全不给结构词时的 0.392 几乎一样。</p>
+  {% include venus-figure.html id="vocab" title="从没有结构词到 4,096 个词" note="折线按实验顺序等距排列八种 K，横轴间距不代表词表大小之差。下方还列出 Foldseek 和 DSSP 两种参照。切到困惑度时，数值越低越好。DeepLoc 展示论文报告的平均准确率。" source="表 3" p=9 %}
+  <p>真正拉开差距的是从 1 到 20，秩相关从 0.390 升到 0.438。再往后，增加词表带来的变化并不均匀。128 到 512 只相差 0.002，1,024 到 2,048 却差了 0.019。</p>
+  <p>把指标换成困惑度，曲线一直往下走。预训练时，模型要猜回被遮住的氨基酸。这个任务做得更好，未必就能更准确地排出实验里各个变体的顺序。2,048 是这组实验里的选择，0.006 的差距也值得放在这个范围内看。</p>
 </section>
 
-<section class="project-section">
-  <h2>给下游模型的结构感知底座</h2>
-  <p>
-    ProSST 的核心贡献，是把局部三维几何干净地放进离散词的预训练。这些预训练检查点本身就能在不做实验微调的情况下零样本给突变打分，并且直接接进 <a href="{{ '/zh/blogs/venusfactory2/' | relative_url }}">VenusFactory2</a> 的流程。
-  </p>
-  <p>
-    同样重要的是，把局部结构变成分辨率可调的词，做出一个结构感知的底座，后来的方法可以在同一套注意力框架里往上加。例如 <a href="{{ '/zh/blogs/venusrem/' | relative_url }}">VenusREM</a> 就建在这个底座上，再加上检索到的进化比对，在 2025 年 4 月的 ProteinGym Substitution 上取得领先。
-  </p>
+<section class="post-section" id="attention">
+  <h2>有了两串词，模型该怎么读？</h2>
+  <p>在 ProSST 里，一个位置既有氨基酸身份，也有结构词。想象在读一句话，我们有时想知道这个词和前面哪个词有关，有时想知道它处在什么位置。把所有信息先加起来再算一个分数，读者就很难知道哪种联系起了作用。</p>
+  <p>我们把残基、结构和相对位置之间的几类联系拆开计算。这就是标题里的解耦注意力。表 4 每次拿掉其中一部分，再看哪些任务受影响。</p>
+  {% include venus-figure.html id="attention" title="去掉一部分注意力，哪些分数会变？" note="R 代表残基，S 代表结构，P 代表位置。减号表示移除相应方向的联系，PE 表示位置编码。完整模型以蓝色标出，行序随指标变化。" source="表 4" p=9 %}
+  <p>去掉位置编码，Spearman 从 0.504 降到 0.095。换成普通自注意力，得到 0.401。也有例外。去掉结构到残基的联系后，Spearman 降到 0.475，NDCG 却从 0.777 变为 0.779。若只放一列分数，读者看不到这种分歧。</p>
 </section>
 
-<section class="project-section">
-  <h2>引用</h2>
-  <p>如果使用 ProSST，请引用：</p>
-  <div class="project-cite">
-<pre><code>@inproceedings{li2024prosst,
-  title={ProSST: Protein Language Modeling with Quantized Structure and Disentangled Attention},
-  author={Li, Mingchen and Tan, Yang and Ma, Xinzhu and Zhong, Bozitao and Yu, Huiqun and Zhou, Ziyi and Ouyang, Wanli and Zhou, Bingxin and Tan, Pan and Hong, Liang},
-  booktitle={Advances in Neural Information Processing Systems},
-  year={2024}
-}</code></pre>
-  </div>
+<section class="post-section" id="bench">
+  <h2>换一把尺子，榜首也会换</h2>
+  <p>Spearman 看整张表的顺序，NDCG 给排在前面的结果更高权重，Top-recall 则看真正靠前的结果有多少被找回来。用同一组预测，三种问法就可能给出不同的答案。</p>
+  {% include venus-figure.html id="protein" title="20 种模型设置，三种排名指标" note="数据取自 NeurIPS 2024 论文的 ProteinGym 评测。星号沿用原表，表示相应的集成版本。点选模型后切换指标，可跟踪它在榜单上的位置。" source="表 1" p=7 %}
+  <p>ProSST 的 Spearman 为 0.504，Top-recall 为 0.239，两列都排在第一。切到 NDCG，Tranception-EVE 以 0.786 排在前面。这样读完表，我才知道该怎样向别人解释“表现最好”这句话。</p>
+</section>
+
+<section class="post-section" id="transfer">
+  <h2>后来为什么又用上六种词表？</h2>
+  <p>单独看一行，我会选 2,048。后来在 <a href="/zh/blogs/venusrem-harness/">VenusREM-Harness</a> 里，VenusREM2 却同时用了六种词表大小的 ProSST。单个模型哪一个得分最高，和多个模型犯的错是否相同，是两个不同的问题。</p>
+  <p>再往前看，<a href="/zh/blogs/protssn/">ProtSSN</a> 把邻近关系直接交给图网络。ProSST 则把局部几何变成可以阅读的词。两篇放在一起，恰好可以对照同一份结构信息在两种模型里分别长什么样。</p>
 </section>

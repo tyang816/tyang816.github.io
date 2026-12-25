@@ -28,7 +28,7 @@
   venue: 2026
   venue_zh: 2026
   post_title: "A General Harness for Protein Foundation Model Fitness Prediction"
-  post_title_zh: "不重新训练，抬高零样本突变预测"
+  post_title_zh: "A General Harness for Protein Foundation Model Fitness Prediction"
   tagline: A general harness for protein foundation model fitness prediction
   tagline_zh: 蛋白质基础模型适应度预测的通用增强框架
   summary: "VenusREM2 reaches 0.556 Average Spearman on ProteinGym. The harness improves all 71 frozen model settings across ProteinGym, VenusMutHub, and VenusViroHub."
@@ -87,7 +87,7 @@
   venue: ICLR 2026
   venue_zh: ICLR 2026
   post_title: "VenusX: Unlocking Fine-Grained Functional Understanding of Proteins"
-  post_title_zh: "把家族识别和细粒度蛋白功能拆开"
+  post_title_zh: "VenusX: Unlocking Fine-Grained Functional Understanding of Proteins"
   tagline: Unlocking fine-grained functional understanding of proteins
   tagline_zh: 解锁蛋白质细粒度功能理解
   summary: "VenusX is a large-scale benchmark for residue-, fragment-, and pair-level protein functional understanding, with an interactive ICLR 2026 leaderboard."
@@ -126,12 +126,12 @@
   category: fitness
   venue: ISMB/ECCB 2025
   venue_zh: ISMB/ECCB 2025
-  post_title: "Bringing Evolutionary Retrieval Into Zero-Shot Mutation Scoring"
-  post_title_zh: "把进化检索写进零样本突变打分"
+  post_title: "From high-throughput evaluation to wet-lab studies: advancing mutation effect prediction with a retrieval-enhanced model"
+  post_title_zh: "From high-throughput evaluation to wet-lab studies: advancing mutation effect prediction with a retrieval-enhanced model"
   tagline: Retrieval-enhanced mutation effect prediction
   tagline_zh: 检索增强的突变效应预测
-  summary: "VenusREM fuses pretrained sequence-structure logits with retrieved MSAs in one zero-shot loop. --alpha 0 turns retrieval off. In April 2025 the full score ranked first on ProteinGym Substitution."
-  summary_zh: "VenusREM 在同一个零样本循环里融合预训练的序列–结构 logits 和检索到的 MSA。--alpha 0 关掉检索。2025 年 4 月，完整分数在 ProteinGym Substitution 上排第一。"
+  summary: "Of ten variants tested in the VenusREM study, eight improved activity and three also improved thermal stability. How much does an overall ranking tell us about those hits?"
+  summary_zh: "VenusREM 的 10 个实测候选中，8 个活性提高，3 个同时改善了热稳定性。只看 ProteinGym 排名，能猜到这些结果吗？"
   url: /blogs/venusrem/
   url_zh: /zh/blogs/venusrem/
   leaderboard: /blogs/venusrem/leaderboard/
@@ -168,12 +168,12 @@
   category: plm
   venue: eLife 2025
   venue_zh: eLife 2025
-  post_title: "Predicting Bioactivity and Thermostability Without Alignments"
-  post_title_zh: "不靠比对，预测生物活性与热稳定性"
+  post_title: "Semantical and geometrical protein encoding toward enhanced bioactivity and thermostability"
+  post_title_zh: "Semantical and geometrical protein encoding toward enhanced bioactivity and thermostability"
   tagline: Sequence–structure fusion for zero-shot protein engineering
   tagline_zh: 序列–结构融合的零样本蛋白工程模型
-  summary: "ProtSSN couples ESM2 sequence semantics with equivariant 3D geometry to score mutations strictly MSA-free, reaching ~0.449 Spearman on ProteinGym v1.0 in the December 2023 nine-model snapshot."
-  summary_zh: "ProtSSN 把 ESM2 的序列语义和等变三维几何接在一起，完全不用 MSA 给突变打分。2023 年 12 月的九模型快照在 ProteinGym v1.0 上 Spearman 约 0.449。"
+  summary: "ProtSSN gave up the multiple sequence alignment. We compare 30 model configurations and ask why changing the source of a structure affects some benchmarks more than others."
+  summary_zh: "ProtSSN 在两项热稳定性评测中领先，为什么在 ProteinGym 的稳定性一栏却排不到第一？比较 30 种配置，再看结构来源对结果的影响。"
   url: /blogs/protssn/
   url_zh: /zh/blogs/protssn/
   leaderboard: /blogs/protssn/leaderboard/
@@ -209,12 +209,12 @@
   category: plm
   venue: NeurIPS 2024
   venue_zh: NeurIPS 2024
-  post_title: "Turning Local Protein Structure Into Discrete Language Tokens"
-  post_title_zh: "把局部蛋白质结构变成离散的语言词"
+  post_title: "ProSST: Protein Language Modeling with Quantized Structure and Disentangled Attention"
+  post_title_zh: "ProSST: Protein Language Modeling with Quantized Structure and Disentangled Attention"
   tagline: Quantized structure meets disentangled attention
   tagline_zh: 结构量化与解耦注意力的蛋白质语言模型
-  summary: "ProSST quantizes local 3D geometry into per-residue structure tokens and models them with amino-acid sequences via disentangled attention. The recommended zero-shot checkpoint is ProSST-2048."
-  summary_zh: "ProSST 把局部三维几何量化成每个残基一个结构词，再用解耦注意力和氨基酸序列一起建模。零样本建议从 ProSST-2048 开始。"
+  summary: "A larger structural vocabulary helped ProSST predict masked residues. Why did downstream performance peak at 2,048 tokens? Explore three tables from the NeurIPS paper."
+  summary_zh: "把结构词表从 2,048 扩到 4,096，预训练困惑度继续下降，下游指标却回落了。用三张交互图拆开看词表和注意力各起了什么作用。"
   url: /blogs/prosst/
   url_zh: /zh/blogs/prosst/
   leaderboard: /blogs/prosst/leaderboard/

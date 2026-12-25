@@ -159,3 +159,26 @@ button.score-row:hover { background: var(--surface-2); }
   .assay-bars { border: 0; padding: 0; }
   .assay-bar { grid-template-columns: 63px 1fr 48px; gap: 6px; font-size: 12px; }
 }
+
+.rem-results { margin: 24px 0; padding: 20px; }
+.rem-results fieldset { position: relative; min-width: 0; padding: 0; border: 0; margin: 14px 0; }
+.rem-results legend { font-size: 14px; margin-bottom: 10px; }
+.rem-results label { display: inline-block; cursor: pointer; margin: 0 4px 6px 0; font: 600 13px/1.4 var(--sans); border: 1px solid var(--line-2); padding: 8px 10px; border-radius: 6px; }
+.rem-results input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.rem-results input:checked + label { background: var(--accent-soft); border-color: var(--accent-ink); color: var(--accent-ink); }
+.rem-results input:focus-visible + label { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+.rem-readout { display: none; }
+.rem-results fieldset { display: flex; flex-wrap: wrap; align-items: center; }
+.rem-results input:checked + label + .rem-readout { order: 1; flex: 0 0 100%; display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 12px 0 4px; align-items: center; }
+.rem-readout b { font: 600 22px/1.3 var(--serif); }
+.rem-dots { display: flex; gap: 5px; }
+.rem-dots span { border-radius: 100%; width: clamp(14px,4vw,24px); aspect-ratio: 1; border: 1px solid #9baab5; }
+.rem-dots .pass { border-color: #376d98; background: #376d98; }
+.rem-results .figure-note { font-size: 13px; line-height: 1.6; }
+.study-chart[data-plot="stability"] .study-data th:first-child { overflow-wrap: anywhere; }
+.study-chart svg { display: block; font: 500 12px var(--mono); }
+@media (max-width: 550px) {
+  .study-chart[data-plot="vocab"] .axis > span:last-child,
+  .study-chart[data-plot="attention"] .axis > span:last-child,
+  .study-chart[data-plot="stability"] .axis > span:last-child { grid-column: 1 / -1; text-align: left; }
+}

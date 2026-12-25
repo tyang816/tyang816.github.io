@@ -2,13 +2,17 @@
 permalink: /zh/blogs/venusrem-harness/
 redirect_from:
 - /zh/projects/venusrem-harness/
-title: "不重新训练，抬高零样本突变预测"
-layout: default
+- /zh/project/venusrem-harness/
+- /zh/pub/venusrem-harness/
+title: "A General Harness for Protein Foundation Model Fitness Prediction"
+layout: benchmark-zh
 project: venusrem-harness
 section: overview
 lang: zh-CN
 alt_url: /blogs/venusrem-harness/
-author_profile: true
+style_version: 24
+data_version: 14
+app_version: 22
 description: 一套不依赖具体模型的进化与结构校正。在约 310 万个突变上，71 种蛋白质模型设置全部提高。
 seo_title: "VenusREM-Harness：蛋白质基础模型零样本适应度预测 | 谭扬"
 seo_description: "VenusREM-Harness 是面向蛋白质基础模型的零样本适应度预测通用框架。VenusREM2 在 ProteinGym 达到 0.556，并发布病毒突变数据集 VenusViroHub。"
@@ -26,113 +30,273 @@ keywords:
   - protein foundation model
 ---
 
-<header class="project-hero">
-  <p class="project-kicker">适应度预测 · arXiv 2026</p>
-  <h1>不重新训练，抬高零样本突变预测</h1>
-  <p class="project-lede">
-    一套不依赖具体模型的进化与结构校正。在约 310 万个突变上，71 种蛋白质模型设置全部提高。
-  </p>
-  <p class="project-authors">
-    Yang Tan, Qijia Tian, Bingxin Zhou, Gangyu Sun, Bozitao Zhong, Mingchen Li, Yuanxi Yu, Nanqing Dong, Liang Hong
-  </p>
-  <div class="project-cta">
-    <a class="project-btn project-btn--primary" href="https://arxiv.org/abs/2609.34654" target="_blank" rel="noopener noreferrer">论文</a>
-    <a class="project-btn project-btn--ghost" href="https://github.com/ai4protein/VenusREM-Harness" target="_blank" rel="noopener noreferrer">代码</a>
-    <a class="project-btn project-btn--ghost" href="https://proteingym.org/benchmarks" target="_blank" rel="noopener noreferrer">ProteinGym</a>
+<a class="skip-link" href="#gains">跳至校正效果</a>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="VenusREM-Harness 首页">
+    <span class="brand-copy"><span class="brand-name">VenusREM</span><span class="brand-tag">Harness</span></span>
+  </a>
+  <nav aria-label="文章目录">
+    <a href="#gains">校正效果</a>
+    <a href="#leaderboard">排行榜</a>
+    <a href="#results">结果解读</a>
+    <a href="#virohub">VenusViroHub</a>
+    <a href="#method">方法</a>
+    <a href="#cite">引用</a>
+  </nav>
+  <div class="toplinks">
+    <a href="https://arxiv.org/pdf/2609.34654" target="_blank" rel="noopener">论文 ↗</a>
+    <a href="https://github.com/ai4protein/VenusREM-Harness" target="_blank" rel="noopener">代码 ↗</a>
+    <a href="https://proteingym.org/benchmarks" target="_blank" rel="noopener">ProteinGym ↗</a>
+    <a class="language" href="/blogs/venusrem-harness/" hreflang="en" lang="en">EN</a>
   </div>
 </header>
 
-<p>
-  预训练的蛋白质基础模型可以在几秒内给上百万个氨基酸替换打分，但零样本排出的顺序仍然和实验测得的适应度对不齐。这个领域的默认做法是把参数做大，或者用更多数据微调。VenusREM-Harness 走另一条路：模型权重不动，在推理之后重新校正分数。
-</p>
+<main>
+  <article class="research-post page">
+      <header class="post-header">
+        <p class="post-date">零样本蛋白质适应度预测</p>
+        <div class="post-title-row">
+          <h1 lang="en">A General Harness for Protein Foundation Model Fitness Prediction</h1>
+          <a class="post-paper-link" href="https://arxiv.org/pdf/2609.34654" target="_blank" rel="noopener">论文全文 →</a>
+        </div>
+        <p class="post-byline"><a href="/zh/" target="_blank" rel="noopener">Yang Tan</a><sup>1,2*</sup>, Qijia Tian<sup>1*</sup>, Bingxin Zhou<sup>1*†</sup>, Gangyu Sun<sup>1</sup>, Bozitao Zhong<sup>1</sup>, Mingchen Li<sup>1</sup>, Yuanxi Yu<sup>1</sup>, Nanqing Dong<sup>2,3†</sup>, Liang Hong<sup>1,3†</sup></p>
+        <p class="post-affiliations">
+          <sup>1</sup>上海交通大学
+          <span aria-hidden="true">·</span>
+          <sup>2</sup>上海创智学院
+          <span aria-hidden="true">·</span>
+          <sup>3</sup>上海人工智能实验室
+        </p>
+        <p class="post-affiliations-note">* 共同第一作者　† 通讯作者</p>
+      </header>
 
-<section class="project-section">
-  <h2>预训练分数里已经写进的偏差</h2>
-  <p>
-    蛋白质语言模型在规模很大、重复很高的序列库上训练。这种重复在权重里留下统计印记：模型记住了整个序列宇宙里哪些氨基酸在全局上更常见，这份背景先验会渗进每一个突变分数。
-  </p>
-  <p>
-    评估一条具体蛋白时，全局常见程度往往不是合适的参照。要紧的是，在这条蛋白自己的同源家族里，进化在这个位置上容许什么。多序列比对（MSA）直接记下这件事：把家族成员对齐之后，每个位点变成一列，列里的氨基酸频率反映局部进化约束。常规的预训练模型在推理时不看这一列，只用预训练时记住的压缩印象。
-  </p>
-</section>
+      <section class="post-lede">
+        <p>一个蛋白质模型已经训练完了，权重也冻结了。只看它交出来的分数，我们还能把突变的排序做得更准吗？</p>
+        <p>大语言模型周围常有一套辅助它完成任务的程序，通常叫作 harness。我们借用了这个思路。VenusREM-Harness 保留原模型，在它打完分之后，再检查家族信息、模型偏好和结构证据。</p>
+        <p>这次我们做了三件事。</p>
+        <ul class="contrib-list">
+          <li><strong>VenusREM-Harness。</strong>在 ProteinGym、VenusMutHub 和 VenusViroHub 上，我们比较了 71 种模型配置，覆盖 1,211 组实验、约 310 万个实测变体。校正后，71 种配置的 Spearman 秩相关系数都提高了，平均提高 0.073。</li>
+          <li><strong>VenusViroHub。</strong>我们整理了一个独立的病毒蛋白评测集。89 组实验覆盖 18 类病毒、52 条野生型序列和 7 类表型，共有 616,690 条单点替换记录。</li>
+          <li><strong>VenusREM2。</strong>我们给六个 ProSST 模型加上同一套校正，再合并它们的预测。ProteinGym 平均 Spearman 达到 0.556，比上一版 VenusREM 高 0.038。模型推理完成后，数组运算也让比对统计和突变打分这两步分别比原来的循环快了 62.3 倍和 20.7 倍。</li>
+        </ul>
+      </section>
 
-<section class="project-section">
-  <h2>打分之后的三步校正</h2>
-  <p>
-    把 MSA 频率直接混进模型 logits 太粗。VenusREM-Harness 接在任意预训练打分器之后，用两道互相配合的门控：
-  </p>
-  <ol>
-    <li><strong>基础打分。</strong>任意预训练模型照常给候选替换打分。</li>
-    <li><strong>按不确定性加权的进化校正。</strong>进化先验在两种情形里作用相反。模型已经很有把握地区分开高适应度和低适应度替换时，再灌进家族频率，会冲淡一个本来校准好的判断。校正奏效的是模型不确定的位点：几个互相竞争的替换分数很平、几乎分不开，整体塌向训练集平均。用位点上的不确定程度去缩放列频率这一项，进化信号就加在模型自己排不出顺序的地方。</li>
-    <li><strong>按结构衰减。</strong>不是每个残基的结构利害都一样。埋在分辨清楚的核心里的替换，和折叠稳定性、功能绑得很紧，进化校正就多留。溶剂暴露的表面残基，或者结构分辨差的区域，局部噪声更大，调整就减弱。残基埋藏和结构可靠性一起决定校正留下多少。</li>
-  </ol>
-  <figure class="project-figure">
-    <img src="{{ '/images/papers/venusrem-harness.png' | relative_url }}" alt="VenusREM-Harness 框架" loading="lazy">
-    <figcaption>VenusREM-Harness 框架。基础打分之后，位点不确定程度决定 MSA 列频率调整的权重，结构埋藏和可靠性再调节这次调整保留多少。六个经过校正的 ProSST 模型做 z-score 归一化后平均，得到 VenusREM2。</figcaption>
-  </figure>
-</section>
+    <div class="stat-row">
+      <article><b>0.556</b><span>ProteinGym 平均 Spearman</span></article>
+      <article><b>71 / 71</b><span>得分提高的模型配置</span></article>
+      <article><b>1,211</b><span>三个评测集的实验总数</span></article>
+      <article><b>310 万</b><span>实测变体</span></article>
+    </div>
 
-<section class="project-section">
-  <h2>310 万个突变上的一致提高</h2>
-  <p>
-    这套校正只作用在推理之后的分数上，所以跨架构都能用：只看序列的语言模型、从结构反推序列的逆折叠模型，以及直接读入结构的多模态模型。
-  </p>
-  <p>
-    我们在三个基准上评估了 VenusREM-Harness：ProteinGym（公开的替换实验）、VenusMutHub，以及 VenusViroHub（病毒蛋白）。合计 1,211 个实验、大约 310 万个测过的突变。71 种模型与基准设置的 Spearman 秩相关全部提高，单模型平均提高 +0.073。
-  </p>
-  <p>
-    把校正后的模型合在一起，准确度还能再往上走。我们让六个 ProSST 模型走同一套校正。原始分数的尺度在模型之间差很多，直接平均会让数值更大的模型占主导，排序信号被抹平。先对每个模型校正后的分数做 z-score 标准化，再平均，得到 VenusREM2。
-  </p>
-  <div class="project-table-wrap">
-    <table class="project-table project-table--prose">
-      <thead>
-        <tr>
-          <th>方法</th>
-          <th>评估范围</th>
-          <th>主要结果</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>VenusREM-Harness（单模型校正）</td>
-          <td>ProteinGym、VenusMutHub 与 VenusViroHub 上的 71 种设置（1,211 个实验，约 310 万个突变）</td>
-          <td>Spearman 平均提高 +0.073（71/71 全部提高）</td>
-        </tr>
-        <tr>
-          <td>VenusREM2（6 模型 z-score 集成）</td>
-          <td>ProteinGym</td>
-          <td>平均 Spearman 0.556（比此前 SOTA 高 +0.038；各划分均为第一）</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <p>
-    在 ProteinGym 上，VenusREM2 在每一种划分里都排第一：功能类别、类群、MSA 深度、突变数量。
-  </p>
-</section>
+    <section class="post-section board-block" id="gains">
+      <div class="post-heading">
+        <h2>校正效果</h2>
+      </div>
+      <p class="board-intro">每个点代表一种模型配置。横轴是原始分数，纵轴是校正后的分数。点落在对角线上方，说明校正后得分提高了。</p>
 
-<section class="project-section">
-  <h2>边界，以及做法上的转变</h2>
-  <p>
-    事后校正受它读取的辅助信号质量限制。MSA 很浅时，列频率变吵，相对基础模型几乎抬不起来。结构分辨差时，用来调节校正的埋藏和可靠性估计也会变弱。
-  </p>
-  <p>
-    此前的 <a href="{{ '/zh/blogs/venusrem/' | relative_url }}">VenusREM</a> 把比对信号直接做进一个专门的打分架构，提高绑在那一个模型上。把进化和结构校正从权重里拿出来，做成独立的事后框架之后，VenusREM-Harness 把同一套生物学先验变成任意预训练蛋白质模型都能直接套上的升级。
-  </p>
-</section>
+      <div class="controls" aria-label="校正效果筛选">
+        <div class="control-row">
+          <div class="control">
+            <label>数据集</label>
+            <div class="seg" id="datasetSeg"></div>
+          </div>
+          <div class="control" id="categoryControl">
+            <label>类别</label>
+            <div class="seg" id="categorySeg"></div>
+          </div>
+        </div>
+        <div class="control-row">
+          <div class="control">
+            <label>模型类型</label>
+            <div class="type-filters" id="typeFilters"></div>
+          </div>
+          <div class="control">
+            <label>指标</label>
+            <div class="seg" id="metricSeg"></div>
+          </div>
+        </div>
+      </div>
 
-<section class="project-section">
-  <h2>引用</h2>
-  <p>如果使用 VenusREM-Harness 或 VenusREM2，请引用：</p>
-  <div class="project-cite">
-{% raw %}<pre><code>@misc{tan2026venusremharness,
-  title={A General Harness for Protein Foundation Model Fitness Prediction},
-  author={Tan, Yang and Tian, Qijia and Zhou, Bingxin and Sun, Gangyu and Zhong, Bozitao and Li, Mingchen and Yu, Yuanxi and Dong, Nanqing and Hong, Liang},
-  year={2026},
-  eprint={2609.34654},
-  archivePrefix={arXiv},
-  primaryClass={q-bio.QM},
-  url={https://arxiv.org/abs/2609.34654}
-}</code></pre>{% endraw %}
-  </div>
-</section>
+      <p class="result-meta" id="caption">加载中…</p>
+
+      <figure class="figure-card" aria-label="校正前后得分散点图">
+        <h3 id="figureTitle">主要指标</h3>
+        <div class="figure-chart" id="figureChart"></div>
+        <p class="figure-note" id="figureNote"></p>
+      </figure>
+    </section>
+
+    <section class="post-section board-block" id="leaderboard">
+      <div class="post-heading">
+        <h2>排行榜</h2>
+      </div>
+      <p class="board-intro">这里列出各个类别的得分。ProteinGym 展示已发表模型与 VenusREM2 的比较。另两个榜单把各模型未经校正的分数和 VenusREM2 放在一起。</p>
+      <div class="controls" aria-label="排行榜筛选">
+        <div class="control-row">
+          <div class="control">
+            <label>数据集</label>
+            <div class="seg" id="datasetSegBoard"></div>
+          </div>
+        </div>
+      </div>
+      <p class="result-meta" id="tableCaption">加载中…</p>
+      <div class="tablewrap">
+        <table id="board">
+          <caption class="sr-only">所有类别的完整排名</caption>
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <nav class="pager" id="pager" aria-label="排行榜分页" hidden></nav>
+    </section>
+
+      <section class="post-section" id="results">
+        <h2>三个评测集里，谁排在前面？</h2>
+        <p>在 <a href="https://proteingym.org/" target="_blank" rel="noopener">ProteinGym</a> 上，VenusREM2 在五类功能任务以及按物种、比对深度、突变数量划分的各组中都排在第一。要单独看校正带来的变化，可以固定这六个 ProSST 模型。只做集成时是 0.524，加上校正后是 0.556。</p>
+        <p>换到 <a href="https://doi.org/10.1016/j.apsb.2025.03.028" target="_blank" rel="noopener">VenusMutHub</a>，校正后领先的是逆折叠模型，ProteinMPNN v_48_020 按实验取平均的 Spearman 为 0.271。<a href="#virohub">VenusViroHub</a> 则采用分层平均，最高分为 0.320。单看免疫逃逸这一类，各模型的相关性都接近零。</p>
+      </section>
+
+    <div class="task-flow">
+      <article>
+        <span>01</span>
+        <h3><a href="https://proteingym.org/" target="_blank" rel="noopener">ProteinGym</a></h3>
+        <p>217 组替换实验，按平均 Spearman 排名。VenusREM2 得分为 0.556。</p>
+        <p class="card-links">
+          <a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/cac723e5ff29f65e3fcbb0739ae91bee-Abstract-Datasets_and_Benchmarks.html" target="_blank" rel="noopener">论文 ↗</a>
+          <a href="https://proteingym.org/" target="_blank" rel="noopener">官网 ↗</a>
+        </p>
+      </article>
+      <article>
+        <span>02</span>
+        <h3><a href="https://doi.org/10.1016/j.apsb.2025.03.028" target="_blank" rel="noopener">VenusMutHub</a></h3>
+        <p>905 组实验，涵盖稳定性、活性、蛋白质相互作用、选择性和药物结合。各实验等权平均。</p>
+        <p class="card-links">
+          <a href="https://doi.org/10.1016/j.apsb.2025.03.028" target="_blank" rel="noopener">论文 ↗</a>
+        </p>
+      </article>
+      <article>
+        <span>03</span>
+        <h3><a href="#virohub">VenusViroHub</a></h3>
+        <p>89 组病毒蛋白实验，共 616,690 条替换记录。与 ProteinGym 不重叠，按蛋白质和表型分层统计。</p>
+        <p class="card-links">
+          <a href="#virohub">数据说明</a>
+        </p>
+      </article>
+    </div>
+
+      <section class="post-section" id="virohub">
+        <h2>VenusViroHub</h2>
+        <p>ProteinGym 收录了大量深度突变扫描数据，VenusMutHub 则包含许多规模较小的生化实验。我们为这篇论文另行整理了 VenusViroHub。它只收录病毒蛋白的公开测量结果，与前两个评测集没有重复的实验记录。</p>
+        <p>不同研究对同一指标的记法可能不同，原始数据里还可能有重复条目或无法对应到实验序列的记录。论文统一了数值方向，剔除了缺失或不一致的条目。野生型对照保留在数据文件中，计算评测指标时不计入。</p>
+
+        <div class="stat-row">
+          <article><b>89</b><span>病毒蛋白实验</span></article>
+          <article><b>52</b><span>野生型序列</span></article>
+          <article><b>18</b><span>病毒类型</span></article>
+          <article><b>616,690</b><span>单点替换记录</span></article>
+        </div>
+
+        <h3>数据来源与覆盖范围</h3>
+        <p>这些实验来自公开数据库、论文和作者发布的资料。表中的实验数与蛋白质数并不相等。同一蛋白质可能出现在不同研究中，也可能有几种不同的表型测量。</p>
+        <p>18 类病毒在数据集里占的分量相差很大。以 SARS-CoV-2 为例，它占了 89 组实验中的 38 组。质控后共有 642,737 条记录，其中 616,690 条为单点替换，另有 26,047 条野生型对照。</p>
+
+        <h3>各类表型有多少数据？</h3>
+        <p>表里有两种数量值得分开看。免疫逃逸有 21 组实验，细胞进入有 18 组。若按替换记录数来算，反而是后者更多。</p>
+        <div class="tablewrap plain-table">
+          <table>
+            <caption class="sr-only">质控后的 VenusViroHub 表型分布</caption>
+            <thead>
+              <tr>
+                <th>表型</th>
+                <th class="num">实验数</th>
+                <th class="num">替换记录数</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>免疫逃逸</td><td class="num">21</td><td class="num">148,468</td></tr>
+              <tr><td>细胞进入</td><td class="num">18</td><td class="num">189,048</td></tr>
+              <tr><td>结合</td><td class="num">17</td><td class="num">90,245</td></tr>
+              <tr><td>表达</td><td class="num">15</td><td class="num">58,120</td></tr>
+              <tr><td>适应度</td><td class="num">15</td><td class="num">114,287</td></tr>
+              <tr><td>稳定性</td><td class="num">2</td><td class="num">11,187</td></tr>
+              <tr><td>活性</td><td class="num">1</td><td class="num">5,335</td></tr>
+              <tr><td>合计</td><td class="num">89</td><td class="num">616,690</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>怎样计算总分？</h3>
+        <p>如果直接对所有实验取平均，研究次数最多的蛋白质就会占很大权重。因此我们先在同一蛋白质、同一表型内对各组实验的 Spearman 取平均，再在各表型内对蛋白质取平均，最后对七类表型取平均。总分会掩盖某些难题，比如免疫逃逸这一类，所有模型的相关性都接近零。</p>
+        <p>论文、数据说明和评测代码见 <a href="https://arxiv.org/abs/2609.34654" target="_blank" rel="noopener">arXiv ↗</a>、<a href="https://github.com/ai4protein/VenusREM-Harness" target="_blank" rel="noopener">GitHub ↗</a> 和 <a href="https://huggingface.co/datasets/AI4Protein/VenusREM-Harness" target="_blank" rel="noopener">Hugging Face ↗</a>。</p>
+      </section>
+
+      <section class="post-section" id="method">
+        <h2>方法</h2>
+        <p>模型给出的高分里，多少来自这个位置的特性，多少来自模型对某种氨基酸一贯的偏爱？VenusREM-Harness 把这个问题拆成三部分。整个过程保留原模型的参数。</p>
+
+        <div class="task-flow method-flow">
+          <article>
+            <span>01</span>
+            <h3>家族信息占多大权重？</h3>
+            <p>同时考虑模型的预测和多序列比对（MSA）提供的家族信息。两者各占多大分量，随模型和蛋白质而变化。</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>校正共同偏好</h3>
+            <p>有些氨基酸在很多位置都得到高分。校正的强弱取决于这种共同偏好在各个位置出现得有多一致。</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>结构信息的权重</h3>
+            <p>结构信息会影响我们对分数大小的信任程度。校正可以减小分数的绝对值，保留其原来的正负方向。</p>
+          </article>
+        </div>
+
+        <h3>模型分数与家族信息</h3>
+        <p>71 种配置的输出方式各不相同。掩码语言模型、序列与结构联合模型、自回归模型和逆折叠模型都保留了原来的打分方式，方便我们直接比较同一模型校正前后的差异。</p>
+        <p>家族信息来自同源序列的多序列比对。当可用的比对信息缺失时，这一项的权重为零，另外两项校正仍然可以独立评估。</p>
+
+        <h3>家族信息占多大权重？</h3>
+        <p>旧版 VenusREM 使用统一的混合权重。但同一个模型面对不同的蛋白质，预测的不确定性会变化，它和家族统计之间的分歧也会变化。Harness 用这两项证据决定模型分数与家族信息各占多少分量，同时考虑两种分数的量纲差异。</p>
+
+        <h3>有多大把握把偏好归因于背景？</h3>
+        <p>一个容易忽略的问题是，模型可能在整条蛋白质上都偏爱同一批氨基酸。这样的偏好可能来自训练语料。我们用整条蛋白质上的平均偏好作参照，衡量各位置与它的一致程度。这个校正只影响原模型的贡献，保留家族比对提供的信息。</p>
+
+        <h3>结构证据与变体得分</h3>
+        <p>暴露在溶剂中的位置和埋在内部的位置，对替换的敏感程度可能不同。预测得到的结构还存在局部置信度差异。论文把这两类信息纳入评估，并区分实验结构与预测结构。多个替换共同出现时，模型沿用各项分数相加的假设，因此没有直接刻画替换之间的相互作用。</p>
+
+        <h3>VenusREM2</h3>
+        <p>VenusREM2 汇总了六个 <a href="/zh/blogs/prosst/">ProSST</a> 模型，结构词表大小分别为 20、128、512、1024、2048 和 4096。六个模型共享比对和结构信息，各自保留独立的校正权重。对照同一组模型，ProteinGym 平均 Spearman 从 0.524 上升到 0.556。</p>
+      </section>
+
+      <div class="post-citation" id="cite">
+        <p>
+          <strong>引用</strong>
+          Yang Tan, Qijia Tian, Bingxin Zhou, Gangyu Sun, Bozitao Zhong, Mingchen Li, Yuanxi Yu, Nanqing Dong, and Liang Hong.
+          A General Harness for Protein Foundation Model Fitness Prediction.
+          2026.
+          <a href="https://arxiv.org/abs/2609.34654">https://arxiv.org/abs/2609.34654</a>
+        </p>
+        {% raw %}<pre class="bibtex">@misc{tan2026venusremharness,
+  title         = {A General Harness for Protein Foundation Model Fitness Prediction},
+  author        = {Yang Tan and Qijia Tian and Bingxin Zhou and Gangyu Sun and Bozitao Zhong and Mingchen Li and Yuanxi Yu and Nanqing Dong and Liang Hong},
+  year          = {2026},
+  eprint        = {2609.34654},
+  archivePrefix = {arXiv},
+  primaryClass  = {q-bio.QM},
+  url           = {https://arxiv.org/abs/2609.34654}
+}</pre>{% endraw %}
+      </div>
+      <footer class="post-footer">
+        <p class="post-footer-links">
+          <a href="#gains">校正效果</a><span>·</span>
+          <a href="#leaderboard">排行榜</a><span>·</span>
+          <a href="#virohub">VenusViroHub</a><span>·</span>
+          <a href="https://arxiv.org/abs/2609.34654">论文</a><span>·</span>
+          <a href="https://arxiv.org/pdf/2609.34654">PDF</a><span>·</span>
+          <a href="https://github.com/ai4protein/VenusREM-Harness">代码</a><span>·</span>
+          <a href="https://proteingym.org/benchmarks">ProteinGym</a>
+        </p>
+      </footer>
+  </article>
+</main>

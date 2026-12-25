@@ -2,6 +2,47 @@
   const DATA = window.VRH;
   if (!DATA) return;
 
+  const zh = document.documentElement.lang === "zh-CN";
+  const labelsZH = {
+    "Overall": "总体",
+    "Activity": "活性",
+    "Binding": "结合",
+    "Expression": "表达",
+    "Organismal": "生物体适应度",
+    "Stability": "稳定性",
+    "Human": "人类",
+    "Other euk.": "其他真核",
+    "Prokaryote": "原核",
+    "Virus": "病毒",
+    "Low MSA": "浅比对",
+    "Med. MSA": "中等深度",
+    "High MSA": "深比对",
+    "Mut. 1": "单突变",
+    "Mut. 2": "双突变",
+    "Mut. 3": "三突变",
+    "Mut. 4": "四突变",
+    "Mut. 5+": "五处及以上",
+    "PPI binding": "蛋白质相互作用",
+    "Selectivity": "选择性",
+    "DTI binding": "药物结合",
+    "Fitness": "适应度",
+    "Cell entry": "细胞进入",
+    "Immune escape": "免疫逃逸",
+    "Structure-aware": "结构感知",
+    "Inverse folding": "逆折叠",
+    "Masked LM": "掩码语言模型",
+    "Autoregressive LM": "自回归语言模型",
+    "Sequence–structure–evolution": "序列、结构与进化",
+    "Structure–evolution": "结构与进化",
+    "Sequence–structure": "序列与结构",
+    "Evolution": "进化",
+    "Sequence": "序列",
+    "Sequence–evolution": "序列与进化",
+    "Model": "模型",
+    "Top-recall": "Top 召回率",
+  };
+  const local = (value) => zh ? (labelsZH[value] ?? value) : value;
+
   const TYPE_COLOR = {
     structure: "#2878b5",
     inverse: "#3a923a",
@@ -63,6 +104,7 @@
     if (state.boardDataset === "official") state.boardDataset = "proteingym";
     if (!DATA.datasets.some((d) => d.id === state.dataset)) state.dataset = "proteingym";
     if (!DATA.datasets.some((d) => d.id === state.boardDataset)) state.boardDataset = "proteingym";
+    if (!DATA.metrics.some(m => m.id === state.metric)) state.metric = "spearman";
     if (state.metric !== "spearman") state.category = "overall";
     const cats = datasetOf().categories;
     if (!cats.some((c) => c.id === state.category)) state.category = "overall";
@@ -128,7 +170,7 @@
     el.innerHTML = items
       .map(
         (item) =>
-          `<button type="button" data-id="${esc(item.id)}" aria-pressed="${item.id === current}">${esc(item.label)}</button>`
+          `<button type="button" data-id="${esc(item.id)}" aria-pressed="${item.id === current}">${esc(local(item.label))}</button>`
       )
       .join("");
   };
@@ -147,7 +189,7 @@
     document.getElementById("typeFilters").innerHTML = typesFor()
       .map((t) => {
         const on = !state.hiddenTypes.has(t.id);
-        return `<button type="button" class="type-chip" data-type="${esc(t.id)}" aria-pressed="${on}" style="--chip:${TYPE_COLOR[t.id]}"><i></i>${esc(t.label)}</button>`;
+        return `<button type="button" class="type-chip" data-type="${esc(t.id)}" aria-pressed="${on}" style="--chip:${TYPE_COLOR[t.id]}"><i></i>${esc(local(t.label))}</button>`;
       })
       .join("");
   };
@@ -188,7 +230,7 @@
     const ticks = niceTicks(lo, hi);
     const digits = hi - lo < 0.25 ? 3 : 2;
 
-    const plotW = 880;
+    const plotW = Math.max(260, Math.min(880, document.getElementById("figureChart").clientWidth - 80));
     const plotH = 292;
     const pad = { l: 58, r: 22, t: 12, b: 46 };
     const W = pad.l + plotW + pad.r;
@@ -209,11 +251,11 @@
 
     const liftBand = `<polygon points="${xOf(lo).toFixed(1)},${yOf(lo).toFixed(1)} ${xOf(lo).toFixed(1)},${yOf(hi).toFixed(1)} ${xOf(hi).toFixed(1)},${yOf(hi).toFixed(1)}" fill="#e7f0f5" opacity="0.55"/>`;
     const diag = `<line x1="${xOf(lo).toFixed(1)}" y1="${yOf(lo).toFixed(1)}" x2="${xOf(hi).toFixed(1)}" y2="${yOf(hi).toFixed(1)}" stroke="#8a8178" stroke-width="1.4" stroke-dasharray="5 4"/>
-      <text class="diag-label" x="${xOf(lo + (hi - lo) * 0.16).toFixed(1)}" y="${(yOf(lo + (hi - lo) * 0.16) + 16).toFixed(1)}" fill="#8a8178">Raw = harness</text>`;
+      <text class="diag-label" x="${xOf(lo + (hi - lo) * 0.16).toFixed(1)}" y="${(yOf(lo + (hi - lo) * 0.16) + 16).toFixed(1)}" fill="#8a8178">${zh ? "校正前后相同" : "Raw = harness"}</text>`;
 
     const refY = yOf(bestRaw);
     const ref = `<line x1="${pad.l}" y1="${refY.toFixed(1)}" x2="${pad.l + plotW}" y2="${refY.toFixed(1)}" stroke="#9b5d2e" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.85"/>
-      <text class="ref-label" x="${pad.l + 8}" y="${(refY - 6).toFixed(1)}" fill="#9b5d2e">Best raw ${fmt(bestRaw)}</text>`;
+      <text class="ref-label" x="${pad.l + 8}" y="${(refY - 6).toFixed(1)}" fill="#9b5d2e">${zh ? "原始最高分" : "Best raw"} ${fmt(bestRaw)}</text>`;
 
     const stems = points
       .map((p) => {
@@ -306,9 +348,9 @@
 
     const metric = metricLabel();
     document.getElementById("figureTitle").textContent =
-      `${datasetOf().label} · ${metric} · ${state.metric === "spearman" ? categoryLabel() : "Overall"}`;
+      `${datasetOf().label} · ${local(metric)} · ${local(state.metric === "spearman" ? categoryLabel() : "Overall")}`;
     document.getElementById("figureChart").innerHTML = `
-      <svg class="scatter-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter plot of raw versus harness ${esc(metric)}">
+      <svg class="scatter-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${zh ? "校正前后得分散点图" : "Scatter plot of raw versus harness"} ${esc(local(metric))}">
         <rect class="plot-bg" x="${pad.l}" y="${pad.t}" width="${plotW}" height="${plotH}" fill="#fffefa" stroke="#e2dbd2"/>
         ${liftBand}
         ${grid}
@@ -317,17 +359,17 @@
         ${stems}
         ${dots}
         ${labelMarkup}
-        <text class="axis-label" x="${pad.l + plotW / 2}" y="${H - 12}" text-anchor="middle">Raw ${esc(metric)}</text>
-        <text class="axis-label" transform="translate(16 ${pad.t + plotH / 2}) rotate(-90)" text-anchor="middle">Harness ${esc(metric)}</text>
+        <text class="axis-label" x="${pad.l + plotW / 2}" y="${H - 12}" text-anchor="middle">${zh ? "校正前" : "Raw"} ${esc(local(metric))}</text>
+        <text class="axis-label" transform="translate(16 ${pad.t + plotH / 2}) rotate(-90)" text-anchor="middle">${zh ? "校正后" : "Harness"} ${esc(local(metric))}</text>
       </svg>
       <div class="scatter-tip" hidden></div>
       <div class="scatter-legend">
-        <span class="is-diag"><i></i>No change</span>
-        <span class="is-stem"><i></i>Harness gain</span>
-        <span class="is-ref"><i></i>Best raw score</span>
+        <span class="is-diag"><i></i>${zh ? "无变化" : "No change"}</span>
+        <span class="is-stem"><i></i>${zh ? "校正增益" : "Harness gain"}</span>
+        <span class="is-ref"><i></i>${zh ? "原始最高分" : "Best raw score"}</span>
       </div>`;
     document.getElementById("figureNote").textContent =
-      "Each point is one model. Hover a point to see the model name, raw score, and harness score.";
+      zh ? "每个点代表一种模型配置。悬停或轻触圆点，查看模型名称和校正前后的得分。" : "Each point is one model. Hover a point to see the model name, raw score, and harness score.";
     bindChart(rows);
   };
 
@@ -353,8 +395,8 @@
       points.forEach((n) => n.classList.toggle("is-active", n === el));
       tip.hidden = false;
       tip.innerHTML = `<strong>${esc(el.dataset.model)}</strong>
-        <div><span>Raw</span><b>${esc(el.dataset.raw)}</b></div>
-        <div><span>Harness</span><b>${esc(el.dataset.vrh)}</b></div>`;
+        <div><span>${zh ? "校正前" : "Raw"}</span><b>${esc(el.dataset.raw)}</b></div>
+        <div><span>${zh ? "校正后" : "Harness"}</span><b>${esc(el.dataset.vrh)}</b></div>`;
       const box = root.getBoundingClientRect();
       const tipW = tip.offsetWidth || 168;
       const tipH = tip.offsetHeight || 72;
@@ -413,7 +455,7 @@
     cats.forEach((c) => {
       best[c.id] = Math.max(...rows.map((r) => tableScore(r, c.id)).filter((v) => v != null), -Infinity);
     });
-    table.tHead.innerHTML = `<tr>${cols.map((c) => `<th class="${c.klass}" scope="col">${esc(c.label)}</th>`).join("")}</tr>`;
+    table.tHead.innerHTML = `<tr>${cols.map((c) => `<th class="${c.klass}" scope="col">${esc(local(c.label))}</th>`).join("")}</tr>`;
     const start = pageStart(rows);
     table.tBodies[0].innerHTML = pageRows(rows)
       .map((r, i) => {
@@ -429,7 +471,7 @@
           .join("");
         return `<tr${isVenusREM2(r) ? ' class="is-ours"' : ""}>
           <td class="col-rank">${start + i + 1}</td>
-          <td class="col-model model-cell" style="--dot:${TYPE_COLOR[r.type] || "#7a736b"}"><i></i>${esc(r.model)}${star}<small>${esc(sub)}</small></td>
+          <td class="col-model model-cell" style="--dot:${TYPE_COLOR[r.type] || "#7a736b"}"><i></i>${esc(r.model)}${star}<small>${esc(local(sub))}</small></td>
           ${cells}
         </tr>`;
       })
@@ -440,15 +482,32 @@
     const ds = datasetOf();
     const extra = state.metric === "spearman" ? categoryLabel() : metricLabel();
     document.getElementById("caption").textContent =
-      `${ds.label} · ${ds.assays} assays · ${extra} · ${rows.length} models`;
+      zh ? `${ds.label} · ${ds.assays} 组实验 · ${local(extra)} · ${rows.length} 种模型配置` : `${ds.label} · ${ds.assays} assays · ${extra} · ${rows.length} models`;
     const boardDs = boardDatasetOf();
     const board = tableRows();
     const note =
       state.boardDataset === "proteingym"
         ? "ProteinGym leaderboard across all categories. VenusREM2 is the new model."
         : `${boardDs.label} original scores across all categories, compared with VenusREM2.`;
-    document.getElementById("tableCaption").textContent = `${note} ${board.length} models.`;
+    document.getElementById("tableCaption").textContent = zh
+      ? `${boardDs.label} · ${board.length} 个模型 · ${state.boardDataset === "proteingym" ? "各类别得分，星号标出 VenusREM2" : "比较原始得分与 VenusREM2"}`
+      : `${note} ${board.length} models.`;
   };
+
+  // Only carry chart state across languages, never unrelated query parameters.
+  const language = document.querySelector(".topbar .language");
+  const syncLanguage = () => {
+    if (!language) return;
+    const target = new URL(language.href);
+    const args = new URLSearchParams(location.search);
+    target.search = "";
+    for (const key of ["dataset", "board", "metric", "category", "page", "hide"]) {
+      if (args.has(key)) target.searchParams.set(key, args.get(key));
+    }
+    target.hash = location.hash;
+    language.href = target.href;
+  };
+  window.addEventListener("hashchange", syncLanguage);
 
   const syncUrl = () => {
     const url = new URL(location.href);
@@ -459,7 +518,10 @@
     url.searchParams.delete("view");
     if (state.page > 1) url.searchParams.set("page", String(state.page));
     else url.searchParams.delete("page");
+    if (state.hiddenTypes.size) url.searchParams.set("hide", [...state.hiddenTypes].join(","));
+    else url.searchParams.delete("hide");
     history.replaceState(null, "", url);
+    syncLanguage();
   };
 
   const renderPager = (rows) => {
@@ -474,11 +536,11 @@
     pager.hidden = false;
     const buttons = [];
     buttons.push(`<span class="pager-status">${pageStart(rows) + 1}–${Math.min(pageStart(rows) + PAGE_SIZE, rows.length)} / ${rows.length}</span>`);
-    buttons.push(`<button type="button" data-page="${state.page - 1}" ${state.page <= 1 ? "disabled" : ""}>Prev</button>`);
+    buttons.push(`<button type="button" data-page="${state.page - 1}" ${state.page <= 1 ? "disabled" : ""}>${zh ? "上一页" : "Prev"}</button>`);
     for (let i = 1; i <= pages; i += 1) {
       buttons.push(`<button type="button" data-page="${i}" ${i === state.page ? 'aria-current="page"' : ""}>${i}</button>`);
     }
-    buttons.push(`<button type="button" data-page="${state.page + 1}" ${state.page >= pages ? "disabled" : ""}>Next</button>`);
+    buttons.push(`<button type="button" data-page="${state.page + 1}" ${state.page >= pages ? "disabled" : ""}>${zh ? "下一页" : "Next"}</button>`);
     pager.innerHTML = buttons.join("");
   };
 
@@ -498,6 +560,7 @@
 
   const readUrl = () => {
     const q = new URLSearchParams(location.search);
+    state.hiddenTypes = new Set((q.get("hide") || "").split(",").filter(id => TYPE_ORDER.includes(id)));
     if (q.get("dataset")) state.dataset = q.get("dataset");
     if (q.get("board")) state.boardDataset = q.get("board");
     else if (q.get("dataset")) state.boardDataset = q.get("dataset");
@@ -553,6 +616,16 @@
       state.page = Number(btn.dataset.page);
       render();
     });
+    if (typeof ResizeObserver === "function") {
+      const box = document.getElementById("figureChart");
+      let lastWidth = box.clientWidth;
+      new ResizeObserver(() => {
+        if (box.clientWidth !== lastWidth) {
+          lastWidth = box.clientWidth;
+          renderChart(sortRows(currentRows()));
+        }
+      }).observe(box);
+    }
     window.addEventListener("hashchange", setNav);
     setNav();
     render();

@@ -1,12 +1,14 @@
 ---
 permalink: /zh/blogs/venusx/
-title: "把家族识别和细粒度蛋白功能拆开"
-layout: default
+title: "VenusX: Unlocking Fine-Grained Functional Understanding of Proteins"
+layout: benchmark-zh
 project: venusx
 section: overview
 lang: zh-CN
 alt_url: /blogs/venusx/
-author_profile: true
+style_version: 8
+data_version: 3
+app_version: 4
 description: VenusX 在残基、片段和配对三个尺度上评测蛋白质功能，并把混家族识别和跨家族泛化明确拆开。
 seo_title: "VenusX：蛋白质细粒度功能理解基准与 ICLR 2026 榜单 | 谭扬"
 seo_description: "VenusX 是 ICLR 2026 蛋白质细粒度功能理解基准，覆盖残基、片段和配对任务，并区分混家族识别与跨家族泛化。"
@@ -26,104 +28,155 @@ redirect_from:
 - /zh/project/venusx/
 ---
 
-<header class="project-hero">
-  <p class="project-kicker">ICLR 2026</p>
-  <h1>把家族识别和细粒度蛋白功能拆开</h1>
-  <p class="project-lede">
-    模型可以给整条蛋白标对标签，却完全找不到催化残基。VenusX 在残基、片段和配对三个尺度上评测蛋白质功能，并把混家族识别和跨家族泛化明确拆开。
-  </p>
-  <p class="project-authors">
-    Yang Tan, Wenrui Gou, Bozitao Zhong, Huiqun Yu, Liang Hong, Bingxin Zhou
-  </p>
-  <div class="project-cta">
-    <a class="project-btn project-btn--primary" href="https://openreview.net/forum?id=zcmL592XRG" target="_blank" rel="noopener noreferrer">论文</a>
-    <a class="project-btn project-btn--ghost" href="https://github.com/ai4protein/VenusX" target="_blank" rel="noopener noreferrer">代码</a>
-    <a class="project-btn project-btn--ghost" href="https://huggingface.co/collections/AI4Protein/venusx-dataset" target="_blank" rel="noopener noreferrer">数据集</a>
-    <a class="project-btn project-btn--ghost" href="{{ '/blogs/venusx/' | relative_url }}#leaderboard">排行榜</a>
+<a class="skip-link" href="#leaderboard">跳到排行榜</a>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="VenusX 首页">
+    <span class="brand-copy"><span class="brand-name">Venus</span><span class="brand-tag">X</span></span>
+  </a>
+  <nav aria-label="文章目录">
+    <a href="#about">概览</a>
+    <a href="#tasks">任务</a>
+    <a href="#leaderboard">排行榜</a>
+    <a href="#cite">引用</a>
+  </nav>
+  <div class="toplinks">
+    <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/49c1879ae366644ce2c17fb39ddea982-Paper-Conference.pdf" target="_blank" rel="noopener">论文 ↗</a>
+    <a href="https://github.com/ai4protein/VenusX" target="_blank" rel="noopener">代码 ↗</a>
+    <a href="https://huggingface.co/collections/AI4Protein/venusx-dataset" target="_blank" rel="noopener">数据 ↗</a>
+    <a class="language" href="/blogs/venusx/" hreflang="en" lang="en">EN</a>
   </div>
 </header>
 
-<p>
-  常规的蛋白质功能基准通常给整条多肽链一个标签。在这种设定下，模型只要认出序列属于哪个同源家族就能拿到高分，即使完全指不出驱动化学反应的催化残基。生物学上，功能很少均匀地铺在整条链上；它落在特定的活性位点、保守片段，或局部结构匹配上。
-</p>
-<p>
-  基准把这些不同能力收成一个头条平均分时，记住家族就会掩盖很差的局部迁移。VenusX 按更细的生物学尺度和明确的泛化划分把功能评测拆开，给家族识别、局部迁移和配对匹配各自留下可解释的测量。
-</p>
+<main id="about">
+  <article class="research-post page">
+      <header class="post-header">
+        <p class="post-date">ICLR 2026</p>
+        <div class="post-title-row">
+          <h1 lang="en">VenusX: Unlocking Fine-Grained Functional Understanding of Proteins</h1>
+          <a class="post-paper-link" href="https://proceedings.iclr.cc/paper_files/paper/2026/file/49c1879ae366644ce2c17fb39ddea982-Paper-Conference.pdf" target="_blank" rel="noopener">论文全文 →</a>
+        </div>
+        <p class="post-byline"><a href="/zh/" target="_blank" rel="noopener">Yang Tan</a><sup>1,2,4*</sup>, Wenrui Gou<sup>3*</sup>, Bozitao Zhong<sup>1</sup>, Huiqun Yu<sup>3</sup>, Liang Hong<sup>1,4†</sup>, Bingxin Zhou<sup>1†</sup></p>
+        <p class="post-affiliations">
+          <sup>1</sup>上海交通大学
+          <span aria-hidden="true">·</span>
+          <sup>2</sup>上海创智学院
+          <span aria-hidden="true">·</span>
+          <sup>3</sup>华东理工大学
+          <span aria-hidden="true">·</span>
+          <sup>4</sup>上海晓鹜科技有限公司
+        </p>
+        <p class="post-affiliations-note">* 共同第一作者　† 通讯作者</p>
+      </header>
 
-<section class="project-section">
-  <h2>三个生物学尺度，两种泛化机制</h2>
-  <p>
-    VenusX 沿着两条轴拆开功能理解：空间粒度和家族重叠。
-  </p>
-  <ul>
-    <li><strong>残基级任务</strong>检验模型能不能定位精确的生化特征：活性位点、结合位点、保守位点、模体和结构域。</li>
-    <li><strong>片段级任务</strong>（MF50，片段多分类划分）评估一段局部序列承担什么功能角色。</li>
-    <li><strong>配对相似性任务</strong>问两段局部片段（F50）或两条完整蛋白（P50）在功能上有多接近，不要求模型说出明确的类别标签。</li>
-  </ul>
-  <p>
-    这些设定里，数据划分用来隔离测试蛋白的家族在训练时是否已经见过：混家族划分让训练集和测试集共享家族，跨家族划分则让测试家族与训练严格不相交。每个数据集的名字直接写明任务、注释和划分。例如 <code>VenusX_Res_Act_MF50</code> 表示残基级（Res）、活性位点（Act）、按 50% 片段相似度聚类的混家族评测。注释主要整理自 InterPro，结合位点和表位子集再由 BioLiP 和 SAbDab 补充。完整结果发在<a href="{{ '/blogs/venusx/' | relative_url }}#leaderboard">排行榜</a>页。
-  </p>
-  <figure class="project-figure">
-    <img src="{{ '/images/papers/venusx.png' | relative_url }}" alt="VenusX 框架" loading="lazy">
-    <figcaption>VenusX 框架。VenusX 在混家族和跨家族两种划分下，评测残基级定位、片段级多分类，以及配对相似性匹配上的细粒度功能理解。</figcaption>
-  </figure>
-</section>
+      <section class="post-lede">
+        <p>给一条蛋白质标上“这是一种酶”，和在序列里指出哪些残基参与催化，是两道不同的题。我们做 VenusX，想知道模型能把功能定位得多细，以及它遇到从没见过的蛋白质家族时，还能不能找对位置。</p>
+        <p>我们从 InterPro、BioLiP 和 SAbDab 整理了超过 87.8 万个样本，覆盖三类任务、六类功能注释。评测把训练时见过的家族和完全没见过的家族分开，也比较了 50%、70% 和 90% 等不同序列一致性阈值下的结果。</p>
+      </section>
 
-<section class="project-section">
-  <h2>划分揭示的模型差异</h2>
-  <p>
-    把泛化机制分开，会露出一条在合并平均里消失的清晰架构分界：
-  </p>
-  <div class="project-table-wrap">
-    <table class="project-table project-table--prose">
-      <thead>
-        <tr>
-          <th>评测机制</th>
-          <th>领先模型</th>
-          <th>是什么在起作用</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>混家族残基任务</td>
-          <td>Ankh、ESM2（序列模型）</td>
-          <td>同源家族仍留在训练集里时，基于序列的家族识别承担了大部分信号。</td>
-        </tr>
-        <tr>
-          <td>跨家族残基任务与片段 MF50</td>
-          <td>SaProt（结构感知模型）</td>
-          <td>共享家族被拿走之后，局部功能迁移必须依靠结构上下文。</td>
-        </tr>
-        <tr>
-          <td>F50 活性位点匹配</td>
-          <td>ESM-IF、Foldseek（逆折叠与结构比对）</td>
-          <td>跨蛋白匹配局部催化环境时，直接的几何和结构对应占主导。</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <p>
-    混家族和跨家族划分测的是根本不同的能力，把它们平均在一起会抹掉这条边界。直接从数据集名字里读出划分，并且只在同一栏里比较模型，才能避免把记住家族误当成局部机制上的迁移。
-  </p>
-</section>
+      <section class="post-section" id="tasks">
+        <h2>从三个尺度看蛋白质功能</h2>
+        <p>同一个功能问题，问到残基、连续片段和一对蛋白质时，答案的形式都不同。看下面的排行榜之前，先确定自己想看的是哪种能力。</p>
+      </section>
 
-<section class="project-section">
-  <h2>不同能力用不同的尺子</h2>
-  <p>
-    蛋白质基础模型的进展更好诊断，是在「模型认出家族了吗？」和「它找到执行化学反应的残基了吗？」分开报告的时候。VenusX 提供的就是这组基准尺子，让这些能力在架构演进时仍然分开。
-  </p>
-</section>
+    <div class="task-flow">
+      <article>
+        <span>01</span>
+        <h3>残基</h3>
+        <p>沿着序列逐个判断哪些残基属于目标功能。阳性通常很少，因此主要看精确率–召回率曲线下面积（AUPR），同时报告精确率、召回率、阳性类 F1 和宏平均 F1。</p>
+      </article>
+      <article>
+        <span>02</span>
+        <h3>片段</h3>
+        <p>给定一段连续的功能片段，预测它属于哪个 InterPro 家族。主要看准确率和宏平均 F1，也报告精确率、召回率与 MCC。</p>
+      </article>
+      <article>
+        <span>03</span>
+        <h3>配对</h3>
+        <p>比较一对片段或蛋白质是否来自同一家族。直接用已有的模型表示或比对分数排序，不额外训练。片段用 F50，整条蛋白质用 P50，指标为 AUC（%）。</p>
+      </article>
+    </div>
+    <div class="stat-row">
+      <article><b>87.8 万+</b><span>整理后的样本</span></article>
+      <article><b>56</b><span>数据集</span></article>
+      <article><b>7</b><span>评测目标</span></article>
+      <article><b>18</b><span>基线方法</span></article>
+    </div>
 
-<section class="project-section">
-  <h2>引用</h2>
-  <p>如果使用 VenusX，请引用：</p>
-  <div class="project-cite">
-{% raw %}<pre><code>@inproceedings{tan2026venusx,
-   title={{VenusX}: Unlocking Fine-Grained Functional Understanding of Proteins},
-   author={Yang Tan and Wenrui Gou and Bozitao Zhong and Huiqun Yu and Liang Hong and Bingxin Zhou},
-   booktitle={The Fourteenth International Conference on Learning Representations},
-   year={2026},
-   url={https://openreview.net/forum?id=zcmL592XRG}
-}</code></pre>{% endraw %}
-  </div>
-</section>
+    <section class="post-section board-block" id="leaderboard">
+      <div class="post-heading">
+        <h2>排行榜</h2>
+      </div>
+      <p class="board-intro">选中残基任务，打开单项结果，再选 Act（活性位点）。切换混合家族和跨家族划分，最佳 AUPR 从 0.873 降至 0.185。汇总视图对当前划分下各目标的主要指标取平均。单项视图列出该目标的全部指标，每列最好的数值会高亮。数据来自 ICLR 2026 论文。</p>
+
+      <div class="controls" aria-label="排行榜筛选">
+        <div class="control">
+          <label>任务</label>
+          <div class="seg" id="taskSeg"></div>
+        </div>
+        <div class="control">
+          <label>数据划分</label>
+          <div class="seg" id="splitSeg"></div>
+        </div>
+        <div class="control">
+          <label>视图</label>
+          <div class="seg" id="viewSeg"></div>
+        </div>
+        <div class="control" id="targetControl" hidden>
+          <label>评测目标</label>
+          <div class="seg" id="targetSeg"></div>
+        </div>
+        <div class="control">
+          <label for="metric">指标</label>
+          <select id="metric"></select>
+        </div>
+        <div class="control">
+          <label>模型类型</label>
+          <div class="type-filters" id="typeFilters"></div>
+        </div>
+      </div>
+
+      <p class="result-meta" id="caption">加载中…</p>
+
+      <figure class="figure-card" aria-label="模型得分对比">
+        <h3 id="figureTitle">主要指标</h3>
+        <div class="figure-chart" id="figureChart"></div>
+        <p class="figure-note" id="figureNote"></p>
+      </figure>
+
+      <div class="tablewrap">
+        <table id="board">
+          <caption class="sr-only">VenusX 评测结果</caption>
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+      <div class="post-citation" id="cite">
+        <p>
+          <strong>引用</strong>
+          Yang Tan, Wenrui Gou, Bozitao Zhong, Huiqun Yu, Liang Hong, and Bingxin Zhou.
+          VenusX: Unlocking Fine-Grained Functional Understanding of Proteins.
+          In <em>The Fourteenth International Conference on Learning Representations</em>, 2026.
+          <a href="https://openreview.net/forum?id=zcmL592XRG">https://openreview.net/forum?id=zcmL592XRG</a>
+        </p>
+        {% raw %}<pre class="bibtex">@inproceedings{tan2026venusx,
+  title     = {{VenusX}: Unlocking Fine-Grained Functional Understanding of Proteins},
+  author    = {Yang Tan and Wenrui Gou and Bozitao Zhong and Huiqun Yu and Liang Hong and Bingxin Zhou},
+  booktitle = {The Fourteenth International Conference on Learning Representations},
+  year      = {2026},
+  url       = {https://openreview.net/forum?id=zcmL592XRG}
+}</pre>{% endraw %}
+      </div>
+      <footer class="post-footer">
+        <p class="post-footer-links">
+          <a href="#leaderboard">排行榜</a><span>·</span>
+          <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/49c1879ae366644ce2c17fb39ddea982-Abstract-Conference.html">论文</a><span>·</span>
+          <a href="https://openreview.net/forum?id=zcmL592XRG">OpenReview</a><span>·</span>
+          <a href="https://github.com/ai4protein/VenusX">代码</a><span>·</span>
+          <a href="https://huggingface.co/collections/AI4Protein/venusx-dataset">数据</a><span>·</span>
+          <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/49c1879ae366644ce2c17fb39ddea982-Paper-Conference.pdf">PDF</a>
+        </p>
+      </footer>
+  </article>
+</main>

@@ -702,5 +702,341 @@
         ]
       }
     }
+  },
+  "venusrem": {
+    "year": 2025,
+    "identifier": "Bioinformatics · ISMB/ECCB 2025",
+    "full": "https://academic.oup.com/bioinformatics/article/41/Supplement_1/i401/8199374",
+    "area": ["Evolutionary retrieval", "进化信息检索"],
+    "links": [
+      ["lab", "Wet lab", "湿实验"],
+      ["ranking", "Ranking", "排名"],
+      ["retrieval", "Retrieval", "检索"],
+      ["limits", "Evidence", "证据边界"]
+    ],
+    "stat": [
+      ["8 / 10", "Higher activity", "活性提高"],
+      ["3 / 10", "Higher activity and stability", "活性和热稳定性均提高"],
+      ["0.518", "ProteinGym mean Spearman ρ", "ProteinGym 平均秩相关"],
+      ["49 / 217", "First place by assay", "排名第一的实验组数"]
+    ],
+    "authors": ["Yang Tan", "Ruilin Wang", "Banghao Wu", "Liang Hong", "Bingxin Zhou"],
+    "plots": {
+      "rem": {
+        "type": "single",
+        "decimals": 3,
+        "top": 0.7,
+        "cols": ["Overall", "Activity", "Binding", "Expression", "Organismal fitness", "Stability"],
+        "zh": ["全局", "活性", "结合", "表达", "生物体适应度", "稳定性"],
+        "groups": [
+          {
+            "label": "ProteinGym · Spearman ρ",
+            "rows": [
+              ["VenusREM", 0.518, 0.499, 0.454, 0.533, 0.455, 0.649],
+              ["ProSST", 0.507, 0.476, 0.445, 0.53, 0.431, 0.653],
+              ["PoET", 0.47, 0.494, 0.396, 0.466, 0.475, 0.519],
+              ["VespaG", 0.458, 0.493, 0.37, 0.456, 0.437, 0.533],
+              ["SaProt", 0.457, 0.458, 0.378, 0.488, 0.367, 0.592],
+              ["TranceptEVE", 0.456, 0.487, 0.376, 0.457, 0.46, 0.5],
+              ["GEMME", 0.455, 0.482, 0.383, 0.438, 0.452, 0.519],
+              ["ProtSSN", 0.449, 0.466, 0.366, 0.449, 0.396, 0.568],
+              ["EVE", 0.439, 0.464, 0.386, 0.408, 0.447, 0.491],
+              ["VESPA", 0.436, 0.468, 0.366, 0.404, 0.44, 0.5],
+              ["Tranception", 0.434, 0.465, 0.349, 0.45, 0.436, 0.471],
+              ["MSA Trans", 0.432, 0.469, 0.337, 0.446, 0.421, 0.495],
+              ["ESM-if1", 0.422, 0.368, 0.389, 0.407, 0.324, 0.624],
+              ["DeepSequence", 0.419, 0.455, 0.363, 0.39, 0.413, 0.476],
+              ["ESM2", 0.414, 0.425, 0.337, 0.415, 0.369, 0.523],
+              ["ESM-1v", 0.407, 0.42, 0.32, 0.429, 0.387, 0.477],
+              ["MIF-ST", 0.4, 0.39, 0.321, 0.438, 0.366, 0.485],
+              ["EVmutation", 0.395, 0.44, 0.317, 0.378, 0.411, 0.43],
+              ["ESM-1b", 0.394, 0.428, 0.287, 0.406, 0.351, 0.5]
+            ]
+          }
+        ],
+        "source": "https://academic.oup.com/bioinformatics/article/41/Supplement_1/i401/8199374",
+        "focus": "VenusREM"
+      }
+    },
+    "bibtex": "@article{tan2025venusrem,\n    author = {Tan, Yang and Wang, Ruilin and Wu, Banghao and Hong, Liang and Zhou, Bingxin},\n    title = {From high-throughput evaluation to wet-lab studies: advancing mutation effect prediction with a retrieval-enhanced model},\n    journal = {Bioinformatics},\n    volume = {41},\n    number = {Supplement_1},\n    pages = {i401-i409},\n    year = {2025},\n    doi = {10.1093/bioinformatics/btaf189}\n}"
+  },
+  "prosst": {
+    "year": 2024,
+    "identifier": "NeurIPS 2024",
+    "pdf": "https://proceedings.neurips.cc/paper_files/paper/2024/file/3ed57b293db0aab7cc30c44f45262348-Paper-Conference.pdf",
+    "area": ["Protein language models", "蛋白质语言模型"],
+    "links": [
+      ["vocabulary", "Vocabulary", "词表"],
+      ["attention", "Attention", "注意力"],
+      ["bench", "Results", "评测"],
+      ["transfer", "Transfer", "迁移"]
+    ],
+    "stat": [
+      ["2,048", "Structural vocabulary size", "结构词表大小"],
+      ["0.504", "ProteinGym Spearman ρ", "ProteinGym 秩相关"],
+      ["94.32%", "DeepLoc accuracy", "DeepLoc 准确率"],
+      ["0.239", "ProteinGym top-recall", "ProteinGym Top 召回率"]
+    ],
+    "authors": ["Mingchen Li", "Yang Tan", "Xinzhu Ma", "Bozitao Zhong", "Huiqun Yu", "Ziyi Zhou", "Wanli Ouyang", "Bingxin Zhou", "Pan Tan", "Liang Hong"],
+    "equal_authors": 2,
+    "plots": {
+      "vocab": {
+        "type": "single",
+        "decimals": 3,
+        "top": 1,
+        "cols": ["DeepLoc (%)", "Spearman ρ", "NDCG", "Top-recall", "Perplexity ↓"],
+        "zh": ["DeepLoc (%)", "Spearman ρ", "NDCG", "Top 召回率", "困惑度 ↓"],
+        "groups": [
+          {
+            "label": "ProSST · K",
+            "rows": [
+              ["K=0", 89.77, 0.392, 0.741, 0.184, 12.19],
+              ["K=1", 89.48, 0.39, 0.738, 0.181, 12.182],
+              ["K=20", 93.05, 0.438, 0.744, 0.21, 10.719],
+              ["K=128", 93.14, 0.469, 0.753, 0.228, 10.021],
+              ["K=512", 93.7, 0.471, 0.759, 0.223, 9.577],
+              ["K=1024", 93.43, 0.485, 0.76, 0.231, 9.333],
+              ["K=2048", 94.32, 0.504, 0.777, 0.239, 9.033],
+              ["K=4096", 93.88, 0.498, 0.773, 0.233, 8.88],
+              ["Foldseek", 93.08, 0.468, 0.759, 0.228, 10.049],
+              ["DSSP", 93.16, 0.439, 0.76, 0.204, 10.009]
+            ]
+          }
+        ],
+        "scales": [
+          100,
+          0.6,
+          0.8,
+          0.25,
+          14
+        ],
+        "lower": 4,
+        "order": 1,
+        "focus": "K=2048",
+        "trend": 8
+      },
+      "attention": {
+        "type": "single",
+        "decimals": 3,
+        "top": 1,
+        "cols": ["DeepLoc (%)", "Spearman ρ", "NDCG", "Top-recall", "Perplexity ↓"],
+        "zh": ["DeepLoc (%)", "Spearman ρ", "NDCG", "Top 召回率", "困惑度 ↓"],
+        "groups": [
+          {
+            "label": "ProSST · Attention",
+            "rows": [
+              ["ProSST", 94.32, 0.504, 0.777, 0.239, 9.033],
+              ["- P2R", 91.31, 0.478, 0.778, 0.227, 9.173],
+              ["- R2P", 92.17, 0.466, 0.772, 0.216, 9.41],
+              ["- R2S", 90.48, 0.438, 0.766, 0.208, 12.142],
+              ["- S2R", 91.27, 0.475, 0.779, 0.226, 9.355],
+              ["- PE", 86.05, 0.095, 0.634, 0.126, 13.885],
+              ["self-attention", 90.37, 0.401, 0.728, 0.189, 12.346]
+            ]
+          }
+        ],
+        "scales": [
+          100,
+          0.6,
+          0.8,
+          0.25,
+          14
+        ],
+        "lower": 4,
+        "order": 1,
+        "focus": "ProSST"
+      },
+      "protein": {
+        "type": "single",
+        "decimals": 3,
+        "top": 1,
+        "cols": ["Spearman ρ", "NDCG", "Top-recall"],
+        "zh": ["Spearman ρ", "NDCG", "Top 召回率"],
+        "groups": [
+          {
+            "label": "ProteinGym",
+            "rows": [
+              ["EVE", 0.439, 0.781, 0.23],
+              ["EVmutation", 0.395, 0.777, 0.222],
+              ["DeepSequence", 0.407, 0.774, 0.225],
+              ["WaveNet", 0.373, 0.761, 0.203],
+              ["GEMME", 0.457, 0.777, 0.211],
+              ["MSA-Transformer", 0.434, 0.779, 0.217],
+              ["Tranception", 0.434, 0.779, 0.22],
+              ["RITA", 0.372, 0.751, 0.193],
+              ["UniRep", 0.19, 0.647, 0.139],
+              ["ESM-1v", 0.374, 0.732, 0.211],
+              ["ESM-2", 0.414, 0.747, 0.217],
+              ["ProGen2", 0.391, 0.767, 0.199],
+              ["VESPA", 0.394, 0.759, 0.201],
+              ["ESM-IF", 0.422, 0.748, 0.223],
+              ["MIF-ST", 0.401, 0.765, 0.226],
+              ["Tranception-EVE", 0.457, 0.786, 0.23],
+              ["ESM-1v*", 0.407, 0.749, 0.211],
+              ["DeepSequence*", 0.419, 0.776, 0.226],
+              ["SaProt", 0.457, 0.768, 0.233],
+              ["ProSST", 0.504, 0.777, 0.239]
+            ]
+          }
+        ],
+        "scales": [
+          0.6,
+          0.8,
+          0.25
+        ],
+        "focus": "ProSST"
+      }
+    },
+    "bibtex": "@inproceedings{li2024prosst,\n  title={ProSST: Protein Language Modeling with Quantized Structure and Disentangled Attention},\n  author={Li, Mingchen and Tan, Yang and Ma, Xinzhu and Zhong, Bozitao and Yu, Huiqun and Zhou, Ziyi and Ouyang, Wanli and Zhou, Bingxin and Tan, Pan and Hong, Liang},\n  booktitle={Advances in Neural Information Processing Systems},\n  year={2024}\n}"
+  },
+  "protssn": {
+    "year": 2025,
+    "identifier": "eLife · 2025",
+    "full": "https://elifesciences.org/articles/98033",
+    "area": ["Sequence and geometry", "序列与几何"],
+    "links": [
+      ["stability", "Stability", "稳定性"],
+      ["geometry", "Geometry", "几何"],
+      ["structures", "Structures", "结构来源"],
+      ["reading", "Interpretation", "解读"]
+    ],
+    "stat": [
+      ["0.425", "ΔTm Spearman ρ", "ΔTm 秩相关"],
+      ["0.440", "ΔΔG Spearman ρ", "ΔΔG 秩相关"],
+      ["0.451", "ProteinGym v1 overall", "ProteinGym v1 总体秩相关"],
+      ["0.568", "ProteinGym v1 stability", "ProteinGym v1 稳定性秩相关"]
+    ],
+    "authors": ["Yang Tan", "Bingxin Zhou", "Lirong Zheng", "Guisheng Fan", "Liang Hong"],
+    "plots": {
+      "stability": {
+        "type": "single",
+        "decimals": 3,
+        "top": 0.7,
+        "cols": ["ProteinGym overall", "ΔTm", "ΔΔG", "Activity", "Binding", "Expression", "Organismal fitness", "Stability"],
+        "zh": ["ProteinGym 总体", "ΔTm", "ΔΔG", "活性", "结合", "表达", "生物体适应度", "稳定性"],
+        "groups": [
+          {
+            "label": "Spearman ρ",
+            "rows": [
+              ["RITA Small", 0.304, 0.122, 0.143, 0.294, 0.275, 0.337, 0.327, 0.289],
+              ["RITA Medium", 0.35, 0.131, 0.188, 0.352, 0.274, 0.406, 0.371, 0.348],
+              ["RITA Large", 0.366, 0.213, 0.236, 0.359, 0.291, 0.422, 0.374, 0.383],
+              ["RITA xlarge", 0.373, 0.221, 0.264, 0.402, 0.302, 0.423, 0.387, 0.445],
+              ["ProGen2 Small", 0.336, 0.135, 0.194, 0.333, 0.275, 0.384, 0.337, 0.349],
+              ["ProGen2 Medium", 0.38, 0.226, 0.214, 0.393, 0.296, 0.436, 0.381, 0.396],
+              ["ProGen2 Base", 0.379, 0.197, 0.253, 0.396, 0.294, 0.444, 0.379, 0.383],
+              ["ProGen2 Large", 0.381, 0.181, 0.226, 0.406, 0.294, 0.429, 0.379, 0.396],
+              ["ProGen2 xlarge", 0.392, 0.232, 0.27, 0.402, 0.302, 0.423, 0.387, 0.445],
+              ["ProtTrans bert", null, 0.268, 0.313, null, null, null, null, null],
+              ["ProtTrans bert_bfd", null, 0.217, 0.293, null, null, null, null, null],
+              ["ProtTrans t5_xl_uniref50", null, 0.31, 0.365, null, null, null, null, null],
+              ["ProtTrans t5_xl_bfd", null, 0.239, 0.334, null, null, null, null, null],
+              ["Tranception Small", 0.288, 0.119, 0.169, 0.287, 0.349, 0.319, 0.27, 0.258],
+              ["Tranception Medium", 0.349, 0.189, 0.256, 0.349, 0.285, 0.409, 0.362, 0.342],
+              ["Tranception Large", 0.375, 0.197, 0.284, 0.401, 0.289, 0.415, 0.389, 0.381],
+              ["ESM-1v", 0.385, 0.279, 0.266, 0.39, 0.268, 0.431, 0.362, 0.476],
+              ["ESM-1b", 0.399, 0.271, 0.343, 0.428, 0.289, 0.427, 0.351, 0.5],
+              ["ESM2 t12", 0.325, 0.214, 0.216, 0.314, 0.292, 0.364, 0.218, 0.439],
+              ["ESM2 t30", 0.392, 0.288, 0.317, 0.391, 0.328, 0.425, 0.305, 0.51],
+              ["ESM2 t33", 0.419, 0.33, 0.392, 0.425, 0.339, 0.415, 0.338, 0.523],
+              ["ESM2 t36", 0.41, 0.327, 0.351, 0.417, 0.322, 0.425, 0.379, 0.509],
+              ["ESM2 t48", 0.405, 0.311, 0.252, 0.405, 0.318, 0.425, 0.388, 0.488],
+              ["CARP", 0.373, 0.288, 0.333, 0.395, 0.274, 0.419, 0.364, 0.414],
+              ["ESM-if1", 0.422, 0.395, 0.409, 0.368, 0.392, 0.403, 0.324, 0.624],
+              ["MIF-ST", 0.401, 0.4, 0.406, 0.39, 0.323, 0.432, 0.373, 0.486],
+              ["SaProt Masked", 0.456, 0.382, null, 0.459, 0.382, 0.485, 0.371, 0.583],
+              ["SaProt Unmasked", 0.447, 0.376, 0.359, 0.45, 0.376, 0.46, 0.372, 0.577],
+              ["ProtSSN k20_h512", 0.444, 0.419, 0.442, 0.458, 0.371, 0.436, 0.387, 0.566],
+              ["ProtSSN Ensemble", 0.451, 0.425, 0.44, 0.466, 0.371, 0.451, 0.398, 0.568]
+            ]
+          }
+        ],
+        "source": "https://elifesciences.org/articles/98033/figures#table1",
+        "focus": "ProtSSN",
+        "order": 1
+      },
+      "fold": {
+        "type": "multi",
+        "decimals": 3,
+        "top": 0.5,
+        "cols": ["AlphaFold2", "ESMFold"],
+        "source": "https://elifesciences.org/articles/98033/figures#table2",
+        "groups": [
+          {
+            "label": "ΔTm",
+            "zh": "ΔTm",
+            "metric": "Spearman ρ",
+            "rows": [
+              ["ESM-if1", 0.395, 0.371],
+              ["MIF-ST", 0.4, 0.378],
+              ["k30_h1280", 0.384, 0.37],
+              ["k30_h768", 0.359, 0.356],
+              ["k30_h512", 0.413, 0.399],
+              ["k20_h1280", 0.415, 0.391],
+              ["k20_h768", 0.415, 0.403],
+              ["k20_h512", 0.419, 0.395],
+              ["k10_h1280", 0.406, 0.391],
+              ["k10_h768", 0.4, 0.391],
+              ["k10_h512", 0.383, 0.364]
+            ]
+          },
+          {
+            "label": "ΔΔG",
+            "zh": "ΔΔG",
+            "metric": "Spearman ρ",
+            "rows": [
+              ["ESM-if1", 0.457, 0.488],
+              ["MIF-ST", 0.438, 0.423],
+              ["k30_h1280", 0.396, 0.39],
+              ["k30_h768", 0.378, 0.366],
+              ["k30_h512", 0.408, 0.394],
+              ["k20_h1280", 0.429, 0.41],
+              ["k20_h768", 0.419, 0.397],
+              ["k20_h512", 0.441, 0.432],
+              ["k10_h1280", 0.426, 0.411],
+              ["k10_h768", 0.414, 0.4],
+              ["k10_h512", 0.424, 0.414]
+            ]
+          },
+          {
+            "label": "ProteinGym · Interaction",
+            "zh": "ProteinGym · 相互作用",
+            "metric": "Spearman ρ",
+            "rows": [
+              ["ESM-if1", 0.351, 0.259],
+              ["MIF-ST", 0.39, 0.327],
+              ["k30_h1280", 0.398, 0.373],
+              ["k30_h768", 0.4, 0.374],
+              ["k30_h512", 0.4, 0.372],
+              ["k20_h1280", 0.399, 0.365],
+              ["k20_h768", 0.401, 0.37],
+              ["k20_h512", 0.406, 0.371],
+              ["k10_h1280", 0.396, 0.365],
+              ["k10_h768", 0.379, 0.349],
+              ["k10_h512", 0.389, 0.364]
+            ]
+          },
+          {
+            "label": "ProteinGym · Catalysis",
+            "zh": "ProteinGym · 催化",
+            "metric": "Spearman ρ",
+            "rows": [
+              ["ESM-if1", 0.386, 0.368],
+              ["MIF-ST", 0.408, 0.388],
+              ["k30_h1280", 0.443, 0.439],
+              ["k30_h768", 0.442, 0.436],
+              ["k30_h512", 0.447, 0.442],
+              ["k20_h1280", 0.446, 0.441],
+              ["k20_h768", 0.449, 0.442],
+              ["k20_h512", 0.449, 0.439],
+              ["k10_h1280", 0.44, 0.434],
+              ["k10_h768", 0.431, 0.421],
+              ["k10_h512", 0.44, 0.432]
+            ]
+          }
+        ]
+      }
+    },
+    "bibtex": "@article{tan2025protssn,\n  article_type = {journal},\n  title = {Semantical and geometrical protein encoding toward enhanced bioactivity and thermostability},\n  author = {Tan, Yang and Zhou, Bingxin and Zheng, Lirong and Fan, Guisheng and Hong, Liang},\n  editor = {Koo, Peter and Cui, Qiang},\n  volume = 13,\n  year = 2025,\n  month = {may},\n  pub_date = {2025-05-02},\n  pages = {RP98033},\n  citation = {eLife 2025;13:RP98033},\n  doi = {10.7554/eLife.98033},\n  url = {https://doi.org/10.7554/eLife.98033},\n  journal = {eLife},\n  issn = {2050-084X},\n  publisher = {eLife Sciences Publications, Ltd},\n}"
   }
 }

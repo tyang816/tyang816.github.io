@@ -1,0 +1,17 @@
+{% assign cn = false %}{% if page.lang == 'zh-CN' %}{% assign cn = true %}{% endif %}
+<figure class="figure-card rem-results">
+  <h3>{% if cn %}同一批实验，换一个问题{% else %}Two questions about the same ten measurements{% endif %}</h3>
+  <fieldset>
+    <legend>{% if cn %}哪些结果算命中？{% else %}What counts as a hit?{% endif %}</legend>
+    {% for n in (1..2) %}
+      {% if n == 1 %}{% assign count = 8 %}{% else %}{% assign count = 3 %}{% endif %}
+      <input type="radio" id="endpoint-{{ n }}" name="endpoint" {% if n == 1 %}checked{% endif %}>
+      <label for="endpoint-{{ n }}">{% if n == 1 %}{% if cn %}活性提高{% else %}Activity improved{% endif %}{% else %}{% if cn %}活性和热稳定性都提高{% else %}Both properties improved{% endif %}{% endif %}</label>
+      <div class="rem-readout" aria-live="polite">
+        <b>{{ count }} / 10 · {{ count | times: 10 }}%</b>
+        <div class="rem-dots" aria-hidden="true">{% for i in (1..10) %}<span{% if i <= count %} class="pass"{% endif %}></span>{% endfor %}</div>
+      </div>
+    {% endfor %}
+  </fieldset>
+  <figcaption class="figure-note">{% if cn %}每个圆点代表一个实测候选，实心点只表示数量。两次统计都以 10 为分母，比较对象是实验所用的 C3 模板。{% else %}One dot per tested candidate, grouped by outcome. Both counts use all ten candidates as the denominator and the C3 template as the reference.{% endif %} <a href="https://academic.oup.com/bioinformatics/article/41/Supplement_1/i401/8199374">{% if cn %}图 3d、e{% else %}Figure 3d–e{% endif %}</a></figcaption>
+</figure>
