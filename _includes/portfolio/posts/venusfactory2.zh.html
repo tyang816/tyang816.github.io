@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusrem-harness/style.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/venus-study.css"><link rel="stylesheet" href="/portfolio/reader/reader12.css"><script defer src="/portfolio/reader/reader12.js"></script><script defer src="/portfolio/reader/assets/js/venus-study.js"></script></head>
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusrem-harness/style.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/venus-study.css"><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=20"><script defer src="/portfolio/reader/reader12.js?v=20"></script><script defer src="/portfolio/reader/assets/js/venus-study.js"></script></head>
 <body class="reading12 board12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=2">博客</a>
 <span class="spacer"></span><span class="readPercent" aria-label="阅读进度">0%</span><a class="language" hreflang="en" href="/blogs/venusfactory2/">EN</a><button id="night12" type="button" aria-label="切换主题">☾</button></div>
@@ -15,7 +15,7 @@
       
       <a href="#cite">引用</a>
     </nav></div></header>
-<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 6h6v6h-6Z"/><path fill="var(--mint)" d="M9 3h6v6h-6Z"/><path fill="var(--sun)" d="M18 0h6v6h-6Z"/><path fill="var(--blue)" d="M27 9h6v6h-6Z"/><path fill="var(--mint)" d="M36 6h6v6h-6Z"/><path fill="var(--sun)" d="M45 3h6v6h-6Z"/><path fill="var(--blue)" d="M54 0h6v6h-6Z"/><path fill="var(--mint)" d="M63 9h6v6h-6Z"/><path fill="var(--sun)" d="M72 6h6v6h-6Z"/><path fill="var(--blue)" d="M81 3h6v6h-6Z"/></svg><span>研究博客 &nbsp; / &nbsp; 11</span><i></i><time datetime="2026-03-28" aria-label="arXiv v1 · 2026.03.28" title="arXiv v1 · 2026.03.28">arXiv v1 · 2026.03.28</time></div><article class="research-post page">
+<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 6h6v6h-6Z"/><path fill="var(--mint)" d="M9 3h6v6h-6Z"/><path fill="var(--sun)" d="M18 0h6v6h-6Z"/><path fill="var(--blue)" d="M27 9h6v6h-6Z"/><path fill="var(--mint)" d="M36 6h6v6h-6Z"/><path fill="var(--sun)" d="M45 3h6v6h-6Z"/><path fill="var(--blue)" d="M54 0h6v6h-6Z"/><path fill="var(--mint)" d="M63 9h6v6h-6Z"/><path fill="var(--sun)" d="M72 6h6v6h-6Z"/><path fill="var(--blue)" d="M81 3h6v6h-6Z"/></svg><span>研究博客 &nbsp; / &nbsp; 11</span><i></i><time datetime="2026-03-28" aria-label="arXiv v1 · 2026.03.28" title="arXiv v1 · 2026.03.28">arXiv v1 · 2026.03.28</time><span class="readtime20">阅读约 7 分钟</span></div><article class="research-post page">
       <header class="post-header">
         <p class="post-date">科研智能体 · arXiv:2603.27303</p>
         <div class="post-title-row">
@@ -66,6 +66,8 @@
   <p>VenusFactory2 和第二名差得最多的是问答题，88.8 对 67.1，差了 21.7 分。到了任务题，Gemini 3 Pro 追到只差 3.5 分。项目题的第二名换成了 Claude 3.7 Sonnet，差距是 7 分。</p>
   <p>再点一下 DeepSeek-V3.1。它在任务题上得了 67.2 分，项目题只得了 18.2 分。可同一张图里，DeepSeek-Chat 却从 60.7 升到 66.4。两组题的内容不同，要弄明白前一个模型究竟在哪一步出了问题，还得翻回具体的回答。</p>
   <p>这里还藏着一个比较条件。九个通用模型答题时关闭了外网访问。另两个智能体 ProtAgent 和 SciToolAgent 虽然接入了和 VenusFactory2 相同的计算工具库，但按<a href="https://arxiv.org/pdf/2603.27303v1#page=15">论文方法部分</a>的描述，它们用 GPT-4o 做推理，VenusFactory2 用的是 Claude 3.7 Sonnet。要量出分工协作本身的贡献，我还想看一组连底层模型也相同的对照。</p>
+  <p><a href="https://arxiv.org/pdf/2603.27303v1#page=56">附录图 E4</a>里还有一组很容易和主榜混在一起的比较。确定推理模型之前，我们把四个候选分别放进智能体框架里做过评测。在那一轮里，Claude 3.7 Sonnet 在三个层级上分别得到 0.79、0.85 和 0.83。把这些数字乘上一百，看上去就能和标题图里的分数排在一起了。可是参加比较的对手换了，判断答案的具体标准也换了。</p>
+  <p>还有一个值得追问的细节。挑选推理模型和后来比较完整系统时，用到了同一个基准。如果换一批由开发团队之外的研究者提出的新问题，原来的选择还会占多大优势？我尤其想看这样的请求。提问的人觉得某个前提在自己实验室里人人都知道，顺手就省略了。智能体能不能察觉少了这一条信息，可能比它能列出多少个可用工具更影响答案。</p>
 </section>
 
 <section class="post-section" id="score">
@@ -80,6 +82,8 @@
     <p class="figure-note">这里仅演示排名权重。实际得分还要乘以胜场数。<a href="https://arxiv.org/pdf/2603.27303v1#page=15">公式 4</a></p>
   </div>
   <p>现在可以回到开头了。假设 12 份回答都漏掉了一项关键证据，两两比较仍然可以排出第一名。反过来，即便几份回答都够好，评审也会在它们之间分出高下。所以 78.8 分说明了 VenusFactory2 在这组对手中的相对表现。拿它乘以 30 去估算做成了多少个项目，就把相对得分当成了完成率。</p>
+  <p>十二份回答两两配对，一道题就有六十六组。按每对判断一次来算，一百四十八道题合起来能形成 9,768 组比较。听起来样本量很大，但同一份回答会出现在其中十一组里，项目级问题从头到尾也只有三十道。换不同对手反复比较，能让我们更清楚这份回答排在什么位置，却没有给基准增加新的科研问题。</p>
+  <p>名次加权还有个有意思的后果。假设一份回答赢了七次，排在第三名时，乘数是十二分之十。要是排到第五名，乘数就变成十二分之八。同样的胜场数，因为其余回答之间的胜负分布有所变化，最后也可能拿到不同的分数。比较同一个系统的两个版本时，我会希望把对手名单固定下来，以免一项分数提升同时有几种解释。</p>
 </section>
 
 <section class="post-section" id="tools">
@@ -87,12 +91,15 @@
   <p>在 <a href="/zh/blogs/venusfactory/">第一版 VenusFactory</a> 里，研究者知道要做什么分析，再去选相应的工具。第二版遇到的问题往往更早一步。研究者描述了想弄清的事，现有工具能回答的却只是其中一部分。剩下的怎么办？</p>
   <p>论文里有个很直观的例子。系统收到一项致敏性预测需求，检查工具库时发现缺了这个功能。机器学习智能体为此写了程序，把得到的预测模型封装成可重复调用的工具。下一个人再问同类问题，工具库里就多了一个选项。这是标题里 <em>self-evolving</em> 的具体含义。负责对话的语言模型本身没有因此更新权重。</p>
   <p>另外三个角色也各有分工。负责项目的智能体要找研究者问清楚限制条件，计算生物学智能体要核对现有工具能回答哪些问题。最后，负责审阅的智能体拿着运行日志和结果，一项项检查报告里的说法。对我来说，最值得保留的是这份记录。有了它，读者能查到报告里的一句话究竟来自哪一次计算。</p>
+  <p>读到<a href="https://arxiv.org/pdf/2603.27303v1#page=48">补充表 C10</a>时，有个很小的例子让我印象特别深。用户问一个蛋白质上某个位置的情况，问题里写的残基身份和原始记录对不上。几份回答都读起来头头是道，却悄悄接受了提问中的前提。VenusFactory2 指出了这处矛盾。读者只要回到原始记录就能检查这一点，用不着先相信任何一个模型对生物学机制的解释。</p>
+  <p>这也让负责审查的智能体有了一个可以检查的标准。一份好报告应当让人分得清楚，究竟是输入和记录矛盾，工具调用出了故障，还是计算顺利完成却没有得出明确结论。这三种情况都可能让回答停在“没有结果”，但研究者下一步要解决的麻烦完全不同。这个案例说明系统能够发现其中一类错误。换到一条更陌生的记录，类似前提被写错时有多大概率能被发现，还得另做统计。</p>
 </section>
 
 <section class="post-section" id="cases">
   <h2>找回一个已知答案，能证明什么？</h2>
   <p><a href="https://arxiv.org/pdf/2603.27303v1#page=4">图 2</a> 里有两个例子。第一个例子里，系统找回了已有研究报道的 PET 水解酶 KbPETase。因为事先知道答案，我们有办法核对它有没有找到目标。如果把这件事写成发现了一种新酶，读者就会高估这次验证的范围。</p>
   <p>第二个例子里，研究者关心的是 VHH 抗体多处变化同时出现时的表现，手头的工具却只给出了单处变化的分数。系统补上了一段分析，论文再把预测与已有实验数据对照。这个案例让我看到，工具确实可以运行成功，同时只回答了原问题的一半。</p>
+  <p>我也会用同样的眼光去读<a href="https://arxiv.org/pdf/2603.27303v1#page=54">附录 E</a> 的图。图 E2 那条线记的是截至当前最好的一次成绩。即使后来每次尝试都比以前更差，这条线也只能上升或保持水平。把每次尝试的散点和图 E3 中各模型得到的尝试次数放在旁边，才看得出最后那个看似轻松的结果背后究竟做了多少轮探索。</p>
   <p>所以再看那 30 道项目题，我最想多读一页材料。挑一道题，把最初的要求、实际跑出的结果和最后写进报告的结论并排放好。看看从哪一句开始，作者还欠读者一个实验。</p>
 </section>
 

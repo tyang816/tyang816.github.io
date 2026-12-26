@@ -1,13 +1,13 @@
 ---
 permalink: /zh/blogs/venusvaccine/
-title: "不靠序列相似性，给保护性抗原排序"
+title: "Immunogenicity Prediction with Dual Attention Enables Vaccine Target Selection"
 layout: pixel-blog
 project: venusvaccine
 section: overview
 lang: zh-CN
 alt_url: /blogs/venusvaccine/
 author_profile: true
-description: VenusVaccine 用双注意力把序列编码器、三维结构表示和理化描述符融合在一起，并为细菌、病毒和肿瘤抗原各保留一套检查点，在动物实验之前给候选排序。
+description: "VenusVaccine 选出的 123 条记录涵盖了全部 11 个已知阳性。我们能从中推断出另外 112 条的结果吗？"
 redirect_from:
 - /zh/projects/venusvaccine/
 - /zh/pub/venusvaccine/

@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusrem-harness/style.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/venus-study.css"><link rel="stylesheet" href="/portfolio/reader/reader12.css"><script defer src="/portfolio/reader/reader12.js"></script><script defer src="/portfolio/reader/assets/js/venus-study.js"></script></head>
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusrem-harness/style.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/venus-study.css"><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=20"><script defer src="/portfolio/reader/reader12.js?v=20"></script><script defer src="/portfolio/reader/assets/js/venus-study.js"></script></head>
 <body class="reading12 board12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=2">博客</a>
 <span class="spacer"></span><span class="readPercent" aria-label="阅读进度">0%</span><a class="language" hreflang="en" href="/blogs/venusfactory/">EN</a><button id="night12" type="button" aria-label="切换主题">☾</button></div>
@@ -15,7 +15,7 @@
       
       <a href="#cite">引用</a>
     </nav></div></header>
-<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 3h6v6h-6Z"/><path fill="var(--mint)" d="M9 0h6v6h-6Z"/><path fill="var(--sun)" d="M18 9h6v6h-6Z"/><path fill="var(--blue)" d="M27 6h6v6h-6Z"/><path fill="var(--mint)" d="M36 3h6v6h-6Z"/><path fill="var(--sun)" d="M45 0h6v6h-6Z"/><path fill="var(--blue)" d="M54 9h6v6h-6Z"/><path fill="var(--mint)" d="M63 6h6v6h-6Z"/><path fill="var(--sun)" d="M72 3h6v6h-6Z"/><path fill="var(--blue)" d="M81 0h6v6h-6Z"/></svg><span>研究博客 &nbsp; / &nbsp; 18</span><i></i><time datetime="2025-07" aria-label="正式发表 · 2025.07" title="正式发表 · 2025.07">正式发表 · 2025.07</time></div><article class="research-post page">
+<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 3h6v6h-6Z"/><path fill="var(--mint)" d="M9 0h6v6h-6Z"/><path fill="var(--sun)" d="M18 9h6v6h-6Z"/><path fill="var(--blue)" d="M27 6h6v6h-6Z"/><path fill="var(--mint)" d="M36 3h6v6h-6Z"/><path fill="var(--sun)" d="M45 0h6v6h-6Z"/><path fill="var(--blue)" d="M54 9h6v6h-6Z"/><path fill="var(--mint)" d="M63 6h6v6h-6Z"/><path fill="var(--sun)" d="M72 3h6v6h-6Z"/><path fill="var(--blue)" d="M81 0h6v6h-6Z"/></svg><span>研究博客 &nbsp; / &nbsp; 18</span><i></i><time datetime="2025-07" aria-label="正式发表 · 2025.07" title="正式发表 · 2025.07">正式发表 · 2025.07</time><span class="readtime20">阅读约 7 分钟</span></div><article class="research-post page">
       <header class="post-header">
         <p class="post-date">蛋白质语言模型 · ACL 2025 · System Demonstrations</p>
         <div class="post-title-row">
@@ -29,6 +29,8 @@
       </header>
       <section class="post-lede" id="overview">
   <p>把 ESM2 的主干参数冻结，只训练输出层，在 DeepSol 上能得到 66.52% 的准确率。改用 LoRA，准确率升到 74.41%。如果只看这组结果，我大概会说，微调很值得。</p>
+  <p>也有一些比较完全无法从表里做出来。翻到<a href="https://aclanthology.org/2025.acl-demo.23.pdf#page=5">表三</a>，每个基础模型对应的 SES-Adapter 那一行都有七列写着横线。对这些列，论文没有给出能和冻结方法、LoRA 一起排次序的成绩。把横线填成零，等于凭空算了一次失败。如果只给某一种方法悄悄删掉这些列，最后比较的任务范围又会变得不一样。所以交互图里保留了这些空缺。</p>
+  <p>另一个界限来自训练本身的随机波动。论文第五节给出了统一的训练设置和一个固定的随机种子，方便后来的人回到当时那次运行。要知道换一次初始化，原来微弱的领先还能不能保持，这样一组记录就不够了。表二里几次幅度很大的反转值得继续追问，有些很小的胜负却可能换一次训练就不再出现。只统计拿了几次第一，就看不出两者有什么差别了。</p>
   <p>再翻到同一张表的 GO-CC 一栏。还是 ESM2，还是这两种训练方式，F₁ 最大值却从 57.74 降到了 46.09。更有意思的是，换掉 ESM2，另外三个模型在这两项任务上也都一升一降。</p>
   <p>这正是我们做 VenusFactory 时想让人看清的事。读到“微调有用”，我想知道它在哪些数据集上成立，换个模型之后还成不成立。为此，我们把数据检索、训练和评测放进了同一个开源工具包。</p>
 </section>
@@ -296,6 +298,9 @@
 
   <p>只换一份可溶性数据，也足以改变结论。在 DeepSol 上，四个模型的 LoRA 分数都高于 Freeze。切到 DeepSoluE，只有 ProtBert 还在涨，从 53.55 到 55.32。ESM2 的差距很小，54.58 对 54.23。单次实验里这 0.35 个百分点的差距，值得用不同随机种子再试几次。</p>
   <p>我把两张表中同一模型、同一数据集下的 LoRA 和 Freeze 逐一配对。88 组里，LoRA 有 56 组更高，32 组更低。这样的计数能保留每次比较的方向，不过在两个任务上各赢一次，差距可能是零点几分，也可能是十几分。</p>
+  <p>在看参数量之前，不妨把目光移到另外两列。用 ProtBert 做二分类定位，换成 LoRA，准确率从 87.85 提高到 92.30。还是这个模型，换到允许多个标签的定位任务，最大 F₁ 却从 77.85 掉到了 43.25。一篇很短的摘要完全可以把这两列都叫做“蛋白质定位”。可如果读者手里的基础模型恰好就是 ProtBert，只看其中一列，很可能会做出截然相反的选择。</p>
+  <p>可以想象一个同时出现在两处细胞区室的蛋白质。二分类问题可能只问它是不是与膜有关。多标签问题里，模型需要尽量找回所有正确注释，又得少报那些不该出现的注释。第一问答对了，离第二问还有相当长的距离。模型能不能把两个标签都找回来，找到之后会不会又多报一个，都影响最后的结果。</p>
+  <p>最大 F₁ 这个指标也有一个容易忽略的细节。移动判断阈值，模型愿意交出来的标签就会改变。评测会按照约定比较不同阈值下精确率和召回率的平衡，取其中最好的那个值。读者接到一批新数据时应该把线画在哪里，或者固定同一条线以后模型的名次会不会变，单看这个最高分还不知道。</p>
 </section>
 
 <section class="post-section" id="sizes">
@@ -337,6 +342,8 @@
 
   <p>换成 ProtT5-XL-U50，LoRA 有 400 万个参数要训练，比 ESM2 多，占比却只有 0.33%，低于 ESM2 的 0.56%。两个数字都对。谈训练规模时，我会把分子和分母一起写出来。</p>
   <p>还要留意输入的差别。论文里的 SES-Adapter 多看了结构信息。它和 LoRA 相差几分，里面既有适配方式的影响，也有输入的影响。要单独量出结构信息的贡献，需要另外做一组控制输入的实验。</p>
+  <p>把额外的参数放回具体任务里看，差异更直观。DeepSol 上，ESM2 从 LoRA 换到 SES-Adapter，准确率又提高了 1.10 个百分点。换成 Ankh-Large，同样的改动反而降低了 0.90 个百分点。增加可以训练的参数，带来了一种处理信息的新办法。原有的表示已经捕捉到了什么，会影响新办法还有多少发挥的余地。</p>
+  <p>参数量能很方便地写进一张表里，但读者实际等一次结果要多久，还牵涉另外几笔开销。冻结的模型依然要把输入变成向量，用到结构的方法可能还需要事先准备坐标。表七详细交代了哪些权重会更新。至于准备这批数据花了多少时间，以及用户从提出问题到拿到结果要等多久，得另外去测。</p>
 </section>
 
 <section class="post-section" id="system">
@@ -344,6 +351,8 @@
   <p>看到两个都叫“定位预测”的结果，很容易以为它们能直接比较。论文里有三个名字相近的数据集。DeepLocBinary 是二分类，DeepLocMulti 是多分类，DeepLoc2Multi 允许多个标签。前两个报准确率，最后一个报最大 F₁。连测试集大小也不同，分别是 1,728、2,742 和 2,744。</p>
   <p>这些区别藏在<a href="https://aclanthology.org/2025.acl-demo.23.pdf#page=12">附录表 8</a>里，却决定了前面的分数应该怎么读。VenusFactory 把数据拆分、标签与评测方式一起整理，保留每个任务自己的定义。网页界面和命令行用的是同一套数据约定。</p>
   <p>另一个常见问题是同一个蛋白质有好几份记录。UniProt 提供序列和注释，RCSB PDB 收录实验结构，AlphaFold DB 提供预测结构，InterPro 描述家族和功能域。把检索和评测放在一起，复查一个结果时就更容易分清数据来自哪里。</p>
+  <p>为什么这么在意具体的数据划分？举一个发生在我们自己两篇论文之间的小例子。<a href="/zh/blogs/protsolm/">ProtSolM 原论文</a>里的 PDBSol 测试集有 3,230 条蛋白质记录，VenusFactory 附录中 PSM 那一行列出的却是 3,208 条。即使名字指向同一批原始材料，光是这两个数量，就足以让我在合并准确率排名之前先停一下，去逐项核对实际参加测试的是哪些样本。</p>
+  <p>突变效应评测也有类似的问题。附录 C 说明，两项 FLIP 任务这里只用了抽样划分。原基准里的其他划分可以刻意把某种差异留在训练集与测试集之间，专门考察跨过这道差异的能力。在本文采用的抽样规则下得到一个很高的分数，还不能推断换成原基准提供的每一种划分，表现都一样好。</p>
 </section>
 
 <section class="post-section" id="reading">

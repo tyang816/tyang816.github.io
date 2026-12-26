@@ -1,12 +1,12 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css"><script defer src="/portfolio/reader/reader12.js"></script><script defer src="/portfolio/reader/assets/js/project-tabs.js"></script></head>
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=20"><script defer src="/portfolio/reader/reader12.js?v=20"></script><script defer src="/portfolio/reader/assets/js/project-tabs.js"></script></head>
 <body class="reading12 prose12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=4">博客</a>
 <span class="spacer"></span><span class="readPercent" aria-label="阅读进度">0%</span><a class="language" hreflang="en" href="/blogs/peta/">EN</a><button id="night12" type="button" aria-label="切换主题">☾</button></div>
-<div class="progress12"><i></i></div><div class="jump12"><nav aria-label="文章目录"><a href="#part-1">在分词器家族之间做受控比较</a><a href="#part-2">压缩、词表大小，以及随任务而变的迁移</a><a href="#part-3">快速开始</a><a href="#part-4">按任务选择词的分辨率</a><a href="#part-5">引用</a></nav></div></header>
-<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 3h6v6h-6Z"/><path fill="var(--mint)" d="M9 0h6v6h-6Z"/><path fill="var(--sun)" d="M18 9h6v6h-6Z"/><path fill="var(--blue)" d="M27 6h6v6h-6Z"/><path fill="var(--mint)" d="M36 3h6v6h-6Z"/><path fill="var(--sun)" d="M45 0h6v6h-6Z"/><path fill="var(--blue)" d="M54 9h6v6h-6Z"/><path fill="var(--mint)" d="M63 6h6v6h-6Z"/><path fill="var(--sun)" d="M72 3h6v6h-6Z"/><path fill="var(--blue)" d="M81 0h6v6h-6Z"/></svg><span>研究博客 &nbsp; / &nbsp; 35</span><i></i><time datetime="2024-08-02" aria-label="正式发表 · 2024.08.02" title="正式发表 · 2024.08.02">正式发表 · 2024.08.02</time></div><section class="plain post12" itemprop="text">
+<div class="progress12"><i></i></div><div class="jump12"><nav aria-label="文章目录"><a href="#part-1">切词</a><a href="#part-2">胜场</a><a href="#part-3">分任务看</a><a href="#part-4">对照实验</a><a href="#part-5">引用</a></nav></div></header>
+<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 3h6v6h-6Z"/><path fill="var(--mint)" d="M9 0h6v6h-6Z"/><path fill="var(--sun)" d="M18 9h6v6h-6Z"/><path fill="var(--blue)" d="M27 6h6v6h-6Z"/><path fill="var(--mint)" d="M36 3h6v6h-6Z"/><path fill="var(--sun)" d="M45 0h6v6h-6Z"/><path fill="var(--blue)" d="M54 9h6v6h-6Z"/><path fill="var(--mint)" d="M63 6h6v6h-6Z"/><path fill="var(--sun)" d="M72 3h6v6h-6Z"/><path fill="var(--blue)" d="M81 0h6v6h-6Z"/></svg><span>研究博客 &nbsp; / &nbsp; 35</span><i></i><time datetime="2024-08-02" aria-label="正式发表 · 2024.08.02" title="正式发表 · 2024.08.02">正式发表 · 2024.08.02</time><span class="readtime20">阅读约 8 分钟</span></div><section class="plain post12" itemprop="text">
             
 
 
@@ -35,10 +35,8 @@
 
             <header class="project-hero">
   <p class="project-kicker">Journal of Cheminformatics 2024 · 分词 · 蛋白质迁移学习</p>
-  <h1>在受控预训练下重新看蛋白质的默认分词器</h1>
-  <p class="project-lede">
-    把一个氨基酸当成一个词，是设计选择，不是必须。PETA 在对齐的预训练和微调下，比较逐残基、BPE 和 Unigram，词表从 50 到 3,200，看词的粒度怎样同时改压缩和下游迁移。
-  </p>
+  <h1 lang="en">PETA: evaluating the impact of protein transfer learning with sub-word tokenization on downstream applications</h1>
+  <p class="project-lede">假如让蛋白质语言模型自己编一本词典，它会满足于二十个词吗？我们试了一圈，赢过默认分词方式次数最多的，是一本只有五十个词的小词典。可在一项很难的分类任务上，连这样小幅度的扩充也要付出代价。</p>
   <p class="project-authors">
     Yang Tan, Mingchen Li, Ziyi Zhou, Pan Tan, Huiqun Yu, Guisheng Fan, Liang Hong
   </p>
@@ -47,95 +45,96 @@
     <a class="project-btn project-btn--ghost" href="https://github.com/mingchen-li/ProteinPretraining" target="_blank" rel="noopener noreferrer">代码</a>
   </div>
 </header>
-
-<p>
-  几乎每个蛋白质语言模型都继承同一个默认：一个氨基酸等于一个词。这个约定让词表保持紧凑，预训练也围着单残基预测转，代价是大蛋白上的序列上下文很长。在自然语言处理里，子词分词用更大的词表换更短的序列，把常见片段合并成一个单元，既改变压缩，也改变模型预测的基本单位。
-</p>
-<p>
-  因为「一个残基，一个词」成了未经检验的默认，很少有基准在其他条件都不动的情况下，单独看蛋白质模型改用子词之后到底发生了什么。PETA 发表于 <em>Journal of Cheminformatics</em>（2024）。它固定模型架构、预训练预算和微调配方，只改变分词器，于是压缩和预测粒度对下游迁移的影响可以单独、干净地量出来。
-</p>
-
-<section class="project-section">
-  <h2 id="part-1">在分词器家族之间做受控比较</h2>
-  <p>
-    所有模型都在 <a href="https://github.com/mingchen-li/ProteinPretraining" target="_blank" rel="noopener noreferrer">ProteinPretraining</a> 上预训练，架构和计算预算大致对齐。比较的是逐残基基线，以及词表从 50 到 3,200 的 BPE 和 Unigram 子词分词器。下游适配走 <code>peta/train.py</code>，池化、数值精度和骨架更新规则在各词表之间保持一致，训练配方的差别不会混进比较。
-  </p>
-  <div class="project-table-wrap">
-    <div class="wide12" tabindex="0"><table class="project-table project-table--prose">
-      <thead>
-        <tr>
-          <th>组件</th>
-          <th>配置 / 检查点</th>
-          <th>在 PETA 里的作用</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>逐残基基线</td>
-          <td><code>AI4Protein/deep_base</code>（词表大小 33）</td>
-          <td>一个残基一个词的参照模型</td>
-        </tr>
-        <tr>
-          <td>子词家族</td>
-          <td><code>AI4Protein/deep_bpe_*</code>（BPE）和 <code>AI4Protein/deep_unigram_*</code>（Unigram），词表 50 到 3,200</td>
-          <td>在预训练固定的前提下，改变序列压缩和预测单位</td>
-        </tr>
-        <tr>
-          <td>分词效果</td>
-          <td><code>MSLGAKPFGEKKFIEIKGRRM</code>（21 个残基）→ <code>M SLG AK PF GE KK FI EI KG RR M</code>（<code>deep_bpe_3200</code> 下 11 个词）</td>
-          <td>把常见的局部模体压成跨多个残基的子词单元</td>
-        </tr>
-        <tr>
-          <td>对齐的微调</td>
-          <td>在 ProteinPretraining 派生的检查点上运行 <code>peta/train.py</code></td>
-          <td>在所有词表上锁住池化、精度和骨架更新设置</td>
-        </tr>
-      </tbody>
-    </table>
-  </div></div>
-  <figure class="project-figure">
+  <p>做语言模型，很自然会先看训练损失曲线。这次它偏偏是最容易让我们看走眼的地方。一个模型每次猜回一个被遮住的氨基酸，另一个模型有时得一口气猜回好几个。两道题的备选答案数量不同，猜对一题能找回的信息量也不同。两边都学到了东西，损失数值却完全可能朝相反的方向走。</p>
+  <p>我和 Mingchen Li 是 PETA 的共同第一作者，一起做了研究设计、数据整理、代码实现和论文写作。我们想知道，分词上的一个改动能不能经得起换任务的考验，于是把 15 项任务分成五组来比较。有些任务有几套数据，或有好几种留出测试样本的办法，最后得到 33 项比较。现在再读结果，我还是会在词表大小为 100 的那一行停一下。同一行里，既有这项研究最漂亮的成绩之一，也有一次相当明显的退步。</p>
+<section class="project-section"><h2 id="part-1">一段蛋白质序列，读到哪里算一个词？</h2>
+  <p>想象有一本移除了所有空格的英文书。经常连在一起的几个字母，可能刚好构成一个单词，也可能跨过前一个词的结尾和后一个词的开头。即使还读不懂内容，靠统计规律也能把整本书压短。蛋白质序列面临类似的问题，好在它一开始就有一个自然的计量单位，单个氨基酸。</p>
+  <p>我们试了两种扩充词典的办法。字节对编码从很小的词表起步，把经常挨在一起出现的相邻单位合起来。Unigram 从更大的一批候选片段出发，估计每个片段对解释整批数据有多大帮助，再决定保留哪些。同一条序列往往有不止一种切法。一个分词器一眼认出的熟词，交给另一个分词器，可能就被拆成了好几道单独的选择题。</p>
+<figure class="project-figure">
     <img src="/portfolio/reader/peta.webp" alt="PETA 总览" loading="lazy" decoding="async">
     <figcaption>PETA 总览。PETA 在对齐的预训练和微调协议下，比较逐残基和子词蛋白质分词器。</figcaption>
   </figure>
+  <p>这件事会产生两次影响。第一次发生在输入端。我们给编码器留了 1,024 个位置，这里数的是词。一个词能容纳多个残基，读长序列时就有机会看到更大一段上下文。第二次发生在预测端。遮住一个长词，相当于同时拿走几个残基的信息，模型还得从更大的候选集合中猜出一个出现频率更低的组合。输入变短了，猜词的难度却可能上升。</p>
+  <p>比较时，各组都使用十二层的 RoFormer 架构，预训练语料来自 UniRef90。到了下游任务，我们把预训练编码器的参数固定下来，允许分类头根据标签学习。这样做有一个明确的后果。如果一开始的切词方式遗漏了某些有用的细节，编码器已经不能靠下游标签再把它们补回来。换成全参数微调，模型多了一次适应任务的机会，结果也可能随之改变。</p>
+  <p>另一个容易混淆的数字是候选类别的数目。论文里写的 20 只数构成蛋白质的标准氨基酸，软件中的词表还可能包含掩码、填充和序列边界等专用符号。两份记录的数字看起来不同，完全可能仍在使用同一种逐残基切词办法。先确认数的是哪类符号，再比较两个词表的大小，能少走不少弯路。</p>
 </section>
 
-<section class="project-section">
-  <h2 id="part-2">压缩、词表大小，以及随任务而变的迁移</h2>
-  <p>
-    在对齐的训练和微调下，序列压缩和下游迁移一起动，并且随任务和词表大小走不同的方向。没有一种分词器在每一个下游应用上都领先。
-  </p>
-  <p>
-    关键在于，只说「我们用了子词」而不写词表大小，是不完整的。50 个词的词表只在 33 个词的基础字母表上多了很少几次合并，序列仍然比较长，接近残基级切分。放到 3,200 个词，许多常见的多残基片段被合并，序列明显变短，模型的预测单位也远远超出单个氨基酸。在这一扫里把微调配方严格锁住，那些表现变化反映的就是分词本身，而不是超参数漂了。
-  </p>
+<section class="project-section"><h2 id="part-2">33 项比较赢了 22 项，一场胜利怎么算？</h2>
+  <p>读<a href="https://link.springer.com/article/10.1186/s13321-024-00884-3#Tab4">表 4</a> 时，先看一次胜负背后有多少次实验。扩展词表一侧有两种分词器、两种把整串词向量汇总成蛋白质表示的办法，每种组合换三个随机种子。对一个数据集或一种划分，先把十二次实验取平均。原始氨基酸字母表只有一种分词方式，平均的是六次实验。两边均值比完，扩展词表领先就记一场胜利。</p>
+<div class="project-table-wrap" tabindex="0"><table><caption>表 4 选列。每一项先对重复实验取均值，再与逐残基基线比较。</caption><thead><tr><th scope="col">词表</th><th scope="col">胜出项 / 33</th><th scope="col">适应度 / 17</th><th scope="col">定位 / 5</th><th scope="col">溶解性 / 5</th></tr></thead><tbody><tr><th scope="row">50</th><td>22</td><td>10</td><td>5</td><td>4</td></tr><tr><th scope="row">100</th><td>19</td><td>8</td><td>5</td><td>4</td></tr><tr><th scope="row">200</th><td>20</td><td>9</td><td>4</td><td>4</td></tr><tr><th scope="row">800</th><td>16</td><td>5</td><td>4</td><td>4</td></tr><tr><th scope="row">1600</th><td>15</td><td>5</td><td>4</td><td>4</td></tr><tr><th scope="row">3200</th><td>15</td><td>5</td><td>4</td><td>4</td></tr></tbody></table></div>
+  <p>这么算，定位任务上只领先一点点，和适应度任务上领先一大截，最后都是一票。已经有很多划分方式的研究问题，分到的票数也会更多。33 项比较里，有 17 项属于适应度预测，其中五项来自同一个 GB1 数据集。所以，词表大小为 50 时赢下 22 场，这个数字可以准确描述表里的胜负，却不能当作对 22 个彼此独立的生物学问题都得出了相同结论。</p>
+  <p>还要留意一处空白。预训练结果里报告了 400 词这一档，正式发表的下游汇总表却从 200 直接跳到了 800。下面的图保留了这个缺口。如果把这两点连成一条平滑的曲线，很容易让人以为我们已经知道表现具体从哪里开始下降。</p>
 </section>
 
-<section class="project-section">
-  <h2 id="part-3">快速开始</h2>
-  <p>
-    每个检查点都绑着自己的词表和切分边界。加载模型时必须带上匹配的分词器。例如 <code>AI4Protein/deep_bpe_3200</code> 配它的 3,200 词表分词器：
-  </p>
-  <div class="project-cite">
-<pre><code>from transformers import AutoTokenizer, AutoModelForMaskedLM
-
-tokenizer = AutoTokenizer.from_pretrained("AI4Protein/deep_bpe_3200")
-model = AutoModelForMaskedLM.from_pretrained("AI4Protein/deep_bpe_3200")
-
-sequence = "MSLGAKPFGEKKFIEIKGRRM"
-print(tokenizer.tokenize(sequence))
-# ['M', 'SLG', 'AK', 'PF', 'GE', 'KK', 'FI', 'EI', 'KG', 'RR', 'M']</code></pre>
-  </div>
+<section class="project-section"><h2 id="part-3">同一本词典，两个相反的结果</h2>
+  <p>把 GB1 和折叠分类两个面板一起展开。条形从中线往右，表示优于逐残基基线，往左则表示低于基线。各面板独立缩放，右侧两列分别列出实际得分及其变化量，沿用论文表 5 和表 6 的单位。秩相关乘以一百和百分比准确率，仍然要分开解读。</p>
+<div class="inspect20" style="display:grid;gap:.7rem;margin:1.4rem 0 2rem">
+<details open style="border:2px solid var(--edge,currentColor);padding:12px;box-shadow:3px 3px var(--rim,transparent)"><summary style="cursor:pointer;font-weight:bold">GB1 · 适应度</summary>
+<small style="display:block;margin:.9em 0">词表大小 / 得分 / 相对 20 词的变化量 · 秩相关 × 100</small>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>20</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50.0%;width:0.0%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">48.6</span><b style="text-align:right">—</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>50</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50%;width:17.35%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">50.3</span><b style="text-align:right">+1.7</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>100</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50%;width:49.0%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">53.4</span><b style="text-align:right">+4.8</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>200</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50%;width:18.38%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">50.4</span><b style="text-align:right">+1.8</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>800</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:25.5%;width:24.5%;height:.65em;top:.2em;background:#d76651"></i></span><span style="text-align:right">46.2</span><b style="text-align:right">−2.4</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>1600</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:28.56%;width:21.44%;height:.65em;top:.2em;background:#d76651"></i></span><span style="text-align:right">46.5</span><b style="text-align:right">−2.1</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>3200</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:32.65%;width:17.35%;height:.65em;top:.2em;background:#d76651"></i></span><span style="text-align:right">46.9</span><b style="text-align:right">−1.7</b></div>
+</details>
+<details style="border:2px solid var(--edge,currentColor);padding:12px;box-shadow:3px 3px var(--rim,transparent)"><summary style="cursor:pointer;font-weight:bold">折叠分类 · 超家族划分</summary>
+<small style="display:block;margin:.9em 0">词表大小 / 得分 / 相对 20 词的变化量 · 准确率 %</small>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>20</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50.0%;width:0.0%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">51.4</span><b style="text-align:right">—</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>50</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:45.92%;width:4.08%;height:.65em;top:.2em;background:#d76651"></i></span><span style="text-align:right">50.5</span><b style="text-align:right">−0.9</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>100</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:15.06%;width:34.94%;height:.65em;top:.2em;background:#d76651"></i></span><span style="text-align:right">43.7</span><b style="text-align:right">−7.7</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>200</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:15.97%;width:34.03%;height:.65em;top:.2em;background:#d76651"></i></span><span style="text-align:right">43.9</span><b style="text-align:right">−7.5</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>800</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:14.16%;width:35.84%;height:.65em;top:.2em;background:#d76651"></i></span><span style="text-align:right">43.5</span><b style="text-align:right">−7.9</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>1600</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:6.44%;width:43.56%;height:.65em;top:.2em;background:#d76651"></i></span><span style="text-align:right">41.8</span><b style="text-align:right">−9.6</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>3200</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:1.0%;width:49.0%;height:.65em;top:.2em;background:#d76651"></i></span><span style="text-align:right">40.6</span><b style="text-align:right">−10.8</b></div>
+</details>
+<details style="border:2px solid var(--edge,currentColor);padding:12px;box-shadow:3px 3px var(--rim,transparent)"><summary style="cursor:pointer;font-weight:bold">酵母蛋白相互作用</summary>
+<small style="display:block;margin:.9em 0">词表大小 / 得分 / 相对 20 词的变化量 · 准确率 %</small>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>20</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50.0%;width:0.0%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">69.9</span><b style="text-align:right">—</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>50</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50%;width:37.47%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">72.5</span><b style="text-align:right">+2.6</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>100</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50%;width:30.26%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">72.0</span><b style="text-align:right">+2.1</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>200</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50%;width:41.79%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">72.8</span><b style="text-align:right">+2.9</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>800</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50%;width:30.26%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">72.0</span><b style="text-align:right">+2.1</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>1600</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50%;width:49.0%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">73.3</span><b style="text-align:right">+3.4</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>3200</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50%;width:36.03%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">72.4</span><b style="text-align:right">+2.5</b></div>
+</details>
+<details style="border:2px solid var(--edge,currentColor);padding:12px;box-shadow:3px 3px var(--rim,transparent)"><summary style="cursor:pointer;font-weight:bold">溶解性二分类</summary>
+<small style="display:block;margin:.9em 0">词表大小 / 得分 / 相对 20 词的变化量 · 准确率 %</small>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>20</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50.0%;width:0.0%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">67.0</span><b style="text-align:right">—</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>50</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50%;width:30.26%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">69.1</span><b style="text-align:right">+2.1</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>100</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50%;width:37.47%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">69.6</span><b style="text-align:right">+2.6</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>200</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50%;width:46.12%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">70.2</span><b style="text-align:right">+3.2</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>800</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50%;width:46.12%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">70.2</span><b style="text-align:right">+3.2</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>1600</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50%;width:49.0%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">70.4</span><b style="text-align:right">+3.4</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>3200</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50%;width:41.79%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">69.9</span><b style="text-align:right">+2.9</b></div>
+</details>
+<details style="border:2px solid var(--edge,currentColor);padding:12px;box-shadow:3px 3px var(--rim,transparent)"><summary style="cursor:pointer;font-weight:bold">定位二分类</summary>
+<small style="display:block;margin:.9em 0">词表大小 / 得分 / 相对 20 词的变化量 · 准确率 %</small>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>20</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50.0%;width:0.0%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">91.3</span><b style="text-align:right">—</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>50</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50%;width:24.5%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">91.7</span><b style="text-align:right">+0.4</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>100</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50.0%;width:0.0%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">91.3</span><b style="text-align:right">0.0</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>200</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50.0%;width:0.0%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">91.3</span><b style="text-align:right">0.0</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>800</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:25.5%;width:24.5%;height:.65em;top:.2em;background:#d76651"></i></span><span style="text-align:right">90.9</span><b style="text-align:right">−0.4</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>1600</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:1.0%;width:49.0%;height:.65em;top:.2em;background:#d76651"></i></span><span style="text-align:right">90.5</span><b style="text-align:right">−0.8</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>3200</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:25.5%;width:24.5%;height:.65em;top:.2em;background:#d76651"></i></span><span style="text-align:right">90.9</span><b style="text-align:right">−0.4</b></div>
+</details>
+</div>
+  <p>先看最容易让人支持扩充词表的例子。GB1 的五种划分取平均，词表从 20 扩到 100，Spearman 秩相关从 0.486 升到 0.534。把同样的改动放到折叠分类的超家族划分里，准确率就从 51.4% 降到 43.7%。这里要在 1,195 种折叠类别里做选择。经常一起出现的一小段序列，可能方便某一项任务识别规律，却藏住另一项任务所需的区别。实验能确认两项结果的方向相反，究竟有哪些区别被藏住，还需要单独分析模型学到的表示。</p>
+  <p>再看酵母蛋白相互作用数据，就知道不能把这个例子简单归纳成“词表越小越好”。扩到 1,600 词时，准确率从 69.9% 提高到 73.3%。同样是这个大小，定位二分类从 91.3% 降到 90.5%，溶解性二分类又从 67.0% 升到 70.4%。甚至连“对溶解性有没有帮助”也得多问一句。预测连续数值的 Esol 用的是均方误差，越小越好。逐残基基线的 0.044，比表 6 里所有扩展词表的误差都低。</p>
 </section>
 
-<section class="project-section">
-  <h2 id="part-4">按任务选择词的分辨率</h2>
-  <p>
-    在蛋白质预训练里，一个词的定义不必在所有问题上都固定。以后的模型可以把分词粒度当成随任务对齐的设计选择：长上下文必须压缩时，用更强的子词合并；下游决定落在单残基分辨率时，保留更细的词表。PETA 提供的就是直接权衡这个取舍的受控参照。
-  </p>
-</section>
+<section class="project-section"><h2 id="part-4">挑词典之前，我会先换一次读出方式</h2>
+  <p>看完几张图，也许会有人问，值得花这么多时间研究词典吗？有没有可能，最后负责读这些词向量的分类头才是造成差异的原因？表 8 正好可以检查这一点。蛋白质相互作用预测里，词表大小为 1,600 时，平均池化得分 69.7，注意力池化得分 76.1。换回原来的字母表，两者对应的成绩是 70.1 和 72.8。用前一种读法，扩充词表还略微吃亏。换成后一种，就能看到 3.3 分的提升。</p>
+  <p>平均池化给每个词同样的权重。可当一个词能包含的残基数量不一样时，每个词权重相等，已经不能保证每个残基都得到同等对待。注意力池化则可以从任务数据里学习应该给哪些片段更多权重。即使最终只打算复用预训练编码器，报告结果时也值得把读出方式和分词器并排写出来。直接比较两个软件包，把全部差距归给它们各自的词典，很容易冤枉其中一个。</p>
+  <p>回到开头的训练曲线，还有一个很有意思的现象。表 2 中，字节对编码的词表从 50 扩展到 3,200，原始困惑度从 9.51 升到了 105.01。用论文提出的归一化指标，按表中的显示精度看，数值却从 1.05 降到了 1.00。到了下游，那个大词表在 33 项比较里只赢了 15 项。归一化调整了我们如何看待候选答案数量的变化，它没法把猜词这道练习题变成我们最终关心的考试。</p>
+  <p>现在再读一篇新的分词论文，我会想在同一页看到三项结果。固定窗口里究竟能装下多长的序列？编码器冻结后，配一个简单的读出层能做到什么程度？换一个读出层或换一种数据划分，哪些结论依然站得住？PETA 给了我充分的理由去试一本稍微大一点的词典。对我更有用的收获，是知道这条经验在哪些地方会失灵。</p>
 
+
+</section>
 <section class="project-section">
   <h2 id="part-5">引用</h2>
-  <p>如果使用 PETA，请引用：</p>
+  <p>引用 PETA 时可使用下方的论文信息。</p>
   <div class="project-cite">
 <pre><code>@article{tan2024peta,
   title={PETA: evaluating the impact of protein transfer learning with sub-word tokenization on downstream applications},
@@ -153,7 +152,7 @@ print(tokenizer.tokenize(sequence))
 
           </section>
         
-<div class="siblings12"><a href="/zh/blogs/ses-adapter/"><b>上一篇</b>在微调时把三维结构加进蛋白质语言模型</a><a href="/zh/blogs/protlgn/"><b>下一篇</b>Protein Engineering with Lightweight Graph Denoising Neural Networks</a></div>
+<div class="siblings12"><a href="/zh/blogs/ses-adapter/"><b>上一篇</b>Simple, Efficient, and Scalable Structure-Aware Adapter Boosts Protein Language Models</a><a href="/zh/blogs/protlgn/"><b>下一篇</b>Protein Engineering with Lightweight Graph Denoising Neural Networks</a></div>
 <footer class="end12"><a href="/zh/blogs/?page=4">← 博客</a><a href="/zh/">Yang Tan</a><a href="#top">回到顶部 ↑</a></footer></main>
 <dialog id="zoom12"><button type="button" aria-label="关闭">×</button><img alt=""></dialog>
 {% include analytics.html %}

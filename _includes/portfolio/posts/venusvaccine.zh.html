@@ -1,12 +1,12 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css"><script defer src="/portfolio/reader/reader12.js"></script><script defer src="/portfolio/reader/assets/js/project-tabs.js"></script></head>
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=20"><script defer src="/portfolio/reader/reader12.js?v=20"></script><script defer src="/portfolio/reader/assets/js/project-tabs.js"></script></head>
 <body class="reading12 prose12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=3">博客</a>
 <span class="spacer"></span><span class="readPercent" aria-label="阅读进度">0%</span><a class="language" hreflang="en" href="/blogs/venusvaccine/">EN</a><button id="night12" type="button" aria-label="切换主题">☾</button></div>
-<div class="progress12"><i></i></div><div class="jump12"><nav aria-label="文章目录"><a href="#part-1">多模态输入与推理流水线</a><a href="#part-2">为什么要三套分开的检查点</a><a href="#part-3">给免疫实验排队</a><a href="#part-4">引用</a></nav></div></header>
-<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h6v6h-6Z"/><path fill="var(--mint)" d="M9 9h6v6h-6Z"/><path fill="var(--sun)" d="M18 6h6v6h-6Z"/><path fill="var(--blue)" d="M27 3h6v6h-6Z"/><path fill="var(--mint)" d="M36 0h6v6h-6Z"/><path fill="var(--sun)" d="M45 9h6v6h-6Z"/><path fill="var(--blue)" d="M54 6h6v6h-6Z"/><path fill="var(--mint)" d="M63 3h6v6h-6Z"/><path fill="var(--sun)" d="M72 0h6v6h-6Z"/><path fill="var(--blue)" d="M81 9h6v6h-6Z"/></svg><span>研究博客 &nbsp; / &nbsp; 23</span><i></i><time datetime="2025-05-01" aria-label="正式发表 · 2025.05.01" title="正式发表 · 2025.05.01">正式发表 · 2025.05.01</time></div><section class="plain post12" itemprop="text">
+<div class="progress12"><i></i></div><div class="jump12"><nav aria-label="文章目录"><a href="#part-1">十一个熟悉的名字</a><a href="#part-2">三组数据，三段不同的来历</a><a href="#part-3">同一张表有三种读法</a><a href="#part-4">为什么要给同一个蛋白写两份结构描述</a><a href="#part-5">六个跨来源的比较</a><a href="#part-6">今天我会怎么给图写说明</a><a href="#cite">引用</a></nav></div></header>
+<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h6v6h-6Z"/><path fill="var(--mint)" d="M9 9h6v6h-6Z"/><path fill="var(--sun)" d="M18 6h6v6h-6Z"/><path fill="var(--blue)" d="M27 3h6v6h-6Z"/><path fill="var(--mint)" d="M36 0h6v6h-6Z"/><path fill="var(--sun)" d="M45 9h6v6h-6Z"/><path fill="var(--blue)" d="M54 6h6v6h-6Z"/><path fill="var(--mint)" d="M63 3h6v6h-6Z"/><path fill="var(--sun)" d="M72 0h6v6h-6Z"/><path fill="var(--blue)" d="M81 9h6v6h-6Z"/></svg><span>研究博客 &nbsp; / &nbsp; 23</span><i></i><time datetime="2025-05-01" aria-label="正式发表 · 2025.05.01" title="正式发表 · 2025.05.01">正式发表 · 2025.05.01</time><span class="readtime20">阅读约 7 分钟</span></div><section class="plain post12" itemprop="text">
             
 
 
@@ -35,10 +35,8 @@
 
             <header class="project-hero">
   <p class="project-kicker">ICLR 2025 · 多模态 · 抗原筛选</p>
-  <h1>不靠序列相似性，给保护性抗原排序</h1>
-  <p class="project-lede">
-    VenusVaccine 用双注意力把序列编码器、三维结构表示和理化描述符融合在一起，并为细菌、病毒和肿瘤抗原各保留一套检查点，在动物实验之前给候选排序。
-  </p>
+  <h1 lang="en">Immunogenicity Prediction with Dual Attention Enables Vaccine Target Selection</h1>
+  <p class="project-lede">过去文献里确认的十一个阳性，全部出现在模型给出的 123 个结果里。如果汇报时只能写一个百分数，你会选百分之百，还是百分之八点九？这两个数都能从我们在 ICLR 论文里画的同一张图上算出来。最容易出错的地方在于，给百分数起了一个听起来很自然的名字。</p>
   <p class="project-authors">
     Song Li<sup>*</sup>, Yang Tan<sup>*</sup>, Song Ke, Liang Hong, Bingxin Zhou
     <br><span style="font-size:0.9em;">（* 共同一作）</span>
@@ -49,76 +47,42 @@
   </div>
 </header>
 
-<p>
-  早期的疫苗抗原筛选，常常从和已知保护性靶点的序列一致性开始。这条捷径漏掉了底下的免疫学：两条蛋白序列可以很像，呈给免疫系统的表面却很不一样。保护性免疫应答的是暴露出来的构象和局部表面化学，不是编辑距离。所以按同源性排序，经常把在体内表现完全不同的候选放在一起。
-</p>
-<p>
-  VenusVaccine 在 ICLR 2025 上展示，用一条多模态、按类别分开的排序流水线，替换掉序列相似性的经验规则。它不只凭一级序列判断抗原，而是把序列上下文、局部主链形状、三维构象和氨基酸理化性质放在一起建模，在实验开始之前，分别给细菌、病毒和肿瘤靶点做出与各自领域匹配的预测。
-</p>
+<h2 id="part-1">十一个熟悉的名字</h2>
+<p>先看论文第五节的第一个回顾性案例。原来一共有 1,858 条记录，早先已经有证据支持的阳性有十一条。VenusVaccine 圈出了其中的 123 条，这十一条恰好都在里面。第一次看图时，目光自然会落在那些红点上。真正让我想多看几遍的，却是红点周围那片没有特殊标记的区域。</p>
+<p>十一除以十一，回答的是已知阳性找回了多少。十一除以一百二十三，回答的是入选的这批记录中，有多大比例已经得到这组既有证据的支持。其余一百一十二条没有出现在先前那张名单里，这件事本身没有给它们增加任何实验结论。把百分之八点九写成实测成功率，就等于凭空多做了一百一十二个结果全为阴性的实验。把百分之百当成成功率，又会让人误以为整张名单都已验证。</p>
+<p>还有一个比例能帮助我们把握结果的分量。一百二十三条只占原始记录的百分之六点六左右。如果把一千八百五十八条全选上，十一条也能一条不漏地找回来。两种做法的召回率完全相同，读者接下来需要面对的名单却相差十五倍。所以在介绍这项工作时，我愿意把图四里的整体分布留在红点旁边。那些背景点也是结果的一部分。</p>
 
-<section class="project-section">
-  <h2 id="part-1">多模态输入与推理流水线</h2>
-  <p>
-    每个候选都从一份 PDB 结构出发，走两步：先把结构、序列和理化特征打进一份 JSON，再做双注意力推理。
-  </p>
-  <div class="project-table-wrap">
-    <div class="wide12" tabindex="0"><table class="project-table project-table--prose">
-      <thead>
-        <tr>
-          <th>阶段 / 流</th>
-          <th>工具 / 组件</th>
-          <th>在模型里的作用</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>特征提取</td>
-          <td>对候选 PDB 运行 <code>pdb2json.py</code></td>
-          <td>把氨基酸序列、Foldseek 二级结构序列（主链形状）、ESM3 三维结构编码，以及 E- / Z-描述符收进一份 JSON</td>
-        </tr>
-        <tr>
-          <td>序列编码器</td>
-          <td>经适配器接入的 ESM、BERT 和 Ankh</td>
-          <td>抽出互补的序列级表示</td>
-        </tr>
-        <tr>
-          <td>多模态融合</td>
-          <td>双注意力</td>
-          <td>把序列、结构和理化这几路一起整合</td>
-        </tr>
-        <tr>
-          <td>推理</td>
-          <td><code>infer.py -i input.json -t Bacteria|Virus|Tumor</code></td>
-          <td>对所选抗原类别输出二分类标签和排序概率</td>
-        </tr>
-      </tbody>
-    </table>
-  </div></div>
-  <figure class="project-figure">
-    <img src="/portfolio/reader/venusvaccine.png" alt="VenusVaccine 总览" loading="lazy" decoding="async">
-    <figcaption>VenusVaccine 总览。VenusVaccine 用双注意力，在序列、结构和理化这几路多模态输入上区分保护性抗原。</figcaption>
-  </figure>
-</section>
+<h2 id="part-2">三组数据，三段不同的来历</h2>
+<p>整理 ImmunoDB 时，我们需要先弄清分类器将来要预测的标签从何而来。细菌组有 913 条阳性、1,562 条阴性，病毒组有 2,078 条阳性、1,886 条阴性，肿瘤组有 300 条阳性、477 条阴性。合计 7,216 条。各组阳性占比从约百分之三十七到略高于一半，最小的一组规模只有最大组的五分之一左右。</p>
+<p>整理完的表格看上去很整齐，阴性标签背后的证据却有差别。有些阴性来自先前发表的研究或整理过的实验记录。有些则是因为公开文献里明确报告的阴性太少，需要在建库时根据已有信息推定。肿瘤组的正负标签都由原始文献和数据库提供。读第三节时把图二的数据来源放在旁边，后面几列成绩的含义会清楚许多。</p>
+<p>可以把这个问题想象成一座小图书馆。一层书架摆着历年获奖作品，另一层由馆员挑书补满。一个模型如果学会区分这两层书架，它可能学到了评委的喜好，也可能学到了馆员挑书的习惯。哪一种规律更容易辨认，光看分类准确率很难知道。我们后来特意换一批来源做测试，原因就在这里。</p>
 
-<section class="project-section">
-  <h2 id="part-2">为什么要三套分开的检查点</h2>
-  <p>
-    VenusVaccine 不把所有靶点倒进一个通用分类器，而是为 Bacteria、Virus 和 Tumor 抗原各拟合一套独立检查点，对应每个领域不同的免疫学问题。
-  </p>
-  <p>
-    每套检查点只在自己的靶点类别上拟合，所以 <code>-t</code> 必须和真正要问的生物学问题对上：把肿瘤抗原送进病毒权重，任务会在无声中偏出分布。完整的基准准确率、基线比较，以及保护性抗原的标注标准，都在 ICLR 2025 论文的表里。
-  </p>
-</section>
+<h2 id="part-3">同一张表有三种读法</h2>
+<p>论文表一给出了几种不同的成绩。准确率看整个测试集合里有多少分类判断和标签相符。T30 只看排在最前面的三十条，计算其中带阳性标签的比例。马修斯相关系数同时考虑了两类样本被分对和分错的四种情况，可以帮助我们识别一个模型是否只擅长猜最常见的那一类。</p>
+<figure class="paperplot20"><figcaption>换个指标看三组数据</figcaption>
+<section data-series="准确率"><h3>准确率</h3><div class="bar20"><span>细菌组</span><i style="--len:89.26%"></i><b>82.3</b></div><div class="bar20"><span>病毒组</span><i style="--len:100.00%"></i><b>92.2</b></div><div class="bar20"><span>肿瘤组</span><i style="--len:83.41%"></i><b>76.9</b></div><div class="note20">这里计入了整个测试分布。</div></section>
+<section data-series="T30"><h3>T30</h3><div class="bar20"><span>细菌组</span><i style="--len:78.74%"></i><b>78.5</b></div><div class="bar20"><span>病毒组</span><i style="--len:100.00%"></i><b>99.7</b></div><div class="bar20"><span>肿瘤组</span><i style="--len:73.72%"></i><b>73.5</b></div><div class="note20">每次抽样只看分数最高的三十条。</div></section>
+<section data-series="MCC"><h3>MCC</h3><div class="bar20"><span>细菌组</span><i style="--len:71.53%"></i><b>60.3</b></div><div class="bar20"><span>病毒组</span><i style="--len:100.00%"></i><b>84.3</b></div><div class="bar20"><span>肿瘤组</span><i style="--len:65.24%"></i><b>55</b></div><div class="note20">两类错误都会影响这个相关系数。</div></section>
+<small>ICLR 2025 表 1，选用 Ankh 版本。准确率和 T30 以百分比计，MCC 沿用原表乘以 100 的刻度。</small></figure>
+<p>先看肿瘤组。假如每条都猜样本更多的那一类，在整个数据集上大约也能猜对百分之六十一。实际评测表里，逻辑回归的准确率是百分之六十点四，马修斯相关系数却是零。把这两个数字一起看，比单独讨论六十分究竟高不高有用得多。一个方法完全可能在许多单独的例子上碰巧答对，却几乎没有提供帮助区分两类样本的信息。</p>
+<p>再看病毒组。随机森林在前三十条上的阳性比例已经达到百分之九十八点七，与百分之九十九点七只差一个百分点。把视野放回整份测试集，对应的准确率却还差三点九个百分点。只发表前一列，容易让人觉得不同方法之间已经没什么区别。其实接近满分的只是整条排序最前面的那一小段。</p>
+<p>读这些小数时还要记得，一张只有三十个位置的名单，多对一个就会跳动约三点三三个百分点。表格为什么会出现百分之九十九点七？第五节交代了计算方式，每次从测试数据里随机取一半，重复十次，再汇总各项指标。多次取出的样本可以重叠。小数记录了这些抽样结果的平均值，读者不能据此推断团队又做了十批独立实验。</p>
 
-<section class="project-section">
-  <h2 id="part-3">给免疫实验排队</h2>
-  <p>
-    VenusVaccine 输出的概率用来排临床前队列，帮助团队决定哪些看起来可能有保护性的候选值得先做实验验证；真正的保护仍要在免疫实验里确认。把表面构象、理化上下文和按病原分开的建模放在一起，下游实验就能带一份更干净的短名单进动物试验。
-  </p>
-</section>
+<h2 id="part-4">为什么要给同一个蛋白写两份结构描述</h2>
+<p>读一句话，可以标出每个词的语法作用，也可以把属于同一个短语的词圈起来。两份标注都落在同一句话上，却强调了不同的关系。我们也希望模型能从不同尺度理解结构信息。一份表示着眼于比较局部的几何关系，另一份则概括较大范围的结构片段。它们和序列表示一起进入模型。</p>
+<p>图一画出了两路信息相遇的位置。每一路注意力都从结构描述出发，去查询同一组序列特征。这样一来，面对同一份序列信息，两种结构上下文可以赋予它不同的权重。模型还会结合描述理化性质的特征。到了最后，注意力汇聚层才把分散在许多位置的信息合成一份表示，用来和整条记录的标签比较。</p>
+<p>这里有一个很容易被漂亮图片遮住的细节。模型学习时拿到的是整条记录的标签，论文后来把颜色画在一个个位置上。深色区域告诉我们模型在汇总时给了哪里较大权重。它与已有标注重叠，说明两种观察之间有值得讨论的联系。要进一步说明某个局部导致了观察到的反应，需要在相应尺度上另找证据。</p>
 
+<h2 id="part-5">六个跨来源的比较</h2>
+<p>用三组数据中的一组训练，再分别到另外两组上测试，一共有六个带方向的组合。图三按测试的数据来源安排各个小图。先在同一幅图里比较不同颜色，可以固定测试对象，只改变模型先前见过的数据。跨过小图去比，连测试对象也跟着变了。</p>
+<p>论文观察到，来源规模较大的那组训练出来的模型总体上迁移得更好，肿瘤组相对困难。一个很诱人的解释是样本量。可样本的组成、阴性标签的来历也一起发生了变化。要把这几种解释拆开，可以问一句，在训练条数相同的情况下，原来的顺序还能保留多少？另外，四个只有在线服务的工具无法在同样的划分下重新训练，因此没参加这轮比较。图三比表一少了几个名字，是有意为之。</p>
+
+<h2 id="part-6">今天我会怎么给图写说明</h2>
+<p>我会把三个分母都放进图注，写清楚哪些证据在模型做判断之前就已经存在，再把其余记录的分数分布画在旁边。读者一眼就能看出这张名单覆盖了多大范围，也能看出其中有多少成员仍然缺少独立信息。</p>
+<p>论文结尾明确把这些案例归入利用已有证据所做的事后分析。这项工作没有新开展一轮前瞻性湿实验。对我来说，最值得保留的阅读习惯就是在算百分比之前，先给真正知道结果的那部分样本画一道边界。那十一个红点的说服力，恰恰来自我们能说清楚它们回答的是哪一个问题。</p>
+<aside class="cite15"><a target="_blank" rel="noopener noreferrer" href="https://proceedings.iclr.cc/paper_files/paper/2025/file/a9e8e05221b60d4161a26a00a8fd6c78-Paper-Conference.pdf">ICLR 正文、表 1 与图 2–4 ↗</a></aside>
 <section class="project-section">
-  <h2 id="part-4">引用</h2>
+  <h2 id="cite">引用</h2>
   <p>如果使用 VenusVaccine，请引用：</p>
   <div class="project-cite">
 <pre><code>@inproceedings{li2025immunogenicity,

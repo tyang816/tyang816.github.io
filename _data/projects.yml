@@ -18,7 +18,7 @@
   url_zh: /zh/blogs/baground/
   paper: https://arxiv.org/abs/2612.21346
   code: https://github.com/SpiriteinTech/BaGround
-  read_min: 7
+  read_min: 8
   date: 2026-12
 - name: VenusREM-Harness
   name_zh: VenusREM-Harness
@@ -59,7 +59,7 @@
   paper: https://arxiv.org/abs/2603.27303
   code: https://github.com/ai4protein/VenusFactory2
   demo: https://venusfactory.bio
-  read_min: 7
+  read_min: 6
   date: 2026-04
 - name: VenusRAR
   name_zh: VenusRAR
@@ -78,7 +78,7 @@
   url_zh: /zh/blogs/venusrar/
   paper: https://arxiv.org/abs/2602.00197
   code: https://github.com/ai4protein/VenusRAR
-  read_min: 6
+  read_min: 7
   date: 2026-02
 - name: VenusX
   name_zh: VenusX
@@ -100,7 +100,7 @@
   code: https://github.com/ai4protein/VenusX
   dataset: https://huggingface.co/collections/AI4Protein/venusx-dataset
   image: /images/papers/venusx.png
-  read_min: 6
+  read_min: 7
   date: 2026-01
 - name: TCM AI
   name_zh: 中医大模型
@@ -140,7 +140,7 @@
   code: https://github.com/ai4protein/VenusREM
   dataset: https://huggingface.co/datasets/AI4Protein/VenusREM
   image: /images/papers/venusrem.png
-  read_min: 7
+  read_min: 6
   date: 2025-07
 - name: VenusFactory
   name_zh: VenusFactory
@@ -160,7 +160,7 @@
   code: https://github.com/ai4protein/VenusFactory
   demo: https://venusfactory.bio
   image: /images/papers/venusfactory.png
-  read_min: 7
+  read_min: 6
   date: 2025-07
 - name: ProtSSN
   name_zh: ProtSSN
@@ -182,7 +182,7 @@
   code: https://github.com/ai4protein/ProtSSN
   model: https://huggingface.co/tyang816/ProtSSN
   image: /images/papers/protssn.png
-  read_min: 8
+  read_min: 7
   date: 2025-05
 - name: VenusVaccine
   name_zh: VenusVaccine
@@ -190,12 +190,12 @@
   category: fitness
   venue: ICLR 2025
   venue_zh: ICLR 2025
-  post_title: "Ranking Protective Antigens Beyond Sequence Similarity"
-  post_title_zh: "不靠序列相似性，给保护性抗原排序"
+  post_title: "Immunogenicity Prediction with Dual Attention Enables Vaccine Target Selection"
+  post_title_zh: "Immunogenicity Prediction with Dual Attention Enables Vaccine Target Selection"
   tagline: Immunogenicity prediction for vaccine target selection
   tagline_zh: 面向疫苗靶点筛选的免疫原性预测
-  summary: "VenusVaccine fuses sequence, 3D structure, and physicochemical descriptors through dual attention, with separate checkpoints for bacterial, viral, and tumor antigens."
-  summary_zh: "VenusVaccine 用双注意力融合序列、三维结构和理化描述符，并为细菌、病毒和肿瘤抗原各保留一套检查点。"
+  summary: "VenusVaccine recovered all 11 known positives in a set of 123 predictions. What can we say about the other 112?"
+  summary_zh: "VenusVaccine 选出的 123 条记录涵盖了全部 11 个已知阳性。我们能从中推断出另外 112 条的结果吗？"
   url: /blogs/venusvaccine/
   url_zh: /zh/blogs/venusvaccine/
   paper: https://openreview.net/forum?id=hWmwL9gizZ
@@ -223,7 +223,7 @@
   code: https://github.com/ai4protein/ProSST
   model: https://huggingface.co/AI4Protein/ProSST-2048
   image: /images/papers/prosst.png
-  read_min: 7
+  read_min: 6
   date: 2024-12
 - name: ProtLOCA
   name_zh: ProtLOCA
@@ -232,12 +232,12 @@
   category: plm
   venue: IEEE BIBM 2024
   venue_zh: IEEE BIBM 2024
-  post_title: "Detecting Structural Homology on Geometry Alone"
-  post_title_zh: "只靠几何做结构同源检测"
+  post_title: "Protein Representation Learning with Sequence Information Embedding: Does it Always Lead to a Better Performance?"
+  post_title_zh: "Protein Representation Learning with Sequence Information Embedding: Does it Always Lead to a Better Performance?"
   tagline: Structure-only local geometry alignment
   tagline_zh: 仅用结构的局部几何对齐
-  summary: "ProtLOCA drops sequence-type embeddings and relies on roto-equivariant backbone geometry to recover both global folds and local functional motifs."
-  summary_zh: "ProtLOCA 完全去掉序列类型嵌入，只靠旋转等变的主链几何，同时找回全局折叠和局部功能模体。"
+  summary: "Does knowing every amino acid help a model recognize a shared fold? ProtLOCA compares sequence and shape across local and global matches."
+  summary_zh: "给模型看了三维结构，再告诉它氨基酸种类，会更容易认出相似的折叠吗？从 ProtLOCA 的局部和整体匹配说起。"
   url: /blogs/protloca/
   url_zh: /zh/blogs/protloca/
   paper: https://doi.org/10.1109/BIBM62325.2024.10822035
@@ -251,12 +251,12 @@
   category: fitness
   venue: IEEE BIBM 2024
   venue_zh: IEEE BIBM 2024
-  post_title: "Disentangling Sequence, Fold, and Chemistry in Protein Solubility Prediction"
-  post_title_zh: "把序列、折叠和化学在溶解度预测里拆开"
+  post_title: "ProtSolM: Protein Solubility Prediction with Multi-modal Features"
+  post_title_zh: "ProtSolM: Protein Solubility Prediction with Multi-modal Features"
   tagline: Multimodal protein solubility prediction
   tagline_zh: 多模态蛋白质溶解度预测
-  summary: "ProtSolM combines sequence context, ProtSSN structural encodings, and an explicit physicochemical feature vector, keeping pLDDT visible when predicting solubility before expression."
-  summary_zh: "ProtSolM 把序列上下文、ProtSSN 的结构编码和一组显式理化特征合在一起，在表达之前预测溶解度，并让 pLDDT 看得见。"
+  summary: "ProtSolM scored 79.4% on one solubility test and 60.7% on another. How did each dataset decide what counted as soluble?"
+  summary_zh: "同一个 ProtSolM，在两套测试集上的准确率分别是 79.4% 和 60.7%。两套数据是怎么定义可溶的？"
   url: /blogs/protsolm/
   url_zh: /zh/blogs/protsolm/
   paper: https://ieeexplore.ieee.org/document/10822310
@@ -270,12 +270,12 @@
   category: fitness
   venue: J. Chem. Inf. Model. 2024
   venue_zh: JCIM 2024
-  post_title: "Adding 3D Structure to Protein Language Models at Fine-Tuning Time"
-  post_title_zh: "在微调时把三维结构加进蛋白质语言模型"
+  post_title: "Simple, Efficient, and Scalable Structure-Aware Adapter Boosts Protein Language Models"
+  post_title_zh: "Simple, Efficient, and Scalable Structure-Aware Adapter Boosts Protein Language Models"
   tagline: Structure-aware adapters for fitness prediction
   tagline_zh: 结构感知适配器增强适应度预测
-  summary: "SES-Adapter attaches serialized structure and cross-modal attention to existing PLMs, improving downstream accuracy by 3% on average (up to 11%) and accelerating fine-tuning by 362% on average (up to 1034%) over vanilla fine-tuning."
-  summary_zh: "SES-Adapter 给已有的蛋白质语言模型接上序列化结构和跨模态注意力。相对普通微调，下游准确率平均提高 3%（最高 11%），微调平均加速 362%（最高 1034%）。"
+  summary: "Adding structural information raised accuracy on DeepSol from 63.17% to 74.76%. Why did the same change cost 0.45 points on another solubility dataset?"
+  summary_zh: "加上结构信息，DeepSol 的准确率从 63.17% 升到 74.76%。同样的改动，为什么在另一套溶解度数据上反而掉了 0.45 个百分点？"
   url: /blogs/ses-adapter/
   url_zh: /zh/blogs/ses-adapter/
   paper: https://pubs.acs.org/doi/10.1021/acs.jcim.4c00689
@@ -289,12 +289,12 @@
   category: benchmark
   venue: J. Cheminformatics 2024
   venue_zh: J. Cheminformatics 2024
-  post_title: "Rethinking the Default Protein Tokenizer Under Controlled Pretraining"
-  post_title_zh: "在受控预训练下重新看蛋白质的默认分词器"
+  post_title: "PETA: evaluating the impact of protein transfer learning with sub-word tokenization on downstream applications"
+  post_title_zh: "PETA: evaluating the impact of protein transfer learning with sub-word tokenization on downstream applications"
   tagline: Sub-word tokenization for protein transfer learning
   tagline_zh: 子词分词对蛋白迁移学习的影响评测
-  summary: "PETA benchmarks per-residue, BPE, and Unigram tokenizers from vocab 50 to 3,200 under matched pretraining and fine-tuning. No single tokenizer leads every downstream application."
-  summary_zh: "PETA 在对齐的预训练和微调下，比较逐残基、BPE 和 Unigram，词表从 50 到 3,200。没有一种分词器在每一个下游应用上都领先。"
+  summary: "How many tokens does a protein language model need? A vocabulary of 50 did surprisingly well in PETA’s comparison across 15 tasks."
+  summary_zh: "蛋白质语言模型的词典要有多大？PETA 在 15 项任务上比较不同分词方式，一本只有 50 个词的词典表现出人意料。"
   url: /blogs/peta/
   url_zh: /zh/blogs/peta/
   paper: https://link.springer.com/article/10.1186/s13321-024-00884-3
@@ -308,12 +308,12 @@
   category: llm
   venue: Comput. Biol. Med. 2024
   venue_zh: 计算机生物学与医学 2024
-  post_title: "Adapting Language Models to Traditional Chinese Medicine Consultations"
-  post_title_zh: "把语言模型适配到中医问诊"
+  post_title: "MedChatZH: A tuning LLM for traditional Chinese medicine consultations"
+  post_title_zh: "MedChatZH: A tuning LLM for traditional Chinese medicine consultations"
   tagline: A TCM-capable Chinese medical consultation LLM
   tagline_zh: 面向中医问诊的中文医疗大模型
-  summary: "MedChatZH continues from Baichuan-7B on classical texts, 764K curated medical dialogues, and 2M mixed dialogues. Outputs are research-use consultation drafts, not prescriptions."
-  summary_zh: "MedChatZH 从百川-7B 继续训，语料分成典籍、76.4 万条整理过的医疗对话和 200 万条混合对话。输出是研究用途的问诊草稿，不是处方。"
+  summary: "How much can overlapping words tell us about a medical answer? Read the webMedQA comparisons alongside the training data behind MedChatZH."
+  summary_zh: "“有过”和“没有过”只差一个字。对照 MedChatZH 的训练语料和 webMedQA 评测，看看按词语重合打分会错过什么。"
   url: /blogs/medchatzh/
   url_zh: /zh/blogs/medchatzh/
   paper: https://doi.org/10.1016/j.compbiomed.2024.108290
@@ -321,5 +321,5 @@
   model: https://huggingface.co/tyang816/MedChatZH
   dataset: https://huggingface.co/datasets/tyang816/MedChatZH
   image: /images/papers/medchatzh.png
-  read_min: 9
+  read_min: 6
   date: 2024-03

@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusrem-harness/style.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/venus-study.css"><link rel="stylesheet" href="/portfolio/reader/reader12.css"><script defer src="/portfolio/reader/reader12.js"></script><script defer src="/portfolio/reader/assets/js/venus-study.js"></script></head>
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusrem-harness/style.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/venus-study.css"><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=20"><script defer src="/portfolio/reader/reader12.js?v=20"></script><script defer src="/portfolio/reader/assets/js/venus-study.js"></script></head>
 <body class="reading12 board12"><a class="skip12" href="#reading">Skip to article</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/blogs/?page=2">Blogs</a>
 <span class="spacer"></span><span class="readPercent" aria-label="Reading progress">0%</span><a class="language" hreflang="zh" href="/zh/blogs/venusrem/">中文</a><button id="night12" type="button" aria-label="Toggle theme">☾</button></div>
@@ -15,7 +15,7 @@
       
       <a href="#cite">Cite</a>
     </nav></div></header>
-<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 6h6v6h-6Z"/><path fill="var(--mint)" d="M9 3h6v6h-6Z"/><path fill="var(--sun)" d="M18 0h6v6h-6Z"/><path fill="var(--blue)" d="M27 9h6v6h-6Z"/><path fill="var(--mint)" d="M36 6h6v6h-6Z"/><path fill="var(--sun)" d="M45 3h6v6h-6Z"/><path fill="var(--blue)" d="M54 0h6v6h-6Z"/><path fill="var(--mint)" d="M63 9h6v6h-6Z"/><path fill="var(--sun)" d="M72 6h6v6h-6Z"/><path fill="var(--blue)" d="M81 3h6v6h-6Z"/></svg><span>RESEARCH BLOG &nbsp; / &nbsp; 16</span><i></i><time datetime="2025-07-15" aria-label="Published · 2025.07.15" title="Published · 2025.07.15">Published · 2025.07.15</time></div><article class="research-post page">
+<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 6h6v6h-6Z"/><path fill="var(--mint)" d="M9 3h6v6h-6Z"/><path fill="var(--sun)" d="M18 0h6v6h-6Z"/><path fill="var(--blue)" d="M27 9h6v6h-6Z"/><path fill="var(--mint)" d="M36 6h6v6h-6Z"/><path fill="var(--sun)" d="M45 3h6v6h-6Z"/><path fill="var(--blue)" d="M54 0h6v6h-6Z"/><path fill="var(--mint)" d="M63 9h6v6h-6Z"/><path fill="var(--sun)" d="M72 6h6v6h-6Z"/><path fill="var(--blue)" d="M81 3h6v6h-6Z"/></svg><span>RESEARCH BLOG &nbsp; / &nbsp; 16</span><i></i><time datetime="2025-07-15" aria-label="Published · 2025.07.15" title="Published · 2025.07.15">Published · 2025.07.15</time><span class="readtime20">6 min read</span></div><article class="research-post page">
       <header class="post-header">
         <p class="post-date">Evolutionary retrieval · Bioinformatics · ISMB/ECCB 2025</p>
         <div class="post-title-row">
@@ -38,7 +38,7 @@
 
 <section class="post-section" id="lab">
   <h2>Ten candidates, two answers</h2>
-  <p>We tested the ten candidates in a DNA polymerase study. Figures 3d and 3e put activity and thermal stability side by side. Both use the starting template, C3, as the reference.</p>
+  <p>We chose ten candidates with VenusREM and then tested them in a prospective study of phi29 DNA polymerase. Figures 3d and 3e put activity and thermal stability side by side. Both use the starting template, C3, as the reference.</p>
   
 <figure class="figure-card rem-results">
   <h3>Two questions about the same ten measurements</h3>
@@ -67,6 +67,9 @@
 
   <p>Three of the eight candidates with improved activity also gained thermal stability. If you ask what fraction of the activity hits improved on both measures, the answer is 3/8. I use 3/10 here because all ten places on the original list cost us an experiment.</p>
   <p>All ten observations come from one system. The 80% figure describes the activity results for this particular list. A different protein or a different definition of a hit could give a very different answer.</p>
+  <p>C3 is an important detail in that comparison. It had already been through an earlier round of engineering and was known for its thermal stability. A candidate can have an advantage over an unmodified enzyme and still fall short of this starting point. When I read about a hit rate, I now look for the name of the reference in the figure before I look at the tallest bar.</p>
+  <p>There is another reason to keep the two panels together. A count above a horizontal line treats a narrow improvement and a large improvement as the same event. A headline about the largest improvement discards the other nine observations. The panels in <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12261477/#sec26">the paper’s results</a> let us check how much the outcome depends on either summary.</p>
+  <p>Ten places also make the percentages quite coarse. Moving one candidate from one side of the threshold to the other changes the reported rate by ten percentage points. This sensitivity is easy to miss when the result is presented as a percentage. It is one reason I prefer to keep all ten places visible in the graphic.</p>
 </section>
 
 <section class="post-section" id="ranking">
@@ -97,6 +100,9 @@
 
   <p>I usually start with the two rows for VenusREM and <a href="/blogs/prosst/">ProSST</a>. Their averages were 0.518 and 0.507, a gap of 0.011. In the activity column the gap widened to 0.023. On stability the order flipped, with ProSST at 0.653 and VenusREM at 0.649.</p>
   <p>Spearman correlation compares the predicted order with the measured order across an entire assay. It leaves open the question we started with. How many of the first ten actually beat the starting template?</p>
+  <p>Consider two hypothetical rankings that differ only in the candidates occupying places ten and eleven. Suppose one candidate beats the reference and the other falls short. Swapping them changes the outcome of a ten-place selection immediately. On a test with thousands of entries, that one swap can all but disappear from a rank correlation. The converse happens too. Reordering the bottom half can change a correlation while leaving every name on the shortlist untouched.</p>
+  <p>This matters for the scale of the evidence in Table 1. The substitution benchmark covers more than 2.5 million measurements. They come from assays of different sizes that ask about different properties. The benchmark computes a correlation within each assay before combining scores under its weighting scheme. Pooling every measurement into one long list would let large assays dominate, and would invite comparisons between readouts measured on unrelated scales.</p>
+  <p>The expression column is worth a second look. The difference between VenusREM and ProSST there is 0.003, with scores of 0.533 and 0.530. On organismal fitness, PoET scores 0.475 and VenusREM 0.455. These reversals matter if a reader is choosing between methods for one kind of measurement. The broad average is useful precisely because it spans many applications. That breadth is also why it can obscure a narrow decision.</p>
 </section>
 
 <section class="post-section" id="retrieval">
@@ -104,11 +110,16 @@
   <p>Imagine two positions that look much the same in a protein structure. Now look at the sequences of related proteins. One position hardly varies across the family. At the other, several amino acids appear. The family history tells us something that was hard to see in the local geometry.</p>
   <p>ProSST learned relationships between sequence and structure during pretraining. VenusREM also consults an alignment of relatives of the particular protein being scored. We call the prediction zero-shot because the model has access to these family sequences without having been fine-tuned on the target assay’s activity labels.</p>
   <p>To see what changes with retrieval, I’d turn to <a href="https://academic.oup.com/bioinformatics/article/41/Supplement_1/i401/8199374">Figure 2b</a>. It compares retrieval settings on a randomly sampled 10% validation subset. The curves stay close together over much of the comparison. The 0.011 gap in Table 1 compares two systems on the full benchmark. Those are different experiments.</p>
+  <p>It helps to read Figure 1 as a picture of two different memories. One is stored in the parameters of the pretrained model. It contains patterns learned across many protein families. The other is assembled for the individual protein being studied. It records how frequently different residues occur at corresponding positions in related sequences. The second source of information can change as databases grow, even when every weight in the model stays fixed.</p>
+  <p>That distinction creates an extra responsibility for anyone comparing published scores. Two studies can start with exactly the same frozen model but consult different collections of relatives. Even the number of sequences in an alignment is an incomplete description. A thousand nearly identical records contain much less independent information than a thousand sequences sampled across distant branches of a family. An apparent abundance of data can coexist with substantial uncertainty.</p>
+  <p>There is a further limit to the interpretation of a family history. Relatives have persisted under many pressures. The property measured in one particular assay may account for only a small part of that history. A model can learn broad constraints exceptionally well and still struggle with a measurement that rewards a departure from those constraints. That possibility helps explain why we looked at the individual columns alongside the aggregate, without assuming that we know the cause of every reversal.</p>
 </section>
 
 <section class="post-section" id="limits">
   <h2>How many hits can we credit to retrieval?</h2>
   <p>The eight activity hits alone can’t tell us. We measured the final list. We’d need a second, equally sized list chosen without retrieval and tested under the same conditions to count the extra hits.</p>
+  <p>Even that comparison would need to account for overlap. If two methods nominate eight of the same ten candidates, only the four names unique to one list or the other can explain the difference in hit counts. I would want to see the size of the overlap as well as both totals. It tells us how often a change in the model actually changed a decision.</p>
+  <p>The paper therefore supports two useful claims at different scales. Across a broad collection of published assays, the additional information was associated with a higher average rank correlation. In one prospective study, the final choices included several candidates that met both criteria. The next question is how reliably an improvement on the first measure predicts an improvement on the second when the protein changes.</p>
   <p>We came back to that problem in <a href="/blogs/venusrar/">VenusRAR</a>, where we could separate list size, recovery of the true top five and the best individual outcome. Later, in <a href="/blogs/venusrem-harness/">VenusREM-Harness</a>, we extended the comparison to 71 configurations. Each point in that plot gives the same model’s score before and after calibration, so you can see which models gained the most.</p>
 </section>
 

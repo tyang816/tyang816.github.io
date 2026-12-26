@@ -1,12 +1,12 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css"><script defer src="/portfolio/reader/reader12.js"></script><script defer src="/portfolio/reader/assets/js/project-tabs.js"></script></head>
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=20"><script defer src="/portfolio/reader/reader12.js?v=20"></script><script defer src="/portfolio/reader/assets/js/project-tabs.js"></script></head>
 <body class="reading12 prose12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=3">博客</a>
 <span class="spacer"></span><span class="readPercent" aria-label="阅读进度">0%</span><a class="language" hreflang="en" href="/blogs/protloca/">EN</a><button id="night12" type="button" aria-label="切换主题">☾</button></div>
-<div class="progress12"><i></i></div><div class="jump12"><nav aria-label="文章目录"><a href="#part-1">纯主链几何，不带序列类型偏差</a><a href="#part-2">用不用某种模态，取决于任务</a><a href="#part-3">引用</a></nav></div></header>
-<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 6h6v6h-6Z"/><path fill="var(--mint)" d="M9 3h6v6h-6Z"/><path fill="var(--sun)" d="M18 0h6v6h-6Z"/><path fill="var(--blue)" d="M27 9h6v6h-6Z"/><path fill="var(--mint)" d="M36 6h6v6h-6Z"/><path fill="var(--sun)" d="M45 3h6v6h-6Z"/><path fill="var(--blue)" d="M54 0h6v6h-6Z"/><path fill="var(--mint)" d="M63 9h6v6h-6Z"/><path fill="var(--sun)" d="M72 6h6v6h-6Z"/><path fill="var(--blue)" d="M81 3h6v6h-6Z"/></svg><span>研究博客 &nbsp; / &nbsp; 28</span><i></i><time datetime="2024-12-03" aria-label="正式发表 · 2024.12.03" title="正式发表 · 2024.12.03">正式发表 · 2024.12.03</time></div><section class="plain post12" itemprop="text">
+<div class="progress12"><i></i></div><div class="jump12"><nav aria-label="文章目录"><a href="#part-1">匹配的定义</a><a href="#part-2">两套排名</a><a href="#evidence">模型看到了什么</a><a href="#limits">局部比对</a><a href="#part-3">引用</a></nav></div></header>
+<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 6h6v6h-6Z"/><path fill="var(--mint)" d="M9 3h6v6h-6Z"/><path fill="var(--sun)" d="M18 0h6v6h-6Z"/><path fill="var(--blue)" d="M27 9h6v6h-6Z"/><path fill="var(--mint)" d="M36 6h6v6h-6Z"/><path fill="var(--sun)" d="M45 3h6v6h-6Z"/><path fill="var(--blue)" d="M54 0h6v6h-6Z"/><path fill="var(--mint)" d="M63 9h6v6h-6Z"/><path fill="var(--sun)" d="M72 6h6v6h-6Z"/><path fill="var(--blue)" d="M81 3h6v6h-6Z"/></svg><span>研究博客 &nbsp; / &nbsp; 28</span><i></i><time datetime="2024-12-03" aria-label="正式发表 · 2024.12.03" title="正式发表 · 2024.12.03">正式发表 · 2024.12.03</time><span class="readtime20">阅读约 8 分钟</span></div><section class="plain post12" itemprop="text">
             
 
 
@@ -35,10 +35,8 @@
 
             <header class="project-hero">
   <p class="project-kicker">IEEE BIBM 2024 · 结构表示 · 同源检测</p>
-  <h1>只靠几何做结构同源检测</h1>
-  <p class="project-lede">
-    氨基酸身份在结构比对里不是“免费”信息。ProtLOCA 完全去掉序列类型嵌入，只靠旋转等变的主链几何，同时找回全局折叠和局部功能模体。
-  </p>
+  <h1>Protein Representation Learning with Sequence Information Embedding: Does it Always Lead to a Better Performance?</h1>
+  <p class="project-lede">把两个蛋白质的三维结构交给模型，再告诉它每个位置上是哪一种氨基酸。多知道这一条，模型能把形状相似的蛋白质找得更准吗？</p>
   <p class="project-authors">
     Yang Tan, Lirong Zheng, Bozitao Zhong, Liang Hong, Bingxin Zhou
   </p>
@@ -48,60 +46,44 @@
     <a class="project-btn project-btn--ghost" href="https://github.com/tyang816/ProtLOCA" target="_blank" rel="noopener noreferrer">代码</a>
   </div>
 </header>
-
-<p>
-  在蛋白质表示学习里，给结构编码器加上氨基酸身份，通常被当成无害的默认做法。结构同源检测却不是这样：序列相似和结构相似会朝两个方向分开。序列已经漂得很远的蛋白可以保住同一个折叠，序列很近的蛋白也可以采取不同构象。
-</p>
-<p>
-  同源模型在匹配时如果看得到氨基酸类型，序列一致性会悄悄主导表示，把检索从真正的几何等价上拉开。ProtLOCA 在 IEEE BIBM 2024 上展示，直接检验一个收窄的问题：当任务是结构同源时，嵌入序列信息是不是总会带来更好的表现？
-</p>
-
+<p>我会先看<a href="https://arxiv.org/pdf/2406.19755#page=5">论文表一</a>里相邻的两行。Foldseek 只比较结构符号时，得分是 0.900。再加上氨基酸种类，得分降到了 0.888。换一种更严格的判分办法，结果从 0.891 降到 0.881。两次差距都不算大，让我们在意的是，同一个工具换了输入，得分就沿着同一个方向变化。</p>
+<p>我们在自己能逐项拆开比较的神经网络上也看到了类似现象。这个模型叫 ProtLOCA。最初的问题听起来很简单，两个蛋白质长得像不像？真正要做评测时，得先确定拿多大一块结构来比。把整个结构域放在一起看，和在两个形状迥异的蛋白里找出一小段相似的骨架，所需要保留的信息其实很不一样。</p>
 <section class="project-section">
-  <h2 id="part-1">纯主链几何，不带序列类型偏差</h2>
-  <p>
-    为了不让序列一致性压过结构匹配，ProtLOCA 完全去掉氨基酸类型嵌入，每条蛋白只通过主链邻域来表示。编码器做成旋转等变：把三维结构转一个角度，学到的表示也转同样的角度，几何匹配不随空间朝向改变。
-  </p>
-  <p>
-    我们在两种不同的同源设定上评估这种只看几何的表示。它们回答的是根本不同的生物学问题，各自按自己的标准评，而不是混成一个分数：
-  </p>
-  <div class="project-table-wrap">
-    <div class="wide12" tabindex="0"><table class="project-table project-table--prose">
-      <thead>
-        <tr>
-          <th>评测机制</th>
-          <th>基准 / 对象</th>
-          <th>生物学问题</th>
-          <th>为什么只看几何就够</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>全局匹配</td>
-          <td>留出的 CATH-aligns</td>
-          <td>「这两个结构域是不是同一个折叠？」</td>
-          <td>比常见的序列和结构基线更快、更准地找回结构一致的结构域对。</td>
-        </tr>
-        <tr>
-          <td>局部配对</td>
-          <td>整体折叠不同、但共享一段功能片段的蛋白（例如一段 DNA 结合模体）</td>
-          <td>「共享的功能片段在残基分辨率上位于哪里？」</td>
-          <td>TM-align 这类全局叠合工具（以及整链 TM-score）优化的是端到端重叠，会漏掉嵌在发散折叠里的保守局部模体。</td>
-        </tr>
-      </tbody>
-    </table>
-  </div></div>
-  <p>
-    无论是全局结构域检索，还是残基级的局部对应，纯主链几何在没有氨基酸类型嵌入时都站得住。对结构同源来说，把序列信息灌进去，并不会自动提高表现。
-  </p>
+<h2 id="part-1">一个原子都没动，为什么正例能变成负例？</h2>
+<p>想象两个结构域，主体都是螺旋，区别在于螺旋怎样排列、怎样连接。如果我只想先从数据库里捞出一批以螺旋为主的结构，它们排在一起很合理。可要是我想找到同一个同源超家族里的成员，光看两边都有这么多螺旋，就很容易把不相干的结果带进来。</p>
+<p>我们从 CATH 4.3 取得结构域分类。它分成四层，依次描述结构类别、空间架构、拓扑和同源超家族。前面几层把视野放得比较宽，越往后，对一对结构的要求越具体。沿着这棵分类树，论文给出了两套判分办法。</p>
+<p>在 CATH-aligns 里，四层分类中只要有一层相同，这一对就算正例。到了 CATH-aligns+，四层必须全部吻合。最值得注意的是夹在中间的那批样本。它们在宽松的规则下给模型加分，换成严格的规则，模型如果仍然把这些样本排得很靠前，就要吃亏。两条链的坐标从头到尾都没变。</p>
+<p>评测集留下了 14,654 个结构域。我们从中抽出三组配对，每组各有一万对正例和一万对负例。自监督训练所用的集合有 31,070 个结构域，其中划出 200 个用于验证。训练集与测试集之间的序列一致性控制在两成以下，尽量避免模型在测试时遇到一条几乎照抄训练样本的链。</p>
+<p>表里的指标叫受试者工作特征曲线下面积，通常简写作 AUC。可以做一个小小的思想实验。从测试集里随机抽一对正例，再抽一对负例，让模型给两对分别打分。正例的分数更高算赢，分数相同算赢一半。反复做这件事，平均胜率就对应这里的 AUC。至于一次实际检索排在前十名的结果里能找到几个目标，光凭这个数还回答不了。</p>
 </section>
-
 <section class="project-section">
-  <h2 id="part-2">用不用某种模态，取决于任务</h2>
-  <p>
-    ProtLOCA 的结论不是说序列信息在蛋白质建模里没有价值，而是再加一种模态应该跟着任务走，而不是跟着习惯走。折叠模型和突变效应预测器确实把氨基酸身份当作主要信号，因为残基化学驱动它们的目标。结构同源匹配问的是另一个问题：把几何单独拿出来，可以避开序列偏差，让全局折叠的找回和局部模体的对应都忠于三维形状。
-  </p>
-</section>
+<h2 id="part-2">第二名换了，领先幅度也变了</h2>
+<div class="project-table-wrap"><div class="wide12" tabindex="0"><table class="project-table project-table--prose"><thead><tr><th scope="col">方法</th><th scope="col">CATH-aligns AUC</th><th scope="col">CATH-aligns+ AUC</th></tr></thead><tbody><tr><th scope="row">ProtLOCA</th><td>0.965</td><td>0.895</td></tr><tr><th scope="row">ProstT5 · fold2AA</th><td>0.921</td><td>0.838</td></tr><tr><th scope="row">Foldseek · 3Di</th><td>0.900</td><td>0.891</td></tr><tr><th scope="row">Foldseek · 3Di + AA</th><td>0.888</td><td>0.881</td></tr><tr><th scope="row">ESM2 · 15B</th><td>0.814</td><td>0.788</td></tr></tbody></table></div></div>
+<p>上表摘出论文表一的五行，数值是三次抽样的平均结果。按宽松规则，最接近 ProtLOCA 的是把结构符号作为输入的 ProstT5，两者相差 0.044。到了严格规则，紧跟在后面的是只使用结构符号的 Foldseek，差距只剩 0.004。假如文章只报第一组的领先幅度，读者很容易高估第二组任务里的优势。</p>
+<figure class="paperplot20"><figcaption>同一组对齐，两套匹配定义</figcaption>
+<section data-series="CATH-aligns"><h3>CATH-aligns</h3><div class="bar20"><span>ProtLOCA</span><i style="--len:100.00%"></i><b>0.965</b></div><div class="bar20"><span>ProstT5 fold2AA</span><i style="--len:95.44%"></i><b>0.921</b></div><div class="bar20"><span>Foldseek 3Di</span><i style="--len:93.26%"></i><b>0.900</b></div><div class="bar20"><span>3Di + AA</span><i style="--len:92.02%"></i><b>0.888</b></div><div class="bar20"><span>ESM2 15B</span><i style="--len:84.35%"></i><b>0.814</b></div><div class="note20">最接近的是 ProstT5 fold2AA，平均 AUC 相差 0.044。</div></section>
+<section data-series="CATH-aligns+"><h3>CATH-aligns+</h3><div class="bar20"><span>ProtLOCA</span><i style="--len:100.00%"></i><b>0.895</b></div><div class="bar20"><span>ProstT5 fold2AA</span><i style="--len:93.63%"></i><b>0.838</b></div><div class="bar20"><span>Foldseek 3Di</span><i style="--len:99.55%"></i><b>0.891</b></div><div class="bar20"><span>3Di + AA</span><i style="--len:98.44%"></i><b>0.881</b></div><div class="bar20"><span>ESM2 15B</span><i style="--len:88.04%"></i><b>0.788</b></div><div class="note20">这次 Foldseek 3Di 与 ProtLOCA 只差 0.004，表中的均值不足以判断差异是否显著。</div></section>
+<small>ProtLOCA 表 I，各任务平均 AUC。两幅图保持模型顺序一致。</small></figure>
 
+<p>把第二组结果再拆开看。按论文保留的三位小数，ProtLOCA 三次都是 0.895，Foldseek 分别为 0.893、0.892 和 0.888。三次的先后顺序相同，说明换一批配对，结果还有一定的稳定性。但这些配对来自同一批结构域，一个结构域也会多次出现在不同配对里。要是把整个家族换掉，差距还剩多少，这三列数字并没有给出答案。</p>
+<p>还有一个容易被榜首遮住的现象。只看序列的 ESM2 从六亿五千万参数扩大到一百五十亿，宽松规则下的得分从 0.685 提高到了 0.814。ProtLOCA 只有五百九十万参数，但它在起点就拿到了三维结构。手上只有序列的读者还得考虑坐标从哪里来，以及坐标本身的误差有多大。表中没有把取得结构的成本算进去。</p>
+</section>
+<section class="project-section">
+<h2 id="evidence">擦掉氨基酸的名字，骨架仍然留下许多线索</h2>
+<p>可以在脑子里做一次删减。拿一张蛋白质骨架图，把每个位置的氨基酸名字全部遮住。你仍然可以沿着主链看它往哪里拐，哪两段在序列上隔了很远，折叠后却恰好挨在一起。我们从输入里拿走的是直接标明残基身份的标签，保留了这些空间关系。</p>
+<p>模型把每个残基画成一个点，把空间上接近的点连起来。其中有些信息和观察角度无关，譬如两个点的距离。另一些信息带有方向，譬如沿主链走向下一个点的箭头。转动整张图时，距离应该保持原样，箭头则要跟着转。几何向量感知机分别处理这两种量，这样模型就能利用方向，同时减少摆放朝向对比较结果的影响。</p>
+<p>训练时，我们把一部分结构符号遮住或打乱，让网络结合周围的几何关系把它们认回来。符号可以描述一处骨架属于哪类二级结构，也可以像 3Di 那样，记录一个残基与空间近邻的相对排布。两段链都属于螺旋，和旁边那段链的相对位置却未必相近。后一种符号有机会把这个差别保留下来。</p>
+<p><a href="https://arxiv.org/pdf/2406.19755#page=5">图三</a>把不同选择放在了一起。左边两组实验改变遮挡与替换的比例，以及网络的深度，表现变化都比较小。右边换了需要恢复的符号，差异就明显多了。参与比较的几种设置中，结构符号 3Di 表现最好，引入氨基酸种类反而拖低了成绩。</p>
+<p>一种可能的解释是，训练时序列相近、结构也相近的例子很多，模型学会了依赖这条捷径，碰到序列已经分化的配对时就会失手。这里值得分清证据的层次。消融实验测到了换输入之后的分数变化，至于网络内部到底依赖了哪些线索，甚至能从几何里反推出多少残基身份，还需要另外验证。</p>
+</section>
+<section class="project-section">
+<h2 id="limits">把整条链取平均，哪一段会消失？</h2>
+<p><a href="https://arxiv.org/pdf/2406.19755#page=6">论文第四节</a>也解释了为什么全局排名表里没放 TM-align。把 14,654 个结构域两两比较，要填满一个横竖各有 14,654 个格子的矩阵。逐对运行 TM-align 的耗时估算约为三万小时，ProtLOCA 连同预处理和打分，实际用时不到一小时。这里一边是估算，另一边是实测，用它理解评测的规模很合适，拿来当作两个程序在严格同等条件下的测速结果就不合适了。</p>
+<p>在全局检索里，我们把各个残基的向量平均成一个结构域向量，再按向量之间的余弦相似度排序。数据库里的每个结构域只要先算一次，后续的比较就很快。代价也很直观。两个很长的蛋白质即使共享一小段关键骨架，这一小段在各自的平均值里都只占很小的分量。</p>
+<p>找局部结构时，我们把这一步平均暂时放下。想象一张方格纸，纵轴是第一个蛋白质的残基，横轴是第二个蛋白质的残基。每个格子的亮度代表两处局部环境有多相似。孤零零的一个亮点很可能只是巧合。沿着斜线连续亮起一段，意味着两条链上接连几个位置按顺序彼此对应。论文对这些片段打分，再合并重叠的候选，避免结果里反复出现同一个区域。</p>
+<p><a href="https://arxiv.org/pdf/2406.19755#page=6">图四</a>选了一种由两段螺旋和中间转角构成的局部形状。对照图中的标注看，整条链叠合时会犯两种不同的错。一例是落在了错误的位置，另一例是位置大致找对了，却只覆盖了标注的一部分。局部比较在这两个例子里都更贴近参考区域。假如只报一个全局相似度，这两种错误就很难分辨了。</p>
+<p>这张图还有一个空白。它展示了模型有能力找到什么，却没有告诉我们，在大量没有对应区域的蛋白质里，模型会多频繁地认错一段看起来很像的骨架。要估算这个比例，需要一批跨越不同折叠的区域标注，还得包含那些看起来相似、实际应该排除的例子。因此我会用表一判断结构域的排序能力，用图四理解全局平均掩盖了什么。两部分证据各有各的用处。</p>
+</section>
 <section class="project-section">
   <h2 id="part-3">引用</h2>
   <p>如果使用 ProtLOCA，请引用：</p>
@@ -119,7 +101,7 @@
 
           </section>
         
-<div class="siblings12"><a href="/zh/blogs/protsolm/"><b>上一篇</b>把序列、折叠和化学在溶解度预测里拆开</a><a href="/zh/blogs/cpdiffusion-ss/"><b>下一篇</b>Secondary Structure-Guided Novel Protein Sequence Generation with Latent Graph Diffusion</a></div>
+<div class="siblings12"><a href="/zh/blogs/protsolm/"><b>上一篇</b>ProtSolM: Protein Solubility Prediction with Multi-modal Features</a><a href="/zh/blogs/cpdiffusion-ss/"><b>下一篇</b>Secondary Structure-Guided Novel Protein Sequence Generation with Latent Graph Diffusion</a></div>
 <footer class="end12"><a href="/zh/blogs/?page=3">← 博客</a><a href="/zh/">Yang Tan</a><a href="#top">回到顶部 ↑</a></footer></main>
 <dialog id="zoom12"><button type="button" aria-label="关闭">×</button><img alt=""></dialog>
 {% include analytics.html %}

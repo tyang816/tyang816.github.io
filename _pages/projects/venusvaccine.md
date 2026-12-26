@@ -1,6 +1,6 @@
 ---
 permalink: /blogs/venusvaccine/
-title: "Ranking Protective Antigens Beyond Sequence Similarity"
+title: "Immunogenicity Prediction with Dual Attention Enables Vaccine Target Selection"
 layout: pixel-blog
 project: venusvaccine
 section: overview
@@ -11,7 +11,7 @@ redirect_from:
 - /projects/venusvaccine/
 - /pub/venusvaccine/
 - /project/venusvaccine/
-description: 'VenusVaccine fuses sequence encoders, 3D structural representations, and physicochemical descriptors through dual attention—maintaining dedicated checkpoints for bacterial, viral, and tumor antigens to prioritize candidates before animal studies.'
+description: "VenusVaccine recovered all 11 known positives in a set of 123 predictions. What can we say about the other 112?"
 last_modified_at: 2026-12-27
 pixel_article: venusvaccine.html
 ---

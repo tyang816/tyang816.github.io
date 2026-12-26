@@ -1,12 +1,12 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css"><script defer src="/portfolio/reader/reader12.js"></script><script defer src="/portfolio/reader/assets/js/project-tabs.js"></script></head>
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=20"><script defer src="/portfolio/reader/reader12.js?v=20"></script><script defer src="/portfolio/reader/assets/js/project-tabs.js"></script></head>
 <body class="reading12 prose12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=4">博客</a>
 <span class="spacer"></span><span class="readPercent" aria-label="阅读进度">0%</span><a class="language" hreflang="en" href="/blogs/ses-adapter/">EN</a><button id="night12" type="button" aria-label="切换主题">☾</button></div>
-<div class="progress12"><i></i></div><div class="jump12"><nav aria-label="文章目录"><a href="#part-1">序列化的结构，遇上跨模态注意力</a><a href="#part-2">比普通微调收敛更快，提高也更稳</a><a href="#part-3">骨架在换，这座桥还可以复用</a><a href="#part-4">引用</a></nav></div></header>
-<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h6v6h-6Z"/><path fill="var(--mint)" d="M9 9h6v6h-6Z"/><path fill="var(--sun)" d="M18 6h6v6h-6Z"/><path fill="var(--blue)" d="M27 3h6v6h-6Z"/><path fill="var(--mint)" d="M36 0h6v6h-6Z"/><path fill="var(--sun)" d="M45 9h6v6h-6Z"/><path fill="var(--blue)" d="M54 6h6v6h-6Z"/><path fill="var(--mint)" d="M63 3h6v6h-6Z"/><path fill="var(--sun)" d="M72 0h6v6h-6Z"/><path fill="var(--blue)" d="M81 9h6v6h-6Z"/></svg><span>研究博客 &nbsp; / &nbsp; 34</span><i></i><time datetime="2024-08-07" aria-label="正式发表 · 2024.08.07" title="正式发表 · 2024.08.07">正式发表 · 2024.08.07</time></div><section class="plain post12" itemprop="text">
+<div class="progress12"><i></i></div><div class="jump12"><nav aria-label="文章目录"><a href="#part-1">模型结构</a><a href="#part-2">逐项对照</a><a href="#part-3">训练效率</a><a href="#part-4">引用</a></nav></div></header>
+<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h6v6h-6Z"/><path fill="var(--mint)" d="M9 9h6v6h-6Z"/><path fill="var(--sun)" d="M18 6h6v6h-6Z"/><path fill="var(--blue)" d="M27 3h6v6h-6Z"/><path fill="var(--mint)" d="M36 0h6v6h-6Z"/><path fill="var(--sun)" d="M45 9h6v6h-6Z"/><path fill="var(--blue)" d="M54 6h6v6h-6Z"/><path fill="var(--mint)" d="M63 3h6v6h-6Z"/><path fill="var(--sun)" d="M72 0h6v6h-6Z"/><path fill="var(--blue)" d="M81 9h6v6h-6Z"/></svg><span>研究博客 &nbsp; / &nbsp; 34</span><i></i><time datetime="2024-08-07" aria-label="正式发表 · 2024.08.07" title="正式发表 · 2024.08.07">正式发表 · 2024.08.07</time><span class="readtime20">阅读约 7 分钟</span></div><section class="plain post12" itemprop="text">
             
 
 
@@ -35,118 +35,79 @@
 
             <header class="project-hero">
   <p class="project-kicker">Journal of Chemical Information and Modeling 2024 · 结构适配器 · 微调</p>
-  <h1>在微调时把三维结构加进蛋白质语言模型</h1>
-  <p class="project-lede">
-    当你需要的只是一次更强的微调时，从头做完整的结构预训练是一笔很重的投入。SES-Adapter 给已有的蛋白质语言模型接上序列化的结构流和跨模态注意力。相对普通微调，下游准确率平均提高 3%（最高 11%），微调平均加速 362%（最高 1034%）。
-  </p>
+  <h1 lang="en">Simple, Efficient, and Scalable Structure-Aware Adapter Boosts Protein Language Models</h1>
+  <p class="project-lede">两套数据都问蛋白质是否可溶。我们用同一个预训练模型，给它加上同样的结构信息，再用同一个指标算准确率。一边提高了 11.59 个百分点，另一边却下降了 0.45 个百分点。只看摘要里的平均提升，很难想象这两个结果会出现在同一篇论文里。</p>
   <p class="project-authors">
-    Yang Tan, Mingchen Li, Bingxin Zhou, Bozitao Zhong, Lirong Zheng, Pan Tan, Ziyi Zhou, Huiqun Yu, Guisheng Fan, Liang Hong
-  </p>
+    Yang Tan, Mingchen Li, Bingxin Zhou, Bozitao Zhong, Lirong Zheng, Pan Tan, Ziyi Zhou, Huiqun Yu, Guisheng Fan, Liang Hong<br><small>Yang Tan、Mingchen Li 和 Bingxin Zhou 共同第一作者。</small></p>
   <div class="project-cta">
     <a class="project-btn project-btn--primary" href="https://pubs.acs.org/doi/10.1021/acs.jcim.4c00689" target="_blank" rel="noopener noreferrer">论文</a>
     <a class="project-btn project-btn--ghost" href="https://github.com/tyang816/SES-Adapter" target="_blank" rel="noopener noreferrer">代码</a>
   </div>
 </header>
-
-<p>
-  下游的蛋白质性质——亚细胞定位、功能、溶解度和功能注释——一旦模型能看到三维结构上下文，常常会提高。但实际目标只是更好的下游适配时，从头预训练一个新的结构感知基础模型很贵；每来一个新的序列骨架就重做一套融合架构，也很快撑不住。
-</p>
-<p>
-  SES-Adapter（Simple, Efficient, and Scalable Structure-Aware Adapter）发表于 <em>Journal of Chemical Information and Modeling</em>（2024）。它把三维几何带进已有的蛋白质语言模型，包括 ESM2、ProtBert、ProtT5 和 Ankh，而不必重新设计或重新预训练骨架。它不替换预训练模型，而是在微调层直接注入结构上下文，并和同一个骨架的普通微调头对头比较。
-</p>
-
-<section class="project-section">
-  <h2 id="part-1">序列化的结构，遇上跨模态注意力</h2>
-  <p>
-    给定与目标序列对齐的 PDB 或 AlphaFold 结构，SES-Adapter 把三维结构上下文序列化成离散词（仓库里包含一条 ESM3 结构分词路径）。微调时，一个轻量的跨模态注意力适配器把这路结构流注入骨架的残基表示，再送进下游预测头。
-  </p>
-  <div class="project-table-wrap">
-    <div class="wide12" tabindex="0"><table class="project-table project-table--prose">
-      <thead>
-        <tr>
-          <th>组件</th>
-          <th>配置 / 范围</th>
-          <th>在流程中的作用</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>结构输入</td>
-          <td>与序列对齐的 PDB 或 AlphaFold 模型，序列化成词（含 ESM3 结构分词路径）</td>
-          <td>在一级序列之外提供三维几何上下文</td>
-        </tr>
-        <tr>
-          <td>适配器融合</td>
-          <td>跨模态注意力，接在未改动的 PLM 骨架上</td>
-          <td>微调时把几何上下文带进残基状态</td>
-        </tr>
-        <tr>
-          <td>评测组合</td>
-          <td>9 个 PLM × 9 个数据集 × 4 类任务（定位、功能、溶解度、注释）</td>
-          <td>在不同骨架和任务指标上检验泛化（accuracy、F1、MCC、AUROC、Spearman、多标签 f1_max）</td>
-        </tr>
-        <tr>
-          <td>入口与硬件</td>
-          <td>通过 <code>train.py</code> 使用 JSON/CSV 配置或 Hugging Face 数据集 ID</td>
-          <td>在常规设置上直接跑；README 里的实际参照是一块 24 GB GPU</td>
-        </tr>
-      </tbody>
-    </table>
-  </div></div>
-  <figure class="project-figure">
+  <p>这两行数藏在 SES-Adapter 的补充材料里。我想从这里开始讲，因为它们正好说明了我为什么喜欢拿适配器做研究。把一个语言模型固定下来，可以单独改变分类器能看到的结构信息，再去不同任务上观察结果。多给模型一份信息，到底在哪些地方派上了用场？这样问，答案会具体得多。</p>
+  <p>我和 Mingchen Li、Bingxin Zhou 是这篇论文的共同第一作者。当初推动我们做这个设计的一个现实问题，是每次从头开始都太贵。新的蛋白质语言模型已经花了大量计算资源去学习序列表征。手里只有一个带标签数据集的研究组，很难为了用上三维结构再去预训练一遍基础模型。能不能等到他们原本就要动手训练下游模型的那一步，再把几何信息送进去？</p>
+<section class="project-section"><h2 id="part-1">适配器究竟改动了什么？</h2>
+  <p>先想一想，分类器做出预测前，手里还剩下哪些信息。语言模型可以为每个残基给出一个向量。可一旦把这些向量平均成整条蛋白质的描述，每个位置原来各自的地址也就丢了。我们把适配器放在平均之前，此时某个结构特征依然能和序列中的具体位置对应起来。</p>
+  <p>结构以两种形式进入模型。Foldseek 用离散的字母描述局部空间相互作用，DSSP 则描述二级结构。于是，同一个残基除了序列向量，又多了两份周围环境的描述。一份对空间上邻近的残基比较敏感，另一份能告诉我们这个位置处在怎样的二级结构中。两份描述可以分别交给模型，也可以同时使用。</p>
+<figure class="project-figure">
     <img src="/portfolio/reader/ses-adapter.png" alt="SES-Adapter 总览" loading="lazy" decoding="async">
     <figcaption>SES-Adapter 总览。SES-Adapter 通过跨模态注意力，把序列化的结构词注入蛋白质语言模型，而不必重新设计骨架。</figcaption>
   </figure>
+  <p>论文图 1 里，注意力的方向很重要。结构表示负责提供查询，语言模型提供键和值。换成直观的说法，每个位置借助自己的结构描述，决定应该从序列表征里读取哪些信息。两种结构描述同时启用时，第二层注意力接着处理第一层的结果。旋转位置编码让模型在计算注意力时还能考虑两个位置在序列上相隔多远。</p>
+  <p>这种分工也限定了适用范围。假如上游模型只能给整条蛋白质输出一个向量，那些需要逐一寻址的位置已经被合并了。如果结构分词器输出的字符串比原序列短，适配器所依赖的一一对应关系也可能丢失。论文结尾讨论的正是这两类兼容性问题。判断一个新编码器能否直接接进来，只核对隐藏向量有多少维还远远不够。</p>
+  <p>这里还有几格留白。论文没有在三个基因本体注释任务上跑完参数量达到三十亿的那些基线，原因是训练和等待收敛的成本太高。两套溶解性数据也只有一种结构来源。把九种语言模型与九个数据集简单相乘，再把得到的数字当作完整配对的次数，会把这些空格也算进去。</p>
 </section>
 
-<section class="project-section">
-  <h2 id="part-2">比普通微调收敛更快，提高也更稳</h2>
-  <p>
-    在 9 个模型、9 个数据集、4 类任务的评测组合上，接上 SES-Adapter 优于同一骨架的普通微调，同时大幅缩短墙上时钟的训练时间：
-  </p>
-  <div class="project-table-wrap">
-    <div class="wide12" tabindex="0"><table class="project-table project-table--prose">
-      <thead>
-        <tr>
-          <th>维度（相对普通微调）</th>
-          <th>全组合平均</th>
-          <th>最高的设定</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>下游表现</td>
-          <td>+3%</td>
-          <td>最高 +11%</td>
-        </tr>
-        <tr>
-          <td>微调速度（墙上时钟）</td>
-          <td>快 362%</td>
-          <td>最高快 1034%</td>
-        </tr>
-        <tr>
-          <td>收敛</td>
-          <td>约快 2 倍</td>
-          <td>—</td>
-        </tr>
-      </tbody>
-    </table>
-  </div></div>
-  <p>
-    同时报告全组合平均和最高的那一格，是为了把日常能见到的提高和最好情况下的设定分开。硬件上有一条清楚的边界：SES-Adapter 改变的是微调如何吸收结构信号，并缩短训练时间，但不会把底下的骨架变小。峰值显存仍然跟着你选的 PLM 走，所以骨架要按手头的显存来选。
-  </p>
+<section class="project-section"><h2 id="part-2">两套溶解性数据，给出了相反的答案</h2>
+  <p>论文比较了九个语言模型版本，覆盖四类下游任务。读表时，人很自然地想给每个模型找一个代表成绩。正文表 3 对多种结构输入取了平均。要追问添加某一种结构信息以后究竟发生了什么，保留每种组合成绩的补充材料更有用。下面把语言模型固定为 ESM2-t33，把结构来源固定为 ESMFold。</p>
+  <p>可以一次展开两个面板比较。Seq 代表只给序列，FS 和 SS 分别加入 Foldseek 和 DSSP 的描述，Both 同时使用两者。条形表示相对同一面板中 Seq 的差值，各面板单独缩放。数据逐项来自<a href="https://pubs.acs.org/doi/10.1021/acs.jcim.4c00689">论文补充材料表 S2、S3、S9 和 S10</a>。</p>
+<div class="inspect20" style="display:grid;gap:.7rem;margin:1.4rem 0 2rem">
+<details open style="border:2px solid var(--edge,currentColor);padding:12px;box-shadow:3px 3px var(--rim,transparent)"><summary style="cursor:pointer;font-weight:bold">DeepSol</summary>
+<small style="display:block;margin:.9em 0">输入 / 准确率（%） / 变化（百分点） · S9</small>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>Seq</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50.0%;width:0.0%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">63.17</span><b style="text-align:right">—</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>FS</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50%;width:46.34%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">74.13</span><b style="text-align:right">+10.96</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>SS</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50%;width:46.67%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">74.21</span><b style="text-align:right">+11.04</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>Both</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50%;width:49.0%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">74.76</span><b style="text-align:right">+11.59</b></div>
+</details>
+<details style="border:2px solid var(--edge,currentColor);padding:12px;box-shadow:3px 3px var(--rim,transparent)"><summary style="cursor:pointer;font-weight:bold">DeepSoluE</summary>
+<small style="display:block;margin:.9em 0">输入 / 准确率（%） / 变化（百分点） · S10</small>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>Seq</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50.0%;width:0.0%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">55.97</span><b style="text-align:right">—</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>FS</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50%;width:49.0%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">56.97</span><b style="text-align:right">+1.00</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>SS</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50.0%;width:0.0%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">55.97</span><b style="text-align:right">0.00</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>Both</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:27.95%;width:22.05%;height:.65em;top:.2em;background:#d76651"></i></span><span style="text-align:right">55.52</span><b style="text-align:right">−0.45</b></div>
+</details>
+<details style="border:2px solid var(--edge,currentColor);padding:12px;box-shadow:3px 3px var(--rim,transparent)"><summary style="cursor:pointer;font-weight:bold">DeepLoc · 二分类</summary>
+<small style="display:block;margin:.9em 0">输入 / 准确率（%） / 变化（百分点） · S2</small>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>Seq</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50.0%;width:0.0%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">91.84</span><b style="text-align:right">—</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>FS</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50%;width:37.97%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">93.32</span><b style="text-align:right">+1.48</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>SS</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50%;width:38.74%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">93.35</span><b style="text-align:right">+1.51</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>Both</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50%;width:49.0%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">93.75</span><b style="text-align:right">+1.91</b></div>
+</details>
+<details style="border:2px solid var(--edge,currentColor);padding:12px;box-shadow:3px 3px var(--rim,transparent)"><summary style="cursor:pointer;font-weight:bold">DeepLoc · 多分类</summary>
+<small style="display:block;margin:.9em 0">输入 / 准确率（%） / 变化（百分点） · S3</small>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>Seq</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50.0%;width:0.0%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">81.31</span><b style="text-align:right">—</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>FS</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50%;width:28.49%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">82.31</span><b style="text-align:right">+1.00</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>SS</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50%;width:26.49%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">82.24</span><b style="text-align:right">+0.93</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>Both</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50%;width:49.0%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">83.03</span><b style="text-align:right">+1.72</b></div>
+</details>
+</div>
+  <p>在 DeepSol 上，三种结构设置都把准确率从六成出头推到了七成以上。只有序列时是 63.17%，加入 FS 是 74.13%，加入 SS 是 74.21%，两种都给则达到 74.76%。绝大部分收益在引入第一份结构信息时已经出现了。以 SS 为起点，再加一份结构描述，额外带来的是 0.55 个百分点。</p>
+  <p>接着看 DeepSoluE。只用序列是 55.97%，加入 FS 得到 56.97%，加入 SS 则在表格给出的精度下与基线完全相同。两种信息都用上，准确率反而变成了 55.52%。如果只保留三种适配器配置的平均分，我们会看到一个很小的正增量，根本看不出同时使用两种结构描述时，模型其实退了一步。</p>
+  <p>一个可能的解释来自标签数量。表 1 里，DeepSol 有 62,478 条训练样本，DeepSoluE 只有 10,290 条。多出来的模块在更大的数据集上有更多机会学到规律。不过这是两个不同的数据集，我们没有把同一批样本随机分配到一项大研究和一项小研究。样本量差异提出了一个值得追查的假设，配对成绩说明了两边究竟差多远。至于原因，单凭这张表还得不出定论。</p>
+  <p>DeepLoc 又提供了一组很有用的参照。相同的编码器，相同的预测结构来源，把两种描述合起来，在两个定位任务的四种配置里都能取得最高准确率。二分类提高了 1.91 个百分点，多分类提高了 1.72 个百分点。这两个面板可以比较放心地用一句话概括。套用同样的办法去概括前面两个溶解性面板，就会漏掉真正值得解释的现象。</p>
 </section>
 
-<section class="project-section">
-  <h2 id="part-3">骨架在换，这座桥还可以复用</h2>
-  <p>
-    把结构注入拆成微调时的适配器，结构建模就能跟着基础模型的更替搬走。每当放出一个更强的序列 PLM，同一套流程可以直接用，不必从头再预训练：把结构序列化，接上跨模态注意力，再和这个骨架的普通微调比较，看三维上下文在目标任务上是否划算。
-  </p>
+<section class="project-section"><h2 id="part-3">训练损失和秒表，量的是两件事</h2>
+  <p>有一个数字，如果今天重新讲这篇工作，我会花更多时间解释。论文里约 362% 的平均值来自训练中途的损失比较。把它直接理解成实际训练用时缩短了多少，很容易误读。要把这件事说清楚，可以把小一号的 ESM2-150M 模型在表 7 里的成绩，和正文单独测量的每步耗时放在一起。</p>
+<div class="project-table-wrap" tabindex="0"><table><caption>表 7 选行与耗时分析。破折号表示该处未报告单步耗时。</caption><thead><tr><th scope="col">任务</th><th scope="col">基线损失</th><th scope="col">适配器损失</th><th scope="col">每步时间（秒）</th></tr></thead><tbody><tr><th scope="row">DeepLocBinary</th><td>0.2491</td><td>0.0680</td><td>2.42 → 2.53</td></tr><tr><th scope="row">DeepLocMulti</th><td>0.6972</td><td>0.1842</td><td>2.49 → 2.64</td></tr><tr><th scope="row">DeepSol</th><td>0.5708</td><td>0.3430</td><td>—</td></tr><tr><th scope="row">GO-MF</th><td>0.0231</td><td>0.0022</td><td>—</td></tr></tbody></table></div>
+  <p>拿二分类定位任务来说，比较的时间点定在基线训练总步数的一半。此时基线损失是 0.2491，适配器损失是 0.0680，前者除以后者约为 3.66。可是把秒表拿出来看，加了适配器之后，每次迭代反倒从 2.42 秒延长到了 2.53 秒。损失比值和单步耗时描述的是训练过程里两种不同的性质。单独拿其中任何一个，都算不出达到某个验证集成绩需要多长时间。</p>
+  <p>图 2 和图 3 分别记录了训练损失和验证指标随训练推进的变化。按验证集表现决定何时停止，一些适配器配置可以更早结束训练，节省时间的机会来自这里。如果想比较从头到尾的总成本，还得考虑取得结构需要多久、把结构转成离散符号需要多久，以及哪些准备工作可以复用。正文里直接用秒表量的两组结果只覆盖训练迭代本身。</p>
+  <p>换一种衡量效率的办法，表 4 问的是训练时需要更新多少个参数。DeepLocMulti 上，ProtBert 加适配器要训练 950 万个参数，准确率是 77.72%。更新整个序列模型的 4.2 亿个参数，得到 76.53%。只更新序列分类头，则是 74.14%。把这三组实验放在一起，读者更容易分开看，训练整个模型需要付出什么代价，多给一种输入又能带来多少帮助。</p>
+  <p>最后，我想从这篇工作里带走的是一个很小的比较习惯。先固定主模型，说清楚多给了哪种输入，再把数据集名字留在分数旁边。同样的两份结构信息，在上面四个面板里带来了一次明显提升、一次小幅下降和两次相近的进步。把它们压成一个平均数确实省地方，但适配器最方便我们研究的那些区别也跟着消失了。</p>
 </section>
-
 <section class="project-section">
   <h2 id="part-4">引用</h2>
-  <p>如果使用 SES-Adapter，请引用：</p>
+  <p>引用 SES-Adapter 时可使用下方的论文信息。</p>
   <div class="project-cite">
 <pre><code>@article{tan2024ses-adapter,
   title={Simple, Efficient, and Scalable Structure-Aware Adapter Boosts Protein Language Models},
@@ -164,7 +125,7 @@
 
           </section>
         
-<div class="siblings12"><a href="/zh/blogs/protein-hydration/"><b>上一篇</b>Decoupling of the onset of anharmonicity between a protein and its surface water around 200 K</a><a href="/zh/blogs/peta/"><b>下一篇</b>在受控预训练下重新看蛋白质的默认分词器</a></div>
+<div class="siblings12"><a href="/zh/blogs/protein-hydration/"><b>上一篇</b>Decoupling of the onset of anharmonicity between a protein and its surface water around 200 K</a><a href="/zh/blogs/peta/"><b>下一篇</b>PETA: evaluating the impact of protein transfer learning with sub-word tokenization on downstream applications</a></div>
 <footer class="end12"><a href="/zh/blogs/?page=4">← 博客</a><a href="/zh/">Yang Tan</a><a href="#top">回到顶部 ↑</a></footer></main>
 <dialog id="zoom12"><button type="button" aria-label="关闭">×</button><img alt=""></dialog>
 {% include analytics.html %}

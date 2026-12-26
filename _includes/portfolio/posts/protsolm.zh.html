@@ -1,12 +1,12 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css"><script defer src="/portfolio/reader/reader12.js"></script><script defer src="/portfolio/reader/assets/js/project-tabs.js"></script></head>
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=20"><script defer src="/portfolio/reader/reader12.js?v=20"></script><script defer src="/portfolio/reader/assets/js/project-tabs.js"></script></head>
 <body class="reading12 prose12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=3">博客</a>
 <span class="spacer"></span><span class="readPercent" aria-label="阅读进度">0%</span><a class="language" hreflang="en" href="/blogs/protsolm/">EN</a><button id="night12" type="button" aria-label="切换主题">☾</button></div>
-<div class="progress12"><i></i></div><div class="jump12"><nav aria-label="文章目录"><a href="#part-1">三种视角，一条可复现的流水线</a><a href="#part-2">让折叠置信度看得见</a><a href="#part-3">把这三路拆分用到别处</a><a href="#part-4">引用</a></nav></div></header>
-<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 3h6v6h-6Z"/><path fill="var(--mint)" d="M9 0h6v6h-6Z"/><path fill="var(--sun)" d="M18 9h6v6h-6Z"/><path fill="var(--blue)" d="M27 6h6v6h-6Z"/><path fill="var(--mint)" d="M36 3h6v6h-6Z"/><path fill="var(--sun)" d="M45 0h6v6h-6Z"/><path fill="var(--blue)" d="M54 9h6v6h-6Z"/><path fill="var(--mint)" d="M63 6h6v6h-6Z"/><path fill="var(--sun)" d="M72 3h6v6h-6Z"/><path fill="var(--blue)" d="M81 0h6v6h-6Z"/></svg><span>研究博客 &nbsp; / &nbsp; 27</span><i></i><time datetime="2024-12-03" aria-label="正式发表 · 2024.12.03" title="正式发表 · 2024.12.03">正式发表 · 2024.12.03</time></div><section class="plain post12" itemprop="text">
+<div class="progress12"><i></i></div><div class="jump12"><nav aria-label="文章目录"><a href="#part-1">标签的来历</a><a href="#part-2">两套测试</a><a href="#part-3">方法比较</a><a href="#limits">结构信息</a><a href="#part-4">引用</a></nav></div></header>
+<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 3h6v6h-6Z"/><path fill="var(--mint)" d="M9 0h6v6h-6Z"/><path fill="var(--sun)" d="M18 9h6v6h-6Z"/><path fill="var(--blue)" d="M27 6h6v6h-6Z"/><path fill="var(--mint)" d="M36 3h6v6h-6Z"/><path fill="var(--sun)" d="M45 0h6v6h-6Z"/><path fill="var(--blue)" d="M54 9h6v6h-6Z"/><path fill="var(--mint)" d="M63 6h6v6h-6Z"/><path fill="var(--sun)" d="M72 3h6v6h-6Z"/><path fill="var(--blue)" d="M81 0h6v6h-6Z"/></svg><span>研究博客 &nbsp; / &nbsp; 27</span><i></i><time datetime="2024-12-03" aria-label="正式发表 · 2024.12.03" title="正式发表 · 2024.12.03">正式发表 · 2024.12.03</time><span class="readtime20">阅读约 7 分钟</span></div><section class="plain post12" itemprop="text">
             
 
 
@@ -35,87 +35,53 @@
 
             <header class="project-hero">
   <p class="project-kicker">IEEE BIBM 2024 · 多模态 · 溶解度</p>
-  <h1>把序列、折叠和化学在溶解度预测里拆开</h1>
-  <p class="project-lede">
-    ProtSolM 把序列上下文、ProtSSN 的结构编码和一组显式理化特征合在一起，在表达之前预测溶解度，并让结构置信度（pLDDT）看得见、查得到。
-  </p>
+  <h1>ProtSolM: Protein Solubility Prediction with Multi-modal Features</h1>
+  <p class="project-lede">同一个 ProtSolM 模型，在一套测试集上的准确率是 79.4%，换到另一套测试集，只剩下 60.7%。这两个数在论文里隔了几列。如果要讲清楚我们用公开蛋白质数据学到了什么，我会从中间这段落差讲起。</p>
   <p class="project-authors">
     Yang Tan, Jia Zheng, Liang Hong, Bingxin Zhou
   </p>
   <div class="project-cta">
-    <a class="project-btn project-btn--primary" href="https://ieeexplore.ieee.org/document/10822310" target="_blank" rel="noopener noreferrer">论文</a>
+    <a class="project-btn project-btn--primary" href="https://ieeexplore.ieee.org/document/10822310" target="_blank" rel="noopener noreferrer">论文</a><a class="project-btn project-btn--ghost" href="https://arxiv.org/abs/2406.19744">arXiv</a>
     <a class="project-btn project-btn--ghost" href="https://github.com/tyang816/ProtSolM" target="_blank" rel="noopener noreferrer">代码</a>
     <a class="project-btn project-btn--ghost" href="https://huggingface.co/datasets/tyang816/ProtSolM_ESMFold_PDB" target="_blank" rel="noopener noreferrer">数据集</a>
   </div>
 </header>
-
-<p>
-  一条蛋白能不能留在溶液里，从来不是由单一信号决定的。溶解度同时随着净电荷、疏水性、溶剂暴露表面积，以及折叠构象本身好不好而变。只看序列的模型完全看不到表面几何和折叠质量；把一切折进一个不透明的预训练嵌入，又会看不清到底是哪个物理因素推动了预测。
-</p>
-<p>
-  ProtSolM 在 IEEE BIBM 2024 上展示，在表达、纯化和制剂之前预测溶解度，并且让这些信号在结构上保持分开。它不把一切塌进一个黑盒表示，而是融合三种不同的视角：即使其中一路很吵，另外两路仍能撑住判断，每一路信号的贡献也仍然可以解释。
-</p>
-
+<p>设想手上有两条记录。一条写着，某个研究团队成功测出了这个蛋白质的结构。它给了你一个理由，相信有人曾经拿到过能用的样品。另一条写着，在一次具体测量中，有多少蛋白质留在了溶液里。两条记录都与溶解度有关，但前一条需要你根据研究进展倒推，后一条直接记录了一次测量结果。</p>
+<p>从公开数据库里能整理出来的例子，远比我们能找到的直接测量多。做 ProtSolM 时，我们希望利用前者的规模，同时把后一类数据留在外面，看看模型学到的规律能带过去多少。沿着<a href="https://arxiv.org/pdf/2406.19744#page=6">论文表五</a>里的同一行从左读到右，就能看到这次检验的结果。</p>
 <section class="project-section">
-  <h2 id="part-1">三种视角，一条可复现的流水线</h2>
-  <p>
-    ProtSolM 把序列、学到的三维结构，以及显式的生物物理描述符送进一个多模态融合头。评测在 PDBSol 以及 ExternalTest 留出划分上进行，两个基准的 ESMFold 预测结构都放在 <a href="https://huggingface.co/datasets/tyang816/ProtSolM_ESMFold_PDB" target="_blank" rel="noopener noreferrer">Hugging Face</a> 上。自定义数据（一份 PDB 结构配一张 CSV 表）走完全相同的三脚本流水线：
-  </p>
-  <div class="project-table-wrap">
-    <div class="wide12" tabindex="0"><table class="project-table project-table--prose">
-      <thead>
-        <tr>
-          <th>模态 / 阶段</th>
-          <th>组件与入口</th>
-          <th>在 ProtSolM 里的作用</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>序列视角</td>
-          <td>残基级的链上下文</td>
-          <td>抓住多肽上的进化和序列模式</td>
-        </tr>
-        <tr>
-          <td>结构视角</td>
-          <td><a href="/zh/blogs/protssn/">ProtSSN</a> 编码（默认从 <code>k20_h512</code> 微调）</td>
-          <td>编码每个残基周围的局部三维几何</td>
-        </tr>
-        <tr>
-          <td>显式化学与折叠质量</td>
-          <td>组成、GRAVY、二级结构组成、氢键、暴露残基比例、pLDDT 及相关描述符</td>
-          <td>让生物物理性质和折叠置信度在黑盒嵌入之外直接可测</td>
-        </tr>
-        <tr>
-          <td>工作流脚本</td>
-          <td><code>get_feature.py</code> → <code>run_ft.py</code> → <code>eval.py</code></td>
-          <td>在 PDBSol、ExternalTest 或自定义 PDB/CSV 上做特征提取、微调和评测</td>
-        </tr>
-      </tbody>
-    </table>
-  </div></div>
-  <p>
-    把流水线用到自定义蛋白时，输入结构和实验标签必须对应完全相同的序列，结构编码和显式描述符才能和目标实验对齐。
-  </p>
+<h2 id="part-1">三十多万条记录，为什么最后只留下六万多？</h2>
+<p>PDBSol 的原料来自四个地方，分别是 UniProtKB、TargetTrack、蛋白质结构数据库 PDB，以及已有的溶解度数据集 PRSP-2k。不同来源保存的历史很不一样。有人整理并核验过一条酶的注释，有人跟踪一个结构研究项目，记录某个对象走到了哪一步。把这些信息转成可溶和不可溶两个标签时，数据来源本身就可能带入偏差。</p>
+<p>看一眼论文表二就能体会这个问题。来自 PDB 的原始条目全部进入了正类，TargetTrack 则同时提供正例和负例。假如某个来源的序列里经常留有特定的标签片段，模型只要认出它，就有机会猜中一批答案。即使分数提高了，我们仍然很难判断模型对溶解度本身多懂了多少。这也是清理数据时要排除常见纯化标签的原因。</p>
+<p>数量变化最大的一步是减少相似序列的重复。<a href="https://arxiv.org/pdf/2406.19744#page=5">表三</a>里，这一步之前还有 280,297 条记录，之后只剩 70,167 条。聚类采用的序列一致性截点是 25%。随后还要排除预测为跨膜的蛋白质，并减少长度和类别分布不均带来的偏差。合并后的原始记录一共 311,635 条，最后留下 64,598 条，差不多是起点的五分之一。</p>
+<p>这些取舍也划出了结论的适用范围。拿一个跨膜蛋白来问模型，给出的分数应该怎样解释？光看这套评测很难回答，因为构建数据集时已经刻意排除了这一类对象。即便对于留下的蛋白质，清理掉容易猜答案的线索，也不能把根据数据库记录推断的标签变成一次直接测量。因此我们还需要第二套测试。</p>
 </section>
-
 <section class="project-section">
-  <h2 id="part-2">让折叠置信度看得见</h2>
-  <p>
-    核心实验比较的是只看序列的基线，和序列、三维折叠、显式化学的完整多模态融合（完整数值提高见 IEEE BIBM 2024 的结果表）。
-  </p>
-  <p>
-    和基准比较同样重要的是归因是否清楚。pLDDT 量的是预测折叠的置信度，不是一种直接的化学性质。溶解度模型可以悄悄倚靠「这个预测折叠看起来可靠」——在某些数据集上，这个信号和溶解度相关。把 pLDDT 放在显式特征向量里，和氨基酸组成、GRAVY 分开，这种依赖就直接露出来，研究者可以核对一次预测是表面化学在驱动，还是折叠置信度在驱动。
-  </p>
-</section>
+<h2 id="part-2">换到实验标签上，哪些数字还站得住？</h2>
+<p>PDBSol 中有 58,138 条用于训练，验证集和测试集各有 3,230 条。这里的测试题，是让模型判断一批从没见过的蛋白质，看看它的答案与同一套收集规则产生的新标签有多一致。外部测试汇集了三个已经发表的数据集，共 7,579 条记录。我们把训练样本与外部样本之间的序列一致性上限控制在 25%，尽量降低靠近亲认出答案的可能。</p>
+<figure class="paperplot20"><figcaption>换到外部测试集，哪些指标受影响？</figcaption>
+<section data-series="PDBSol-test"><h3>PDBSol-test</h3><div class="bar20"><span>准确率</span><i style="--len:98.76%"></i><b>0.794</b></div><div class="bar20"><span>精确率</span><i style="--len:100.00%"></i><b>0.804</b></div><div class="bar20"><span>召回率</span><i style="--len:99.25%"></i><b>0.798</b></div><div class="bar20"><span>ROC AUC</span><i style="--len:98.76%"></i><b>0.794</b></div><div class="bar20"><span>MCC</span><i style="--len:73.13%"></i><b>0.588</b></div><div class="note20">在 PDBSol-test 上，精确率与召回率只差 0.006。</div></section>
+<section data-series="外部测试"><h3>外部测试</h3><div class="bar20"><span>准确率</span><i style="--len:91.42%"></i><b>0.607</b></div><div class="bar20"><span>精确率</span><i style="--len:100.00%"></i><b>0.664</b></div><div class="bar20"><span>召回率</span><i style="--len:67.17%"></i><b>0.446</b></div><div class="bar20"><span>ROC AUC</span><i style="--len:91.57%"></i><b>0.608</b></div><div class="bar20"><span>MCC</span><i style="--len:34.49%"></i><b>0.229</b></div><div class="note20">与第一组对照，召回率下降 0.352，精确率下降 0.140。</div></section>
+<small>ProtSolM 表 V，两组都使用 k20 h512。每行代表一个指标，切换测试集比较同一行。</small></figure>
 
+<p>外部标签本身也经过了选择。以其中的 eSOL 为例，原始数据给的是连续数值。论文取低于 30 和高于 70 的两端来定义正负类别，中间那些程度较难判断的样本没有通过这条规则进入比较。如果关心的是接近分类边界时的细微变化，读这里的二分类成绩就要格外小心。</p>
+<div class="project-table-wrap"><div class="wide12" tabindex="0"><table class="project-table project-table--prose"><thead><tr><th scope="col">ProtSolM k20</th><th scope="col">准确率</th><th scope="col">精确率</th><th scope="col">召回率</th><th scope="col">ROC AUC</th><th scope="col">MCC</th></tr></thead><tbody><tr><th scope="row">PDBSol 测试集</th><td>0.794</td><td>0.804</td><td>0.798</td><td>0.794</td><td>0.588</td></tr><tr><th scope="row">外部测试集</th><td>0.607</td><td>0.664</td><td>0.446</td><td>0.608</td><td>0.229</td></tr></tbody></table></div></div>
+<p>表中选的是论文里标作 k20 的同一组模型。精确率关心的是，模型挑出来说可溶的那些蛋白里，有多少确实属于正例。召回率换了一个分母，问所有正例里面，有多少被模型认了出来。在 PDBSol 上，两者非常接近，都在八成左右。换到外部数据后，模型挑出来的正例大约三分之二能对上标签，但全部真正的正例中，它找回来的还不到一半。</p>
+<p>把比例还原成人容易想象的数量。外部数据共有 3,820 个正例，乘以表里四舍五入后的召回率 0.446，大约能找回 1,700 个，另外约 2,100 个没能认出来。这两个数量是根据论文比例估算的。只看六成左右的准确率，很难猜到模型会以这种方式出错。</p>
+</section>
 <section class="project-section">
-  <h2 id="part-3">把这三路拆分用到别处</h2>
-  <p>
-    把蛋白质性质预测看成三个明确的问题——序列里有什么、折叠长什么样、这个折叠有多可信——给多模态模型一份更干净的诊断约定。溶解度之外，同一套三视角也自然延伸到其他和表达、可制造性有关、且序列、结构与折叠可靠性会互相作用的性质上。
-  </p>
+<h2 id="part-3">换一个指标，领先的方法也跟着换了</h2>
+<p>在外部测试里，SoluProt 的准确率是 0.613，略高于 ProtSolM k20 的 0.607。拆开看，SoluProt 的精确率较低，只有 0.605，召回率却更高，达到 0.669。再看把混淆矩阵四个格子都算进去的马修斯相关系数，两者分别为 0.227 和 0.229。表五给出了各自的点估计，差距只有千分之二，很难据此断定哪一种方法有稳定优势。</p>
+<p>NetSolP 那一行更能说明问题。它在外部测试上的召回率达到 0.943，精确率却只有 0.527。作为参照，整套外部测试数据里本来就有大约一半是正例。图二可以看出，在论文使用的判断阈值下，这个模型倾向于把很多样本判为可溶，因此漏掉的正例也就比较少。</p>
+<p>再看同一行的 ROC 曲线下面积，NetSolP 达到了 0.695，在这一列很有竞争力。这两件事可以同时发生。假设把每个蛋白的分数从高到低排成一列，在其中画条线，线以上都判为正例。把线往下挪，能捞回更多正例，也会带进来更多负例。整列分数的顺序却没有变化。衡量排序能力的指标和某条分界线上的召回率，回答的本来就是两个问题。</p>
 </section>
-
+<section class="project-section">
+<h2 id="limits">模型把预测结构用在了哪里？</h2>
+<p>第一路信息来自序列。ESM2 把每个残基放回整条链的上下文里理解。第二路信息来自空间结构，折叠后靠在一起的残基可以在图上交换信息。这部分使用了预训练的 <a href="/zh/blogs/protssn/">ProtSSN</a> 编码器。两套数据所用的预测结构也随<a href="https://huggingface.co/datasets/tyang816/ProtSolM_ESMFold_PDB">数据集</a>公开了。</p>
+<p>结构置信度在模型里出现了两次。对单个残基来说，来自 ESMFold 的置信度影响了结构表示叠加到序列表示上的分量。到了整条蛋白质的尺度，平均置信度又成了四十二个描述量之一，和表面暴露程度、氢键等统计量放到一起。即使一个蛋白质的折叠形状预测得很可靠，模型也完全可能猜错它的溶解度。坐标的可信程度与最后标签的可信程度需要分开看。</p>
+<p>把一串残基表示汇总成整条蛋白的表示时，还有一个选择。直接平均，每个位置就占同样的分量。用注意力汇总，模型可以让一些位置占更大的分量。<a href="https://arxiv.org/pdf/2406.19744#page=7">表六</a>里，把注意力换成平均，准确率从 0.794 降到 0.779。单独拿掉置信度加权，或者单独拿掉描述量这一支，都降到 0.791。三项一起拿掉，还剩 0.773。</p>
+<p><a href="https://arxiv.org/pdf/2406.19744#page=9">附录</a>还提醒我们，光看验证曲线选模型，容易产生误判。验证集上表现最好的语言模型是一个 ProtT5 版本，到了两套测试集上，它和其他语言模型的距离就很近了。在论文所用的硬件上，这个版本的微调耗时接近 125 小时，ProtSolM k20 则是 27 小时 28 分钟。这里比较的是微调耗时，事先计算预测结构所花的时间还得另外考虑。</p>
+<p>表六的拆解实验都在 PDBSol 上做。它们告诉了我们哪项改动对这套标签最有帮助，却留下了一个我更想追问的问题。把同样的比较移到外部实验数据上，最重要的仍会是这几个部件吗？还是说其中一部分优势来自对数据来源特征的辨认？两套测试之间的落差，比任何一项拆解实验带来的变化都大。讨论溶解度模型还有多大的进步空间时，我愿意先回到那两条记录，问清楚每一个标签究竟代表什么。</p>
+</section>
 <section class="project-section">
   <h2 id="part-4">引用</h2>
   <p>如果使用 ProtSolM，请引用：</p>
@@ -133,7 +99,7 @@
 
           </section>
         
-<div class="siblings12"><a href="/zh/blogs/prosst/"><b>上一篇</b>ProSST: Protein Language Modeling with Quantized Structure and Disentangled Attention</a><a href="/zh/blogs/protloca/"><b>下一篇</b>只靠几何做结构同源检测</a></div>
+<div class="siblings12"><a href="/zh/blogs/prosst/"><b>上一篇</b>ProSST: Protein Language Modeling with Quantized Structure and Disentangled Attention</a><a href="/zh/blogs/protloca/"><b>下一篇</b>Protein Representation Learning with Sequence Information Embedding: Does it Always Lead to a Better Performance?</a></div>
 <footer class="end12"><a href="/zh/blogs/?page=3">← 博客</a><a href="/zh/">Yang Tan</a><a href="#top">回到顶部 ↑</a></footer></main>
 <dialog id="zoom12"><button type="button" aria-label="关闭">×</button><img alt=""></dialog>
 {% include analytics.html %}

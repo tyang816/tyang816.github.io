@@ -1,12 +1,12 @@
 <!DOCTYPE html><html lang="en" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css"><script defer src="/portfolio/reader/reader12.js"></script><script defer src="/portfolio/reader/assets/js/project-tabs.js"></script></head>
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=20"><script defer src="/portfolio/reader/reader12.js?v=20"></script><script defer src="/portfolio/reader/assets/js/project-tabs.js"></script></head>
 <body class="reading12 prose12"><a class="skip12" href="#reading">Skip to article</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/blogs/?page=3">Blogs</a>
 <span class="spacer"></span><span class="readPercent" aria-label="Reading progress">0%</span><a class="language" hreflang="zh" href="/zh/blogs/protloca/">中文</a><button id="night12" type="button" aria-label="Toggle theme">☾</button></div>
-<div class="progress12"><i></i></div><div class="jump12"><nav aria-label="On this page"><a href="#part-1">Pure Backbone Geometry, Without Sequence-Type Bias</a><a href="#part-2">Modality Choices Are Task-Dependent</a><a href="#part-3">Citation</a></nav></div></header>
-<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 6h6v6h-6Z"/><path fill="var(--mint)" d="M9 3h6v6h-6Z"/><path fill="var(--sun)" d="M18 0h6v6h-6Z"/><path fill="var(--blue)" d="M27 9h6v6h-6Z"/><path fill="var(--mint)" d="M36 6h6v6h-6Z"/><path fill="var(--sun)" d="M45 3h6v6h-6Z"/><path fill="var(--blue)" d="M54 0h6v6h-6Z"/><path fill="var(--mint)" d="M63 9h6v6h-6Z"/><path fill="var(--sun)" d="M72 6h6v6h-6Z"/><path fill="var(--blue)" d="M81 3h6v6h-6Z"/></svg><span>RESEARCH BLOG &nbsp; / &nbsp; 28</span><i></i><time datetime="2024-12-03" aria-label="Published · 2024.12.03" title="Published · 2024.12.03">Published · 2024.12.03</time></div><section class="plain post12" itemprop="text">
+<div class="progress12"><i></i></div><div class="jump12"><nav aria-label="On this page"><a href="#part-1">What counts as a match?</a><a href="#part-2">Two leaderboards</a><a href="#evidence">What the network learns</a><a href="#limits">Local matches</a><a href="#part-3">Citation</a></nav></div></header>
+<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 6h6v6h-6Z"/><path fill="var(--mint)" d="M9 3h6v6h-6Z"/><path fill="var(--sun)" d="M18 0h6v6h-6Z"/><path fill="var(--blue)" d="M27 9h6v6h-6Z"/><path fill="var(--mint)" d="M36 6h6v6h-6Z"/><path fill="var(--sun)" d="M45 3h6v6h-6Z"/><path fill="var(--blue)" d="M54 0h6v6h-6Z"/><path fill="var(--mint)" d="M63 9h6v6h-6Z"/><path fill="var(--sun)" d="M72 6h6v6h-6Z"/><path fill="var(--blue)" d="M81 3h6v6h-6Z"/></svg><span>RESEARCH BLOG &nbsp; / &nbsp; 28</span><i></i><time datetime="2024-12-03" aria-label="Published · 2024.12.03" title="Published · 2024.12.03">Published · 2024.12.03</time><span class="readtime20">6 min read</span></div><section class="plain post12" itemprop="text">
             
 
 
@@ -35,10 +35,8 @@
 
             <header class="project-hero">
   <p class="project-kicker">IEEE BIBM 2024 · Structural Representation · Homology Detection</p>
-  <h1>Detecting Structural Homology on Geometry Alone</h1>
-  <p class="project-lede">
-    Amino-acid identity is not "free" information in structural alignment. ProtLOCA drops sequence-type embeddings altogether—relying strictly on roto-equivariant backbone geometry to recover both global folds and local functional motifs.
-  </p>
+  <h1>Protein Representation Learning with Sequence Information Embedding: Does it Always Lead to a Better Performance?</h1>
+  <p class="project-lede">Give a model two protein structures and a list of the amino acids at each position. Will it do a better job of matching the structures than a model that can only see their shapes? A surprisingly informative answer comes from two rows of the same table.</p>
   <p class="project-authors">
     Yang Tan, Lirong Zheng, Bozitao Zhong, Liang Hong, Bingxin Zhou
   </p>
@@ -48,60 +46,42 @@
     <a class="project-btn project-btn--ghost" href="https://github.com/tyang816/ProtLOCA" target="_blank" rel="noopener noreferrer">Code</a>
   </div>
 </header>
-
-<p>
-  In protein representation learning, adding amino-acid identity to a structural encoder is usually treated as a harmless default. For structural homology detection, however, sequence similarity and structural similarity diverge in both directions: proteins whose sequences have drifted far apart can preserve the same fold, while proteins with closely related sequences can adopt distinct conformations.
-</p>
-<p>
-  When a homology model sees amino-acid types during matching, sequence identity can quietly dominate the representation and bias retrieval away from true geometric equivalence. ProtLOCA, presented at IEEE BIBM 2024, directly tests a focused question: when the task is structural homology, does embedding sequence information always lead to better performance?
-</p>
-
+<p>In <a href="https://arxiv.org/pdf/2406.19755#page=5">Table I</a>, Foldseek scores 0.900 when it compares strings of structural symbols. Give the same tool amino acid identities alongside those symbols and the score falls to 0.888. Change the definition of a match and it happens again, from 0.891 to 0.881. The effect is modest. What made it interesting to us was that it appeared in an established search tool as well as in a neural network we could take apart.</p>
+<p>We called that network ProtLOCA. We asked it to judge two kinds of resemblance. In one test, the unit of comparison is an entire protein domain. In the other, only a short piece needs to line up. The distinction shapes almost every choice in the paper, from how to read the hidden representations to what would count as a convincing success.</p>
 <section class="project-section">
-  <h2 id="part-1">Pure Backbone Geometry, Without Sequence-Type Bias</h2>
-  <p>
-    To prevent sequence identity from overriding structural matching, ProtLOCA removes amino-acid type embeddings entirely and represents each protein strictly through its backbone neighborhoods. The encoder is built to be roto-equivariant: rotating a 3D structure rotates its learned representation identically, keeping geometric matches invariant to spatial orientation.
-  </p>
-  <p>
-    We evaluate this geometry-only representation across two distinct homology regimes—each answering a fundamentally different biological question and evaluated on its own terms rather than conflated into a single score:
-  </p>
-  <div class="project-table-wrap">
-    <div class="wide12" tabindex="0"><table class="project-table project-table--prose">
-      <thead>
-        <tr>
-          <th>Evaluation Regime</th>
-          <th>Benchmark / Target</th>
-          <th>Biological Question</th>
-          <th>Why Geometry Alone Matters</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Global matching</td>
-          <td>Held-out CATH-aligns</td>
-          <td>"Do these two domains share the same fold?"</td>
-          <td>Recovers structurally consistent domain pairs faster and more accurately than common sequence and structure baselines.</td>
-        </tr>
-        <tr>
-          <td>Local pairing</td>
-          <td>Proteins with distinct overall folds sharing a functional segment (e.g., a DNA-binding motif)</td>
-          <td>"Where is the shared functional piece at residue resolution?"</td>
-          <td>Global superposition tools like TM-align (and whole-chain TM-score) optimize end-to-end overlap and can miss conserved local motifs embedded inside divergent folds.</td>
-        </tr>
-      </tbody>
-    </table>
-  </div></div>
-  <p>
-    Across both global domain retrieval and local residue-level correspondence, pure backbone geometry holds up without amino-acid type embeddings—showing that for structural homology, injecting sequence information does not automatically improve performance.
-  </p>
+<h2 id="part-1">A pair can change labels without moving a single atom</h2>
+<p>Think of two domains that belong to the same broad structural class but split apart further down a classification tree. They might both be mostly helical yet pack those helices differently. If you are looking for a familiar overall shape, finding that pair could be useful. If you are trying to identify relatives within a single homologous superfamily, the same result could send you in the wrong direction.</p>
+<p>The dataset draws its labels from CATH 4.3. The four levels describe class, architecture, topology and homologous superfamily. In CATH-aligns, a pair with any matching level counts as positive. In CATH-aligns+, every level must agree. The second rule moves partially matching pairs into the negative class. A model that readily recognizes broad structural categories can therefore lose ground even though the coordinates and its own scoring rule have stayed the same.</p>
+<p>We kept 14,654 domains for evaluation and sampled three sets of pairs. Each set contained 10,000 positives and 10,000 negatives. The training collection comprised 31,070 domains before holding out 200 for validation. Sequence identity across the training and test collections was kept below 20%. That separation matters because a model that encounters a close relative during training has an easier route to a good answer.</p>
+<p>The metric is the area under the ROC curve, or AUC. Imagine drawing a positive pair and a negative pair from one of these sets. How often does the model score the positive pair higher, with ties receiving half credit? An AUC of 0.965 gives an answer to that question. It says little by itself about how many of the first ten results in a large database will satisfy a particular researcher.</p>
 </section>
-
 <section class="project-section">
-  <h2 id="part-2">Modality Choices Are Task-Dependent</h2>
-  <p>
-    ProtLOCA's takeaway is not that sequence information lacks value across protein modeling, but that adding another modality should follow the task rather than habit. Folding models and mutation-effect predictors legitimately depend on amino-acid identity as primary signal, because residue chemistry drives their target objectives. Structural homology matching asks a different question—one where isolating geometry avoids sequence bias, letting global fold recovery and local motif correspondence stay faithful to 3D shape.
-  </p>
-</section>
+<h2 id="part-2">The nearest competitor changes with the question</h2>
+<div class="project-table-wrap"><div class="wide12" tabindex="0"><table class="project-table project-table--prose"><thead><tr><th scope="col">Method</th><th scope="col">CATH-aligns AUC</th><th scope="col">CATH-aligns+ AUC</th></tr></thead><tbody><tr><th scope="row">ProtLOCA</th><td>0.965</td><td>0.895</td></tr><tr><th scope="row">ProstT5 · fold2AA</th><td>0.921</td><td>0.838</td></tr><tr><th scope="row">Foldseek · 3Di</th><td>0.900</td><td>0.891</td></tr><tr><th scope="row">Foldseek · 3Di + AA</th><td>0.888</td><td>0.881</td></tr><tr><th scope="row">ESM2 · 15B</th><td>0.814</td><td>0.788</td></tr></tbody></table></div></div>
+<p>The comparison above uses the mean scores for five rows of Table I. On the broader definition, the strongest competing embedding comes from the structure input of ProstT5. ProtLOCA leads that row by 0.044. Under the stricter definition, Foldseek using structural symbols is just 0.004 behind ProtLOCA. Quoting the first margin alone would leave the wrong impression of the second search problem.</p>
+<figure class="paperplot20"><figcaption>The same alignment, two definitions of a match</figcaption>
+<section data-series="CATH-aligns"><h3>CATH-aligns</h3><div class="bar20"><span>ProtLOCA</span><i style="--len:100.00%"></i><b>0.965</b></div><div class="bar20"><span>ProstT5 fold2AA</span><i style="--len:95.44%"></i><b>0.921</b></div><div class="bar20"><span>Foldseek 3Di</span><i style="--len:93.26%"></i><b>0.900</b></div><div class="bar20"><span>3Di + AA</span><i style="--len:92.02%"></i><b>0.888</b></div><div class="bar20"><span>ESM2 15B</span><i style="--len:84.35%"></i><b>0.814</b></div><div class="note20">The nearest comparison is ProstT5 fold2AA. The gap in mean AUC is 0.044.</div></section>
+<section data-series="CATH-aligns+"><h3>CATH-aligns+</h3><div class="bar20"><span>ProtLOCA</span><i style="--len:100.00%"></i><b>0.895</b></div><div class="bar20"><span>ProstT5 fold2AA</span><i style="--len:93.63%"></i><b>0.838</b></div><div class="bar20"><span>Foldseek 3Di</span><i style="--len:99.55%"></i><b>0.891</b></div><div class="bar20"><span>3Di + AA</span><i style="--len:98.44%"></i><b>0.881</b></div><div class="bar20"><span>ESM2 15B</span><i style="--len:88.04%"></i><b>0.788</b></div><div class="note20">Foldseek 3Di now sits just 0.004 below ProtLOCA. The table alone does not establish significance.</div></section>
+<small>ProtLOCA, Table I · mean AUC across tasks. The same model order is kept in both panels.</small></figure>
 
+<p>Consider the three reported AUCs for that closer comparison. ProtLOCA rounds to 0.895 on all three samples. Foldseek scores 0.893, 0.892 and 0.888. The ordering holds in each sample. But those samples draw on the same pool of domains, and a domain can participate in many pairs. Three similar scores give some reassurance about the sampling of pairs. They cannot tell us how much the gap would change if we replaced whole families in the collection.</p>
+<p>A language model trained on sequences also improves with size here. ESM2 rises from 0.685 at 650 million parameters to 0.814 at 15 billion on CATH-aligns. ProtLOCA has 5.9 million parameters and takes a structure as input. The difference in available information is substantial. For a protein with only a sequence, the geometric model still needs a source of coordinates, and the table does not charge it for obtaining them.</p>
+</section>
+<section class="project-section">
+<h2 id="evidence">Removing the residue names leaves a rich description</h2>
+<p>There is a useful way to picture the input. Cover up every residue name on a drawing of the backbone. You can still follow the chain, see which sections bend back on themselves and spot neighboring turns that sit close in space despite being far apart along the chain. The experiment withholds explicit amino acid labels while preserving that geometric evidence.</p>
+<p>In the graph, a node represents a residue and an edge connects spatial neighbors. Some properties, such as a distance, should stay fixed when you rotate the drawing. Others, like the direction to the next point along the backbone, should rotate with it. Geometric vector perceptrons carry both kinds of information. This gives the network a way to compare local environments without assuming that a protein has a preferred orientation in a coordinate file.</p>
+<p>During training the network sees corrupted structural symbols and learns to recover them from the surroundings. One choice of symbol is a secondary structure category. Another, called 3Di, describes a residue’s arrangement relative to a nearby residue in space. In <a href="https://arxiv.org/pdf/2406.19755#page=5">Figure 3</a>, the choice of symbol makes a clearer difference than changing the depth or the mix of masking and replacement. The 3Di target works best among the tested alternatives. Incorporating residue identity hurts this particular comparison.</p>
+<p>Could the model be taking a shortcut when identity is available? That is a plausible explanation. Similar sequences often accompany similar structures, so a learner might rely on a relationship that becomes much weaker on a remote pair. The ablation measures the change in performance. It leaves open exactly which cues the network used, and how much sequence information was already implicit in the geometry.</p>
+</section>
+<section class="project-section">
+<h2 id="limits">What disappears when we average a chain?</h2>
+<p>In <a href="https://arxiv.org/pdf/2406.19755#page=6">Section IV</a> we discuss a practical constraint on this comparison. The exhaustive search would involve a matrix of 14,654 by 14,654 scores. The paper estimates roughly 30,000 hours for repeated pairwise TM-align calculations. The reported ProtLOCA time, including preprocessing and scoring, was under one hour. This is an estimate on one side and a measured run on the other. It explains why the global table omits TM-align, but should not be read as a controlled speed test of two implementations.</p>
+<p>For a domain search we average the representations of its residues into one vector and compare two such vectors by cosine similarity. That makes repeated searches economical. It also makes it perfectly possible for two proteins to share an important stretch of backbone and still land far apart in the index. A short region accounts for only a small part of either average.</p>
+<p>The local comparison keeps the individual vectors. Imagine a grid with one protein running down the rows and another across the columns. Each cell measures the resemblance between two local environments. An isolated bright cell could be a coincidence. A run along a diagonal means that successive positions on both chains resemble each other in order. The paper scores candidate runs and reduces overlaps so the same patch does not fill the entire result list.</p>
+<p>In <a href="https://arxiv.org/pdf/2406.19755#page=6">Figure 4</a>, the reference is a helix–turn–helix motif. Compare the colored segments in panels C and D. In one protein the global alignment places the segment in the wrong location. In the other it picks up only part of it. The local comparison follows the annotated region more closely in both examples. Those two errors would look much the same if all we saw was a single similarity score.</p>
+<p>The examples provide a useful check on what the network can localize. They give no denominator for how often it would highlight a similar-looking but unrelated patch. A convincing estimate of that error would require annotated regions across many folds, including proteins where a plausible match should be rejected. For now, I would use the global results to judge domain ranking and the local examples to understand what information the averaging step can hide.</p>
+</section>
 <section class="project-section">
   <h2 id="part-3">Citation</h2>
   <p>If you use ProtLOCA, please cite:</p>
@@ -119,7 +99,7 @@
 
           </section>
         
-<div class="siblings12"><a href="/blogs/protsolm/"><b>Previous</b>Disentangling Sequence, Fold, and Chemistry in Protein Solubility Prediction</a><a href="/blogs/cpdiffusion-ss/"><b>Next</b>Secondary Structure-Guided Novel Protein Sequence Generation with Latent Graph Diffusion</a></div>
+<div class="siblings12"><a href="/blogs/protsolm/"><b>Previous</b>ProtSolM: Protein Solubility Prediction with Multi-modal Features</a><a href="/blogs/cpdiffusion-ss/"><b>Next</b>Secondary Structure-Guided Novel Protein Sequence Generation with Latent Graph Diffusion</a></div>
 <footer class="end12"><a href="/blogs/?page=3">← Blogs</a><a href="/">Yang Tan</a><a href="#top">Back to top ↑</a></footer></main>
 <dialog id="zoom12"><button type="button" aria-label="Close">×</button><img alt=""></dialog>
 {% include analytics.html %}

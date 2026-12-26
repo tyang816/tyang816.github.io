@@ -1,6 +1,6 @@
 ---
 permalink: /blogs/medchatzh/
-title: "Adapting Language Models to Traditional Chinese Medicine Consultations"
+title: "MedChatZH: A tuning LLM for traditional Chinese medicine consultations"
 layout: pixel-blog
 project: medchatzh
 section: overview
@@ -11,7 +11,7 @@ redirect_from:
 - /projects/medchatzh/
 - /pub/medchatzh/
 - /project/medchatzh/
-description: 'A fluent Chinese response still misses how a TCM consultation actually works. MedChatZH continues pretraining and instruction tuning from Baichuan-7B across classical texts, 764K curated medical dialogues, and 2M mixed dialogues.'
+description: "How much can overlapping words tell us about a medical answer? Read the webMedQA comparisons alongside the training data behind MedChatZH."
 last_modified_at: 2026-12-27
 pixel_article: medchatzh.html
 ---

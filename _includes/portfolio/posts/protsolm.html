@@ -1,12 +1,12 @@
 <!DOCTYPE html><html lang="en" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css"><script defer src="/portfolio/reader/reader12.js"></script><script defer src="/portfolio/reader/assets/js/project-tabs.js"></script></head>
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=20"><script defer src="/portfolio/reader/reader12.js?v=20"></script><script defer src="/portfolio/reader/assets/js/project-tabs.js"></script></head>
 <body class="reading12 prose12"><a class="skip12" href="#reading">Skip to article</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/blogs/?page=3">Blogs</a>
 <span class="spacer"></span><span class="readPercent" aria-label="Reading progress">0%</span><a class="language" hreflang="zh" href="/zh/blogs/protsolm/">中文</a><button id="night12" type="button" aria-label="Toggle theme">☾</button></div>
-<div class="progress12"><i></i></div><div class="jump12"><nav aria-label="On this page"><a href="#part-1">Three Views and a Reproducible Pipeline</a><a href="#part-2">Keeping Fold Confidence Visible</a><a href="#part-3">Extending the Three-View Split</a><a href="#part-4">Citation</a></nav></div></header>
-<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 3h6v6h-6Z"/><path fill="var(--mint)" d="M9 0h6v6h-6Z"/><path fill="var(--sun)" d="M18 9h6v6h-6Z"/><path fill="var(--blue)" d="M27 6h6v6h-6Z"/><path fill="var(--mint)" d="M36 3h6v6h-6Z"/><path fill="var(--sun)" d="M45 0h6v6h-6Z"/><path fill="var(--blue)" d="M54 9h6v6h-6Z"/><path fill="var(--mint)" d="M63 6h6v6h-6Z"/><path fill="var(--sun)" d="M72 3h6v6h-6Z"/><path fill="var(--blue)" d="M81 0h6v6h-6Z"/></svg><span>RESEARCH BLOG &nbsp; / &nbsp; 27</span><i></i><time datetime="2024-12-03" aria-label="Published · 2024.12.03" title="Published · 2024.12.03">Published · 2024.12.03</time></div><section class="plain post12" itemprop="text">
+<div class="progress12"><i></i></div><div class="jump12"><nav aria-label="On this page"><a href="#part-1">Where labels come from</a><a href="#part-2">Two tests</a><a href="#part-3">Comparing methods</a><a href="#limits">Inside the model</a><a href="#part-4">Citation</a></nav></div></header>
+<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 3h6v6h-6Z"/><path fill="var(--mint)" d="M9 0h6v6h-6Z"/><path fill="var(--sun)" d="M18 9h6v6h-6Z"/><path fill="var(--blue)" d="M27 6h6v6h-6Z"/><path fill="var(--mint)" d="M36 3h6v6h-6Z"/><path fill="var(--sun)" d="M45 0h6v6h-6Z"/><path fill="var(--blue)" d="M54 9h6v6h-6Z"/><path fill="var(--mint)" d="M63 6h6v6h-6Z"/><path fill="var(--sun)" d="M72 3h6v6h-6Z"/><path fill="var(--blue)" d="M81 0h6v6h-6Z"/></svg><span>RESEARCH BLOG &nbsp; / &nbsp; 27</span><i></i><time datetime="2024-12-03" aria-label="Published · 2024.12.03" title="Published · 2024.12.03">Published · 2024.12.03</time><span class="readtime20">6 min read</span></div><section class="plain post12" itemprop="text">
             
 
 
@@ -35,87 +35,53 @@
 
             <header class="project-hero">
   <p class="project-kicker">IEEE BIBM 2024 · Multimodal · Solubility</p>
-  <h1>Disentangling Sequence, Fold, and Chemistry in Protein Solubility Prediction</h1>
-  <p class="project-lede">
-    ProtSolM combines sequence context, ProtSSN structural encodings, and an explicit physicochemical feature vector—predicting solubility before expression while keeping structural confidence (pLDDT) visible and auditable.
-  </p>
+  <h1>ProtSolM: Protein Solubility Prediction with Multi-modal Features</h1>
+  <p class="project-lede">The same ProtSolM model reaches 79.4% accuracy in one test and 60.7% in another. The two columns sit next to each other in the paper. The gap between them is where I would start a discussion of what a model can learn from public protein records.</p>
   <p class="project-authors">
     Yang Tan, Jia Zheng, Liang Hong, Bingxin Zhou
   </p>
   <div class="project-cta">
-    <a class="project-btn project-btn--primary" href="https://ieeexplore.ieee.org/document/10822310" target="_blank" rel="noopener noreferrer">Paper</a>
+    <a class="project-btn project-btn--primary" href="https://ieeexplore.ieee.org/document/10822310" target="_blank" rel="noopener noreferrer">Paper</a><a class="project-btn project-btn--ghost" href="https://arxiv.org/abs/2406.19744">arXiv</a>
     <a class="project-btn project-btn--ghost" href="https://github.com/tyang816/ProtSolM" target="_blank" rel="noopener noreferrer">Code</a>
     <a class="project-btn project-btn--ghost" href="https://huggingface.co/datasets/tyang816/ProtSolM_ESMFold_PDB" target="_blank" rel="noopener noreferrer">Dataset</a>
   </div>
 </header>
-
-<p>
-  Whether a protein stays in solution is never governed by a single signal. Solubility shifts simultaneously with net charge, hydrophobicity, solvent-exposed surface area, and whether the folded conformation itself is well-formed. Sequence-only models miss surface geometry and fold quality altogether; meanwhile, folding everything into a single opaque pretrained embedding blurs which physical factor actually moved the prediction.
-</p>
-<p>
-  ProtSolM, presented at IEEE BIBM 2024, predicts solubility ahead of expression, purification, and formulation by keeping these signals structurally separate. Instead of collapsing everything into one black-box representation, it fuses three distinct views—so even when one modality is noisy, the remaining two can carry the decision, and the contribution of each signal remains interpretable.
-</p>
-
+<p>Suppose a database tells you that a group succeeded in determining the structure of a protein. That success gives you a reason to believe that someone obtained a usable sample. Now suppose a second database reports a measurement of how much of a protein stayed in solution. Both records are relevant to solubility. They answer different questions and carry different kinds of uncertainty.</p>
+<p>ProtSolM gave us a chance to study this distinction at scale. We could assemble far more examples from existing records than we could obtain from collections of direct measurements. We could also keep a separate set of experimental labels to see which patterns survived the move. Following a single row across <a href="https://arxiv.org/pdf/2406.19744#page=6">Table V</a> makes that move visible.</p>
 <section class="project-section">
-  <h2 id="part-1">Three Views and a Reproducible Pipeline</h2>
-  <p>
-    ProtSolM feeds sequence, learned 3D structure, and explicit biophysical descriptors into a multimodal fusion head. Evaluation is conducted on PDBSol alongside an ExternalTest hold-out split, with ESMFold predicted structures for both benchmarks hosted on <a href="https://huggingface.co/datasets/tyang816/ProtSolM_ESMFold_PDB" target="_blank" rel="noopener noreferrer">Hugging Face</a>. Custom datasets (a PDB structure paired with a CSV table) run through the exact same three-script pipeline:
-  </p>
-  <div class="project-table-wrap">
-    <div class="wide12" tabindex="0"><table class="project-table project-table--prose">
-      <thead>
-        <tr>
-          <th>Modality / Stage</th>
-          <th>Components &amp; Entry Points</th>
-          <th>Role in ProtSolM</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Sequence view</td>
-          <td>Residue-level chain context</td>
-          <td>Captures evolutionary and sequential patterns along the polypeptide</td>
-        </tr>
-        <tr>
-          <td>Structure view</td>
-          <td><a href="/blogs/protssn/">ProtSSN</a> encoding (fine-tuned from <code>k20_h512</code> by default)</td>
-          <td>Encodes local 3D geometric context around each residue</td>
-        </tr>
-        <tr>
-          <td>Explicit chemistry &amp; fold-quality view</td>
-          <td>Composition, GRAVY, secondary-structure composition, hydrogen bonds, exposed-residue fraction, pLDDT, and related descriptors</td>
-          <td>Keeps biophysical properties and fold confidence directly measurable outside black-box embeddings</td>
-        </tr>
-        <tr>
-          <td>Workflow scripts</td>
-          <td><code>get_feature.py</code> → <code>run_ft.py</code> → <code>eval.py</code></td>
-          <td>Runs feature extraction, fine-tuning, and evaluation on PDBSol, ExternalTest, or custom PDB/CSV inputs</td>
-        </tr>
-      </tbody>
-    </table>
-  </div></div>
-  <p>
-    When applying the pipeline to custom proteins, the input structure and experimental label must correspond to the exact same sequence so structural encodings and explicit descriptors stay aligned with the target assay.
-  </p>
+<h2 id="part-1">What happened to a quarter of a million records?</h2>
+<p>PDBSol brings together UniProtKB, TargetTrack, the Protein Data Bank and PRSP-2k. Each source contributes something slightly different. A curated enzyme entry carries a different history from a target that progressed through several stages of a structural study. In the raw source counts, entries from the Protein Data Bank all contribute to the positive class. TargetTrack supplies records on both sides of the divide.</p>
+<p>This raises a problem for the learner. Imagine that a distinctive string left over from sample preparation occurs disproportionately often in one source. A classifier could recognize that string and improve its score without learning much about the behavior of the protein in solution. Removing common purification tags is one way the paper tries to keep this kind of clue out of the evaluation.</p>
+<p>The largest numerical change comes from reducing sequence redundancy. In <a href="https://arxiv.org/pdf/2406.19744#page=5">Table III</a>, the collection falls from 280,297 records to 70,167 at that step. Clustering uses a 25% sequence identity cutoff. The remaining filters exclude predicted transmembrane proteins and reduce imbalances associated with length and class. Starting from 311,635 merged records, we end up with 64,598 examples, just over one fifth of the initial collection.</p>
+<p>This filtering also defines the scope of the claim. A low score on a membrane protein, for example, would be difficult to interpret against a benchmark that deliberately removes that group. Even within the intended population, reducing obvious shortcuts cannot convert a database-derived label into a measurement. We therefore report results on two collections with different histories.</p>
 </section>
-
 <section class="project-section">
-  <h2 id="part-2">Keeping Fold Confidence Visible</h2>
-  <p>
-    The core experimental comparison pits sequence-only baselines against the full multimodal fusion of sequence, 3D fold, and explicit chemistry (with full numerical gains reported in the IEEE BIBM 2024 result tables).
-  </p>
-  <p>
-    Just as important as the benchmark comparison is attribution clarity. Because pLDDT measures the confidence of a predicted fold rather than a direct chemical property, a solubility model can implicitly lean on "this predicted fold looks reliable"—a signal that correlates with solubility on certain datasets. Keeping pLDDT inside the explicit feature vector—separate from amino-acid composition and GRAVY—exposes that dependence directly, letting researchers verify whether a prediction is driven by surface chemistry or by fold confidence.
-  </p>
-</section>
+<h2 id="part-2">How much of the performance travels?</h2>
+<p>PDBSol contributes 58,138 training examples and 3,230 each for validation and testing. Its test set asks how well predictions agree with new labels produced by the same collection process. The external comparison combines three published datasets, with 7,579 entries in total. We limited sequence identity between training and external examples to 25% to make a close relative less likely to explain a good prediction.</p>
+<figure class="paperplot20"><figcaption>What travels to an external test?</figcaption>
+<section data-series="PDBSol-test"><h3>PDBSol-test</h3><div class="bar20"><span>Accuracy</span><i style="--len:98.76%"></i><b>0.794</b></div><div class="bar20"><span>Precision</span><i style="--len:100.00%"></i><b>0.804</b></div><div class="bar20"><span>Recall</span><i style="--len:99.25%"></i><b>0.798</b></div><div class="bar20"><span>ROC AUC</span><i style="--len:98.76%"></i><b>0.794</b></div><div class="bar20"><span>MCC</span><i style="--len:73.13%"></i><b>0.588</b></div><div class="note20">Precision and recall differ by only 0.006 on PDBSol-test.</div></section>
+<section data-series="External"><h3>External</h3><div class="bar20"><span>Accuracy</span><i style="--len:91.42%"></i><b>0.607</b></div><div class="bar20"><span>Precision</span><i style="--len:100.00%"></i><b>0.664</b></div><div class="bar20"><span>Recall</span><i style="--len:67.17%"></i><b>0.446</b></div><div class="bar20"><span>ROC AUC</span><i style="--len:91.57%"></i><b>0.608</b></div><div class="bar20"><span>MCC</span><i style="--len:34.49%"></i><b>0.229</b></div><div class="note20">Recall falls by 0.352 compared with the first panel, while precision falls by 0.140.</div></section>
+<small>ProtSolM, Table V · k20 h512 on both sets. The rows are different metrics. Compare each row across panels.</small></figure>
 
+<p>The external labels also require choices. One source, eSOL, reports a continuous quantity. The paper takes the low and high ends of that scale, below 30 and above 70, to define the two classes. A mildly soluble sample in the middle does not enter through that rule. A reader interested in small changes near the boundary should be particularly careful about extrapolating the binary result.</p>
+<div class="project-table-wrap"><div class="wide12" tabindex="0"><table class="project-table project-table--prose"><thead><tr><th scope="col">ProtSolM k20</th><th scope="col">Accuracy</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">ROC AUC</th><th scope="col">MCC</th></tr></thead><tbody><tr><th scope="row">PDBSol-test</th><td>0.794</td><td>0.804</td><td>0.798</td><td>0.794</td><td>0.588</td></tr><tr><th scope="row">External</th><td>0.607</td><td>0.664</td><td>0.446</td><td>0.608</td><td>0.229</td></tr></tbody></table></div></div>
+<p>The table follows the same configuration, called k20 in the paper, across both tests. Precision asks how many positive calls are right. Recall asks how many of the actual positives get a positive call. On PDBSol they are almost equal, around 80%. In the external set about two thirds of the positive calls hold up, yet the model recovers fewer than half of the proteins labeled soluble.</p>
+<p>To put the latter number in perspective, the external collection contains 3,820 positives. Multiplying by the rounded recall of 0.446 gives roughly 1,700 recovered positives, leaving about 2,100 undetected. These are estimates from the published rate. That is a very different picture from the one a reader might form by looking at the accuracy column alone.</p>
+</section>
 <section class="project-section">
-  <h2 id="part-3">Extending the Three-View Split</h2>
-  <p>
-    Treating protein property prediction as three explicit questions—what is in the sequence, what does the fold look like, and how confident is that fold—gives multimodal models a cleaner diagnostic contract. Beyond solubility, the same three-view framing extends naturally to other expression- and manufacturability-related properties where sequence, structure, and fold reliability interact.
-  </p>
+<h2 id="part-3">A useful disagreement between metrics</h2>
+<p>The external test makes it difficult to choose a single winner. SoluProt has slightly higher accuracy than ProtSolM k20, 0.613 against 0.607. Its precision is lower at 0.605, while its recall is higher at 0.669. The Matthews correlation coefficient, which uses all four cells of the confusion matrix, is almost tied at 0.227 and 0.229. Table V reports point estimates, so there is little basis for placing much weight on that two-thousandths difference.</p>
+<p>NetSolP is an even clearer illustration. Its external recall reaches 0.943 and its precision is 0.527. For context, roughly half the external collection is positive. Figure 2 shows a strong tendency to call examples positive, which helps explain the high recall at the reported decision threshold. The same row also has a strong ROC AUC of 0.695. Changing a threshold can change recall considerably without changing the ordering of the scores, so the two observations can coexist.</p>
+<p>Which error matters more depends on what happens to a protein once the model makes a call. If a negative call means an item disappears from consideration, the missed positives deserve attention. If positive calls trigger a costly review, precision matters directly. The paper supplies a useful comparison at a particular operating point. It does not establish the right threshold for every setting.</p>
 </section>
-
+<section class="project-section">
+<h2 id="limits">Where does predicted structure enter the decision?</h2>
+<p>A protein sequence supplies the first view. ESM2 represents each residue in the context of the chain. A structural graph supplies the second view by allowing residues that sit close together in space to exchange information. We use a pretrained <a href="/blogs/protssn/">ProtSSN</a> encoder for this part. The predicted structures used for the two collections are available with the <a href="https://huggingface.co/datasets/tyang816/ProtSolM_ESMFold_PDB">data release</a>.</p>
+<p>The model uses confidence in two places. At the residue level, the confidence estimate from ESMFold weights the contribution of the structural representation to the sequence representation. At the whole-protein level, average confidence is one of 42 descriptors, alongside summaries of surface exposure, hydrogen bonding and other properties. A reliable-looking fold can still belong to a protein whose solubility prediction is wrong. Confidence in the coordinates and confidence in the final label are separate quantities.</p>
+<p>The step between the two scales turns out to be particularly informative. A plain average assigns each position the same weight. Attention pooling lets the model distribute that weight unevenly. In <a href="https://arxiv.org/pdf/2406.19744#page=7">Table VI</a>, replacing attention with an average lowers accuracy from 0.794 to 0.779. Removing the confidence weighting alone or the descriptor branch alone lowers it to 0.791. Removing all three leaves 0.773.</p>
+<p>The <a href="https://arxiv.org/pdf/2406.19744#page=9">appendix</a> adds a caution about picking a model from its learning curve. The sequence model with the strongest validation result, a ProtT5 checkpoint, looks much like the other language models on the two test collections. The same appendix reports nearly 125 hours of fine-tuning for that checkpoint and 27 hours 28 minutes for ProtSolM k20 on the study’s hardware. That comparison covers fine-tuning. It leaves out the work involved in computing the predicted structures before the comparison begins.</p>
+<p>Those comparisons in Table VI were made on PDBSol. They tell us which choices helped on that label distribution. They leave a second question unresolved. Would the same components matter most on the external collection, or does some of their advantage come from recognizing patterns specific to the source databases? The gap between the two tests is much larger than any of the ablation effects. For me that is a good reason to start the conversation about better solubility predictors with the meaning of the labels.</p>
+</section>
 <section class="project-section">
   <h2 id="part-4">Citation</h2>
   <p>If you use ProtSolM, please cite:</p>
@@ -133,7 +99,7 @@
 
           </section>
         
-<div class="siblings12"><a href="/blogs/prosst/"><b>Previous</b>ProSST: Protein Language Modeling with Quantized Structure and Disentangled Attention</a><a href="/blogs/protloca/"><b>Next</b>Detecting Structural Homology on Geometry Alone</a></div>
+<div class="siblings12"><a href="/blogs/prosst/"><b>Previous</b>ProSST: Protein Language Modeling with Quantized Structure and Disentangled Attention</a><a href="/blogs/protloca/"><b>Next</b>Protein Representation Learning with Sequence Information Embedding: Does it Always Lead to a Better Performance?</a></div>
 <footer class="end12"><a href="/blogs/?page=3">← Blogs</a><a href="/">Yang Tan</a><a href="#top">Back to top ↑</a></footer></main>
 <dialog id="zoom12"><button type="button" aria-label="Close">×</button><img alt=""></dialog>
 {% include analytics.html %}

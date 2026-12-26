@@ -1,16 +1,20 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusx/style.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/benchmark-zh.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/benchmark-static.css"><link rel="stylesheet" href="/portfolio/reader/reader12.css"><script defer src="/portfolio/reader/reader12.js"></script><script defer src="/portfolio/reader/blogs/venusx/data.js"></script><script defer src="/portfolio/reader/blogs/venusx/app.js"></script></head>
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusx/style.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/benchmark-zh.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/benchmark-static.css"><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=20"><script defer src="/portfolio/reader/reader12.js?v=20"></script><script defer src="/portfolio/reader/blogs/venusx/data.js"></script><script defer src="/portfolio/reader/blogs/venusx/app.js"></script></head>
 <body class="reading12 board12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/">博客</a>
 <span class="spacer"></span><span class="readPercent" aria-label="阅读进度">0%</span><a class="language" hreflang="en" href="/blogs/venusx/">EN</a><button id="night12" type="button" aria-label="切换主题">☾</button></div>
 <div class="progress12"><i></i></div><div class="jump12"><nav aria-label="文章目录"><a href="#about">概览</a>
     <a href="#tasks">任务</a>
     <a href="#leaderboard">排行榜</a>
+    <a href="#splits">家族划分</a>
+    <a href="#positives">稀疏标签</a>
+    <a href="#fragments">片段分类</a>
+    <a href="#pairs">相似性检索</a>
     <a href="#cite">引用</a>
   </nav></div></header>
-<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h6v6h-6Z"/><path fill="var(--mint)" d="M9 9h6v6h-6Z"/><path fill="var(--sun)" d="M18 6h6v6h-6Z"/><path fill="var(--blue)" d="M27 3h6v6h-6Z"/><path fill="var(--mint)" d="M36 0h6v6h-6Z"/><path fill="var(--sun)" d="M45 9h6v6h-6Z"/><path fill="var(--blue)" d="M54 6h6v6h-6Z"/><path fill="var(--mint)" d="M63 3h6v6h-6Z"/><path fill="var(--sun)" d="M72 0h6v6h-6Z"/><path fill="var(--blue)" d="M81 9h6v6h-6Z"/></svg><span>研究博客 &nbsp; / &nbsp; 09</span><i></i><time datetime="2026-04-20" aria-label="正式发表 · 2026.04.20" title="正式发表 · 2026.04.20">正式发表 · 2026.04.20</time></div><article class="research-post page">
+<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h6v6h-6Z"/><path fill="var(--mint)" d="M9 9h6v6h-6Z"/><path fill="var(--sun)" d="M18 6h6v6h-6Z"/><path fill="var(--blue)" d="M27 3h6v6h-6Z"/><path fill="var(--mint)" d="M36 0h6v6h-6Z"/><path fill="var(--sun)" d="M45 9h6v6h-6Z"/><path fill="var(--blue)" d="M54 6h6v6h-6Z"/><path fill="var(--mint)" d="M63 3h6v6h-6Z"/><path fill="var(--sun)" d="M72 0h6v6h-6Z"/><path fill="var(--blue)" d="M81 9h6v6h-6Z"/></svg><span>研究博客 &nbsp; / &nbsp; 09</span><i></i><time datetime="2026-04-20" aria-label="正式发表 · 2026.04.20" title="正式发表 · 2026.04.20">正式发表 · 2026.04.20</time><span class="readtime20">阅读约 8 分钟</span></div><article class="research-post page">
       <header class="post-header" id="about">
         <p class="post-date">ICLR 2026</p>
         <div class="post-title-row">
@@ -31,9 +35,9 @@
       </header>
 
       <section class="post-lede">
-        <p>给一条蛋白质标上“这是一种酶”，和在序列里指出哪些残基参与催化，是两道不同的题。我们做 VenusX，想知道模型能把功能定位得多细，以及它遇到从没见过的蛋白质家族时，还能不能找对位置。</p>
-        <p>我们从 InterPro、BioLiP 和 SAbDab 整理了超过 87.8 万个样本，覆盖三类任务、六类功能注释。评测把训练时见过的家族和完全没见过的家族分开，也比较了 50%、70% 和 90% 等不同序列一致性阈值下的结果。</p>
-      </section>
+  <p>把一小段蛋白质序列交给模型，问它属于哪一类活性位点。SaProt-650M 的分类准确率能到 92.8%。换成一条来自训练集之外家族的完整蛋白质，请它自己找出活性位点，精确率与召回率曲线下面积只有 0.185。两个数字的指标不同，不能直接相减。更有意思的是，出第一道题时，我们已经悄悄替模型做完了一件难事。</p>
+  <p>我和Wenrui Gou共同一作的这篇 VenusX 从一个很具体的疑问出发。模型能认出整条蛋白质的功能，它对其中某一小段究竟知道多少？我们从 InterPro、BioLiP 和 SAbDab 整理了超过 87.8 万个样本。读<a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/49c1879ae366644ce2c17fb39ddea982-Paper-Conference.pdf#page=2">论文图 1</a> 时，可以沿着同一条注释走三遍。每走一条分支，模型提前拿到的线索就变了。</p>
+</section>
 
       <section class="post-section" id="tasks">
         <h2>从三个尺度看蛋白质功能</h2>
@@ -126,7 +130,34 @@
       </div>
     </section>
 
-      <div class="post-citation" id="cite">
+      <section class="post-section" id="splits">
+  <h2>模型见过这个家族，能多答对多少？</h2>
+  <p>在残基级榜单选中 Act，先盯住 Ankh-base。它在 MP50 上得到 0.960，换到 MF50 是 0.873，再换到 Cross 就只剩 0.166。这三个数衡量的都是 AUPR，可以放到同一把尺子上比较。前两项都把序列一致性的阈值定在 50%，也都允许同一个家族出现在训练集和测试集，两者却已经差了将近九个百分点。</p>
+  <p>关键藏在 M 后面的字母里。MP50 在完整蛋白质层面聚类去冗余，MF50 则在带有功能注释的片段上做这件事。打个比方，两本书里有一段话几乎一模一样，按整本书去重，很可能两本都会留下来。换成逐段检查，结果就会变。蛋白质也有类似的情况，两侧的序列已经相差很大，中间那一小段却依然眼熟。</p>
+  <p>要是希望连家族都没见过，还得再改一道规则。Cross 把整个 InterPro 家族放进同一个分区。测试时，分类头无法照搬它在监督训练里学过的同一家族的标签规律。这个限制有明确的边界。编码器预训练时仍有可能读过相关序列，单凭下游划分，我们无法断言基础模型从来没接触过测试蛋白。</p>
+  <p>此时榜首也换了人。SaProt-650M 在跨家族活性位点预测里以 0.185 排名第一，它自己在 MF50 上的成绩是 0.745，离 Ankh-base 的 0.873 还差一截。拿 0.873 和 0.185 并列，回答的是两种条件下最好的模型分别能做到什么程度。要判断某个模型究竟掉了多少分，最好沿着<a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/49c1879ae366644ce2c17fb39ddea982-Paper-Conference.pdf#page=7">表 4</a> 里同一个模型的列往下读。</p>
+</section>
+<section class="post-section" id="positives">
+  <h2>把所有位置都判成阴性，准确率也有九成多</h2>
+  <p>表 1 里有一项容易忽略的统计。先在每条蛋白质上算有活性位点注释的残基比例，再对蛋白质取平均，得到 4.6%。照这个口径，假如一个模型把所有位置都判成阴性，它的平均准确率会高达 95.4%，却连一个标注过的位点都找不到。这也解释了为什么榜单默认展示精确率与召回率曲线下面积。</p>
+  <p>精确率关心模型圈出来的位置里有多少命中注释，召回率关心所有已注释的位置中有多少被圈了出来。把分数阈值放宽一些，通常能找回更多阳性，也容易多报。AUPR 把一系列阈值上的取舍概括成一个数。刚才的 0.185 不能理解成“找回了 18.5% 的活性位点”。想看某一个判断阈值的效果，需要打开详细指标，把精确率和召回率放在一起看。</p>
+  <p>这时再把任务切到 Dom。平均每条蛋白质有 40.3% 的位置落在结构域注释里，比例差不多是活性位点的九倍。跨家族划分下，最好的 AUPR 达到 0.564。连续大片区域和零星几个位置，本来就给模型出了两种难题。阳性所占比例还会直接影响精确率。拿同一个结构域任务比较模型很自然，把 0.564 除以 0.185 就说模型对结构域的理解强了几倍，会把这些差异全算在模型头上。</p>
+</section>
+<section class="post-section" id="fragments">
+  <h2>给小家族同样的一票，排名就变了</h2>
+  <p>切换到片段分类，开头那个问题就有了答案。我们已经把功能片段的起点和终点告诉了模型。论文表 2 列出 9,767 段活性位点片段，分属 132 个类别，平均长度还不到 19 个残基。模型只要认出这段序列属于哪个类别。在整条蛋白质里寻找这段序列时可能犯的错误，到了这一步都已经被排除在评分之外。</p>
+  <p>表 5 有两列数字很值得对着看。SaProt-650M 在这些片段上的准确率是 0.928，宏平均 F1 是 0.825。GVP-GNN 分别拿到 0.907 和 0.906。把所有样本放在一起数答对了几条，SaProt 领先。先给每个类别单独算 F1，再让每一类投同样分量的一票，GVP-GNN 反超。一个家族有上千个样本，另一个只有几十个，这两种计分办法反映的使用体验就会很不一样。</p>
+  <p>还要留意训练方式。对预训练编码器，我们冻结权重，只在它给出的表征上训练分类头。GVP-GNN 从头学习，所有参数都可以更新。讨论哪种输入更有用时，得把论文第 4.1 节里的这个区别带上。表里同时变化的还有模型架构、预训练经历和能更新的参数范围，很难把胜负全部归因于是否看了三维结构。</p>
+</section>
+<section class="post-section" id="pairs">
+  <h2>给模型更多上下文，结果会朝两个方向走</h2>
+  <p>最后一组任务把监督分类头拿掉。每次随机抽取一万对同家族样本、一万对不同家族样本，换三个随机种子重复抽样。嵌入模型用余弦相似度打分，序列或结构比对方法则用各自的相似性指标。这里的 ROC AUC 可以理解成，随机抽一对同家族样本和一对异家族样本，前者得分更高的概率有多大。实际检索库里充满无关条目，前十个结果里能命中几个，仍然是另一回事。</p>
+  <p>我很喜欢<a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/49c1879ae366644ce2c17fb39ddea982-Paper-Conference.pdf#page=8">表 6</a> 里 ESM2-T33 这一行。拿基序片段来算相似度，AUC 是 92.1%，换成全长蛋白质，降到 66.1%。看保守性注释，方向却反了过来，从 49.3% 升到 89.0%。两套数据分别按片段和全长聚类，配对样本未必相同，不能把全部变化都解释为给同一对样本多看了几段上下文。但至少有一点很清楚，所有检索任务都沿用同一种输入长度，会漏掉不少信息。</p>
+  <p>回到残基级的表位预测，还能看到另一种信息差。标签来自一个具体的抗体与抗原复合物，模型答题时却只拿到抗原。换一个结合对象，同一片表面上被标出来的位置就可能变化。附录表 14 在配对的样本子集上比较了两种结构来源。SaProt-650M 用实验结构时 AUPR 为 0.1948，用预测结构时为 0.1889。两边得分都低，光换坐标来源没有消除这道题里的歧义。</p>
+  <p>附录表 15 还做了另一个对照，换掉负责读取结构的模型。只看表位任务，在 MP50 划分上，GVP-GNN 和预训练的 GearNet 分别拿到 0.118 和 0.116，几乎打平。到 MP90，两个数字变成了 0.196 和 0.167。模型没换，划分规则一改，连两者之间的差距也变了。这个结果和前面活性位点的比较放在一起看，我更愿意把划分方式直接写进任务名里。少了这几个字母，读者很难知道一张成绩单究竟在考什么。</p>
+  <p>把三张榜放在一起，就能沿着一条功能注释连续追问。给出片段，模型能认出来吗？还原整条蛋白质，它能自己找到那一段吗？再把熟悉的家族从训练集移走，这种能力还能留下多少？我们当初想弄清楚的，正是一个平均分最容易掩盖的这几个区别。</p>
+</section>
+<div class="post-citation" id="cite">
         <p>
           <strong>引用</strong>
           Yang Tan, Wenrui Gou, Bozitao Zhong, Huiqun Yu, Liang Hong, and Bingxin Zhou.

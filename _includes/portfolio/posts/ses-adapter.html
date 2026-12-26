@@ -1,12 +1,12 @@
 <!DOCTYPE html><html lang="en" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css"><script defer src="/portfolio/reader/reader12.js"></script><script defer src="/portfolio/reader/assets/js/project-tabs.js"></script></head>
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=20"><script defer src="/portfolio/reader/reader12.js?v=20"></script><script defer src="/portfolio/reader/assets/js/project-tabs.js"></script></head>
 <body class="reading12 prose12"><a class="skip12" href="#reading">Skip to article</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/blogs/?page=4">Blogs</a>
 <span class="spacer"></span><span class="readPercent" aria-label="Reading progress">0%</span><a class="language" hreflang="zh" href="/zh/blogs/ses-adapter/">中文</a><button id="night12" type="button" aria-label="Toggle theme">☾</button></div>
-<div class="progress12"><i></i></div><div class="jump12"><nav aria-label="On this page"><a href="#part-1">Serialized Structure Meets Cross-Modal Attention</a><a href="#part-2">Faster Convergence and Consistent Gains Over Vanilla Fine-Tuning</a><a href="#part-3">A Reusable Bridge as Backbones Evolve</a><a href="#part-4">Citation</a></nav></div></header>
-<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h6v6h-6Z"/><path fill="var(--mint)" d="M9 9h6v6h-6Z"/><path fill="var(--sun)" d="M18 6h6v6h-6Z"/><path fill="var(--blue)" d="M27 3h6v6h-6Z"/><path fill="var(--mint)" d="M36 0h6v6h-6Z"/><path fill="var(--sun)" d="M45 9h6v6h-6Z"/><path fill="var(--blue)" d="M54 6h6v6h-6Z"/><path fill="var(--mint)" d="M63 3h6v6h-6Z"/><path fill="var(--sun)" d="M72 0h6v6h-6Z"/><path fill="var(--blue)" d="M81 9h6v6h-6Z"/></svg><span>RESEARCH BLOG &nbsp; / &nbsp; 34</span><i></i><time datetime="2024-08-07" aria-label="Published · 2024.08.07" title="Published · 2024.08.07">Published · 2024.08.07</time></div><section class="plain post12" itemprop="text">
+<div class="progress12"><i></i></div><div class="jump12"><nav aria-label="On this page"><a href="#part-1">Architecture</a><a href="#part-2">Results</a><a href="#part-3">Efficiency</a><a href="#part-4">Citation</a></nav></div></header>
+<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h6v6h-6Z"/><path fill="var(--mint)" d="M9 9h6v6h-6Z"/><path fill="var(--sun)" d="M18 6h6v6h-6Z"/><path fill="var(--blue)" d="M27 3h6v6h-6Z"/><path fill="var(--mint)" d="M36 0h6v6h-6Z"/><path fill="var(--sun)" d="M45 9h6v6h-6Z"/><path fill="var(--blue)" d="M54 6h6v6h-6Z"/><path fill="var(--mint)" d="M63 3h6v6h-6Z"/><path fill="var(--sun)" d="M72 0h6v6h-6Z"/><path fill="var(--blue)" d="M81 9h6v6h-6Z"/></svg><span>RESEARCH BLOG &nbsp; / &nbsp; 34</span><i></i><time datetime="2024-08-07" aria-label="Published · 2024.08.07" title="Published · 2024.08.07">Published · 2024.08.07</time><span class="readtime20">6 min read</span></div><section class="plain post12" itemprop="text">
             
 
 
@@ -35,118 +35,79 @@
 
             <header class="project-hero">
   <p class="project-kicker">Journal of Chemical Information and Modeling 2024 · Structure Adapter · Fine-Tuning</p>
-  <h1>Adding 3D Structure to Protein Language Models at Fine-Tuning Time</h1>
-  <p class="project-lede">
-    Full structure pretraining is a heavy bet when what you need is a stronger fine-tune. SES-Adapter attaches a serialized structure stream and cross-modal attention to existing PLMs—improving downstream accuracy by 3% on average (up to 11%) while accelerating fine-tuning by 362% on average (up to 1034%) over vanilla fine-tuning.
-  </p>
+  <h1 lang="en">Simple, Efficient, and Scalable Structure-Aware Adapter Boosts Protein Language Models</h1>
+  <p class="project-lede">Two datasets ask whether a protein is soluble. We take the same pretrained model, add the same structural information and use the same accuracy metric. On one test the score rises by 11.59 percentage points. On the other it falls by 0.45. The average gain in the abstract tells you very little about either case.</p>
   <p class="project-authors">
-    Yang Tan, Mingchen Li, Bingxin Zhou, Bozitao Zhong, Lirong Zheng, Pan Tan, Ziyi Zhou, Huiqun Yu, Guisheng Fan, Liang Hong
-  </p>
+    Yang Tan, Mingchen Li, Bingxin Zhou, Bozitao Zhong, Lirong Zheng, Pan Tan, Ziyi Zhou, Huiqun Yu, Guisheng Fan, Liang Hong<br><small>Yang Tan, Mingchen Li and Bingxin Zhou contributed equally.</small></p>
   <div class="project-cta">
     <a class="project-btn project-btn--primary" href="https://pubs.acs.org/doi/10.1021/acs.jcim.4c00689" target="_blank" rel="noopener noreferrer">Paper</a>
     <a class="project-btn project-btn--ghost" href="https://github.com/tyang816/SES-Adapter" target="_blank" rel="noopener noreferrer">Code</a>
   </div>
 </header>
-
-<p>
-  Downstream protein properties—subcellular localization, function, solubility, and functional annotation—frequently improve once a model can see 3D structural context. Yet pretraining a new structure-aware foundation model from scratch is expensive when the practical objective is better downstream adaptation, and rebuilding custom fusion architectures every time a new sequence backbone arrives quickly becomes unsustainable.
-</p>
-<p>
-  SES-Adapter (Simple, Efficient, and Scalable Structure-Aware Adapter), published in the <em>Journal of Chemical Information and Modeling</em> (2024), brings 3D geometry into existing protein language models—including ESM2, ProtBert, ProtT5, and Ankh—without redesigning or re-pretraining the backbone. Instead of replacing the pretrained model, it injects structural context directly at the fine-tuning layer, evaluated head-to-head against vanilla fine-tuning of the exact same backbone.
-</p>
-
-<section class="project-section">
-  <h2 id="part-1">Serialized Structure Meets Cross-Modal Attention</h2>
-  <p>
-    Given a PDB or AlphaFold structure aligned to the target sequence, SES-Adapter serializes 3D structural context into discrete tokens (with an ESM3 structure-tokenizer path included in the repository). During fine-tuning, a lightweight cross-modal attention adapter injects that structural stream into the backbone's residue representations before passing them to the downstream prediction head.
-  </p>
-  <div class="project-table-wrap">
-    <div class="wide12" tabindex="0"><table class="project-table project-table--prose">
-      <thead>
-        <tr>
-          <th>Component</th>
-          <th>Configuration / Scope</th>
-          <th>Role in the Workflow</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Structure input</td>
-          <td>Sequence-aligned PDB or AlphaFold model serialized into tokens (including an ESM3 structure-tokenizer path)</td>
-          <td>Supplies 3D geometric context alongside primary sequence</td>
-        </tr>
-        <tr>
-          <td>Adapter fusion</td>
-          <td>Cross-modal attention attached to an unmodified PLM backbone</td>
-          <td>Carries geometric context into residue states during fine-tuning</td>
-        </tr>
-        <tr>
-          <td>Evaluation suite</td>
-          <td>9 PLMs × 9 datasets × 4 task types (localization, function, solubility, annotation)</td>
-          <td>Benchmarks generalization across backbones and task metrics (accuracy, F1, MCC, AUROC, Spearman, multi-label f1_max)</td>
-        </tr>
-        <tr>
-          <td>Entry point &amp; hardware</td>
-          <td>JSON/CSV config or Hugging Face dataset ID via <code>train.py</code></td>
-          <td>Runs directly on standard setups, with a 24 GB GPU as the practical reference in the README</td>
-        </tr>
-      </tbody>
-    </table>
-  </div></div>
-  <figure class="project-figure">
+  <p>The two rows are buried in the supporting information of our SES-Adapter paper. I want to start there because they capture the reason I like adapters as a research tool. If we keep a language model fixed, we can change what the classifier sees about a protein’s shape and follow the consequences across tasks. It becomes easier to ask where the extra information went.</p>
+  <p>Mingchen Li, Bingxin Zhou and I shared first authorship. The problem that brought us to this design was the cost of starting over. A new protein language model arrives with useful sequence representations already learned. Training another foundation model to understand structure takes resources that a research group with one labeled dataset may never have. Could we introduce geometry at the point where that group already has a reason to train something?</p>
+<section class="project-section"><h2 id="part-1">What does the adapter get to change?</h2>
+  <p>Think about the information available immediately before a classifier makes its prediction. A language model can give us a vector for every residue. By the time those vectors have been averaged into one description for the whole protein, we have lost their separate addresses. We put the adapter before that averaging step, while a structural observation can still be associated with a position in the sequence.</p>
+  <p>The structure arrives in two forms. Foldseek describes local spatial interactions in a discrete alphabet. DSSP describes secondary structure. The same residue can therefore have a sequence representation and two different descriptions of its surroundings. One is sensitive to spatial neighbors. The other says something about the larger structural pattern that passes through the position. We can ask the model to use either description alone or give it both.</p>
+<figure class="project-figure">
     <img src="/portfolio/reader/ses-adapter.png" alt="SES-Adapter overview" loading="lazy" decoding="async">
     <figcaption>SES-Adapter overview. SES-Adapter injects serialized structural tokens into a PLM via cross-modal attention without redesigning the backbone.</figcaption>
   </figure>
+  <p>The direction of attention in Figure 1 is important. The structural representation supplies the query. The language model supplies the keys and values. In plain terms, each position uses its structural description to decide which parts of the sequence representation to read. With both streams active, a second attention stage works on the result of the first. Rotary position encodings let the attention calculation take relative positions into account.</p>
+  <p>This division of labor is also a limitation. A model that gives us only one vector per protein has already combined the positions we need to address. A structural tokenizer that emits a shorter string may lose the one-to-one correspondence the adapter expects. These are the two compatibility problems discussed at the end of the paper. In both cases, knowing the width of the hidden vectors is insufficient to tell whether a new encoder will work.</p>
+  <p>A few cells are deliberately empty. Training on the three Gene Ontology tasks was costly enough that the paper left out the three-billion-parameter baselines there. For the two solubility datasets only one source of structures was available. Multiplying nine models by nine datasets and treating the product as the number of complete comparisons would quietly count those missing cells too.</p>
 </section>
 
-<section class="project-section">
-  <h2 id="part-2">Faster Convergence and Consistent Gains Over Vanilla Fine-Tuning</h2>
-  <p>
-    Across the 9-model, 9-dataset, 4-task evaluation suite, attaching SES-Adapter outperforms vanilla fine-tuning of the same backbone while substantially cutting wall-clock training time:
-  </p>
-  <div class="project-table-wrap">
-    <div class="wide12" tabindex="0"><table class="project-table project-table--prose">
-      <thead>
-        <tr>
-          <th>Dimension (vs. Vanilla Fine-Tuning)</th>
-          <th>Average Across Suite</th>
-          <th>Peak Setting</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Downstream performance</td>
-          <td>+3%</td>
-          <td>Up to +11%</td>
-        </tr>
-        <tr>
-          <td>Fine-tuning speed (wall-clock)</td>
-          <td>362% faster</td>
-          <td>Up to 1034% faster</td>
-        </tr>
-        <tr>
-          <td>Convergence</td>
-          <td>~2× faster</td>
-          <td>—</td>
-        </tr>
-      </tbody>
-    </table>
-  </div></div>
-  <p>
-    Reporting both the suite average and peak cells separates typical day-to-day gains from best-case settings. One practical boundary remains clear on hardware: SES-Adapter changes how fine-tuning absorbs structural signal and cuts training time, but it does not shrink the underlying backbone—peak GPU memory still tracks the PLM you choose, so backbone selection should match available VRAM.
-  </p>
+<section class="project-section"><h2 id="part-2">The two solubility tests disagree</h2>
+  <p>The paper compares nine language model variants across four task groups. It is tempting to look for one number for each model. Table 3 gives averages over structural inputs. The supplementary tables preserve the individual runs, which makes them more useful for a question about what changes when one particular input is added. I have fixed the language model to ESM2-t33 and the source of the structures to ESMFold below.</p>
+  <p>Open two panels at a time. Seq is the sequence-only reference. FS and SS use the Foldseek and DSSP descriptions respectively, and Both uses the two together. Bars show the difference from Seq within each panel. The panels have independent scales. The entries come directly from <a href="https://pubs.acs.org/doi/10.1021/acs.jcim.4c00689">Supporting Information Tables S2, S3, S9 and S10</a>.</p>
+<div class="inspect20" style="display:grid;gap:.7rem;margin:1.4rem 0 2rem">
+<details open style="border:2px solid var(--edge,currentColor);padding:12px;box-shadow:3px 3px var(--rim,transparent)"><summary style="cursor:pointer;font-weight:bold">DeepSol</summary>
+<small style="display:block;margin:.9em 0">Input / accuracy (%) / change in points · S9</small>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>Seq</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50.0%;width:0.0%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">63.17</span><b style="text-align:right">—</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>FS</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50%;width:46.34%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">74.13</span><b style="text-align:right">+10.96</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>SS</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50%;width:46.67%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">74.21</span><b style="text-align:right">+11.04</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>Both</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50%;width:49.0%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">74.76</span><b style="text-align:right">+11.59</b></div>
+</details>
+<details style="border:2px solid var(--edge,currentColor);padding:12px;box-shadow:3px 3px var(--rim,transparent)"><summary style="cursor:pointer;font-weight:bold">DeepSoluE</summary>
+<small style="display:block;margin:.9em 0">Input / accuracy (%) / change in points · S10</small>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>Seq</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50.0%;width:0.0%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">55.97</span><b style="text-align:right">—</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>FS</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50%;width:49.0%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">56.97</span><b style="text-align:right">+1.00</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>SS</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50.0%;width:0.0%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">55.97</span><b style="text-align:right">0.00</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>Both</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:27.95%;width:22.05%;height:.65em;top:.2em;background:#d76651"></i></span><span style="text-align:right">55.52</span><b style="text-align:right">−0.45</b></div>
+</details>
+<details style="border:2px solid var(--edge,currentColor);padding:12px;box-shadow:3px 3px var(--rim,transparent)"><summary style="cursor:pointer;font-weight:bold">DeepLoc · binary</summary>
+<small style="display:block;margin:.9em 0">Input / accuracy (%) / change in points · S2</small>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>Seq</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50.0%;width:0.0%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">91.84</span><b style="text-align:right">—</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>FS</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50%;width:37.97%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">93.32</span><b style="text-align:right">+1.48</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>SS</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50%;width:38.74%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">93.35</span><b style="text-align:right">+1.51</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>Both</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50%;width:49.0%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">93.75</span><b style="text-align:right">+1.91</b></div>
+</details>
+<details style="border:2px solid var(--edge,currentColor);padding:12px;box-shadow:3px 3px var(--rim,transparent)"><summary style="cursor:pointer;font-weight:bold">DeepLoc · multiclass</summary>
+<small style="display:block;margin:.9em 0">Input / accuracy (%) / change in points · S3</small>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>Seq</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50.0%;width:0.0%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">81.31</span><b style="text-align:right">—</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>FS</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50%;width:28.49%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">82.31</span><b style="text-align:right">+1.00</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>SS</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50%;width:26.49%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">82.24</span><b style="text-align:right">+0.93</b></div>
+<div style="display:grid;align-items:center;gap:.35rem;grid-template-columns:3.5em 1fr 3em 3.8em;font-variant-numeric:tabular-nums;font-size:.89em"><span>Both</span><span aria-hidden="true" style="position:relative;display:block;border-bottom:1px solid #8796aa69;height:1.1em"><i style="position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.45"></i><i style="position:absolute;left:50%;width:49.0%;height:.65em;top:.2em;background:#128670"></i></span><span style="text-align:right">83.03</span><b style="text-align:right">+1.72</b></div>
+</details>
+</div>
+  <p>On DeepSol every structural setting moves accuracy from the low sixties into the seventies. We get 63.17% for sequence alone, 74.13% with FS and 74.21% with SS. With both inputs the score is 74.76%. Most of the difference is already present when we introduce the first structural description. Adding a second one to SS contributes another 0.55 points.</p>
+  <p>Now look at DeepSoluE. Sequence alone reaches 55.97%. FS takes the score to 56.97%, SS matches the baseline exactly at the reported precision and both together give 55.52%. If the only result we kept were the average over the three adapter settings, we would see a small positive change. It would be impossible to tell from that average that the combined setting actually lost ground.</p>
+  <p>One possible explanation is the amount of labeled data. Table 1 lists 62,478 training examples for DeepSol and 10,290 for DeepSoluE. An extra component has more opportunities to learn on the larger dataset. But these are two different collections. We did not randomly assign the same examples to a large or small study. The size difference gives us a hypothesis to investigate, and the paired scores establish how large the discrepancy is. They leave the cause open.</p>
+  <p>DeepLoc provides another useful comparison. With the same encoder and the same source of predicted structures, combining the two descriptions gives the highest accuracy of the four settings on both localization tasks. The gains are 1.91 points for binary classification and 1.72 for multiclass classification. I would be much more comfortable summarizing these two panels with one sentence than doing the same for the solubility results.</p>
 </section>
 
-<section class="project-section">
-  <h2 id="part-3">A Reusable Bridge as Backbones Evolve</h2>
-  <p>
-    Decoupling structure injection into a fine-tuning adapter keeps structural modeling portable as foundation models turn over. Whenever a stronger sequence PLM is released, the same workflow applies directly without re-pretraining from scratch: serialize the structure, attach cross-modal attention, and compare against vanilla fine-tuning of that backbone to measure whether 3D context pays off on the target task.
-  </p>
+<section class="project-section"><h2 id="part-3">What did the timing test show?</h2>
+  <p>There is a number in the paper I would explain more carefully if I were presenting it today. The reported average of roughly 362% comes from comparing training losses partway through training. It has sometimes been read as a wall-clock speedup. To see the difference, look at the experiments on the smaller ESM2-150M model in Table 7 and the timing measurements in the accompanying discussion.</p>
+<div class="project-table-wrap" tabindex="0"><table><caption>Selected rows from Table 7 with the timing experiment. Dashes mark unreported step times.</caption><thead><tr><th scope="col">Task</th><th scope="col">Baseline loss</th><th scope="col">Adapter loss</th><th scope="col">Seconds per step</th></tr></thead><tbody><tr><th scope="row">DeepLocBinary</th><td>0.2491</td><td>0.0680</td><td>2.42 → 2.53</td></tr><tr><th scope="row">DeepLocMulti</th><td>0.6972</td><td>0.1842</td><td>2.49 → 2.64</td></tr><tr><th scope="row">DeepSol</th><td>0.5708</td><td>0.3430</td><td>—</td></tr><tr><th scope="row">GO-MF</th><td>0.0231</td><td>0.0022</td><td>—</td></tr></tbody></table></div>
+  <p>For binary localization, at the comparison point defined by half the baseline training steps, the baseline loss is 0.2491 and the adapter loss is 0.0680. Divide the former by the latter and the ratio is about 3.66. A single iteration actually takes a little longer with the adapter, 2.53 seconds versus 2.42. The loss ratio and the time per step describe different properties of the run. Neither alone tells us the time needed to reach a particular validation score.</p>
+  <p>Figures 2 and 3 show how training loss and validation performance evolve. Some adapter runs stop earlier under the validation-based stopping rule. That is where the potential time saving comes from. A comparison of total cost would also need to account for obtaining structures, converting them into tokens and deciding which parts of that work can be reused. The paper’s two direct timing measurements cover the training iteration only.</p>
+  <p>For a different measure of efficiency, Table 4 asks how many parameters we need to update. On DeepLocMulti, the adapter on ProtBert trains 9.50 million parameters and reaches 77.72% accuracy. Updating all 420 million parameters of the sequence model gives 76.53%. Updating just the sequence classification head gives 74.14%. Those three runs help separate the cost of training the whole model from the benefit of supplying a different kind of information.</p>
+  <p>The comparison I would take away from this paper is a small one. Fix a backbone, name the input and keep the dataset visible. The same two streams gave us a large gain, a small loss and two fairly similar improvements on the four panels above. Collapsing them into one number saves space at the cost of the very information an adapter makes easy to study.</p>
 </section>
-
 <section class="project-section">
   <h2 id="part-4">Citation</h2>
-  <p>If you use SES-Adapter, please cite:</p>
+  <p>You can cite the SES-Adapter paper using this entry.</p>
   <div class="project-cite">
 <pre><code>@article{tan2024ses-adapter,
   title={Simple, Efficient, and Scalable Structure-Aware Adapter Boosts Protein Language Models},
@@ -164,7 +125,7 @@
 
           </section>
         
-<div class="siblings12"><a href="/blogs/protein-hydration/"><b>Previous</b>Decoupling of the onset of anharmonicity between a protein and its surface water around 200 K</a><a href="/blogs/peta/"><b>Next</b>Rethinking the Default Protein Tokenizer Under Controlled Pretraining</a></div>
+<div class="siblings12"><a href="/blogs/protein-hydration/"><b>Previous</b>Decoupling of the onset of anharmonicity between a protein and its surface water around 200 K</a><a href="/blogs/peta/"><b>Next</b>PETA: evaluating the impact of protein transfer learning with sub-word tokenization on downstream applications</a></div>
 <footer class="end12"><a href="/blogs/?page=4">← Blogs</a><a href="/">Yang Tan</a><a href="#top">Back to top ↑</a></footer></main>
 <dialog id="zoom12"><button type="button" aria-label="Close">×</button><img alt=""></dialog>
 {% include analytics.html %}

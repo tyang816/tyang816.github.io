@@ -159,3 +159,45 @@ button,select{cursor:pointer}button{font:inherit}a:focus-visible,button:focus-vi
 #reading .by15 .git15{display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:var(--surface-2);border:1px solid var(--line);padding:2px 8px;margin-left:5px;white-space:nowrap}
 #reading .by15 .git15 span{color:var(--ink);font-weight:640}
 #reading .by15 .git15:hover{outline:1px solid var(--blue)}
+/* Paper figures keep all metric panels readable before JavaScript loads. */
+#reading .lead20{font-size:1.16em;line-height:1.7;margin:1.3em 0 2em;color:var(--ink)}
+#reading .paperplot20{max-width:100%;margin:30px 0 36px;padding:22px 24px;background:var(--surface);border:2px solid var(--edge);box-shadow:4px 4px var(--rim);color:var(--ink);font-family:var(--sans);text-align:left}
+#reading .paperplot20 figcaption{display:block;margin:0 0 15px;padding:0;font:600 21px/1.4 var(--sans);color:var(--ink);text-align:left}
+#reading .paperplot20 section{padding:0;margin:0;border:none}
+#reading .paperplot20 [hidden]{display:none!important}
+#reading .rail20{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+#reading .rail20 button{cursor:pointer;padding:6px 12px;border:1.5px solid var(--edge);border-radius:0;font:600 13px/1.35 var(--sans);background:var(--surface);color:var(--ink)}
+#reading .rail20 button[aria-pressed="true"]{background:var(--mint);box-shadow:2px 2px var(--rim)}
+#reading .rail20 button:hover{background:var(--accent-soft)}
+#reading .rail20 button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+#reading .bar20{font:500 14px/1.35 var(--sans);display:grid;grid-template-columns:minmax(95px,27%) 1fr minmax(52px,auto);align-items:center;gap:14px;margin:12px 0}
+#reading .bar20 span{overflow-wrap:anywhere}
+#reading .bar20 i{display:block;background:var(--surface-2);height:13px}
+#reading .bar20 i:after{display:block;width:var(--len);height:100%;content:"";background:var(--blue);mask:repeating-linear-gradient(90deg,black 0 10px,transparent 10px 12px)}
+#reading .bar20 b{font:700 14px var(--mono);text-align:right;color:var(--ink)}
+#reading .paperplot20 .note20{border-top:1px solid var(--line);margin-top:19px;padding:12px 0 0;font:500 15px/1.65 var(--sans);color:var(--ink-2)}
+#reading .paperplot20 small{font:400 12px/1.6 var(--sans);margin-top:10px;display:block;color:var(--muted)}
+#reading .readtime20{display:inline-block;white-space:nowrap;font:500 12px/1.45 var(--sans);letter-spacing:0;color:var(--muted);text-transform:none}
+@media(max-width:600px){
+ #reading .paperplot20{padding:15px 12px;margin:24px 2px 28px 0}
+ #reading .paperplot20 figcaption{font-size:17px}
+ #reading .bar20{grid-template-columns:minmax(80px,32%) 1fr minmax(41px,auto);font-size:12px;gap:7px}
+ #reading .bar20 b{font-size:12px}
+ #reading .rail20 button{padding:6px 8px;font-size:12px}
+ #reading .tagline12:has(.readtime20){flex-wrap:wrap;column-gap:8px;row-gap:4px}
+}
+@media print{#reading .paperplot20 section[hidden],#reading .paperplot20 h3[hidden]{display:block!important}#reading .rail20{display:none}}
+#reading a.paperVersion20{display:inline-block;font:500 13px/1.45 var(--sans);color:var(--muted);margin:0 0 12px;text-decoration:underline;text-underline-offset:3px}
+
+#reading .project-table-wrap{max-width:100%;overflow-x:auto;margin:1.5rem 0;overscroll-behavior-inline:contain;padding-bottom:5px}
+#reading .project-table-wrap:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+#reading .project-table-wrap caption{text-align:left;margin-bottom:12px;color:var(--muted);font:500 14px/1.55 var(--sans)}
+#reading .project-table-wrap table{font-variant-numeric:tabular-nums}
+#reading p.source20{font:400 15px/1.7 var(--sans);padding:5px 14px;border-inline-start:3px solid var(--mint);color:var(--muted)}
+@media(max-width:600px){
+ #reading .project-table-wrap table{font-size:13px}
+ #reading .project-table-wrap tr>:first-child{position:sticky;left:0;background:var(--surface);box-shadow:1px 0 0 var(--line)}
+ #reading .project-table-wrap th,#reading .project-table-wrap td{padding:7px 6px}
+ #reading .tagline12 time{font-size:12px}
+ #reading .tagline12 .readtime20{margin-left:auto}
+}

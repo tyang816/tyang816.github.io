@@ -1,6 +1,6 @@
 ---
 permalink: /blogs/protsolm/
-title: "Disentangling Sequence, Fold, and Chemistry in Protein Solubility Prediction"
+title: "ProtSolM: Protein Solubility Prediction with Multi-modal Features"
 layout: pixel-blog
 project: protsolm
 section: overview
@@ -11,7 +11,7 @@ redirect_from:
 - /projects/protsolm/
 - /pub/protsolm/
 - /project/protsolm/
-description: 'ProtSolM combines sequence context, ProtSSN structural encodings, and an explicit physicochemical feature vector—predicting solubility before expression while keeping structural confidence (pLDDT) visible and auditable.'
+description: "ProtSolM scored 79.4% on one solubility test and 60.7% on another. How did each dataset decide what counted as soluble?"
 last_modified_at: 2026-12-27
 pixel_article: protsolm.html
 ---

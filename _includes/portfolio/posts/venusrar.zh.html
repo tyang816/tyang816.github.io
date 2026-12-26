@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusrem-harness/style.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/venus-study.css"><link rel="stylesheet" href="/portfolio/reader/reader12.css"><script defer src="/portfolio/reader/reader12.js"></script><script defer src="/portfolio/reader/assets/js/venus-study.js"></script></head>
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusrem-harness/style.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/venus-study.css"><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=20"><script defer src="/portfolio/reader/reader12.js?v=20"></script><script defer src="/portfolio/reader/assets/js/venus-study.js"></script></head>
 <body class="reading12 board12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=2">博客</a>
 <span class="spacer"></span><span class="readPercent" aria-label="阅读进度">0%</span><a class="language" hreflang="en" href="/blogs/venusrar/">EN</a><button id="night12" type="button" aria-label="切换主题">☾</button></div>
@@ -15,7 +15,7 @@
       
       <a href="#cite">引用</a>
     </nav></div></header>
-<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 9h6v6h-6Z"/><path fill="var(--mint)" d="M9 6h6v6h-6Z"/><path fill="var(--sun)" d="M18 3h6v6h-6Z"/><path fill="var(--blue)" d="M27 0h6v6h-6Z"/><path fill="var(--mint)" d="M36 9h6v6h-6Z"/><path fill="var(--sun)" d="M45 6h6v6h-6Z"/><path fill="var(--blue)" d="M54 3h6v6h-6Z"/><path fill="var(--mint)" d="M63 0h6v6h-6Z"/><path fill="var(--sun)" d="M72 9h6v6h-6Z"/><path fill="var(--blue)" d="M81 6h6v6h-6Z"/></svg><span>研究博客 &nbsp; / &nbsp; 12</span><i></i><time datetime="2026-01-30" aria-label="arXiv v1 · 2026.01.30" title="arXiv v1 · 2026.01.30">arXiv v1 · 2026.01.30</time></div><article class="research-post page">
+<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 9h6v6h-6Z"/><path fill="var(--mint)" d="M9 6h6v6h-6Z"/><path fill="var(--sun)" d="M18 3h6v6h-6Z"/><path fill="var(--blue)" d="M27 0h6v6h-6Z"/><path fill="var(--mint)" d="M36 9h6v6h-6Z"/><path fill="var(--sun)" d="M45 6h6v6h-6Z"/><path fill="var(--blue)" d="M54 3h6v6h-6Z"/><path fill="var(--mint)" d="M63 0h6v6h-6Z"/><path fill="var(--sun)" d="M72 9h6v6h-6Z"/><path fill="var(--blue)" d="M81 6h6v6h-6Z"/></svg><span>研究博客 &nbsp; / &nbsp; 12</span><i></i><time datetime="2026-01-30" aria-label="arXiv v1 · 2026.01.30" title="arXiv v1 · 2026.01.30">arXiv v1 · 2026.01.30</time><span class="readtime20">阅读约 8 分钟</span></div><a class="paperVersion20" href="https://arxiv.org/abs/2602.00197v2">解读版本 · arXiv v2 · 2026-02-03</a><article class="research-post page">
       <header class="post-header">
         <p class="post-date">多智能体与湿实验验证 · arXiv:2602.00197</p>
         <div class="post-title-row">
@@ -111,6 +111,8 @@
 </figure>
 
   <p>把图里的门槛切到野生型的两倍，还有 3 个候选过线。再切到四倍，剩下 2 个。反过来看，即使把这两个表现最突出的变体放到一边，名单里还有 12 个阳性。</p>
+  <p>还可以从这张图里读出第三个数字。十四个超过参照物的候选里，减去三个达到两倍的，剩下十一个落在这两条线之间。也就是说，把门槛往上挪一次，原先的大部分阳性就都跨不过去了。拿别的工作来比较时，我希望阳性率旁边同时写清楚参照物和判断门槛。</p>
+  <p>这三十个结果还共享一部分不确定性。它们都来自同一种蛋白的研究，活性又都相对于同一个基准来解释。做三十次测量，让我们有机会仔细看清这个对象上的结果。换成三十个不同的研究组，各自带来一个新问题，平均阳性率会落到哪里，这张图就很难给出把握了。</p>
   <p>这 14 个阳性里，有几个是靠 Agent 第二轮复核才找出来的？这次湿实验测了最终名单。要在 Cas12i3 上回答这个问题，还需要把只做第一轮排序的名单也测一遍。好在有些公开数据几乎把所有候选都测过了，我们可以在那里把两份名单放在一起比。</p>
 </section>
 
@@ -441,6 +443,9 @@
   <p>选 DeepSeek-Reasoner，看 Hit 5。名单长度为 10 时，Rank 得到 1.29%，Reason 得到 2.58%。把长度改为 40，方向反了，复核前是 5.38%，复核后是 4.73%。这时候再把指标切到 Max，分数又从 68.42 升到了 69.50。</p>
   <p>举个例子，第一份名单里有实测第二、第三名，第二份只找到了第一名。按 Hit 5 算，第一份找回了五个中的两个，第二份只找回一个。按 Max 算，第二份却赢了，因为它找到了最好的那个。</p>
   <p>把表中的五款语言模型和四种名单长度逐一配对，我数了一遍。复核后，Max 的 20 个均值全部提高。换成 Hit 5，15 个提高，3 个降低，2 个在表中精度下相同。各组反复用到了相同的实验数据，这些计数只能描述变化方向。</p>
+  <p>为什么要特意把评测范围缩到测量相当完整的实验上？假设一份历史记录里有九十个测过的候选，另有十个没有结果。某种方法恰好挑中了其中五个没测过的。如果把未知一律当成失败，这个方法就显得格外差。如果干脆跳过未知项，几种方法最后参与比较的名单可能又不一样长。尤其在过去的研究者本来就根据预期表现来决定测什么的时候，缺少的那部分记录很难当成随机缺失。</p>
+  <p>尽量选记录完整的实验，可以减少这层歧义，代价是二百一十七组里只留下三十一组。能够积累到这么全面的测量记录，本身就可能和蛋白质的种类、测量的性质有关。小范围比较和全榜的结论如果不一致，既可能因为评判标准发生了变化，也可能因为参与比较的研究对象已经换了。要把两个因素分开，我还想看在同样三十一组里重新计算的全局相关系数。</p>
+  <p>Hit 5 里藏着一个很容易忽略的单位问题。对单独一组实验来说，只要名单找回了实测前五名中的一个，得分就是百分之二十。图中那些小得多的百分数，是跨实验和多次运行再做平均的结果。像 2.58% 这样一个数，不能直接当成名单里某个候选在实验室里成功的概率。它描述的是一小群表现格外好的样本，有多大比例重新出现在模型的名单里。</p>
 </section>
 
 <section class="post-section" id="global">
@@ -472,12 +477,15 @@
 
   <p>把 0.518 和 0.551 放在一起，很容易把 0.033 的差距都算到语言模型头上。但从单个模型换成等权平均，分数已经高了 0.024。保留同一组六个模型，只换一种办法综合它们的意见，差距是 0.009。分开看，结合这类任务从 0.478 升到 0.497，稳定性却从 0.661 略降到 0.658。</p>
   <p>换一款语言模型来做判断呢？<a href="https://arxiv.org/pdf/2602.00197v2#page=18">附录表 11</a> 里，五款模型的全局分数从 0.543 到 0.551，最高的恰好是前面单独预测只得了 0.159 的 DeepSeek-Reasoner。让它自己排，和请它权衡六个专业模型的意见，考的是两种能力。</p>
+  <p>读到“推理”这个词，我还会翻到<a href="https://arxiv.org/pdf/2602.00197v2#page=20">附录表十四</a>看一个对照。这里让语言模型单独作答，改变给它的上下文。在四十个名额的条件下，随机基线的 Max 得分是 61.09，只有序列信息时，GPT-5-mini 得到 59.15。加入注释和结构信息后，平均分升到 61.50。两者最后这点差距，和表中随机基线自身的波动相比就很小了。</p>
+  <p>这个对照让我在读模型生成的理由时更谨慎。一段解释可以在生物学上听起来很通顺，最后交出来的名单却相当普通。在完整系统里，专业模型先交出了实实在在的预测，语言模型才有了可以逐项判断的证据。要讨论它究竟多做了多少有用的工作，比较对象也应当拿到相同的专业预测。把专业模型全部拿掉，能看到的证据和接到的任务就都变了。</p>
   <p class="figure-note">核对数据时我发现，表 1 和表 11 里，等权平均和 DeepSeek-Reasoner 两行的“表达”与“生物体适应度”数值顺序相反。上图按表 1 绘制，两表的全局分数一致。</p>
 </section>
 
 <section class="post-section" id="context">
   <h2>如果只给做实验的同事看一张图</h2>
   <p>我会选开头那张。30 个名额换来 14 个阳性，能看出这次 Agent 选中的候选有多大比例超过了野生型。再看最长的两根横条，就知道这次挑出来的好候选，究竟能好多少。单看 0.551 的秩相关系数，猜不出这两个答案。</p>
+  <p>报告里我也会保留落在参照线以下的十六个候选。它们同样是得到那两个最突出结果所付出的成本。把阳性率、最高活性和最初投入的名额放在一起，读者才有可能按照自己对成功的定义，判断这组结果还有多大吸引力。</p>
   <p>在 <a href="/zh/blogs/baground/">BaGround 的抗体盲测</a>里，我们也碰到过类似的事。一个模型可以把整张表排得很好，却把第一个阳性排在第十二名。要是实验室只有十个名额，那一轮就一个也测不到了。</p>
 </section>
 

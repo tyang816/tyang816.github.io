@@ -1,6 +1,6 @@
 ---
 permalink: /blogs/peta/
-title: "Rethinking the Default Protein Tokenizer Under Controlled Pretraining"
+title: "PETA: evaluating the impact of protein transfer learning with sub-word tokenization on downstream applications"
 layout: pixel-blog
 project: peta
 section: overview
@@ -11,7 +11,7 @@ redirect_from:
 - /projects/peta/
 - /pub/peta/
 - /project/peta/
-description: 'PETA benchmarks per-residue, BPE, and Unigram tokenizers from vocab 50 to 3,200 under matched pretraining and fine-tuning—showing how token granularity reshapes both compression and downstream transfer.'
+description: "How many tokens does a protein language model need? A vocabulary of 50 did surprisingly well in PETA’s comparison across 15 tasks."
 last_modified_at: 2026-12-27
 pixel_article: peta.html
 ---

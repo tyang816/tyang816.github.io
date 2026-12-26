@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusrem-harness/style.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/venus-study.css"><link rel="stylesheet" href="/portfolio/reader/reader12.css"><script defer src="/portfolio/reader/reader12.js"></script><script defer src="/portfolio/reader/assets/js/venus-study.js"></script></head>
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusrem-harness/style.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/venus-study.css"><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=20"><script defer src="/portfolio/reader/reader12.js?v=20"></script><script defer src="/portfolio/reader/assets/js/venus-study.js"></script></head>
 <body class="reading12 board12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=2">博客</a>
 <span class="spacer"></span><span class="readPercent" aria-label="阅读进度">0%</span><a class="language" hreflang="en" href="/blogs/venusrem/">EN</a><button id="night12" type="button" aria-label="切换主题">☾</button></div>
@@ -15,7 +15,7 @@
       
       <a href="#cite">引用</a>
     </nav></div></header>
-<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 6h6v6h-6Z"/><path fill="var(--mint)" d="M9 3h6v6h-6Z"/><path fill="var(--sun)" d="M18 0h6v6h-6Z"/><path fill="var(--blue)" d="M27 9h6v6h-6Z"/><path fill="var(--mint)" d="M36 6h6v6h-6Z"/><path fill="var(--sun)" d="M45 3h6v6h-6Z"/><path fill="var(--blue)" d="M54 0h6v6h-6Z"/><path fill="var(--mint)" d="M63 9h6v6h-6Z"/><path fill="var(--sun)" d="M72 6h6v6h-6Z"/><path fill="var(--blue)" d="M81 3h6v6h-6Z"/></svg><span>研究博客 &nbsp; / &nbsp; 16</span><i></i><time datetime="2025-07-15" aria-label="正式发表 · 2025.07.15" title="正式发表 · 2025.07.15">正式发表 · 2025.07.15</time></div><article class="research-post page">
+<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 6h6v6h-6Z"/><path fill="var(--mint)" d="M9 3h6v6h-6Z"/><path fill="var(--sun)" d="M18 0h6v6h-6Z"/><path fill="var(--blue)" d="M27 9h6v6h-6Z"/><path fill="var(--mint)" d="M36 6h6v6h-6Z"/><path fill="var(--sun)" d="M45 3h6v6h-6Z"/><path fill="var(--blue)" d="M54 0h6v6h-6Z"/><path fill="var(--mint)" d="M63 9h6v6h-6Z"/><path fill="var(--sun)" d="M72 6h6v6h-6Z"/><path fill="var(--blue)" d="M81 3h6v6h-6Z"/></svg><span>研究博客 &nbsp; / &nbsp; 16</span><i></i><time datetime="2025-07-15" aria-label="正式发表 · 2025.07.15" title="正式发表 · 2025.07.15">正式发表 · 2025.07.15</time><span class="readtime20">阅读约 8 分钟</span></div><article class="research-post page">
       <header class="post-header">
         <p class="post-date">进化信息检索 · Bioinformatics · ISMB/ECCB 2025</p>
         <div class="post-title-row">
@@ -38,7 +38,7 @@
 
 <section class="post-section" id="lab">
   <h2>同样是 10 个候选，为什么会有两种答案？</h2>
-  <p>我们在一组 DNA 聚合酶实验里评估了 VenusREM 给出的候选。论文图 3d 和 3e 并排放了两张图。第一张看活性，第二张看热稳定性。两张图都拿实验的起始模板 C3 做参照。</p>
+  <p>这次是前瞻性的湿实验。我们先用 VenusREM 选出十个候选，再用实验检验它们能否改善 phi29 DNA 聚合酶的表现。论文图 3d 和 3e 并排放了两张图。第一张看活性，第二张看热稳定性。两张图都拿实验的起始模板 C3 做参照。</p>
   
 <figure class="figure-card rem-results">
   <h3>同一批实验，换一个问题</h3>
@@ -67,6 +67,9 @@
 
   <p>8 个活性提高的候选里，有 3 个的热稳定性也提高了。如果问“在活性提高的候选中，有多大比例两项都好”，答案变成了 3/8。这里用 3/10，是因为我们从实验一开始就把全部十个名额算了进去。</p>
   <p>这十个样本来自同一个研究对象。80% 描述的是这次实验中活性提高的比例。换一种蛋白质，或者换一个判定标准，结果都可能不同。</p>
+  <p>这里的参照物 C3 很容易被略过。它本身已经历过早先的改造，热稳定性原本就不错。一个候选可能超过未经改造的酶，却仍然赶不上这个起点。现在读到某个模型的阳性率，我习惯先去图里找到参照物的名字，再看最高的柱子有多高。</p>
+  <p>把两张图摆在一起，还有一个原因。沿着参照线数有多少根柱子越过去，刚刚越线和远远超过都会被算作一次成功。如果只报表现最好的那个候选，剩下九个的结果又都消失了。回到<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12261477/">论文的图三</a>，两种读法都能检查，读者也可以自己判断，整组结果在多大程度上依赖某一个特别亮眼的样本。</p>
+  <p>十个名额还有一个很直观的限制。只要有一个候选从参照线的一边移到另一边，阳性率就会改变十个百分点。写成一个整齐的百分数，很容易让人忘了这个数字其实只能一格一格地跳。这也是我愿意把十个名额都画出来的原因。</p>
 </section>
 
 <section class="post-section" id="ranking">
@@ -97,6 +100,10 @@
 
   <p>我会先对照 VenusREM 和 <a href="/zh/blogs/prosst/">ProSST</a>。全局分数是 0.518 和 0.507，相差 0.011。活性一栏的差距扩大到 0.023。到了稳定性，ProSST 反而以 0.653 略高于 VenusREM 的 0.649。结合、表达和生物体适应度三栏又是另一组差距。</p>
   <p>Spearman 衡量预测顺序和实测顺序有多接近。它需要整张表，无法从中直接读出，排在前面的十个里有几个会超过起始模板。</p>
+  <p>不妨设想两份名单，除了第十名和第十一名交换了位置，其他地方完全一样。假设这两个候选里，恰好有一个超过参照物，另一个没有。只拿前十名去看，命中数马上就变了一个。可在有几千条记录的评测里，这样一次相邻名次的交换，对整张表的秩相关系数几乎没有影响。</p>
+  <p>反过来也一样。把后半张表的顺序重新排一遍，相关系数可能变化很大，前十名却连一个名字都不用换。一个研究组真的只有十个名额时，最在意的往往是名单边界附近发生的那一次交换。这件事没法从总榜上多看几位小数就推出来。</p>
+  <p>表一所用的替换突变评测覆盖超过二百五十万条测量。不同实验的样本量不同，测量的性质和数值尺度也不同。评测先在各自的实验内部算相关，再按照基准的规则加权汇总。假如直接把所有测量接成一条长长的队列，大实验会压过小实验，连量纲不同的结果也得被迫排个先后。理解了这一点，才知道总榜里的平均值代表什么。</p>
+  <p>再看一个差距很小的例子。表达量这一列，VenusREM 和 ProSST 分别是 0.533 和 0.530，只差 0.003。换到个体适应度，PoET 的 0.475 又超过了 VenusREM 的 0.455。要是读者只关心其中某一种测量，这些名次的变化就值得单独看。平均值能概括很多任务，也恰好因此容易遮住一个具体问题的答案。</p>
 </section>
 
 <section class="post-section" id="retrieval">
@@ -104,11 +111,16 @@
   <p>想象两个在结构里看起来很相似的位置。只看附近的形状，它们没什么分别。再去看同一家族已有的序列，一个位置在不同成员中几乎没变过，另一个位置却出现过好几种氨基酸。后一份信息来自这个家族的历史。</p>
   <p>ProSST 在预训练中学过序列和结构的关系。VenusREM 还会在预测时查阅当前蛋白质的同源序列比对。这也解释了为什么我们称它为零样本预测。家族序列提供了额外信息，但模型没有拿目标实验的活性标签来微调。</p>
   <p>要单独看检索的影响，<a href="https://academic.oup.com/bioinformatics/article/41/Supplement_1/i401/8199374">图 2b</a> 比总榜更合适。作者在随机抽出的 10% 验证子集上比较了不同的检索设置。几条曲线中有相当一段靠得很近。表 1 里的 0.011 是两套系统在完整基准上的差距，两张图回答的问题不同。</p>
+  <p>看图一时，可以把两路信息理解成两种不同的记忆。第一种保存在预训练模型的参数里，汇集了许多蛋白家族里反复出现的规律。第二种是针对刚刚拿到的这条蛋白质临时整理出来的。把一批亲缘相关的序列对应起来，看看同一个位置上各种残基分别出现过多少次。即使模型的每个参数都原封不动，数据库扩充以后，第二种记忆也可能改变。</p>
+  <p>这就给比较不同论文的读者多留了一件需要核对的事。两项研究写着同一个冻结模型的名字，实际查阅的亲缘序列却可能来自不同的集合。甚至单看比对里有多少条序列，也很难知道信息究竟有多丰富。一千条几乎一模一样的记录，和分散在家族不同分支上的一千条记录，对同一个位置能提供的独立线索相差很大。</p>
+  <p>还有一个更根本的限制。自然界里保留下来的亲缘序列经历过多种选择压力，我们在一次实验里测量的性质，可能只占这段演化历史中很小的一部分。模型可以很准确地抓住一个家族共有的限制，却未必擅长判断偏离这些限制时某一个读数会怎么变。这个可能性值得记住，但我们还没有证据把每一次排名反转都归到它头上。</p>
 </section>
 
 <section class="post-section" id="limits">
   <h2>把两个结果放在一起读</h2>
   <p>如果现在有人问我，检索究竟多找到了几个阳性，前面的 8/10 仍然回答不了。我们知道最终名单的实测结果，却没有在相同条件下再测一份关闭检索后选出的名单。</p>
+  <p>即使有了第二份名单，还得看看两份名单重合了多少。假设每份各有十个名字，其中八个相同，那么能让两边命中数拉开差距的，只剩下各自独有的两个名字，加在一起也只有四个。我会希望同时看到重合的数量和各自的阳性数。前一个数字能告诉我们，换一个模型，实验室里真正改变的决定究竟有多少。</p>
+  <p>因此这篇论文留下了两个尺度上的证据。在一大批已经发表的实验中，引入额外信息的模型取得了更高的平均秩相关。在一次前瞻性的研究中，最终选中的名单也确实包含了几个同时满足两项要求的候选。接下来更难回答的，是换一种蛋白质之后，前一种进步有多大把握能带来后一种进步。</p>
   <p>后来做 <a href="/zh/blogs/venusrar/">VenusRAR</a> 时，我们又碰到了这个问题。那篇文章把名单长度、找回实测前五名的比例和最好的单个结果拆开来讲。再往后，<a href="/zh/blogs/venusrem-harness/">VenusREM-Harness</a> 把比较对象扩展到 71 种配置。每个点都保留同一模型校正前后的两份成绩，这样就可以直接看哪一类模型从校正中受益。</p>
 </section>
 

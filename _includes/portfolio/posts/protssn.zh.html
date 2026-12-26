@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusrem-harness/style.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/venus-study.css"><link rel="stylesheet" href="/portfolio/reader/reader12.css"><script defer src="/portfolio/reader/reader12.js"></script><script defer src="/portfolio/reader/assets/js/venus-study.js"></script></head>
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusrem-harness/style.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/venus-study.css"><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=20"><script defer src="/portfolio/reader/reader12.js?v=20"></script><script defer src="/portfolio/reader/assets/js/venus-study.js"></script></head>
 <body class="reading12 board12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=3">博客</a>
 <span class="spacer"></span><span class="readPercent" aria-label="阅读进度">0%</span><a class="language" hreflang="en" href="/blogs/protssn/">EN</a><button id="night12" type="button" aria-label="切换主题">☾</button></div>
@@ -11,11 +11,11 @@
       
       <a href="#structures">结构来源</a>
       
-      <a href="#reading">解读</a>
+      <a href="#interpretation">解读</a>
       
       <a href="#cite">引用</a>
     </nav></div></header>
-<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 9h6v6h-6Z"/><path fill="var(--mint)" d="M9 6h6v6h-6Z"/><path fill="var(--sun)" d="M18 3h6v6h-6Z"/><path fill="var(--blue)" d="M27 0h6v6h-6Z"/><path fill="var(--mint)" d="M36 9h6v6h-6Z"/><path fill="var(--sun)" d="M45 6h6v6h-6Z"/><path fill="var(--blue)" d="M54 3h6v6h-6Z"/><path fill="var(--mint)" d="M63 0h6v6h-6Z"/><path fill="var(--sun)" d="M72 9h6v6h-6Z"/><path fill="var(--blue)" d="M81 6h6v6h-6Z"/></svg><span>研究博客 &nbsp; / &nbsp; 22</span><i></i><time datetime="2025-05-02" aria-label="正式发表 · 2025.05.02" title="正式发表 · 2025.05.02">正式发表 · 2025.05.02</time></div><article class="research-post page">
+<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 9h6v6h-6Z"/><path fill="var(--mint)" d="M9 6h6v6h-6Z"/><path fill="var(--sun)" d="M18 3h6v6h-6Z"/><path fill="var(--blue)" d="M27 0h6v6h-6Z"/><path fill="var(--mint)" d="M36 9h6v6h-6Z"/><path fill="var(--sun)" d="M45 6h6v6h-6Z"/><path fill="var(--blue)" d="M54 3h6v6h-6Z"/><path fill="var(--mint)" d="M63 0h6v6h-6Z"/><path fill="var(--sun)" d="M72 9h6v6h-6Z"/><path fill="var(--blue)" d="M81 6h6v6h-6Z"/></svg><span>研究博客 &nbsp; / &nbsp; 22</span><i></i><time datetime="2025-05-02" aria-label="正式发表 · 2025.05.02" title="正式发表 · 2025.05.02">正式发表 · 2025.05.02</time><span class="readtime20">阅读约 8 分钟</span></div><article class="research-post page">
       <header class="post-header">
         <p class="post-date">序列与几何 · eLife · 2025</p>
         <div class="post-title-row">
@@ -30,6 +30,7 @@
       <section class="post-lede" id="overview">
   <p>翻开 ProtSSN 论文的第一张表，先看 ΔTm 和 ΔΔG 两列。最高分都来自 ProtSSN。再往右读，同一张表里还有一列叫 Stability，排第一的却是 ESM-IF1。</p>
   <p>三列都和蛋白质稳定性有关。为什么结论会变？要弄明白这件事，得先看三列分数各自来自哪些实验。</p>
+  <p>整理数据时，还有一个问题一直绕不开。两篇论文测的是同一个蛋白质，实验条件却不一样，这两批数值该不该放到同一个队列里排序？我和 Bingxin Zhou 是这篇论文的共同第一作者。我参与了数据整理、软件实现、方法设计和结果分析。整理数据时要定下来的一条小规则，最后直接影响了我们怎样理解模型分数。</p>
 </section>
 
 <div class="stat-row">
@@ -64,6 +65,10 @@
 
   <p>先点一下 ProtSSN Ensemble。ΔTm 一栏是 0.425，ΔΔG 是 0.440。后者还略低于单模型的 0.442。切到 ProteinGym 稳定性，ESM-IF1 得到 0.624，ProtSSN 集成是 0.568。再看 ProteinGym 总体，两者的顺序又反了，分别是 0.422 和 0.451。</p>
   <p>旧版博客里还有一个 0.449。它来自 2023 年 12 月项目记录的榜单快照。这里把图表和正文统一到 eLife 正式论文的表 1，方便逐行复核。</p>
+  <p>这件事在<a href="https://elifesciences.org/articles/98033/figures#fig4">图 4</a> 里看得很清楚。每条记录除了蛋白质编号，还带着测量时的环境信息。整理熔解温度变化时，我们按蛋白质和酸碱度分组。整理自由能变化时，还要把测量温度分开。同一个蛋白质在不同条件下出现，就可能贡献好几组独立的排序问题。所以读到“66 组实验”时，不能顺手把它写成“66 种蛋白质”。</p>
+  <p>想象一下把数据全部混在一起会发生什么。假如甲研究中所有测量值都比乙研究大，一个模型只要能分辨数据来自甲还是乙，即便把每项研究内部的顺序都排错，在合并后的榜单上也有机会拿到不错的相关系数。分组以后，模型只能靠组内的判断得分。这么做也有代价，拆开之后，有些小组剩下的记录太少，只好放弃。</p>
+  <p>最后，熔解温度变化的数据集留下了 2,520 条记录，自由能变化的数据集留下了 829 条。表 5 里，每组平均分别只有 38.2 和 23.0 条。另一边，ProteinGym v1 的 217 组实验已经覆盖超过 250 万个变体。两个小数据集的价值在于能把测量条件交代得更清楚。问题问得更具体，并不能消除样本量有限带来的不确定性。</p>
+  <p>这时可以看<a href="https://elifesciences.org/articles/98033/figures#table4">表 4</a> 括号里的数。我们对集成模型做重采样，两个数据集的标准差分别是 0.033 和 0.057。在自由能这一列，集成模型得分 0.440，SaProt 得分 0.415，差距只有 0.025。要判断二者差异是否显著，还得看它们在相同样本上的配对差值，不能拿单个模型的标准差直接给出答案。但看到这个量级，我就不敢过分解读相邻两行的名次了。</p>
 </section>
 
 <section class="post-section" id="geometry">
@@ -71,6 +76,9 @@
   <p>把一条氨基酸序列写在纸上，某个位置的左右邻居一目了然。等它折叠起来，原本相隔很远的位置也可能挨到一起。序列中的上下文和空间里的邻居都在描述同一个残基，只是从不同的角度看它。</p>
   <p>我们先用 ESM2 表示序列上下文，再把空间相邻的残基连成图。图网络处理相对几何关系。把整个蛋白质转一个角度，相对位置向量会跟着转，模型对同一个变体的判断应该保持一致。这是等变性在这里的意义。</p>
   <p>ProtSSN 在给新蛋白质打分时不需要另做多序列比对。模型在预训练时已经从大量序列学到了规律。“不用比对”描述的是预测时需要提供什么信息。</p>
+  <p>为什么两类信息都需要？想象同一条链上有两个种类相同的氨基酸。只把种类编码成向量，它们最初拿到的描述完全相同。语言模型读过两侧的序列，已经有机会把它们区分开。再把折叠后的图放进来，另一个区别就出现了。某一段序列折回来时，可能恰好靠近第一个位置，离第二个位置却很远。每多走一步，能传递到这个残基身边的证据都在变化。</p>
+  <p>预训练时，模型试着从带有干扰的观察里认回原来的氨基酸。这样一来，大量已经有结构的蛋白质都能给它提供一道知道答案的练习题。可是到了评测环节，我们关心的问题换了，答案来自实验测量。第一种能力能迁移多少，必须拿数据检验。秩相关系数让我们知道顺序能排对多少，却无法据此读出具体变化了几度，或多少个能量单位。</p>
+  <p>论文图 3 用较早的 ProteinGym v0 拆开看模型的几个组成部分。我们比较了几何性质不同的图网络，比较了只给残基种类和给语言模型表征的差别，还换过几种尺寸的 ESM2。这组实验里，6.5 亿参数的编码器表现好于 30 亿参数的版本。读箱线图时还要注意，有的箱子收集了其他部件采用不同设置时的多组结果。它告诉我们一批配置大体表现如何，不能把箱子之间的距离直接解释成一次严格配对实验里某个变量的独立贡献。</p>
 </section>
 
 <section class="post-section" id="structures">
@@ -134,12 +142,16 @@
 
   <p>以 k20_h512 为例。相互作用这一组，换结构后分数从 0.406 变成 0.371，差了 0.035。催化这一组从 0.449 到 0.439，差了 0.010。换成 ESM-IF1，在同一组相互作用数据上，差距是 0.092。</p>
   <p>还可以看一个反例。表 2 的 ΔΔG 一栏里，ESM-IF1 用 ESMFold 结构时反而得分更高。这里比较的是下游排名，不能据此给两种折叠方法排一个通用的高低。</p>
+  <p>自由能这一列还能解释，为什么我做笔记时总要把表号留下来。主结果里，这个数据集使用配对的实验结构。表 2 另外比较了两种来源的预测坐标。于是同一个 ESM-IF1 模型，表 1 的自由能得分是 0.409，表 2 又出现了 0.457 和 0.488。三个数都能在原文找到，只抄模型名，就会把它们为什么不同这件事给抄丢了。</p>
+  <p>再往上看一行，平均结构置信度从 95.19 降到了 86.03，这个模型在这列的秩相关反而升高了。结构预测模型对整条链有多大把握，和下游模型能否把一批实验结果排好序，是两件需要分别验证的事。只要存在这样一个反例，就不能把前一个指标当成换算后一个指标的公式。</p>
 </section>
 
-<section class="post-section" id="reading">
+<section class="post-section" id="interpretation">
   <h2>为什么要把结构来源和模型名一起写？</h2>
   <p>如果只告诉我“稳定性得了 0.568”，我连该翻哪张表都不知道。现在我会写全，ProtSSN 集成在 ProteinGym v1 稳定性子集上的 Spearman 是 0.568。只多写了几个词，比较对象就清楚了。</p>
   <p>后来我们尝试了另一种表达几何的方式。<a href="/zh/blogs/prosst/">ProSST</a> 把局部形状压成离散的词，再让语言模型读这些词。到了 <a href="/zh/blogs/venusrem/">VenusREM</a>，我们又把同源家族的信息加了回来。这几篇各自改变了一件事，合在一起看，更容易分清模型在预测时究竟看到了什么。</p>
+  <p>我还会补上一项信息，说明这个数是重新跑出来的，还是引用已有排行榜。两个较小的数据集上，我们按各基线的实现重新做了评测。ProteinGym v1 的大表里，论文引用了基准已有的基线结果。拆解各部件时，又用了包含 86 组实验的旧版。即使两张表的列名一模一样，摘录分数时也应该把版本号跟着带走。</p>
+  <p>最后还有一个区别值得单独保留。这一页的分数来自对已有实验记录的回顾性评估。它们告诉我们，在各项研究收集到的样本中，模型能把顺序排得多好。要回答一个前瞻性实验里有多少预测最终得到验证，还得知道哪些对象真正送去测试，全部测试了多少个。哪怕拿到这张榜上最高的秩相关系数，也无法从中倒推出那个分母。</p>
 </section>
 
       <section class="post-citation" id="cite">
@@ -176,7 +188,7 @@
       </footer>
     </article>
   
-<div class="siblings12"><a href="/zh/blogs/srpm-sol/"><b>上一篇</b>SRPM-Sol: A Structure Robust Protein Multimodal Model for Solubility Prediction</a><a href="/zh/blogs/venusvaccine/"><b>下一篇</b>不靠序列相似性，给保护性抗原排序</a></div>
+<div class="siblings12"><a href="/zh/blogs/srpm-sol/"><b>上一篇</b>SRPM-Sol: A Structure Robust Protein Multimodal Model for Solubility Prediction</a><a href="/zh/blogs/venusvaccine/"><b>下一篇</b>Immunogenicity Prediction with Dual Attention Enables Vaccine Target Selection</a></div>
 <footer class="end12"><a href="/zh/blogs/?page=3">← 博客</a><a href="/zh/">Yang Tan</a><a href="#top">回到顶部 ↑</a></footer></main>
 <dialog id="zoom12"><button type="button" aria-label="关闭">×</button><img alt=""></dialog>
 {% include analytics.html %}

@@ -1,12 +1,12 @@
 <!DOCTYPE html><html lang="en" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css"><script defer src="/portfolio/reader/reader12.js"></script><script defer src="/portfolio/reader/assets/js/project-tabs.js"></script></head>
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=20"><script defer src="/portfolio/reader/reader12.js?v=20"></script><script defer src="/portfolio/reader/assets/js/project-tabs.js"></script></head>
 <body class="reading12 prose12"><a class="skip12" href="#reading">Skip to article</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/blogs/?page=3">Blogs</a>
 <span class="spacer"></span><span class="readPercent" aria-label="Reading progress">0%</span><a class="language" hreflang="zh" href="/zh/blogs/venusvaccine/">中文</a><button id="night12" type="button" aria-label="Toggle theme">☾</button></div>
-<div class="progress12"><i></i></div><div class="jump12"><nav aria-label="On this page"><a href="#part-1">Multimodal Inputs and Inference Pipeline</a><a href="#part-2">Why Three Separate Checkpoints Matter</a><a href="#part-3">Prioritizing the Immunization Queue</a><a href="#part-4">Citation</a></nav></div></header>
-<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h6v6h-6Z"/><path fill="var(--mint)" d="M9 9h6v6h-6Z"/><path fill="var(--sun)" d="M18 6h6v6h-6Z"/><path fill="var(--blue)" d="M27 3h6v6h-6Z"/><path fill="var(--mint)" d="M36 0h6v6h-6Z"/><path fill="var(--sun)" d="M45 9h6v6h-6Z"/><path fill="var(--blue)" d="M54 6h6v6h-6Z"/><path fill="var(--mint)" d="M63 3h6v6h-6Z"/><path fill="var(--sun)" d="M72 0h6v6h-6Z"/><path fill="var(--blue)" d="M81 9h6v6h-6Z"/></svg><span>RESEARCH BLOG &nbsp; / &nbsp; 23</span><i></i><time datetime="2025-05-01" aria-label="Published · 2025.05.01" title="Published · 2025.05.01">Published · 2025.05.01</time></div><section class="plain post12" itemprop="text">
+<div class="progress12"><i></i></div><div class="jump12"><nav aria-label="On this page"><a href="#part-1">Eleven familiar names on a much longer list</a><a href="#part-2">A database with three different histories</a><a href="#part-3">Reading the table from three directions</a><a href="#part-4">Why give a protein two structural descriptions?</a><a href="#part-5">Six ways to change the source</a><a href="#part-6">What I would put under the figure today</a><a href="#cite">Cite</a></nav></div></header>
+<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h6v6h-6Z"/><path fill="var(--mint)" d="M9 9h6v6h-6Z"/><path fill="var(--sun)" d="M18 6h6v6h-6Z"/><path fill="var(--blue)" d="M27 3h6v6h-6Z"/><path fill="var(--mint)" d="M36 0h6v6h-6Z"/><path fill="var(--sun)" d="M45 9h6v6h-6Z"/><path fill="var(--blue)" d="M54 6h6v6h-6Z"/><path fill="var(--mint)" d="M63 3h6v6h-6Z"/><path fill="var(--sun)" d="M72 0h6v6h-6Z"/><path fill="var(--blue)" d="M81 9h6v6h-6Z"/></svg><span>RESEARCH BLOG &nbsp; / &nbsp; 23</span><i></i><time datetime="2025-05-01" aria-label="Published · 2025.05.01" title="Published · 2025.05.01">Published · 2025.05.01</time><span class="readtime20">6 min read</span></div><section class="plain post12" itemprop="text">
             
 
 
@@ -35,10 +35,8 @@
 
             <header class="project-hero">
   <p class="project-kicker">ICLR 2025 · Multimodal · Antigen Selection</p>
-  <h1>Ranking Protective Antigens Beyond Sequence Similarity</h1>
-  <p class="project-lede">
-    VenusVaccine fuses sequence encoders, 3D structural representations, and physicochemical descriptors through dual attention—maintaining dedicated checkpoints for bacterial, viral, and tumor antigens to prioritize candidates before animal studies.
-  </p>
+  <h1 lang="en">Immunogenicity Prediction with Dual Attention Enables Vaccine Target Selection</h1>
+  <p class="project-lede">All eleven of the previously reported positives appear in a set of 123. If you had to put one number in a talk, would you show 100 percent or 8.9 percent? Both fractions describe the same result in our ICLR paper. One answers a sensible question. The other is very easy to mislabel.</p>
   <p class="project-authors">
     Song Li<sup>*</sup>, Yang Tan<sup>*</sup>, Song Ke, Liang Hong, Bingxin Zhou
     <br><span style="font-size:0.9em;">(* equal contribution)</span>
@@ -49,76 +47,42 @@
   </div>
 </header>
 
-<p>
-  Early vaccine antigen selection often starts with sequence identity to a known protective target. That shortcut misses the underlying immunology: two proteins can share high sequence similarity while presenting very different surfaces to the immune system. Protective immunity responds to exposed conformation and local surface chemistry rather than edit distance, so homology-based ranking routinely groups together candidates that behave nothing alike in vivo.
-</p>
-<p>
-  VenusVaccine, presented at ICLR 2025, replaces sequence-similarity heuristics with a multimodal, class-specific ranking pipeline. Instead of judging antigens from primary sequence alone, it models sequence context alongside local backbone shape, 3D conformation, and amino-acid physicochemical properties—producing separate, domain-matched predictions for bacterial, viral, and tumor targets before experimental work begins.
-</p>
+<h2 id="part-1">Eleven familiar names on a much longer list</h2>
+<p>The example comes from the first retrospective analysis in Section 5.3. There were 1,858 entries under consideration. Earlier work had already attached positive evidence to eleven of them. VenusVaccine returned a group of 123 that included all eleven. It is quite satisfying to see those points on the plot. The interesting part begins when you try to name the rest of the points.</p>
+<p>Eleven out of eleven is recall on the known positives. Eleven out of 123 is the fraction of that group already supported by this particular set of prior observations. For the other 112, absence from the list of eleven supplies no new experimental verdict. Reporting 8.9 percent as a measured success rate would quietly turn incomplete annotation into a large negative experiment. Reporting 100 percent as a success rate would turn recovery of eleven familiar examples into a claim about every member of the larger group.</p>
+<p>A third fraction gives the result some scale. The 123 entries account for about 6.6 percent of the original collection. A rule that included every entry would also recover all eleven. It would leave the reader with 1,858 entries. This is why I would keep the whole distribution in Figure 4 next to any headline about recall. The background gives the red points their meaning.</p>
 
-<section class="project-section">
-  <h2 id="part-1">Multimodal Inputs and Inference Pipeline</h2>
-  <p>
-    Every candidate starts from a PDB structure and passes through a two-step workflow—packaging structural, sequential, and physicochemical features into a single JSON before running dual-attention inference:
-  </p>
-  <div class="project-table-wrap">
-    <div class="wide12" tabindex="0"><table class="project-table project-table--prose">
-      <thead>
-        <tr>
-          <th>Stage / Stream</th>
-          <th>Tooling / Components</th>
-          <th>Role in the Model</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Feature extraction</td>
-          <td><code>pdb2json.py</code> on a candidate PDB</td>
-          <td>Consolidates amino-acid sequence, Foldseek secondary-structure sequence (backbone shape), ESM3 3D structure encoding, and E- / Z-descriptors into one JSON</td>
-        </tr>
-        <tr>
-          <td>Sequence encoders</td>
-          <td>ESM, BERT, and Ankh via adapters</td>
-          <td>Extract complementary sequence-level representations</td>
-        </tr>
-        <tr>
-          <td>Multimodal fusion</td>
-          <td>Dual attention</td>
-          <td>Integrates sequence, structural, and physicochemical streams jointly</td>
-        </tr>
-        <tr>
-          <td>Inference</td>
-          <td><code>infer.py -i input.json -t Bacteria|Virus|Tumor</code></td>
-          <td>Outputs a binary classification label and a ranking probability for the selected antigen class</td>
-        </tr>
-      </tbody>
-    </table>
-  </div></div>
-  <figure class="project-figure">
-    <img src="/portfolio/reader/venusvaccine.png" alt="VenusVaccine overview" loading="lazy" decoding="async">
-    <figcaption>VenusVaccine overview. VenusVaccine classifies protective antigens via dual attention over sequence, structure, and physicochemical multimodal inputs.</figcaption>
-  </figure>
-</section>
+<h2 id="part-2">A database with three different histories</h2>
+<p>We built ImmunoDB because evaluating a classifier requires knowing where the labels came from. The bacterial collection contains 913 positive and 1,562 negative records. The viral collection contains 2,078 and 1,886. The tumour collection contains 300 and 477. Add them up and you get 7,216 entries. The positive fraction ranges from roughly 37 percent to just over half, and the smallest collection is about a fifth the size of the largest.</p>
+<p>The counts look tidy once they are in a table. The history behind a negative label is less tidy. Some negatives have direct support in earlier studies or curated assay records. Others were inferred during dataset construction, because the literature has relatively few explicit reports of a negative result. The tumour collection arrived with both classes already supplied. Section 3 and the data flow in Figure 2 are worth reading together before comparing columns.</p>
+<p>Imagine that a library includes every book known to have won an award and fills the rest of its shelves with books selected by a librarian. A classifier that distinguishes the two shelves can learn something about the awards and something about the librarian. One source of information may be much easier to learn. That possibility is why a source change is such an informative test in this paper.</p>
 
-<section class="project-section">
-  <h2 id="part-2">Why Three Separate Checkpoints Matter</h2>
-  <p>
-    Rather than pooling all targets into a single generic classifier, VenusVaccine fits three independent checkpoints—one each for Bacteria, Virus, and Tumor antigens—reflecting the distinct immunological problems posed by each domain.
-  </p>
-  <p>
-    Because each checkpoint is fit exclusively on its own target class, matching the <code>-t</code> flag to the actual biological question is critical: passing a tumor antigen through the viral weights silently shifts the task out of distribution. Full benchmark accuracy, baseline comparisons, and the labeling criteria defining protective antigens are reported in the ICLR 2025 paper tables.
-  </p>
-</section>
+<h2 id="part-3">Reading the table from three directions</h2>
+<p>Table 1 reports several summaries of the same predictions. Accuracy asks how many labels across the evaluation set agree with a binary decision. T30 looks just at the highest thirty scores and asks what fraction carry positive labels. The Matthews correlation coefficient uses all four cells of the confusion matrix. It makes it harder to look good by repeatedly choosing the common class.</p>
+<figure class="paperplot20"><figcaption>How a metric changes the comparison</figcaption>
+<section data-series="Accuracy"><h3>Accuracy</h3><div class="bar20"><span>Bacteria</span><i style="--len:89.26%"></i><b>82.3</b></div><div class="bar20"><span>Virus</span><i style="--len:100.00%"></i><b>92.2</b></div><div class="bar20"><span>Tumour</span><i style="--len:83.41%"></i><b>76.9</b></div><div class="note20">The entire test distribution contributes to this score.</div></section>
+<section data-series="T30"><h3>T30</h3><div class="bar20"><span>Bacteria</span><i style="--len:78.74%"></i><b>78.5</b></div><div class="bar20"><span>Virus</span><i style="--len:100.00%"></i><b>99.7</b></div><div class="bar20"><span>Tumour</span><i style="--len:73.72%"></i><b>73.5</b></div><div class="note20">Each draw uses only the thirty highest scores.</div></section>
+<section data-series="MCC"><h3>MCC</h3><div class="bar20"><span>Bacteria</span><i style="--len:71.53%"></i><b>60.3</b></div><div class="bar20"><span>Virus</span><i style="--len:100.00%"></i><b>84.3</b></div><div class="bar20"><span>Tumour</span><i style="--len:65.24%"></i><b>55</b></div><div class="note20">Both kinds of error affect this correlation.</div></section>
+<small>ICLR 2025, Table 1. VenusVaccine with Ankh. Accuracy and T30 are percentages. MCC uses the paper’s ×100 scale.</small></figure>
+<p>Take the tumour column. A classifier that always chose the majority label would be correct on about 61 percent of the full collection. In the evaluation table, logistic regression gets 60.4 percent accuracy and a Matthews coefficient of zero. Reading that pair of numbers is much more revealing than asking whether sixty sounds respectable. A method can agree with plenty of individual labels while contributing little information about the distinction between classes.</p>
+<p>The viral column illustrates a different difficulty. The top thirty statistic for a random forest is already 98.7. A score of 99.7 leaves very little room for visible separation. On the full set the corresponding accuracies differ by 3.9 percentage points. If we printed only the first statistic, the reader could reasonably conclude that almost all useful distinctions had disappeared. This is a ceiling in one small part of a ranked list.</p>
+<p>Pay attention to the decimal places too. Thirty decisions in one list would give a percentage that changes in steps of about 3.33. The paper averages repeated evaluations. Section 5.2.1 describes drawing half of the test data at random ten times. The resulting lists can overlap. The decimal points describe an average over those draws and cannot be read as ten independent replications of an experiment.</p>
 
-<section class="project-section">
-  <h2 id="part-3">Prioritizing the Immunization Queue</h2>
-  <p>
-    VenusVaccine's output probabilities are built to order the preclinical queue—helping teams decide which plausible protective candidates merit experimental validation first—while actual protection remains established in immunization studies. Keeping surface conformation, physicochemical context, and pathogen-specific modeling side by side gives downstream experimental campaigns a cleaner shortlist to carry into animal testing.
-  </p>
-</section>
+<h2 id="part-4">Why give a protein two structural descriptions?</h2>
+<p>One way to describe a sentence is to label the grammatical role of each word. Another is to mark the phrases that belong together. Both descriptions use positions in the same sentence. In VenusVaccine we wanted the model to have a similarly flexible way of reading structural information alongside a sequence representation. One description encodes relatively local geometry, and another summarises broader fragments.</p>
+<p>Figure 1 shows where those descriptions enter the model. In each of two attention paths the structural representation poses a query to a bank of sequence features. The model can give the same sequence information different weights depending on which structural context it is reading. Physicochemical descriptors contribute another view. An attention pooling layer then reduces a long collection of position-level features to a single representation for the labelled example.</p>
+<p>The distinction between a position and a whole example matters when interpreting the coloured structure shown later in the paper. The supervision comes from a label on the example. A dark patch in a visualisation shows where the fitted model put weight. Agreement with a previous annotation is interesting as a consistency check. Establishing that a particular region caused an observed response would require independent evidence with much finer resolution.</p>
 
+<h2 id="part-5">Six ways to change the source</h2>
+<p>Train on one of the three collections and evaluate on either of the other two. That gives six directed comparisons. Figure 3 arranges the panels by the collection being tested. Reading two colours inside the same panel keeps the test population fixed while the source of training examples changes. Comparing those colours across panels changes the test population as well.</p>
+<p>The paper reports a broad ordering in transfer, with the largest source generally travelling better and the tumour set travelling less well. It is tempting to credit the number of examples. The source, composition and construction of the negative class change at the same time. A size-matched comparison would help distinguish those explanations. Four external services also drop out of this analysis because we could not retrain them under the same separation rules. The comparison set gets smaller for a good reason.</p>
+
+<h2 id="part-6">What I would put under the figure today</h2>
+<p>I would give the retrospective panel a caption with all three counts and a plain description of what was known beforehand. Then I would put the distribution of the remaining scores beside it. Readers could see both how much of the collection the result covers and how little independent information we have about many individual entries.</p>
+<p>Our paper closes by explicitly describing the case studies as post-hoc analyses using existing evidence. There was no new prospective validation campaign in this work. The most useful outcome for me is a way of catching an easy mistake in a machine learning paper. When the outcome is known for only part of a collection, draw the boundary around that part before you calculate a percentage. The eleven points are a strong result for a question with a precisely stated denominator.</p>
+<aside class="cite15"><a target="_blank" rel="noopener noreferrer" href="https://proceedings.iclr.cc/paper_files/paper/2025/file/a9e8e05221b60d4161a26a00a8fd6c78-Paper-Conference.pdf">ICLR paper · Table 1 and Figures 2–4 ↗</a></aside>
 <section class="project-section">
-  <h2 id="part-4">Citation</h2>
+  <h2 id="cite">Citation</h2>
   <p>If you use VenusVaccine, please cite:</p>
   <div class="project-cite">
 <pre><code>@inproceedings{li2025immunogenicity,

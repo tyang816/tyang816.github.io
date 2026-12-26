@@ -1,13 +1,13 @@
 ---
 permalink: /zh/blogs/medchatzh/
-title: "把语言模型适配到中医问诊"
+title: "MedChatZH: A tuning LLM for traditional Chinese medicine consultations"
 layout: pixel-blog
 project: medchatzh
 section: overview
 lang: zh-CN
 alt_url: /blogs/medchatzh/
 author_profile: true
-description: 一句流畅的中文仍然接不住中医问诊实际怎么进行。MedChatZH 从百川-7B 继续预训练和指令微调，语料分成典籍、76.4 万条整理过的医疗对话和 200 万条混合对话三份不同的角色。
+description: "“有过”和“没有过”只差一个字。对照 MedChatZH 的训练语料和 webMedQA 评测，看看按词语重合打分会错过什么。"
 redirect_from:
 - /zh/projects/medchatzh/
 - /zh/pub/medchatzh/

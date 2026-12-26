@@ -1637,10 +1637,8 @@ body dialog,body dialog#details,body dialog#research,body dialog#studies,body di
 #stage .credit [hidden]{display:none!important}
 #figure13{color:var(--accent);font-weight:650;text-decoration:underline;text-underline-offset:2px}
 #site .cv .school13 .exp-logo{width:22px;height:22px;background:white;border-radius:50%;vertical-align:middle}
-#site .cv .cqProfile{display:inline-flex;align-items:center;vertical-align:middle;gap:3px;margin-left:.65em;color:var(--sub);font-size:12px}
-#site .cv .cqProfile:hover{color:var(--accent)}
 #site .cv .sponsor13{display:inline-flex;align-items:center;gap:2px;color:var(--accent);font-weight:600}
-#site .cv :is(.sponsor13,.cqProfile) svg{height:12px;width:12px}
+#site .cv .sponsor13 svg{height:12px;width:12px}
 #site .cv .friend13{display:flex;align-items:center;gap:20px;max-width:720px;min-width:0;background:var(--panel);border:2px solid var(--edge);box-shadow:var(--pxShadow);padding:17px 21px;transition:transform .13s,background .13s;text-decoration:none;color:var(--txt)}
 #site .cv .friend13 + .friend13{margin-top:18px}
 #site .cv .friend13:hover{background:var(--sky);transform:translate(-1px,-2px)}
@@ -1672,7 +1670,6 @@ body dialog,body dialog#details,body dialog#research,body dialog#studies,body di
  .blogPager .blogRange{font-size:18px}
  .blogPager button{font-size:13px;gap:2px;min-width:34px;height:37px;padding:0 7px}
  .blogPager button .ic{height:12px;width:12px}
- #site .cv .cqProfile{margin-left:.3em}
  .friendArt{width:55px}
  #site .cv .friend13{gap:11px}
 }

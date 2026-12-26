@@ -1,13 +1,13 @@
 ---
 permalink: /zh/blogs/protloca/
-title: "只靠几何做结构同源检测"
+title: "Protein Representation Learning with Sequence Information Embedding: Does it Always Lead to a Better Performance?"
 layout: pixel-blog
 project: protloca
 section: overview
 lang: zh-CN
 alt_url: /blogs/protloca/
 author_profile: true
-description: 氨基酸身份在结构比对里不是“免费”信息。ProtLOCA 完全去掉序列类型嵌入，只靠旋转等变的主链几何，同时找回全局折叠和局部功能模体。
+description: "给模型看了三维结构，再告诉它氨基酸种类，会更容易认出相似的折叠吗？从 ProtLOCA 的局部和整体匹配说起。"
 redirect_from:
 - /zh/projects/protloca/
 - /zh/pub/protloca/

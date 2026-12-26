@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusrem-harness/style.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/venus-study.css"><link rel="stylesheet" href="/portfolio/reader/reader12.css"><script defer src="/portfolio/reader/reader12.js"></script><script defer src="/portfolio/reader/assets/js/venus-study.js"></script></head>
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusrem-harness/style.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/venus-study.css"><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=20"><script defer src="/portfolio/reader/reader12.js?v=20"></script><script defer src="/portfolio/reader/assets/js/venus-study.js"></script></head>
 <body class="reading12 board12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=3">博客</a>
 <span class="spacer"></span><span class="readPercent" aria-label="阅读进度">0%</span><a class="language" hreflang="en" href="/blogs/prosst/">EN</a><button id="night12" type="button" aria-label="切换主题">☾</button></div>
@@ -15,7 +15,7 @@
       
       <a href="#cite">引用</a>
     </nav></div></header>
-<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 9h6v6h-6Z"/><path fill="var(--mint)" d="M9 6h6v6h-6Z"/><path fill="var(--sun)" d="M18 3h6v6h-6Z"/><path fill="var(--blue)" d="M27 0h6v6h-6Z"/><path fill="var(--mint)" d="M36 9h6v6h-6Z"/><path fill="var(--sun)" d="M45 6h6v6h-6Z"/><path fill="var(--blue)" d="M54 3h6v6h-6Z"/><path fill="var(--mint)" d="M63 0h6v6h-6Z"/><path fill="var(--sun)" d="M72 9h6v6h-6Z"/><path fill="var(--blue)" d="M81 6h6v6h-6Z"/></svg><span>研究博客 &nbsp; / &nbsp; 26</span><i></i><time datetime="2024-12-16" aria-label="正式发表 · 2024.12.16" title="正式发表 · 2024.12.16">正式发表 · 2024.12.16</time></div><article class="research-post page">
+<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 9h6v6h-6Z"/><path fill="var(--mint)" d="M9 6h6v6h-6Z"/><path fill="var(--sun)" d="M18 3h6v6h-6Z"/><path fill="var(--blue)" d="M27 0h6v6h-6Z"/><path fill="var(--mint)" d="M36 9h6v6h-6Z"/><path fill="var(--sun)" d="M45 6h6v6h-6Z"/><path fill="var(--blue)" d="M54 3h6v6h-6Z"/><path fill="var(--mint)" d="M63 0h6v6h-6Z"/><path fill="var(--sun)" d="M72 9h6v6h-6Z"/><path fill="var(--blue)" d="M81 6h6v6h-6Z"/></svg><span>研究博客 &nbsp; / &nbsp; 26</span><i></i><time datetime="2024-12-16" aria-label="正式发表 · 2024.12.16" title="正式发表 · 2024.12.16">正式发表 · 2024.12.16</time><span class="readtime20">阅读约 8 分钟</span></div><article class="research-post page">
       <header class="post-header">
         <p class="post-date">蛋白质语言模型 · NeurIPS 2024</p>
         <div class="post-title-row">
@@ -30,6 +30,7 @@
       <section class="post-lede" id="overview">
   <p>如果把蛋白质的三维结构写成一串词，词表多大才够用？</p>
   <p>我们把 ProSST 的结构词表从 2,048 扩到 4,096，预训练困惑度从 9.033 降到 8.880。只看训练日志，我会选后一个模型。但把它们拿到下游任务上，DeepLoc 准确率和 ProteinGym 的三项指标全都低了一点。论文最后用的是 <strong>2,048</strong>。</p>
+  <p>我和 Mingchen Li 是这篇论文的共同第一作者。回头看，当时最值得分开验证的有两件事。连续的三维形状压成离散符号后，还有哪些信息留了下来？有了这串符号，怎么确认语言模型真的用上了它？这两个问题引出了两组听起来很像的对照。一个模型从入学第一天起就只见过一个结构词，另一个平时词表齐全，偏偏到了考试当天才把词全换掉。两者交出的分数相差很远。</p>
 </section>
 
 <div class="stat-row">
@@ -65,6 +66,9 @@
 
   <p>真正拉开差距的是从 1 到 20，秩相关从 0.390 升到 0.438。再往后，增加词表带来的变化并不均匀。128 到 512 只相差 0.002，1,024 到 2,048 却差了 0.019。</p>
   <p>把指标换成困惑度，曲线一直往下走。预训练时，模型要猜回被遮住的氨基酸。这个任务做得更好，未必就能更准确地排出实验里各个变体的顺序。2,048 是这组实验里的选择，0.006 的差距也值得放在这个范围内看。</p>
+  <p>结构词究竟是什么意思？看图 1，几何编码器先把每个残基身边的局部环境描述成一个向量。输入这一步时，我们拿掉了氨基酸种类，避免编码器直接照抄残基身份。接下来，把 CATH 数据库里大量局部环境的向量放在一起聚类。离哪个聚类中心最近，就用哪个中心的编号当作这个位置的结构词。数字只是查词表的索引，编号 18 和编号 19 完全可能对应两种相差很远的局部形状。</p>
+  <p>压缩会带来两类容易混淆的问题。两个本来有细微差别的环境可能挤进同一类，区别从此消失。两个非常接近的环境也可能恰好落在边界两侧，被分配到不同的词。扩大词表可以缓解第一种问题，却未必能解决第二种。与其争论自然界的局部结构究竟有多少种，我更愿意把词表从小到大的整条曲线摆出来，看看模型在哪一步真正受益。</p>
+  <p>表 3 最后两行还有一组对照。保留周围的模型架构，把我们给局部形状起名字的方式换掉。用 Foldseek 时，秩相关是 0.468，换成 DSSP 是 0.439。回头看我们自己的 128 词版本，得到 0.469。只比较前者和这个小词表，两种出发点很不一样的表示，结果只差 0.001。人们通常记住的那段领先优势，要沿着曲线继续往后走才会出现。</p>
 </section>
 
 <section class="post-section" id="attention">
@@ -95,6 +99,9 @@
 
 
   <p>去掉位置编码，Spearman 从 0.504 降到 0.095。换成普通自注意力，得到 0.401。也有例外。去掉结构到残基的联系后，Spearman 降到 0.475，NDCG 却从 0.777 变为 0.779。若只放一列分数，读者看不到这种分歧。</p>
+  <p>图 2 画出了五项关系。第一项描述残基和残基，另外两项分别从残基看结构、从结构看残基。最后两项把残基和序列上的相对位置联系起来，同样分两个方向。从某个氨基酸出发寻找相关的局部环境，和从一个局部环境出发寻找相关的氨基酸，模型关心的信息未必一样。附录图 A6 里，两个方向的注意力图确实长得不同。可单凭一张热图，仍然说不清楚这些信息对最后的判断有多大影响。</p>
+  <p>所以还得回到开头的单词表实验。从训练之初就只让模型看一个结构词，最后得到的是 0.390。再取一个已经读惯了 2,048 个结构词的模型，到了评测环节才把它的结构输入全部换成零，分数会跌到 0.112。把每个位置换成随机编号，得分为 0.182。后两个结果可以在<a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/3ed57b293db0aab7cc30c44f45262348-Paper-Conference.pdf#page=18">附录表 A7</a> 里找到。</p>
+  <p>从来没有得到有效结构信息的模型，可以在训练中学会借助别的线索。一直能读到有效结构的模型，早已经围绕这些信息形成了自己的判断方式。等它形成依赖后再塞给它一串没有意义的符号，相当于把答题依赖的条件突然改掉。假如只用后一种方式衡量结构的贡献，得到的收益会比从头分别训练有结构和无结构的模型大得多。0.390 和 0.112 之间的差距提醒我，做消融时，什么时候拿走一项信息和拿走了什么一样重要。</p>
 </section>
 
 <section class="post-section" id="bench">
@@ -124,12 +131,16 @@
 
 
   <p>ProSST 的 Spearman 为 0.504，Top-recall 为 0.239，两列都排在第一。切到 NDCG，Tranception-EVE 以 0.786 排在前面。这样读完表，我才知道该怎样向别人解释“表现最好”这句话。</p>
+  <p>即使锁定同一列指标，还得看这列分数是由哪些实验组成的。这个版本的 ProteinGym 有 217 组替换实验。附录表 A6 把它们按测量对象分成五组，ProSST 在稳定性和活性两组上的秩相关分别是 0.674 和 0.448，Tranception-EVE 的对应成绩是 0.500 和 0.487。只看稳定性，ProSST 领先 0.174，换到活性，另一个模型反超 0.039。只报整张榜的均分，读者就不知道自己关心的问题更接近哪一组。</p>
+  <p>有标签的下游任务还能提供另一种检验。表 2 里，参数量为 1.1 亿的 ProSST 在二分类定位任务上准确率达到 94.32%，SaProt-650M 是 93.55%。换到基因本体的分子功能注释，两者的最大 F1 都是 0.682。再看生物过程，ESM-GearNet 得到 0.516，我们是 0.492。小模型取得相近的成绩很吸引人，不过单看参数量会漏算两笔成本，取得结构要花时间，给每个局部环境编码也要花时间。</p>
 </section>
 
 <section class="post-section" id="transfer">
   <h2>后来为什么又用上六种词表？</h2>
   <p>单独看一行，我会选 2,048。后来在 <a href="/zh/blogs/venusrem-harness/">VenusREM-Harness</a> 里，VenusREM2 却同时用了六种词表大小的 ProSST。单个模型哪一个得分最高，和多个模型犯的错是否相同，是两个不同的问题。</p>
   <p>再往前看，<a href="/zh/blogs/protssn/">ProtSSN</a> 把邻近关系直接交给图网络。ProSST 则把局部几何变成可以阅读的词。两篇放在一起，恰好可以对照同一份结构信息在两种模型里分别长什么样。</p>
+  <p>还有一个问题，我现在会放在词表大小之前问。评测时能拿到的结构，和模型训练时见到的结构有多接近？附录表 A9 里，同一个模型用 AlphaFold2 的结构得分 0.504，换用 ESMFold 的结构后得到 0.471。另一个在预训练中经历过结构缺失的模型，即使只拿到序列，仍能得到 0.438。完全没有一条信息，和拿到一条会误导模型的信息，值得在结果表里分两行呈现。</p>
+  <p>所以再回答最初的问题，这篇论文的单模型对照里我仍然会选 2,048。但要比较几篇论文里结构词表的价值，我更想同时看到三份结果。一份是从头训练的无结构基线，一份是只在测试时破坏结构输入的对照，还有一份按实验测量对象拆开的成绩。三份结果分别能排除一种误读，漏掉任何一份，总分看起来都可能比实际更有说服力。</p>
 </section>
 
       <section class="post-citation" id="cite">
@@ -155,7 +166,7 @@
       </footer>
     </article>
   
-<div class="siblings12"><a href="/zh/blogs/protein-engineering-review/"><b>上一篇</b>Protein engineering in the deep learning era</a><a href="/zh/blogs/protsolm/"><b>下一篇</b>把序列、折叠和化学在溶解度预测里拆开</a></div>
+<div class="siblings12"><a href="/zh/blogs/protein-engineering-review/"><b>上一篇</b>Protein engineering in the deep learning era</a><a href="/zh/blogs/protsolm/"><b>下一篇</b>ProtSolM: Protein Solubility Prediction with Multi-modal Features</a></div>
 <footer class="end12"><a href="/zh/blogs/?page=3">← 博客</a><a href="/zh/">Yang Tan</a><a href="#top">回到顶部 ↑</a></footer></main>
 <dialog id="zoom12"><button type="button" aria-label="关闭">×</button><img alt=""></dialog>
 {% include analytics.html %}

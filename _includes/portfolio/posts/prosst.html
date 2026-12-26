@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusrem-harness/style.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/venus-study.css"><link rel="stylesheet" href="/portfolio/reader/reader12.css"><script defer src="/portfolio/reader/reader12.js"></script><script defer src="/portfolio/reader/assets/js/venus-study.js"></script></head>
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusrem-harness/style.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/venus-study.css"><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=20"><script defer src="/portfolio/reader/reader12.js?v=20"></script><script defer src="/portfolio/reader/assets/js/venus-study.js"></script></head>
 <body class="reading12 board12"><a class="skip12" href="#reading">Skip to article</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/blogs/?page=3">Blogs</a>
 <span class="spacer"></span><span class="readPercent" aria-label="Reading progress">0%</span><a class="language" hreflang="zh" href="/zh/blogs/prosst/">中文</a><button id="night12" type="button" aria-label="Toggle theme">☾</button></div>
@@ -15,7 +15,7 @@
       
       <a href="#cite">Cite</a>
     </nav></div></header>
-<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 9h6v6h-6Z"/><path fill="var(--mint)" d="M9 6h6v6h-6Z"/><path fill="var(--sun)" d="M18 3h6v6h-6Z"/><path fill="var(--blue)" d="M27 0h6v6h-6Z"/><path fill="var(--mint)" d="M36 9h6v6h-6Z"/><path fill="var(--sun)" d="M45 6h6v6h-6Z"/><path fill="var(--blue)" d="M54 3h6v6h-6Z"/><path fill="var(--mint)" d="M63 0h6v6h-6Z"/><path fill="var(--sun)" d="M72 9h6v6h-6Z"/><path fill="var(--blue)" d="M81 6h6v6h-6Z"/></svg><span>RESEARCH BLOG &nbsp; / &nbsp; 26</span><i></i><time datetime="2024-12-16" aria-label="Published · 2024.12.16" title="Published · 2024.12.16">Published · 2024.12.16</time></div><article class="research-post page">
+<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 9h6v6h-6Z"/><path fill="var(--mint)" d="M9 6h6v6h-6Z"/><path fill="var(--sun)" d="M18 3h6v6h-6Z"/><path fill="var(--blue)" d="M27 0h6v6h-6Z"/><path fill="var(--mint)" d="M36 9h6v6h-6Z"/><path fill="var(--sun)" d="M45 6h6v6h-6Z"/><path fill="var(--blue)" d="M54 3h6v6h-6Z"/><path fill="var(--mint)" d="M63 0h6v6h-6Z"/><path fill="var(--sun)" d="M72 9h6v6h-6Z"/><path fill="var(--blue)" d="M81 6h6v6h-6Z"/></svg><span>RESEARCH BLOG &nbsp; / &nbsp; 26</span><i></i><time datetime="2024-12-16" aria-label="Published · 2024.12.16" title="Published · 2024.12.16">Published · 2024.12.16</time><span class="readtime20">6 min read</span></div><article class="research-post page">
       <header class="post-header">
         <p class="post-date">Protein language models · NeurIPS 2024</p>
         <div class="post-title-row">
@@ -30,6 +30,7 @@
       <section class="post-lede" id="overview">
   <p>If we wrote a protein’s three-dimensional structure as a string of words, how many words would we need?</p>
   <p>When we doubled the ProSST structural vocabulary from 2,048 to 4,096, validation perplexity fell from 9.033 to 8.880. From the training logs alone I would have picked the larger vocabulary. Then we ran the downstream evaluations. DeepLoc accuracy and all three ProteinGym metrics slipped a little. We went with <strong>2,048</strong>.</p>
+  <p>Mingchen Li and I shared first authorship on this paper. There were two decisions we wanted to be able to defend independently. What information should survive when we turn a continuous shape into a discrete symbol? And once we have the symbol, what would convince us that the language model has learned to use it? Those questions led to two controls that sound almost identical. One model always receives the same symbol. Another has its symbols taken away on test day. Their scores are strikingly different.</p>
 </section>
 
 <div class="stat-row">
@@ -65,6 +66,9 @@
 
   <p>The first big change came between 1 and 20 tokens, when correlation rose from 0.390 to 0.438. The steps after that were uneven. Going from 128 to 512 added 0.002, while going from 1,024 to 2,048 added 0.019.</p>
   <p>Now switch to perplexity. The curve keeps falling. During pretraining the model has to recover hidden amino acids. Getting better at that task needn’t make it better at ordering variants by experimental outcome. The 0.006 gap between the two largest vocabularies is a useful reason to keep the choice of 2,048 specific to this comparison.</p>
+  <p>A structural word has a surprisingly modest meaning here. In Figure 1, a geometric encoder describes the local environment around each residue. We leave amino acid identity out of that encoder’s inputs. We then collect descriptions of neighborhoods in CATH and cluster them. The index of the nearest cluster center becomes the word. Its number is an address in the vocabulary. Word 18 has no special reason to resemble word 19.</p>
+  <p>That compression makes two kinds of mistakes possible. Two environments with different details can end up in one cluster, erasing a distinction. Two nearly identical environments can fall on opposite sides of a cluster boundary and get different labels. A larger vocabulary can relieve the first problem and still leave the second one. This is why I find the measured curves more informative than an argument about how many local shapes exist in nature.</p>
+  <p>There is another control tucked into the last two rows of Table 3. Keep the surrounding architecture and substitute a different structural description. With Foldseek the rank correlation is 0.468. With DSSP it is 0.439. Our own 128-word vocabulary gives 0.469. Viewed at that resolution, the difference between two quite different descriptions almost disappears. The gap people usually associate with ProSST emerges further along the curve.</p>
 </section>
 
 <section class="post-section" id="attention">
@@ -95,6 +99,9 @@
 
 
   <p>Removing positional encoding took Spearman from 0.504 to 0.095. Standard self-attention gave 0.401. There are exceptions worth keeping in view. Removing the structure-to-residue interaction lowered Spearman to 0.475, yet NDCG edged up from 0.777 to 0.779.</p>
+  <p>In Figure 2 we draw five terms. One scores the relationship between two residues. Two link a residue to a structural description, in opposite directions. The remaining two link a residue to a relative sequence position, again in opposite directions. The distinction matters because the question a residue asks of its surroundings need not be the question those surroundings ask of it. The visualization in Figure A6 shows different patterns for those two directions. A heat map alone cannot establish which information caused a prediction.</p>
+  <p>For that we went back to the constant-symbol control. Training a model from the start with a single structural word gave 0.390. Take a fully trained 2,048-word model, replace its structural input with zeros only at evaluation, and the score falls to 0.112. Random symbols give 0.182. Those last two numbers come from <a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/3ed57b293db0aab7cc30c44f45262348-Paper-Conference.pdf#page=18">Appendix Table A7</a>.</p>
+  <p>The difference between 0.390 and 0.112 tells us something quite specific. A model that never had useful structure can learn other ways to solve the task. A model that learned to expect informative symbols has organized its predictions around them. Feeding it meaningless symbols at evaluation breaks that expectation. Treating the second experiment as a clean estimate of the value of structure would make the gain look much larger than the comparison between models trained with and without it.</p>
 </section>
 
 <section class="post-section" id="bench">
@@ -124,12 +131,16 @@
 
 
   <p>ProSST led on Spearman at 0.504 and top-recall at 0.239. Select NDCG and Tranception-EVE moves to the top at 0.786. Whenever I describe a model as the best one here, I have to name the column.</p>
+  <p>The same issue appears within a single column. The 217 substitution assays in this edition of ProteinGym measure several kinds of outcomes. Table A6 separates five groups. ProSST scores 0.674 on stability and 0.448 on activity. Tranception-EVE scores 0.500 and 0.487 respectively. Comparing them on stability gives ProSST a lead of 0.174. Move to activity and the other model leads by 0.039. An aggregate correlation cannot tell you which comparison your own question resembles.</p>
+  <p>Supervised transfer supplies a second check. In Table 2, the 110-million-parameter ProSST reaches 94.32% accuracy on binary localization, against 93.55% for SaProt-650M. On Gene Ontology molecular function the two tie at 0.682 maximum F1. On biological process, ESM-GearNet reaches 0.516 against our 0.492. The model size comparison is appealing, but it leaves out the work required to obtain a structure and encode each neighborhood. Parameter counts alone cannot settle the computational comparison.</p>
 </section>
 
 <section class="post-section" id="transfer">
   <h2>Why did we go back to six vocabulary sizes?</h2>
   <p>For a single model I would pick 2,048. Later, in <a href="/blogs/venusrem-harness/">VenusREM-Harness</a>, we used six different ProSST vocabulary sizes together in VenusREM2. Knowing which individual model scores highest tells us little about whether the models make the same mistakes.</p>
   <p>In our earlier work on <a href="/blogs/protssn/">ProtSSN</a>, a graph network worked directly with spatial neighbors. In ProSST, we gave those neighborhoods names the language model could read. I like putting the two papers side by side to see where the same structural information enters each model.</p>
+  <p>There is also a practical question I would put before vocabulary size. Will the structural information available at evaluation resemble the information the model saw during training? In Table A9 the same model scores 0.504 with AlphaFold2 structures and 0.471 with ESMFold structures. A separately trained model exposed to missing structure during pretraining still scores 0.438 when given sequence alone. Missing information and misleading information deserve separate lines on a results sheet.</p>
+  <p>My answer to the opening question now comes with a qualification. I would still choose 2,048 for the single-model comparison in this paper. But if I were comparing the value of structural vocabularies across papers, I would ask to see the no-structure model trained from scratch, the test-time corruption control and the breakdown by outcome. Each catches a different way a promising average can lead us astray.</p>
 </section>
 
       <section class="post-citation" id="cite">
@@ -155,7 +166,7 @@
       </footer>
     </article>
   
-<div class="siblings12"><a href="/blogs/protein-engineering-review/"><b>Previous</b>Protein engineering in the deep learning era</a><a href="/blogs/protsolm/"><b>Next</b>Disentangling Sequence, Fold, and Chemistry in Protein Solubility Prediction</a></div>
+<div class="siblings12"><a href="/blogs/protein-engineering-review/"><b>Previous</b>Protein engineering in the deep learning era</a><a href="/blogs/protsolm/"><b>Next</b>ProtSolM: Protein Solubility Prediction with Multi-modal Features</a></div>
 <footer class="end12"><a href="/blogs/?page=3">← Blogs</a><a href="/">Yang Tan</a><a href="#top">Back to top ↑</a></footer></main>
 <dialog id="zoom12"><button type="button" aria-label="Close">×</button><img alt=""></dialog>
 {% include analytics.html %}

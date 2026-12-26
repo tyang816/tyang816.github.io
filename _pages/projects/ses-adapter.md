@@ -1,6 +1,6 @@
 ---
 permalink: /blogs/ses-adapter/
-title: "Adding 3D Structure to Protein Language Models at Fine-Tuning Time"
+title: "Simple, Efficient, and Scalable Structure-Aware Adapter Boosts Protein Language Models"
 layout: pixel-blog
 project: ses-adapter
 section: overview
@@ -11,7 +11,7 @@ redirect_from:
 - /projects/ses-adapter/
 - /pub/ses-adapter/
 - /project/ses-adapter/
-description: 'SES-Adapter attaches a serialized structure stream and cross-modal attention to existing PLMs—improving downstream accuracy by 3% on average (up to 11%) while accelerating fine-tuning by 362% on average (up to 1034%) over vanilla fine-tuning.'
+description: "Adding structural information raised accuracy on DeepSol from 63.17% to 74.76%. Why did the same change cost 0.45 points on another solubility dataset?"
 last_modified_at: 2026-12-27
 pixel_article: ses-adapter.html
 ---

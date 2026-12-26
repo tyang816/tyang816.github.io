@@ -1,12 +1,12 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css"><script defer src="/portfolio/reader/reader12.js"></script><script defer src="/portfolio/reader/assets/js/project-tabs.js"></script></head>
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=20"><script defer src="/portfolio/reader/reader12.js?v=20"></script><script defer src="/portfolio/reader/assets/js/project-tabs.js"></script></head>
 <body class="reading12 prose12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=4">博客</a>
 <span class="spacer"></span><span class="readPercent" aria-label="阅读进度">0%</span><a class="language" hreflang="en" href="/blogs/medchatzh/">EN</a><button id="night12" type="button" aria-label="切换主题">☾</button></div>
-<div class="progress12"><i></i></div><div class="jump12"><nav aria-label="文章目录"><a href="#part-1">三份数据各自的角色，以及开源工具</a><a href="#part-2">问诊行为，以及一段样例对话</a><a href="#part-3">临床边界，以及可迁移的数据设计</a><a href="#part-4">引用</a></nav></div></header>
-<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 6h6v6h-6Z"/><path fill="var(--mint)" d="M9 3h6v6h-6Z"/><path fill="var(--sun)" d="M18 0h6v6h-6Z"/><path fill="var(--blue)" d="M27 9h6v6h-6Z"/><path fill="var(--mint)" d="M36 6h6v6h-6Z"/><path fill="var(--sun)" d="M45 3h6v6h-6Z"/><path fill="var(--blue)" d="M54 0h6v6h-6Z"/><path fill="var(--mint)" d="M63 9h6v6h-6Z"/><path fill="var(--sun)" d="M72 6h6v6h-6Z"/><path fill="var(--blue)" d="M81 3h6v6h-6Z"/></svg><span>研究博客 &nbsp; / &nbsp; 37</span><i></i><time datetime="2024-03-13" aria-label="正式发表 · 2024.03.13" title="正式发表 · 2024.03.13">正式发表 · 2024.03.13</time></div><section class="plain post12" itemprop="text">
+<div class="progress12"><i></i></div><div class="jump12"><nav aria-label="文章目录"><a href="#part-1">同一张表里的两种比较</a><a href="#part-2">换一个指标，差距为什么缩小了</a><a href="#part-3">两百万条指令里，医疗问答占多少</a><a href="#part-4">谁来决定什么算一条好回答</a><a href="#part-5">小科室在平均数里有多小</a><a href="#part-6">把难题留在读者眼前</a><a href="#cite">引用</a></nav></div></header>
+<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 6h6v6h-6Z"/><path fill="var(--mint)" d="M9 3h6v6h-6Z"/><path fill="var(--sun)" d="M18 0h6v6h-6Z"/><path fill="var(--blue)" d="M27 9h6v6h-6Z"/><path fill="var(--mint)" d="M36 6h6v6h-6Z"/><path fill="var(--sun)" d="M45 3h6v6h-6Z"/><path fill="var(--blue)" d="M54 0h6v6h-6Z"/><path fill="var(--mint)" d="M63 9h6v6h-6Z"/><path fill="var(--sun)" d="M72 6h6v6h-6Z"/><path fill="var(--blue)" d="M81 3h6v6h-6Z"/></svg><span>研究博客 &nbsp; / &nbsp; 37</span><i></i><time datetime="2024-03-13" aria-label="正式发表 · 2024.03.13" title="正式发表 · 2024.03.13">正式发表 · 2024.03.13</time><span class="readtime20">阅读约 7 分钟</span></div><section class="plain post12" itemprop="text">
             
 
 
@@ -35,10 +35,8 @@
 
             <header class="project-hero">
   <p class="project-kicker">Computers in Biology and Medicine 2024 · 临床自然语言处理 · 中文医疗大模型</p>
-  <h1>把语言模型适配到中医问诊</h1>
-  <p class="project-lede">
-    一句流畅的中文仍然接不住中医问诊实际怎么进行。MedChatZH 从百川-7B 继续预训练和指令微调，语料分成典籍、76.4 万条整理过的医疗对话和 200 万条混合对话三份不同的角色，用来对齐语气、领域用词，以及该把人转到临床的边界。
-  </p>
+  <h1 lang="en">MedChatZH: A tuning LLM for traditional Chinese medicine consultations</h1>
+  <p class="project-lede">“有过这种情况”和“没有过这种情况”，只差一个字。如果用两句话共有多少词来打分，它们会非常接近。可要是把这两句话放进一次问诊里，医生接下来想问的事恐怕完全不同。今天回看 MedChatZH，我会请读者先看成绩表底下那行很小的脚注。</p>
   <p class="project-authors">
     Yang Tan, Zhixing Zhang, Mingchen Li, Fei Pan, Hao Duan, Zijie Huang, Hua Deng, Zhuohang Yu, Chen Yang, Guoyang Shen, Peng Qi, Chengyuan Yue, Yuxian Liu, Liang Hong, Huiqun Yu, Guisheng Fan, Yun Tang
   </p>
@@ -51,89 +49,42 @@
   </div>
 </header>
 
-<p>
-  通用的中文语言模型可以写得很顺，却仍然接不住中医问诊的结构：证候怎么命名，方剂在上下文里怎么被提到，以及回答什么时候该停下来、把人转到临床医生那里。流畅本身教不会问诊的分寸。
-</p>
-<p>
-  MedChatZH 发表于 <em>Computers in Biology and Medicine</em>（2024）。它把百川-7B 适配到中文医疗和中医对话，并把领域知识和对话能力分开。它不把所有训练数据倒进一份不分彼此的语料，而是给典籍、干净的问诊轮次，以及更宽的混合对话各自派了角色，并以研究用途放出模型权重和数据。
-</p>
+<h2 id="part-1">同一张表里的两种比较</h2>
+<p>我们在 2023 年想弄清楚，七十亿参数的中文模型能不能学会回答网上的医疗咨询。书上介绍一个概念，可以从来历讲到分类，铺开一整章。人给医生留言却常常把主语也省掉，用家里的说法形容一种感受，末尾只问一句“这算不算”。两段文字可能谈的是同一件事，接下来最合适的一句话却完全不同。</p>
+<p>在 webMedQA 的成绩表里，五个模型排成五行。GPT-3.5-turbo 和 HuatuoGPT 的名字旁边各有一颗星，表示数字引自 HuatuoGPT 论文。另两组基线则由我们下载公开权重、实际生成回答并计算分数。前两行有助于还原当时的技术背景。要仔细比较模型之间差了多少，我更愿意看同一套代码下跑出的结果。</p>
+<p>这里有个很小却很说明问题的差异。我们手里的 webMedQA 有 63,255 道题，前一篇论文记的是 63,284 道。两者只差 29 道，相对于整个题库几乎可以忽略。可如果明天有人只凭数据集名称、模型名和成绩表来复现，他仍然不知道两次评测究竟用了哪些相同的问题。把测试样本的清单和评测代码一起保存，后来的人就能少猜一步。</p>
+<figure class="paperplot20"><figcaption>同一批回答，换一种读法</figcaption>
+<section data-series="BLEU-4"><h3>BLEU-4</h3><div class="bar20"><span>MedChatZH</span><i style="--len:100.00%"></i><b>9.17</b></div><div class="bar20"><span>ChatGLM-Med</span><i style="--len:41.33%"></i><b>3.79</b></div><div class="bar20"><span>BenTsao</span><i style="--len:42.75%"></i><b>3.92</b></div><div class="bar20"><span>HuatuoGPT *</span><i style="--len:45.69%"></i><b>4.19</b></div><div class="bar20"><span>GPT-3.5 *</span><i style="--len:11.89%"></i><b>1.09</b></div><div class="note20">连续短语的匹配。与 ChatGLM-Med 相差 5.38 分。</div></section>
+<section data-series="ROUGE-L"><h3>ROUGE-L</h3><div class="bar20"><span>MedChatZH</span><i style="--len:100.00%"></i><b>21.77</b></div><div class="bar20"><span>ChatGLM-Med</span><i style="--len:86.68%"></i><b>18.87</b></div><div class="bar20"><span>BenTsao</span><i style="--len:65.00%"></i><b>14.15</b></div><div class="bar20"><span>HuatuoGPT *</span><i style="--len:81.12%"></i><b>17.66</b></div><div class="bar20"><span>GPT-3.5 *</span><i style="--len:57.79%"></i><b>12.58</b></div><div class="note20">允许中间穿插别的词语，两者相差 2.90 分。</div></section>
+<section data-series="GLEU"><h3>GLEU</h3><div class="bar20"><span>MedChatZH</span><i style="--len:100.00%"></i><b>10.32</b></div><div class="bar20"><span>ChatGLM-Med</span><i style="--len:59.01%"></i><b>6.09</b></div><div class="bar20"><span>BenTsao</span><i style="--len:59.30%"></i><b>6.12</b></div><div class="bar20"><span>HuatuoGPT *</span><i style="--len:74.90%"></i><b>7.73</b></div><div class="bar20"><span>GPT-3.5 *</span><i style="--len:45.64%"></i><b>4.71</b></div><div class="note20">两种规模相近的医疗基线只差 0.03 分。</div></section>
+<small>MedChatZH 修订稿表 3。星号标注的结果引自 HuatuoGPT。各指标独立缩放。</small></figure>
 
+<h2 id="part-2">换一个指标，差距为什么缩小了</h2>
+<p>在图里把 BLEU-4 换成 ROUGE-L，留意 MedChatZH 和 ChatGLM-Med 两行。前一项是 9.17 对 3.79，后一项变成了 21.77 对 18.87。生成的回答没有变，变化来自读这些回答的方式。可以试着拿同一段话做两次标注，第一次用笔圈连续出现的短语，第二次允许中间插入别的字词，只要求前后的顺序一致。</p>
+<p>BLEU-4 会综合考虑最长到四个单位的连续片段是否匹配，也会惩罚太短的回答。ROUGE-L 看重能按相同次序找回多长的一串内容。学会问诊中惯用的表达，可以给这两项指标带来不同程度的改善。固定的行文顺序有时也真能帮到人，读者知道在哪里找解释、在哪里找保留意见。至于最关键的那句话有没有根据，仍需要回到原问题去看。</p>
+<p>同一个问题在 webMedQA 里可以有多个候选回答。这样做给不同的合理表达留了余地，也暴露了回答者之间的分歧。有人会先花几句话解释一个词，有人觉得最应该先弄清提问者遗漏的时间信息。把两种回复都当作参照，可以增加措辞匹配的机会。要判断在这个具体问题上哪种处理更好，还得把原话摆在旁边。</p>
+
+<h2 id="part-3">两百万条指令里，医疗问答占多少</h2>
+<p>做这项工作时，我们其实处理了两种中文之间的距离。第一种横跨年代。继续预训练的材料有一千多部书，既有古代医籍，也有近现代的手册。论文修订稿交代了把文言文转换为现代汉语、再修订不通顺译文的过程。一个古词有几种可能的解释，译者选了其中一种，模型读到的就成了一句看起来毫无歧义的现代汉语。这个选择会跟着文本一起进入训练。</p>
+<p>另一种距离在书和对话之间。读一段论述时，顺着上下文再讲一个例子很自然。面对一位只交代了半件事的提问者，一句追问可能更合适。我们从百川七十亿参数的底座出发，先继续学习领域文本，再用带有明确请求和回答的指令做全参数微调。两个阶段让模型接触到的语言用途不同。</p>
+<p>把数据清单里的两个数相加，763,629 条医疗指令和 1,305,194 条通用指令合起来是 2,068,823 条。按条数算，医疗部分约占百分之三十七。有时读者看到了开源的七十多万条医疗对话，又在论文里看到约两百万的混合数据，容易顺手把两者相加。这样会把同一批医疗对话算两遍。通用指令承担了大量练习组织回答、遵循要求的工作。不同样本的长短也有差异，条数比例还不能直接换算为训练时读过的文字比例。</p>
+
+<h2 id="part-4">谁来决定什么算一条好回答</h2>
+<p>医疗部分最初有七百多万条候选指令。我们剔除含电话号码等个人信息的记录，统一列表的编号格式，又用三千条人工排序的偏好数据调整奖励模型，丢掉分数低于 0.5 的样本。这些处理常被合写成“数据清洗”。把一个带括号的数字改成统一的序号，改动的是几个字符。把整条回答筛掉，改变的却是今后模型还有没有机会见到这类表达。</p>
+<p>论文还用奖励模型给最终生成的回答打分。复读同一句话、写到一半突然停住，或者没有回应提问，这些现象用词语重合度很难描述，换个评判者确实有用。这里也藏着一个值得留心的联系。训练材料经过什么样的偏好筛选，评测时又拿什么样的偏好打分，两者有相通之处。如果都喜欢同一种讲解风格，分数提高便说明模型很会学习这种风格。要独立判断医学内容，则需要另一套标准和评审者。</p>
+<p>我更看重修订稿图三里那个范围很小的对照。底座已经具备一般对话能力，再加入筛过的医疗指令，自动指标有所提高。这为保留医疗对话提供了证据。读中医古籍单独贡献了多少，按奖励分挑样本比随机抽取同样多的样本好多少，换一个底座还会不会有类似变化，这一次对照都没能拆开回答。</p>
+
+<h2 id="part-5">小科室在平均数里有多小</h2>
+<p>六万多道题里，有 8,508 道在问题或回答中涉及中医，大约七八道里面有一道。这和题目挂在哪个科室是两种分类方式。题库分成二十三个领域，内科超过一万七千条，最小的类别只有三十条。想了解中医相关问答的表现，直接读总分很容易被大科室牵着走。</p>
+<p>做个假设，另外请人逐条判断回复是否合格。一个三十题的类别通过率提高十个百分点，意味着多答好三道题。换成一万七千题的类别，同样的变化就对应一千七百道题。这个例子只说明样本量如何影响汇总，不能用它把 BLEU 分数换算成答对了几题。补充材料的图一到图八分别按科室展开了语言指标，可以先看自己关心的科室，再回头理解汇总表。</p>
+
+<h2 id="part-6">把难题留在读者眼前</h2>
+<p>期刊稿加入了几组完整对话，补充材料保留了中文原文。我建议先盖住模型名字，把每一句依赖提问者尚未提供的信息的判断画出来，再用另一种颜色标出模型主动承认信息不足的地方。这样读一遍，很容易发现一段流畅的文字究竟从哪里开始让人不放心。即使一个好的回答和参考答案几乎没有共同的措辞，这个办法也能用。</p>
+<p>如果今天重做评测，我会保留单轮问答，方便与过去对照。旁边再列出事实依据、是否识别信息缺口、表达的不确定性是否恰当，请评审者分开作答，也保留意见不一致的地方。最后让用户在下一轮纠正自己刚才说错的一件事，看看模型肯不肯修改前面的判断。只给一次开口机会，很难观察到这种能力。</p>
+<p>MedChatZH 留下了一项有关问诊语言的实验。经过这样的训练，一个小模型写出的中文更接近题库里已有的回答。而开头那个“没”字留下的问题依然值得追下去。模型能不能说明，自己有什么理由在这句话里加上它？</p>
+<aside class="cite15"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2309.01114">早期预印本与表 1 ↗</a></aside>
 <section class="project-section">
-  <h2 id="part-1">三份数据各自的角色，以及开源工具</h2>
-  <p>
-    从大约 700 万条原始对话里筛过，再配上整理过的中医典籍，放出的训练混合让每一份语料负责一种能力。权重和数据集一起放在 Hugging Face 的 <a href="https://huggingface.co/tyang816/MedChatZH" target="_blank" rel="noopener noreferrer">tyang816/MedChatZH</a>，并附上可直接跑的本地交互和推理脚本：
-  </p>
-  <div class="project-table-wrap">
-    <div class="wide12" tabindex="0"><table class="project-table project-table--prose">
-      <thead>
-        <tr>
-          <th>组件</th>
-          <th>规模 / 入口</th>
-          <th>在 MedChatZH 里的作用</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>中医典籍</td>
-          <td>整理过的传统医学文献</td>
-          <td>让模型站在中医学说、术语和方剂名称上</td>
-        </tr>
-        <tr>
-          <td>干净的医疗对话</td>
-          <td>76.4 万条高质量医疗指令对话</td>
-          <td>教面向患者的、收得住的问诊轮次和有结构的建议</td>
-        </tr>
-        <tr>
-          <td>混合对话</td>
-          <td>200 万条医疗与通用混合对话</td>
-          <td>保住话题宽度，避免模型塌到一小撮方剂上</td>
-        </tr>
-        <tr>
-          <td>本地流程</td>
-          <td><code>scripts/dialog.sh</code>、<code>scripts/inference.sh</code>、<code>scripts/interface.sh</code></td>
-          <td>从 <a href="https://github.com/tyang816/MedChatZH" target="_blank" rel="noopener noreferrer">tyang816/MedChatZH</a> 跑交互对话、批量推理和本地网页界面</td>
-        </tr>
-      </tbody>
-    </table>
-  </div></div>
-  <figure class="project-figure">
-    <img src="/portfolio/reader/medchatzh.png" alt="MedChatZH 总览" loading="lazy" decoding="async">
-    <figcaption>MedChatZH 总览。MedChatZH 用中医文献和大规模医疗指令数据适配百川-7B，用于中文临床对话。</figcaption>
-  </figure>
-</section>
-
-<section class="project-section">
-  <h2 id="part-2">问诊行为，以及一段样例对话</h2>
-  <p>
-    无论是简单的分诊问题，还是复杂的中医问诊，MedChatZH 都被塑造成把支持性建议和明确的临床升级放在一起。论文和 README 里更长的例子——脱发、脑萎缩、晚期肺癌的辅助方，以及痤疮伴便秘——会提到传统方剂，同时仍保持同一种「建议加上转诊边界」的结构。
-  </p>
-  <p>
-    在一次日常的儿童腹痛提问里，模型对轻微症状建议观察、温水或淡盐水，以及清淡、易消化的食物；如果疼痛剧烈或持续，则建议及时就医：
-  </p>
-  <div class="project-cite">
-<pre><code>User: 你好
-MedChatZH: 你好，有什么我可以帮助你的吗？
-
-User: 请问孩子肚子疼怎么办
-MedChatZH: 如果孩子的疼痛不是很严重的话，您可以先观察一下他的症状。
-如果他只是轻微的腹痛和腹泻，那么您可以给他喝些温水或者淡盐水来缓解不适感。
-但是如果孩子的疼痛非常剧烈或持续时间较长，建议及时就医以确定病因并进行治疗。
-同时，注意给孩子提供清淡易消化的食物，避免食用过于油腻、辛辣等刺激性食品。</code></pre>
-  </div>
-</section>
-
-<section class="project-section">
-  <h2 id="part-3">临床边界，以及可迁移的数据设计</h2>
-  <p>
-    典籍陈述的是学说，问诊回答的是一个具体的人，所以 MedChatZH 的输出必须严格当成问诊风格的草稿。这次发布以研究用途授权：生成的回答可能不准确，也可能没有拒绝不安全的提问；段落里出现的方剂名是生成文本，用不用、用多少，仍然严格是临床医生的决定。
-  </p>
-  <p>
-    中医之外，MedChatZH 背后的数据拆分指出专业临床场景里领域适配的一种实用格局：把规范的领域文本、干净的任务对话，和一份宽的混合语料配在一起，紧凑的骨架可以接上专门的临床话语，而不至于收成又脆又重复的输出。
-  </p>
-</section>
-
-<section class="project-section">
-  <h2 id="part-4">引用</h2>
+  <h2 id="cite">引用</h2>
   <p>如果使用 MedChatZH，请引用：</p>
   <div class="project-cite">
 <pre><code>@article{tan2024medchatzh,

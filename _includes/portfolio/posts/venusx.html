@@ -1,16 +1,20 @@
 <!DOCTYPE html><html lang="en" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusx/style.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/benchmark-static.css"><link rel="stylesheet" href="/portfolio/reader/reader12.css"><script defer src="/portfolio/reader/reader12.js"></script><script defer src="/portfolio/reader/blogs/venusx/data.js"></script><script defer src="/portfolio/reader/blogs/venusx/app.js"></script></head>
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusx/style.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/benchmark-static.css"><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=20"><script defer src="/portfolio/reader/reader12.js?v=20"></script><script defer src="/portfolio/reader/blogs/venusx/data.js"></script><script defer src="/portfolio/reader/blogs/venusx/app.js"></script></head>
 <body class="reading12 board12"><a class="skip12" href="#reading">Skip to article</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/blogs/">Blogs</a>
 <span class="spacer"></span><span class="readPercent" aria-label="Reading progress">0%</span><a class="language" hreflang="zh" href="/zh/blogs/venusx/">中文</a><button id="night12" type="button" aria-label="Toggle theme">☾</button></div>
 <div class="progress12"><i></i></div><div class="jump12"><nav aria-label="On this page"><a href="#about">Overview</a>
     <a href="#tasks">Tasks</a>
     <a href="#leaderboard">Leaderboard</a>
+    <a href="#splits">Family splits</a>
+    <a href="#positives">Rare labels</a>
+    <a href="#fragments">Fragments</a>
+    <a href="#pairs">Pair scoring</a>
     <a href="#cite">Citation</a>
   </nav></div></header>
-<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h6v6h-6Z"/><path fill="var(--mint)" d="M9 9h6v6h-6Z"/><path fill="var(--sun)" d="M18 6h6v6h-6Z"/><path fill="var(--blue)" d="M27 3h6v6h-6Z"/><path fill="var(--mint)" d="M36 0h6v6h-6Z"/><path fill="var(--sun)" d="M45 9h6v6h-6Z"/><path fill="var(--blue)" d="M54 6h6v6h-6Z"/><path fill="var(--mint)" d="M63 3h6v6h-6Z"/><path fill="var(--sun)" d="M72 0h6v6h-6Z"/><path fill="var(--blue)" d="M81 9h6v6h-6Z"/></svg><span>RESEARCH BLOG &nbsp; / &nbsp; 09</span><i></i><time datetime="2026-04-20" aria-label="Published · 2026.04.20" title="Published · 2026.04.20">Published · 2026.04.20</time></div><article class="research-post page">
+<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h6v6h-6Z"/><path fill="var(--mint)" d="M9 9h6v6h-6Z"/><path fill="var(--sun)" d="M18 6h6v6h-6Z"/><path fill="var(--blue)" d="M27 3h6v6h-6Z"/><path fill="var(--mint)" d="M36 0h6v6h-6Z"/><path fill="var(--sun)" d="M45 9h6v6h-6Z"/><path fill="var(--blue)" d="M54 6h6v6h-6Z"/><path fill="var(--mint)" d="M63 3h6v6h-6Z"/><path fill="var(--sun)" d="M72 0h6v6h-6Z"/><path fill="var(--blue)" d="M81 9h6v6h-6Z"/></svg><span>RESEARCH BLOG &nbsp; / &nbsp; 09</span><i></i><time datetime="2026-04-20" aria-label="Published · 2026.04.20" title="Published · 2026.04.20">Published · 2026.04.20</time><span class="readtime20">7 min read</span></div><article class="research-post page">
       <header class="post-header" id="about">
         <p class="post-date">ICLR 2026</p>
         <div class="post-title-row">
@@ -31,9 +35,9 @@
       </header>
 
       <section class="post-lede">
-        <p>Protein function is rarely a whole-molecule property. Catalysis, binding, conservation, motifs, domains, and epitopes are decided by residues and local fragments. VenusX is the first large-scale benchmark built to test whether protein models actually see those parts.</p>
-        <p>The benchmark covers three task families and six annotation types, with more than 878,000 curated samples from InterPro, BioLiP, and SAbDab. Mixed-family and cross-family splits at 50 / 70 / 90% identity separate in-distribution recall from out-of-family generalization.</p>
-      </section>
+  <p>Give a model a short stretch of a protein and ask which family of active sites it belongs to. SaProt-650M gets 92.8% of these classifications right. Give the same backbone an entire protein from a held-out family and ask where the active site is. Its area under the precision–recall curve is 0.185. The two numbers measure different things. The interesting part is how much help we quietly gave the model in the first question.</p>
+  <p>Wenrui Gou and I shared first authorship on VenusX. We wanted to separate what a model knows about a protein from what it knows about a particular part of it. We collected more than 878,000 examples from InterPro, BioLiP and SAbDab. The figure I come back to is <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/49c1879ae366644ce2c17fb39ddea982-Paper-Conference.pdf#page=2">Figure 1</a>. Follow a single annotation through its three branches. Each branch gives a different piece of the answer away.</p>
+</section>
 
       <section class="post-section" id="tasks">
         <h2>Three resolutions, one question</h2>
@@ -49,7 +53,7 @@
       <article>
         <span>02</span>
         <h3>Fragment</h3>
-        <p>Classify functional fragments into InterPro families. Primary metrics are accuracy and macro-F1; we also report precision, recall, and MCC.</p>
+        <p>Classify functional fragments into InterPro families. Primary metrics are accuracy and macro-F1. We also report precision, recall, and MCC.</p>
       </article>
       <article>
         <span>03</span>
@@ -126,7 +130,34 @@
       </div>
     </section>
 
-      <div class="post-citation" id="cite">
+      <section class="post-section" id="splits">
+  <h2>How much does the family name buy us?</h2>
+  <p>In the residue view, choose Act. Stay with one model for the first comparison. Ankh-base scores 0.960 on MP50, 0.873 on MF50 and 0.166 on Cross. All three numbers are AUPR. Now the differences are meaningful on a common scale. Even the first two experiments, which share a 50% sequence identity threshold and allow families to recur, disagree by almost nine points.</p>
+  <p>The letter after M tells you where we checked for redundancy. On MP50 the clustering unit is the whole protein. On MF50 it is the annotated fragment. Think of two books that share a paragraph. A check for duplicate books may happily keep both. A check for duplicate paragraphs has a different job. A short stretch can stay familiar when its surroundings have changed considerably. Neither rule requires every family in the test set to be new.</p>
+  <p>Cross changes that last condition. We assign entire InterPro families to separate partitions. A model can no longer earn credit by transferring what the supervised classifier learned about the same family during training. The encoder may still have encountered related sequences in pretraining. The split supports a specific claim about transfer of labels. It cannot certify that a test protein has never appeared anywhere in a foundation model’s history.</p>
+  <p>The winner changes with the split too. SaProt-650M ranks first on Act Cross at 0.185. Its own MF50 result is 0.745, well below Ankh-base. If you quote 0.873 and 0.185 side by side, you are comparing the best available result in each setting. For a claim about what happened to a particular representation, follow one row through <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/49c1879ae366644ce2c17fb39ddea982-Paper-Conference.pdf#page=7">Table 4</a> instead.</p>
+</section>
+<section class="post-section" id="positives">
+  <h2>The cost of calling every position negative</h2>
+  <p>Table 1 gives a useful check on intuition. Within the active-site dataset, the average fraction of annotated positions per protein is 4.6%. If we called every residue negative, we would be right about 95.4% of the time when averaging each protein’s accuracy equally. We would miss every single annotated position. That arithmetic explains why the main column on the board measures the precision–recall curve.</p>
+  <p>Precision asks how many of the positions we flag carry the annotation. Recall asks how many annotated positions we recover. Move the score threshold and you usually trade one for the other. AUPR summarizes the trade across thresholds. A score of 0.185 does not mean the model found 18.5% of the active sites. For a decision at one threshold, open the detailed scores and read precision alongside recall.</p>
+  <p>Now switch from Act to Dom. Domain labels cover an average of 40.3% of positions per protein, almost nine times the share for active sites. The best Cross result there is 0.564. A broad region gives the model a different problem, and changing the proportion of positives changes the precision–recall curve itself. Comparing two models on Dom is straightforward. Treating 0.564 divided by 0.185 as a measure of how much better they understand domains would be misleading.</p>
+</section>
+<section class="post-section" id="fragments">
+  <h2>A rare family gets the same vote</h2>
+  <p>In the fragment task the boundaries are already supplied. Table 2 lists 9,767 active-site fragments across 132 classes. On average we give the model fewer than 19 residues. The job is to recognize the annotation from that crop. Every error the model might have made while searching the rest of the protein has disappeared before the evaluation begins.</p>
+  <p>Two columns in Table 5 pick different winners. SaProt-650M reaches 0.928 accuracy and 0.825 macro-F1 on these fragments. GVP-GNN reaches 0.907 and 0.906. Count correct predictions across examples and SaProt comes out ahead. Calculate F1 separately for each class, then give every class the same weight, and GVP-GNN moves ahead. For a collection dominated by a few common classes, a small headline gain can coexist with very uneven service to the remaining classes.</p>
+  <p>There is another asymmetry here. For the pretrained encoders, we freeze their weights and train a classifier on their representations. GVP-GNN learns from scratch with all of its parameters available. That is an important qualification to any story about which input modality won. The table compares the systems under the training protocols described in Section 4.1. Architecture, pretraining and the set of trainable parameters all vary.</p>
+</section>
+<section class="post-section" id="pairs">
+  <h2>When extra context changes the answer</h2>
+  <p>For the pair task we can put the supervised classifier aside. We draw 10,000 same-family pairs and 10,000 different-family pairs, repeat the draw with three seeds and compare the resulting rankings. Embeddings are scored with cosine similarity. Alignment methods contribute their own measures of similarity. AUC here describes how often a randomly chosen positive pair outranks a negative one. It says little about how many of the first ten search results will be relevant in a database full of unrelated proteins.</p>
+  <p>My favorite comparison in <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/49c1879ae366644ce2c17fb39ddea982-Paper-Conference.pdf#page=8">Table 6</a> stays within one encoder. ESM2-T33 scores 92.1 on motif fragments and 66.1 on full proteins. For the evolutionary annotation the direction reverses, from 49.3 to 89.0. The scale is percentage points of ROC AUC. The F50 and P50 collections use different clustering units, so the comparison does not isolate the causal effect of adding context to an identical pair. It does show how risky it is to pick one input length for every retrieval problem.</p>
+  <p>One more check is worth making before leaving the leaderboard. In the epitope task a contact label comes from a particular antibody–antigen complex, while the question gives the model the antigen alone. Several partners could recognize different parts of that same surface. Even a very good structure cannot resolve every ambiguity in that question. In Appendix D, Table 14, swapping experimental coordinates for predicted ones on the matched subset moves SaProt-650M from 0.1948 to 0.1889 AUPR. The scores are low with either input.</p>
+  <p>Appendix Table 15 asks a related question about the model that reads the structure. For epitopes on MP50, GVP-GNN and the pretrained GearNet are almost tied at 0.118 and 0.116. On MP90 their scores are 0.196 and 0.167. Changing the split has changed even the size of the gap between the same two models. Together with the active-site example, this is why I like to put the name of the split in the task title. Those four letters and digits carry a surprising amount of information about what we have asked the model to do.</p>
+  <p>That last result captures why we built three boards. A high score on a cropped fragment tells me there is useful information in that fragment. To learn whether the model can find it, I still need to give back the entire protein. To learn whether that ability travels beyond a familiar family, I need to change who gets into the test set. Those two questions are easy to lose when a benchmark ends with one average.</p>
+</section>
+<div class="post-citation" id="cite">
         <p>
           <strong>Citation</strong>
           Yang Tan, Wenrui Gou, Bozitao Zhong, Huiqun Yu, Liang Hong, and Bingxin Zhou.

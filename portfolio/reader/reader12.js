@@ -66,3 +66,32 @@ all('.plain img').forEach((img,i)=>{
 })
 window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']],processEscapes:true,processEnvironments:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre']},svg:{fontCache:'local'}}
 })();
+
+// Independent metric panels. Button names and values come from the printed figure.
+;document.querySelectorAll('.paperplot20').forEach((chart,figureIndex)=>{
+  const panels=Array.from(chart.querySelectorAll('section[data-series]'))
+  if(panels.length<2)return
+  const rail=document.createElement('div')
+  rail.className='rail20'
+  rail.setAttribute('role','group')
+  rail.setAttribute('aria-label',chart.querySelector('figcaption').textContent)
+  function activate(i){
+    panels.forEach((panel,j)=>{
+      panel.hidden=i!==j
+      rail.children[j].setAttribute('aria-pressed',String(i===j))
+    })
+  }
+  panels.forEach((panel,i)=>{
+    panel.id='paper-series-'+figureIndex+'-'+i
+    panel.querySelector('h3').hidden=true
+    panel.setAttribute('aria-label',panel.dataset.series)
+    const button=document.createElement('button')
+    button.type='button'
+    button.textContent=panel.dataset.series
+    button.setAttribute('aria-controls',panel.id)
+    button.addEventListener('click',()=>activate(i))
+    rail.append(button)
+  })
+  chart.insertBefore(rail,panels[0])
+  activate(0)
+})
