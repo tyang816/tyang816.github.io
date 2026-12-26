@@ -1642,6 +1642,7 @@ body dialog,body dialog#details,body dialog#research,body dialog#studies,body di
 #site .cv .sponsor13{display:inline-flex;align-items:center;gap:2px;color:var(--accent);font-weight:600}
 #site .cv :is(.sponsor13,.cqProfile) svg{height:12px;width:12px}
 #site .cv .friend13{display:flex;align-items:center;gap:20px;max-width:720px;min-width:0;background:var(--panel);border:2px solid var(--edge);box-shadow:var(--pxShadow);padding:17px 21px;transition:transform .13s,background .13s;text-decoration:none;color:var(--txt)}
+#site .cv .friend13 + .friend13{margin-top:18px}
 #site .cv .friend13:hover{background:var(--sky);transform:translate(-1px,-2px)}
 .friendArt{flex:none;width:90px;height:auto;border:1.5px solid var(--edge);box-shadow:2px 2px var(--rim)}
 .friendText{display:grid;gap:5px;min-width:0}

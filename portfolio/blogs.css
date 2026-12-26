@@ -1293,7 +1293,8 @@ html:lang(zh) #home .description a{white-space:nowrap}
 .bookmark:hover,.bookmark[aria-pressed=true]{color:var(--accent);background:var(--soft)}
 .bookmark[aria-pressed=true] svg,#saved[aria-pressed=true] svg{fill:currentColor}
 .timelinePage #entries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 26px;padding-top:6px}
-.moment{border:none;padding:0}
+.moment{border:none;padding:0;cursor:pointer}
+.moment:hover h2 button{color:var(--accent)}
 .moment .photo{width:100%;aspect-ratio:1.61;position:relative;display:block;overflow:hidden;background:var(--tint);border-radius:15px}
 .photo img{display:block;height:100%;width:100%;object-fit:cover;transition:transform .4s}
 .photo:hover img{transform:scale(1.04)}
@@ -1313,6 +1314,9 @@ html:lang(zh) #home .description a{white-space:nowrap}
 .albumMain button{position:absolute;left:9px;width:38px;height:38px;background:#0c132a91;color:white;display:grid;place-items:center;border-radius:50%}
 .albumMain #nextPic{left:auto;right:9px}
 .albumRow{margin-top:12px}
+#albumCaption{margin:10px 0 0;color:var(--txt);font-size:14px;line-height:1.55}
+#albumCaption:empty{display:none}
+.albumNav .icon{flex-shrink:0}
 #thumbs{display:flex;overflow-x:auto;gap:5px;position:relative;scrollbar-width:thin}
 #thumbs button{padding:2px;border-radius:8px;border:2px solid transparent}
 #thumbs img{display:block;width:58px;height:45px;border-radius:5px;object-fit:cover}

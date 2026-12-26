@@ -1,0 +1,11 @@
+{% if include.lang == 'zh-CN' or include.lang == 'zh' %}
+<div class="footer-stats" title="含旧站 tyang816.github.io 的历史记录。访客按域名分别统计，访问过两个域名的浏览器可能计入两次。">
+  <span>总浏览量 <span data-visits="pv">{{ site.data.visitors.pv }}+</span></span>
+  <span>访客 <span data-visits="uv">{{ site.data.visitors.uv }}+</span></span>
+</div>
+{% else %}
+<div class="footer-stats" title="Includes tyang816.github.io. Visitors are counted separately on each domain, so a browser that visited both may be counted twice.">
+  <span>Page views <span data-visits="pv">{{ site.data.visitors.pv }}+</span></span>
+  <span>Visitors <span data-visits="uv">{{ site.data.visitors.uv }}+</span></span>
+</div>
+{% endif %}

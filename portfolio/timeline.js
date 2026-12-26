@@ -23,21 +23,24 @@ function theme(){
 }
 
 const lightbox=$('lightbox')
-let items=[],topic='',year='',kind='',q='',ascending=false,savedOnly=false,album=0,photo=0
+let items=[],topic='',year='',kind='',q='',ascending=false,savedOnly=false
 const one=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s))
 const mem='tyang816:notes:v1'
 const normal=s=>s.normalize('NFKC').toLowerCase().replace(/[‐‑–—]/g,'-')
 let saved=new Set()
 try{saved=new Set(JSON.parse(localStorage.getItem(mem)||'[]'))}catch{}
 SEARCH.forEach(x=>x.terms=normal(x.terms))
-function showAlbum(i){
- album=i;photo=0
- const root=one('[data-i="'+i+'"]')
+function showAlbum(root){
+ const i=Number(root.dataset.i)
+ let photo=0
  const label=root.querySelector('h2').textContent
  const images=PHOTOS[i]
- lightbox.innerHTML='<div class="albumNav"><div><h2 id="albumTitle"></h2><div id="albumDate"></div></div><button class="icon" id="done">'+svg('close')+'</button></div><div class="albumMain"><button id="prevPic">'+svg('left')+'</button><img alt="" id="bigPhoto"><button id="nextPic">'+svg('next')+'</button></div><div class="albumRow"><div id="thumbs"></div><span id="picCount" role="status"></span></div>'
+ lightbox.innerHTML='<div class="albumNav"><div><h2 id="albumTitle"></h2><div id="albumDate"></div></div><button class="icon" id="done">'+svg('close')+'</button></div><div class="albumMain"><button id="prevPic">'+svg('left')+'</button><img alt="" id="bigPhoto"><button id="nextPic">'+svg('next')+'</button></div><div class="albumRow"><div id="thumbs"></div><span id="picCount" role="status"></span></div><p id="albumCaption"></p>'
  $('albumTitle').textContent=label
- $('albumDate').textContent=root.querySelector('time').textContent+' · '+root.querySelector('.arcMeta span').textContent
+ const date=root.querySelector('time')?.textContent || SEARCH[i].slug.replaceAll('-','.')
+ const place=root.querySelector('.arcMeta span')?.textContent
+ $('albumDate').textContent=[date,place].filter(Boolean).join(' · ')
+ $('albumCaption').textContent=root.querySelector('p')?.textContent || ''
  title($('done'),t('Close','关闭'))
  $('done').onclick=()=>lightbox.close()
  for(const [i,d] of images.entries()){
@@ -63,7 +66,9 @@ function showAlbum(i){
  $('bigPhoto').onpointerdown=e=>{origin=e.clientX;e.target.setPointerCapture(e.pointerId)}
  $('bigPhoto').onpointerup=e=>{if(Math.abs(e.clientX-origin)>45)show(photo+(e.clientX<origin?1:-1))}
  $('prevPic').hidden=$('nextPic').hidden=$('thumbs').hidden=images.length<2
- lightbox.showModal();show(0)
+ lightbox.showModal()
+ lightbox.scrollTop=0
+ show(0)
 }
 function paint(){
  const ratio=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)
@@ -153,7 +158,13 @@ function bind(){
  all('.openStats').forEach(b=>b.onclick=()=>$('repoInfo').showModal())
  one('#repoInfo button').onclick=()=>$('repoInfo').close()
  all('.arcPreview[data-id]').forEach(b=>b.onclick=()=>pop(b.dataset.id))
- all('[data-gallery]').forEach(b=>b.onclick=()=>showAlbum(+b.dataset.gallery))
+ $('entries').onclick=e=>{
+  const card=e.target.closest('.moment')
+  if(!card || e.target.closest('a,button:not([data-gallery])'))return
+  if(!e.target.closest('button') && !getSelection().isCollapsed)return
+  if(!card.contains(document.activeElement))card.querySelector('h2 button').focus({preventScroll:true})
+  showAlbum(card)
+ }
  all('img[data-photo]').forEach(img=>img.src=PHOTOS[+img.dataset.photo][0])
  items=all('.entry')
  all('.bookmark').forEach(b=>b.onclick=()=>{

@@ -1,4 +1,10 @@
 {% if page.analytics != false %}
+{% unless page.permalink == '/404.html' or page.redirect_to %}
+<div hidden id="visit-source" data-pv="{{ site.data.visitors.pv }}" data-uv="{{ site.data.visitors.uv }}">
+  <span id="vercount_value_site_pv"></span><span id="vercount_value_site_uv"></span>
+</div>
+<script defer src="/portfolio/visits.js"></script>
+{% endunless %}
 
 {% if page.permalink == '/404.html' %}
 <script>

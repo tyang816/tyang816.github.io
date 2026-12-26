@@ -59,6 +59,16 @@ def check(root):
         assert all(title[0].count(suffix) <= 1 for suffix in ("| Yang Tan", "| 谭扬")), (loc, title)
         titles.add(title[0])
         assert len(xp('//h1')) == 1, loc
+        assert len(xp('//script[@src="/portfolio/visits.js"]')) == 1, loc
+        assert len(xp('//*[@id="visit-source"]')) == 1, loc
+        if path in ('/timeline/', '/zh/timeline/'):
+            events = xp('//*[@id="entries"]/li[@data-i]')
+            assert events, loc
+            for event in events:
+                date = event.xpath('.//time/@datetime')
+                assert len(date) == 1 and event.xpath('.//time/text()') == [date[0].replace('-', '.')], loc
+                assert event.xpath('.//button/@data-gallery') == [event.get('data-i')] * 2, loc
+            counts['timeline entries'] += len(events)
         descriptions = xp('//meta[@name="description"]/@content')
         assert len(descriptions) == 1, loc
         desc = descriptions[0].strip()
