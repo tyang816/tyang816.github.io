@@ -56,6 +56,7 @@ def check(root):
         assert not any('noindex' in s.lower() for s in xp('//meta[@name="robots" or @name="googlebot"]/@content')), loc
         title = xp('//head/title/text()')
         assert len(title) == 1 and title[0].strip() and title[0] not in titles, (loc, title)
+        assert all(title[0].count(suffix) <= 1 for suffix in ("| Yang Tan", "| 谭扬")), (loc, title)
         titles.add(title[0])
         assert len(xp('//h1')) == 1, loc
         descriptions = xp('//meta[@name="description"]/@content')

@@ -1,6 +1,6 @@
 ---
 permalink: /community/
-title: "Community | Yang Tan"
+title: "Community validation of protein AI models"
 lang: en
 alt_url: /zh/community/
 description: "Explore how independent teams cite, run and evaluate Yang Tan’s models, tools and datasets."

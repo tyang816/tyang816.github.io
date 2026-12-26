@@ -43,6 +43,22 @@ class MetricsTest(unittest.TestCase):
         self.assertEqual(profile["github"]["stars"], 6)
         self.assertEqual(projects["one"][0]["redirectedTo"], "https://github.com/team/New")
 
+    def test_repository_redirect_keeps_auth_only_at_api_origin(self):
+        request = m.Request(m.GH + "repos/owner/old")
+        request.add_unredirected_header("Authorization", "Bearer test")
+        redirect = m.GitHubRedirect()
+        for url, expected in [(m.GH + "repositories/123", "Bearer test"),
+                              ("https://example.org/", None),
+                              ("http://api.github.com/repositories/123", None)]:
+            target = redirect.redirect_request(request, None, 301, "", {}, url)
+            self.assertEqual(target.get_header("Authorization"), expected)
+
+    def test_verified_scholar_not_replaced_on_same_day(self):
+        profile = {"scholar": {"citations": 23, "asOf": "today"}}
+        with patch.object(m, "get") as get:
+            m.scholar(profile, "today")
+            get.assert_not_called()
+
     def test_hf_totals_and_scope(self):
         numbers = {"ownedCount": 1, "count": 2}
         stats = {"profile": {key: numbers.copy() for key in ("models", "datasets")},

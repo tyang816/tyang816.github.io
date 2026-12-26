@@ -9,7 +9,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import urljoin, urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 
 from lxml import html
 from metrics_display import display
@@ -32,13 +32,26 @@ def count(value):
     return value
 
 
+class GitHubRedirect(HTTPRedirectHandler):
+    """Keep the token on GitHub API repository renames, never across origins."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        target = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if target is not None and newurl.startswith(GH):
+            token = req.get_header("Authorization")
+            if token:
+                target.add_unredirected_header("Authorization", token)
+        return target
+
+
 def get(url):
     request = Request(url, headers={"User-Agent": "tyang816.github.io/metrics"})
+    fetch = urlopen
     if url.startswith(GH) and os.getenv("GITHUB_TOKEN"):
+        fetch = build_opener(GitHubRedirect()).open
         request.add_unredirected_header("Authorization", "Bearer " + os.environ["GITHUB_TOKEN"])
     for attempt in range(3):
         try:
-            with urlopen(request, timeout=20) as response:
+            with fetch(request, timeout=20) as response:
                 require(response.status == 200, "Incomplete response")
                 # Scholar sometimes serves Latin-1 names in the English profile.
                 # Only its verified ASCII identity, table labels and count are read.
@@ -86,6 +99,9 @@ def names(filename):
 
 def scholar(profile, date):
     row = profile["scholar"]
+    if row.get("asOf") == date and row.get("citations", 0) > 0:
+        print("Scholar already verified for " + date)
+        return
     doc = html.fromstring(get(row["url"])[0])
     require(doc.xpath('normalize-space(//*[@id="gsc_prf_in"])') == "Yang Tan",
             "Scholar profile unavailable or identity mismatch")
@@ -148,6 +164,7 @@ def github(profile, projects, date):
                 record["redirectedTo"] = item["url"]
             else:
                 record.pop("redirectedTo", None)
+    stats.pop("badge", None)  # The external profile badge can lag behind the API.
     stats.update(stars=total, count=len(items), asOf=date, items=list(items.values()))
 
 
@@ -256,7 +273,8 @@ def main():
             refresh(args.data_dir, source, date)
             print(f"{source}: refreshed {date}")
         except Exception as exc:
-            print(f"::warning::{source}: {type(exc).__name__}: {exc}", file=sys.stderr)
+            endpoint = urlsplit(exc.url).path if isinstance(exc, HTTPError) else ""
+            print(f"::warning::{source} {endpoint}: {type(exc).__name__}: {exc}", file=sys.stderr)
             failed = True
     raw = [json.loads((args.data_dir / name).read_bytes())
            for name in ("profile.json", "git-stats.json", "hf-stats.json")]
