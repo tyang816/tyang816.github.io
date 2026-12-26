@@ -1,0 +1,513 @@
+<!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
+<link rel="icon" href="/favicon.ico">
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusrem-harness/style.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/venus-study.css"><link rel="stylesheet" href="/portfolio/reader/reader12.css"><script defer src="/portfolio/reader/reader12.js"></script><script defer src="/portfolio/reader/assets/js/venus-study.js"></script></head>
+<body class="reading12 board12"><a class="skip12" href="#reading">跳到正文</a>
+<header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=2">博客</a>
+<span class="spacer"></span><span class="readPercent" aria-label="阅读进度">0%</span><a class="language" hreflang="en" href="/blogs/venusrar/">EN</a><button id="night12" type="button" aria-label="切换主题">☾</button></div>
+<div class="progress12"><i></i></div><div class="jump12"><nav aria-label="文章目录"><a href="#evidence">湿实验</a>
+      
+      <a href="#budget">前几名</a>
+      
+      <a href="#global">全库排序</a>
+      
+      <a href="#context">结果解读</a>
+      
+      <a href="#cite">引用</a>
+    </nav></div></header>
+<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 9h6v6h-6Z"/><path fill="var(--mint)" d="M9 6h6v6h-6Z"/><path fill="var(--sun)" d="M18 3h6v6h-6Z"/><path fill="var(--blue)" d="M27 0h6v6h-6Z"/><path fill="var(--mint)" d="M36 9h6v6h-6Z"/><path fill="var(--sun)" d="M45 6h6v6h-6Z"/><path fill="var(--blue)" d="M54 3h6v6h-6Z"/><path fill="var(--mint)" d="M63 0h6v6h-6Z"/><path fill="var(--sun)" d="M72 9h6v6h-6Z"/><path fill="var(--blue)" d="M81 6h6v6h-6Z"/></svg><span>研究博客 &nbsp; / &nbsp; 12</span><i></i><time datetime="2026-01-30" aria-label="arXiv v1 · 2026.01.30" title="arXiv v1 · 2026.01.30">arXiv v1 · 2026.01.30</time></div><article class="research-post page">
+      <header class="post-header">
+        <p class="post-date">多智能体与湿实验验证 · arXiv:2602.00197</p>
+        <div class="post-title-row">
+          <h1 lang="en">Rank-and-Reason: Multi-Agent Collaboration Accelerates Zero-Shot Protein Mutation Prediction</h1>
+          <a class="post-paper-link" href="https://arxiv.org/pdf/2602.00197v2" target="_blank" rel="noopener">论文全文 →</a>
+        </div>
+        <p class="post-byline">
+          <span lang="en"><a href="/zh/">Yang Tan</a><sup>*</sup>,</span><span lang="en">Yuanxi Yu<sup>*</sup>,</span><span lang="en">Can Wu,</span><span lang="en">Bozitao Zhong,</span><span lang="en">Mingchen Li,</span><span lang="en">Guisheng Fan,</span><span lang="en">Jiankang Zhu,</span><span lang="en">Yafeng Liang,</span><span lang="en">Nanqing Dong,</span><span lang="en">Liang Hong</span>
+          <span class="author-note">* 共同第一作者</span>
+        </p>
+      </header>
+      <section class="post-lede" id="overview">
+  <p>如果只能测 30 个，VenusRAR 的 Agent 挑出的这份名单里，有多少个能在实验室里真正超过野生型？</p>
+  <p>我们把这 30 个 Cas12i3 变体都测了一遍。<strong>14 个活性高于野生型，湿实验阳性率为 46.7%。</strong>其中表现最好的两个，实测活性分别达到野生型的 <strong>5.05 倍和 4.23 倍</strong>。只看阳性率，很容易错过后面这两个数。毕竟，刚过线和达到五倍，都只算一个阳性。</p>
+</section>
+
+<div class="stat-row">
+  <article><b>46.7%</b><span>湿实验阳性率</span></article><article><b>14 / 30</b><span>阳性数 / 实测候选数</span></article><article><b>5.05×</b><span>变体 A 的相对活性</span></article><article><b>4.23×</b><span>变体 B 的相对活性</span></article>
+</div>
+
+<section class="post-section" id="evidence">
+  <h2>Agent 选出的 30 个候选，实测表现如何？</h2>
+  <p>平时做模型评测，别人已经把实验做完了，我们拿着预测结果去对答案。这次顺序倒了过来。实验结果还没出来，VenusRAR 的几个智能体就得先交出一份名单。第一轮 Rank 把六个蛋白质模型的意见汇总成一张排名表。第二轮 Reason 里，三个智能体分别检查模型之间的分歧、结构证据和实验可行性，复核哪些候选值得占用这 30 个名额。</p>
+  <p>看 <a href="https://arxiv.org/pdf/2602.00197v2#page=8">论文图 4b</a> 里的虚线。我们把野生型的活性记为 1，30 个候选中有 14 个在虚线上方，16 个在下方。野生型本身是对照，不占这 30 个名额。</p>
+  
+
+<figure class="figure-card rar-assay" aria-labelledby="assay-title">
+  <h3 id="assay-title">Cas12i3 湿实验结果</h3>
+  <div class="assay-panels">
+    <fieldset>
+      <legend>有多少个候选超过这条线？</legend>
+      <div class="assay-switch">
+        
+          
+          <input type="radio" id="cutoff-1" name="assay-cutoff" aria-describedby="count-1" checked>
+          <label for="cutoff-1">&gt; 1×</label>
+          <span class="assay-view" id="count-1">
+            <span class="assay-count">14 / 30 · 46.7%</span>
+            <span class="assay-dots" aria-hidden="true">
+              <span class="hit"></span><span class="hit"></span><span class="hit"></span><span class="hit"></span><span class="hit"></span><span class="hit"></span><span class="hit"></span><span class="hit"></span><span class="hit"></span><span class="hit"></span><span class="hit"></span><span class="hit"></span><span class="hit"></span><span class="hit"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </span>
+          </span>
+        
+          
+          <input type="radio" id="cutoff-2" name="assay-cutoff" aria-describedby="count-2">
+          <label for="cutoff-2">&gt; 2×</label>
+          <span class="assay-view" id="count-2">
+            <span class="assay-count">3 / 30 · 10.0%</span>
+            <span class="assay-dots" aria-hidden="true">
+              <span class="hit"></span><span class="hit"></span><span class="hit"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </span>
+          </span>
+        
+          
+          <input type="radio" id="cutoff-4" name="assay-cutoff" aria-describedby="count-4">
+          <label for="cutoff-4">&gt; 4×</label>
+          <span class="assay-view" id="count-4">
+            <span class="assay-count">2 / 30 · 6.7%</span>
+            <span class="assay-dots" aria-hidden="true">
+              <span class="hit"></span><span class="hit"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </span>
+          </span>
+        
+      </div>
+    </fieldset>
+    <div class="assay-bars">
+      <h4>活性最高的两个变体与野生型对照</h4>
+      
+        <div class="assay-bar">
+          <span>野生型</span>
+          <span class="assay-scale" aria-hidden="true"><span style="width:16.667%"></span></span>
+          <strong>1.00×</strong>
+        </div>
+      
+        <div class="assay-bar">
+          <span>变体 A</span>
+          <span class="assay-scale" aria-hidden="true"><span style="width:84.167%"></span></span>
+          <strong>5.05×</strong>
+        </div>
+      
+        <div class="assay-bar">
+          <span>变体 B</span>
+          <span class="assay-scale" aria-hidden="true"><span style="width:70.5%"></span></span>
+          <strong>4.23×</strong>
+        </div>
+      
+    </div>
+  </div>
+  <figcaption class="figure-note">
+    每个圆点代表一个实测候选，实心点表示超过所选门槛。论文将超过野生型活性（1×）定义为阳性。2× 和 4× 两档是根据图 4b 另行统计的结果。
+    <a href="https://arxiv.org/pdf/2602.00197v2#page=8">论文图 4</a>
+  </figcaption>
+</figure>
+
+  <p>把图里的门槛切到野生型的两倍，还有 3 个候选过线。再切到四倍，剩下 2 个。反过来看，即使把这两个表现最突出的变体放到一边，名单里还有 12 个阳性。</p>
+  <p>这 14 个阳性里，有几个是靠 Agent 第二轮复核才找出来的？这次湿实验测了最终名单。要在 Cas12i3 上回答这个问题，还需要把只做第一轮排序的名单也测一遍。好在有些公开数据几乎把所有候选都测过了，我们可以在那里把两份名单放在一起比。</p>
+</section>
+
+<section class="post-section" id="budget">
+  <h2>让 Agent 多看一遍，名单会变好吗？</h2>
+  <p>在 ProteinGym 的 217 组数据里，我们找到了 31 组单点突变测量覆盖率超过 99% 的数据。这就是 ProteinGym-DMS99 名字里“99”的来历。有了这些实验记录，Rank 和 Reason 给出的两份等长名单就有了同一份参照。</p>
+  <p>这里的“命中”换了个问法。刚才算阳性率，分母是送去做实验的 30 个候选，看其中几个超过野生型。现在算 Hit 5，分母是实测排名最高的 5 个变体，看名单找回了几个。Top 5% 看入选者中有多少属于实测前 5%，Max 只看名单里表现最好的一个。</p>
+  
+
+
+
+
+<figure class="figure-card study-chart" data-plot="budget" data-focus="" data-scales="" data-lower="" data-trend="" data-type="pair" data-decimals="2" data-limit="" data-start="0" data-order="0">
+  <h3 id="title-budget">同一款语言模型，复核前后差多少？</h3>
+  
+  
+  <div class="tablewrap study-data" data-label="N = 10 · Hit 5" data-metric="" data-base="0.65" tabindex="0" role="region" aria-label="N = 10 · Hit 5">
+    <table>
+      <caption>N = 10 · Hit 5 · Ensemble 0.65</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Rank</th><th scope="col">Reason</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">GPT-5-mini</th><td>1.29</td><td>2.15</td></tr><tr><th scope="row">GLM-4.5-Flash</th><td>1.81</td><td>2.42</td></tr><tr><th scope="row">Qwen3-8B</th><td>1</td><td>1.61</td></tr><tr><th scope="row">DeepSeek-Chat</th><td>0.86</td><td>2.37</td></tr><tr><th scope="row">DeepSeek-Reasoner</th><td>1.29</td><td>2.58</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="N = 10 · Hit 10" data-metric="" data-base="0.97" tabindex="0" role="region" aria-label="N = 10 · Hit 10">
+    <table>
+      <caption>N = 10 · Hit 10 · Ensemble 0.97</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Rank</th><th scope="col">Reason</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">GPT-5-mini</th><td>1.29</td><td>1.94</td></tr><tr><th scope="row">GLM-4.5-Flash</th><td>1.56</td><td>2.18</td></tr><tr><th scope="row">Qwen3-8B</th><td>1.16</td><td>1.45</td></tr><tr><th scope="row">DeepSeek-Chat</th><td>1.08</td><td>1.83</td></tr><tr><th scope="row">DeepSeek-Reasoner</th><td>1.4</td><td>1.94</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="N = 10 · Hit 30" data-metric="" data-base="1.29" tabindex="0" role="region" aria-label="N = 10 · Hit 30">
+    <table>
+      <caption>N = 10 · Hit 30 · Ensemble 1.29</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Rank</th><th scope="col">Reason</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">GPT-5-mini</th><td>1.58</td><td>1.68</td></tr><tr><th scope="row">GLM-4.5-Flash</th><td>1.67</td><td>1.64</td></tr><tr><th scope="row">Qwen3-8B</th><td>1.4</td><td>1.59</td></tr><tr><th scope="row">DeepSeek-Chat</th><td>1.51</td><td>1.72</td></tr><tr><th scope="row">DeepSeek-Reasoner</th><td>1.69</td><td>1.61</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="N = 10 · Top 1%" data-metric="" data-base="1.94" tabindex="0" role="region" aria-label="N = 10 · Top 1%">
+    <table>
+      <caption>N = 10 · Top 1% · Ensemble 1.94</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Rank</th><th scope="col">Reason</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">GPT-5-mini</th><td>2.47</td><td>3.12</td></tr><tr><th scope="row">GLM-4.5-Flash</th><td>3.12</td><td>3.47</td></tr><tr><th scope="row">Qwen3-8B</th><td>2.56</td><td>3.15</td></tr><tr><th scope="row">DeepSeek-Chat</th><td>2.37</td><td>3.23</td></tr><tr><th scope="row">DeepSeek-Reasoner</th><td>2.75</td><td>3.12</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="N = 10 · Top 5%" data-metric="" data-base="12.58" tabindex="0" role="region" aria-label="N = 10 · Top 5%">
+    <table>
+      <caption>N = 10 · Top 5% · Ensemble 12.58</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Rank</th><th scope="col">Reason</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">GPT-5-mini</th><td>13.76</td><td>15.38</td></tr><tr><th scope="row">GLM-4.5-Flash</th><td>14.49</td><td>12.99</td></tr><tr><th scope="row">Qwen3-8B</th><td>15.41</td><td>16.94</td></tr><tr><th scope="row">DeepSeek-Chat</th><td>12.8</td><td>14.62</td></tr><tr><th scope="row">DeepSeek-Reasoner</th><td>14.95</td><td>14.62</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="N = 10 · Top 10%" data-metric="" data-base="24.19" tabindex="0" role="region" aria-label="N = 10 · Top 10%">
+    <table>
+      <caption>N = 10 · Top 10% · Ensemble 24.19</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Rank</th><th scope="col">Reason</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">GPT-5-mini</th><td>24.09</td><td>24.28</td></tr><tr><th scope="row">GLM-4.5-Flash</th><td>24.67</td><td>21.7</td></tr><tr><th scope="row">Qwen3-8B</th><td>25.58</td><td>27.9</td></tr><tr><th scope="row">DeepSeek-Chat</th><td>24.09</td><td>24.95</td></tr><tr><th scope="row">DeepSeek-Reasoner</th><td>26.13</td><td>24.95</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="N = 10 · Max" data-metric="" data-base="57.12" tabindex="0" role="region" aria-label="N = 10 · Max">
+    <table>
+      <caption>N = 10 · Max · Ensemble 57.12</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Rank</th><th scope="col">Reason</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">GPT-5-mini</th><td>58.2</td><td>59.5</td></tr><tr><th scope="row">GLM-4.5-Flash</th><td>57.62</td><td>58.99</td></tr><tr><th scope="row">Qwen3-8B</th><td>58.38</td><td>59.51</td></tr><tr><th scope="row">DeepSeek-Chat</th><td>58.71</td><td>60.24</td></tr><tr><th scope="row">DeepSeek-Reasoner</th><td>58.14</td><td>58.77</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="N = 20 · Hit 5" data-metric="" data-base="1.29" tabindex="0" role="region" aria-label="N = 20 · Hit 5">
+    <table>
+      <caption>N = 20 · Hit 5 · Ensemble 1.29</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Rank</th><th scope="col">Reason</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">GPT-5-mini</th><td>3.01</td><td>3.44</td></tr><tr><th scope="row">GLM-4.5-Flash</th><td>2.31</td><td>2.1</td></tr><tr><th scope="row">Qwen3-8B</th><td>1.31</td><td>1.94</td></tr><tr><th scope="row">DeepSeek-Chat</th><td>3.01</td><td>3.01</td></tr><tr><th scope="row">DeepSeek-Reasoner</th><td>3.12</td><td>3.39</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="N = 20 · Hit 10" data-metric="" data-base="1.61" tabindex="0" role="region" aria-label="N = 20 · Hit 10">
+    <table>
+      <caption>N = 20 · Hit 10 · Ensemble 1.61</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Rank</th><th scope="col">Reason</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">GPT-5-mini</th><td>2.58</td><td>2.58</td></tr><tr><th scope="row">GLM-4.5-Flash</th><td>2.14</td><td>2.1</td></tr><tr><th scope="row">Qwen3-8B</th><td>1.65</td><td>1.94</td></tr><tr><th scope="row">DeepSeek-Chat</th><td>2.69</td><td>2.58</td></tr><tr><th scope="row">DeepSeek-Reasoner</th><td>2.8</td><td>2.5</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="N = 20 · Hit 30" data-metric="" data-base="2.37" tabindex="0" role="region" aria-label="N = 20 · Hit 30">
+    <table>
+      <caption>N = 20 · Hit 30 · Ensemble 2.37</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Rank</th><th scope="col">Reason</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">GPT-5-mini</th><td>2.62</td><td>2.62</td></tr><tr><th scope="row">GLM-4.5-Flash</th><td>2.57</td><td>2.34</td></tr><tr><th scope="row">Qwen3-8B</th><td>2.54</td><td>2.55</td></tr><tr><th scope="row">DeepSeek-Chat</th><td>2.72</td><td>2.44</td></tr><tr><th scope="row">DeepSeek-Reasoner</th><td>2.58</td><td>2.72</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="N = 20 · Top 1%" data-metric="" data-base="2.26" tabindex="0" role="region" aria-label="N = 20 · Top 1%">
+    <table>
+      <caption>N = 20 · Top 1% · Ensemble 2.26</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Rank</th><th scope="col">Reason</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">GPT-5-mini</th><td>2.53</td><td>2.63</td></tr><tr><th scope="row">GLM-4.5-Flash</th><td>2.13</td><td>1.9</td></tr><tr><th scope="row">Qwen3-8B</th><td>2.11</td><td>2.42</td></tr><tr><th scope="row">DeepSeek-Chat</th><td>2.58</td><td>2.58</td></tr><tr><th scope="row">DeepSeek-Reasoner</th><td>2.47</td><td>2.58</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="N = 20 · Top 5%" data-metric="" data-base="12.58" tabindex="0" role="region" aria-label="N = 20 · Top 5%">
+    <table>
+      <caption>N = 20 · Top 5% · Ensemble 12.58</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Rank</th><th scope="col">Reason</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">GPT-5-mini</th><td>12.85</td><td>14.09</td></tr><tr><th scope="row">GLM-4.5-Flash</th><td>12.42</td><td>11.46</td></tr><tr><th scope="row">Qwen3-8B</th><td>13</td><td>14.3</td></tr><tr><th scope="row">DeepSeek-Chat</th><td>13.33</td><td>13.34</td></tr><tr><th scope="row">DeepSeek-Reasoner</th><td>13.87</td><td>14.03</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="N = 20 · Top 10%" data-metric="" data-base="25.48" tabindex="0" role="region" aria-label="N = 20 · Top 10%">
+    <table>
+      <caption>N = 20 · Top 10% · Ensemble 25.48</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Rank</th><th scope="col">Reason</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">GPT-5-mini</th><td>22.74</td><td>23.77</td></tr><tr><th scope="row">GLM-4.5-Flash</th><td>22.1</td><td>20.24</td></tr><tr><th scope="row">Qwen3-8B</th><td>23.54</td><td>24.52</td></tr><tr><th scope="row">DeepSeek-Chat</th><td>23.44</td><td>24.03</td></tr><tr><th scope="row">DeepSeek-Reasoner</th><td>23.71</td><td>24.19</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="N = 20 · Max" data-metric="" data-base="59.75" tabindex="0" role="region" aria-label="N = 20 · Max">
+    <table>
+      <caption>N = 20 · Max · Ensemble 59.75</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Rank</th><th scope="col">Reason</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">GPT-5-mini</th><td>63.18</td><td>64.14</td></tr><tr><th scope="row">GLM-4.5-Flash</th><td>61.05</td><td>61.12</td></tr><tr><th scope="row">Qwen3-8B</th><td>62.47</td><td>64.04</td></tr><tr><th scope="row">DeepSeek-Chat</th><td>63.56</td><td>63.76</td></tr><tr><th scope="row">DeepSeek-Reasoner</th><td>64.19</td><td>64.3</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="N = 30 · Hit 5" data-metric="" data-base="1.29" tabindex="0" role="region" aria-label="N = 30 · Hit 5">
+    <table>
+      <caption>N = 30 · Hit 5 · Ensemble 1.29</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Rank</th><th scope="col">Reason</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">GPT-5-mini</th><td>3.66</td><td>3.87</td></tr><tr><th scope="row">GLM-4.5-Flash</th><td>3.45</td><td>3.55</td></tr><tr><th scope="row">Qwen3-8B</th><td>1.99</td><td>2.91</td></tr><tr><th scope="row">DeepSeek-Chat</th><td>3.66</td><td>3.87</td></tr><tr><th scope="row">DeepSeek-Reasoner</th><td>4.09</td><td>4.52</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="N = 30 · Hit 10" data-metric="" data-base="1.61" tabindex="0" role="region" aria-label="N = 30 · Hit 10">
+    <table>
+      <caption>N = 30 · Hit 10 · Ensemble 1.61</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Rank</th><th scope="col">Reason</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">GPT-5-mini</th><td>3.12</td><td>3.34</td></tr><tr><th scope="row">GLM-4.5-Flash</th><td>2.79</td><td>2.74</td></tr><tr><th scope="row">Qwen3-8B</th><td>2.15</td><td>2.66</td></tr><tr><th scope="row">DeepSeek-Chat</th><td>3.12</td><td>3.34</td></tr><tr><th scope="row">DeepSeek-Reasoner</th><td>3.76</td><td>4.19</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="N = 30 · Hit 30" data-metric="" data-base="3.01" tabindex="0" role="region" aria-label="N = 30 · Hit 30">
+    <table>
+      <caption>N = 30 · Hit 30 · Ensemble 3.01</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Rank</th><th scope="col">Reason</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">GPT-5-mini</th><td>3.76</td><td>3.91</td></tr><tr><th scope="row">GLM-4.5-Flash</th><td>3.75</td><td>3.69</td></tr><tr><th scope="row">Qwen3-8B</th><td>3.31</td><td>3.74</td></tr><tr><th scope="row">DeepSeek-Chat</th><td>3.76</td><td>3.8</td></tr><tr><th scope="row">DeepSeek-Reasoner</th><td>4.09</td><td>4.41</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="N = 30 · Top 1%" data-metric="" data-base="1.51" tabindex="0" role="region" aria-label="N = 30 · Top 1%">
+    <table>
+      <caption>N = 30 · Top 1% · Ensemble 1.51</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Rank</th><th scope="col">Reason</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">GPT-5-mini</th><td>2.22</td><td>2.33</td></tr><tr><th scope="row">GLM-4.5-Flash</th><td>2</td><td>1.86</td></tr><tr><th scope="row">Qwen3-8B</th><td>1.88</td><td>2.34</td></tr><tr><th scope="row">DeepSeek-Chat</th><td>2.33</td><td>2.4</td></tr><tr><th scope="row">DeepSeek-Reasoner</th><td>2.33</td><td>2.4</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="N = 30 · Top 5%" data-metric="" data-base="11.72" tabindex="0" role="region" aria-label="N = 30 · Top 5%">
+    <table>
+      <caption>N = 30 · Top 5% · Ensemble 11.72</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Rank</th><th scope="col">Reason</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">GPT-5-mini</th><td>12.65</td><td>13.08</td></tr><tr><th scope="row">GLM-4.5-Flash</th><td>12.12</td><td>11.05</td></tr><tr><th scope="row">Qwen3-8B</th><td>12</td><td>12.74</td></tr><tr><th scope="row">DeepSeek-Chat</th><td>13.08</td><td>12.98</td></tr><tr><th scope="row">DeepSeek-Reasoner</th><td>13.24</td><td>13.19</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="N = 30 · Top 10%" data-metric="" data-base="22.8" tabindex="0" role="region" aria-label="N = 30 · Top 10%">
+    <table>
+      <caption>N = 30 · Top 10% · Ensemble 22.8</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Rank</th><th scope="col">Reason</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">GPT-5-mini</th><td>23.05</td><td>23.19</td></tr><tr><th scope="row">GLM-4.5-Flash</th><td>22.1</td><td>20.75</td></tr><tr><th scope="row">Qwen3-8B</th><td>22</td><td>22.77</td></tr><tr><th scope="row">DeepSeek-Chat</th><td>23.25</td><td>23.44</td></tr><tr><th scope="row">DeepSeek-Reasoner</th><td>23.33</td><td>22.65</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="N = 30 · Max" data-metric="" data-base="62.22" tabindex="0" role="region" aria-label="N = 30 · Max">
+    <table>
+      <caption>N = 30 · Max · Ensemble 62.22</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Rank</th><th scope="col">Reason</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">GPT-5-mini</th><td>65.89</td><td>65.96</td></tr><tr><th scope="row">GLM-4.5-Flash</th><td>64.17</td><td>65.23</td></tr><tr><th scope="row">Qwen3-8B</th><td>64.53</td><td>66.58</td></tr><tr><th scope="row">DeepSeek-Chat</th><td>65.87</td><td>65.92</td></tr><tr><th scope="row">DeepSeek-Reasoner</th><td>66.25</td><td>68.42</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="N = 40 · Hit 5" data-metric="" data-base="1.29" tabindex="0" role="region" aria-label="N = 40 · Hit 5">
+    <table>
+      <caption>N = 40 · Hit 5 · Ensemble 1.29</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Rank</th><th scope="col">Reason</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">GPT-5-mini</th><td>4.52</td><td>4.09</td></tr><tr><th scope="row">GLM-4.5-Flash</th><td>4.11</td><td>4.52</td></tr><tr><th scope="row">Qwen3-8B</th><td>2.15</td><td>3.23</td></tr><tr><th scope="row">DeepSeek-Chat</th><td>4.73</td><td>4.73</td></tr><tr><th scope="row">DeepSeek-Reasoner</th><td>5.38</td><td>4.73</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="N = 40 · Hit 10" data-metric="" data-base="1.94" tabindex="0" role="region" aria-label="N = 40 · Hit 10">
+    <table>
+      <caption>N = 40 · Hit 10 · Ensemble 1.94</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Rank</th><th scope="col">Reason</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">GPT-5-mini</th><td>3.55</td><td>4.08</td></tr><tr><th scope="row">GLM-4.5-Flash</th><td>3.53</td><td>2.69</td></tr><tr><th scope="row">Qwen3-8B</th><td>2.4</td><td>2.9</td></tr><tr><th scope="row">DeepSeek-Chat</th><td>3.76</td><td>3.98</td></tr><tr><th scope="row">DeepSeek-Reasoner</th><td>4.41</td><td>4.84</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="N = 40 · Hit 30" data-metric="" data-base="3.76" tabindex="0" role="region" aria-label="N = 40 · Hit 30">
+    <table>
+      <caption>N = 40 · Hit 30 · Ensemble 3.76</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Rank</th><th scope="col">Reason</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">GPT-5-mini</th><td>4.41</td><td>4.52</td></tr><tr><th scope="row">GLM-4.5-Flash</th><td>4.57</td><td>4.57</td></tr><tr><th scope="row">Qwen3-8B</th><td>4.08</td><td>4.17</td></tr><tr><th scope="row">DeepSeek-Chat</th><td>4.48</td><td>4.8</td></tr><tr><th scope="row">DeepSeek-Reasoner</th><td>4.84</td><td>5.05</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="N = 40 · Top 1%" data-metric="" data-base="1.85" tabindex="0" role="region" aria-label="N = 40 · Top 1%">
+    <table>
+      <caption>N = 40 · Top 1% · Ensemble 1.85</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Rank</th><th scope="col">Reason</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">GPT-5-mini</th><td>1.93</td><td>2.18</td></tr><tr><th scope="row">GLM-4.5-Flash</th><td>1.91</td><td>1.87</td></tr><tr><th scope="row">Qwen3-8B</th><td>1.69</td><td>2.02</td></tr><tr><th scope="row">DeepSeek-Chat</th><td>2.07</td><td>2.23</td></tr><tr><th scope="row">DeepSeek-Reasoner</th><td>2.15</td><td>2.31</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="N = 40 · Top 5%" data-metric="" data-base="11.77" tabindex="0" role="region" aria-label="N = 40 · Top 5%">
+    <table>
+      <caption>N = 40 · Top 5% · Ensemble 11.77</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Rank</th><th scope="col">Reason</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">GPT-5-mini</th><td>12.28</td><td>12.15</td></tr><tr><th scope="row">GLM-4.5-Flash</th><td>11.77</td><td>11.21</td></tr><tr><th scope="row">Qwen3-8B</th><td>11.41</td><td>11.74</td></tr><tr><th scope="row">DeepSeek-Chat</th><td>12.36</td><td>12.63</td></tr><tr><th scope="row">DeepSeek-Reasoner</th><td>12.66</td><td>12.1</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="N = 40 · Top 10%" data-metric="" data-base="23.95" tabindex="0" role="region" aria-label="N = 40 · Top 10%">
+    <table>
+      <caption>N = 40 · Top 10% · Ensemble 23.95</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Rank</th><th scope="col">Reason</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">GPT-5-mini</th><td>22.72</td><td>22.58</td></tr><tr><th scope="row">GLM-4.5-Flash</th><td>21.78</td><td>21.11</td></tr><tr><th scope="row">Qwen3-8B</th><td>21.79</td><td>22.18</td></tr><tr><th scope="row">DeepSeek-Chat</th><td>23.2</td><td>23.76</td></tr><tr><th scope="row">DeepSeek-Reasoner</th><td>23.55</td><td>23.15</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="N = 40 · Max" data-metric="" data-base="65.78" tabindex="0" role="region" aria-label="N = 40 · Max">
+    <table>
+      <caption>N = 40 · Max · Ensemble 65.78</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Rank</th><th scope="col">Reason</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">GPT-5-mini</th><td>66.79</td><td>67.84</td></tr><tr><th scope="row">GLM-4.5-Flash</th><td>66.14</td><td>66.61</td></tr><tr><th scope="row">Qwen3-8B</th><td>65.71</td><td>67.24</td></tr><tr><th scope="row">DeepSeek-Chat</th><td>67.3</td><td>67.67</td></tr><tr><th scope="row">DeepSeek-Reasoner</th><td>68.42</td><td>69.5</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  <figcaption class="figure-note">图中显示论文表 13 的均值，单位为 %。虚线是六个模型等权平均的基线。Max 先在各组内把实测分数缩放到 0 到 1，再换算成百分数。各项的含义不同，切换时横轴会调整。 <a href="https://arxiv.org/pdf/2602.00197v2#page=19">表 13</a></figcaption>
+</figure>
+
+
+  <p>选 DeepSeek-Reasoner，看 Hit 5。名单长度为 10 时，Rank 得到 1.29%，Reason 得到 2.58%。把长度改为 40，方向反了，复核前是 5.38%，复核后是 4.73%。这时候再把指标切到 Max，分数又从 68.42 升到了 69.50。</p>
+  <p>举个例子，第一份名单里有实测第二、第三名，第二份只找到了第一名。按 Hit 5 算，第一份找回了五个中的两个，第二份只找回一个。按 Max 算，第二份却赢了，因为它找到了最好的那个。</p>
+  <p>把表中的五款语言模型和四种名单长度逐一配对，我数了一遍。复核后，Max 的 20 个均值全部提高。换成 Hit 5，15 个提高，3 个降低，2 个在表中精度下相同。各组反复用到了相同的实验数据，这些计数只能描述变化方向。</p>
+</section>
+
+<section class="post-section" id="global">
+  <h2>大语言模型究竟帮了什么忙？</h2>
+  <p>再把目光从这几十个候选移到整张排名表。ProteinGym 用 Spearman 秩相关系数衡量预测顺序和实测顺序有多接近。在 217 组数据上，直接让 DeepSeek-Reasoner 预测，平均秩相关系数只有 0.159。换成已有的蛋白质模型，VenusREM 和 AIDO-Protein-RAG 都能达到 0.518。</p>
+  <p>我们把六个专业模型的分数等权平均，已经能得到 0.542。在 VenusRAR 的第一阶段 Rank，语言模型会参考当前蛋白质的背景信息，判断各个模型的意见该占多大分量。这样得到的平均相关系数是 0.551。</p>
+  
+
+
+
+
+<figure class="figure-card study-chart" data-plot="global" data-focus="" data-scales="" data-lower="" data-trend="" data-type="single" data-decimals="3" data-limit="0.7" data-start="0" data-order="0">
+  <h3 id="title-global">15 种方法在 ProteinGym 上的秩相关系数</h3>
+  
+  
+  <div class="tablewrap study-data" data-label="ProteinGym · Spearman ρ" data-metric="" data-base="" tabindex="0" role="region" aria-label="ProteinGym · Spearman ρ">
+    <table>
+      <caption>ProteinGym · Spearman ρ</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">全局</th><th scope="col">活性</th><th scope="col">结合</th><th scope="col">表达</th><th scope="col">生物体适应度</th><th scope="col">稳定性</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">ProGen3-3B</th><td>0.392</td><td>0.41</td><td>0.287</td><td>0.428</td><td>0.4</td><td>0.438</td></tr><tr><th scope="row">ESM-C</th><td>0.406</td><td>0.423</td><td>0.315</td><td>0.408</td><td>0.36</td><td>0.526</td></tr><tr><th scope="row">ESM2-650M</th><td>0.414</td><td>0.425</td><td>0.337</td><td>0.415</td><td>0.368</td><td>0.523</td></tr><tr><th scope="row">ProtSSN-Ensemble</th><td>0.449</td><td>0.466</td><td>0.366</td><td>0.449</td><td>0.396</td><td>0.568</td></tr><tr><th scope="row">SaProt-AF650M</th><td>0.457</td><td>0.458</td><td>0.378</td><td>0.488</td><td>0.366</td><td>0.592</td></tr><tr><th scope="row">ProSST-2048</th><td>0.507</td><td>0.476</td><td>0.455</td><td>0.53</td><td>0.431</td><td>0.653</td></tr><tr><th scope="row">MSA-Transformer</th><td>0.432</td><td>0.473</td><td>0.329</td><td>0.446</td><td>0.419</td><td>0.492</td></tr><tr><th scope="row">GEMME</th><td>0.455</td><td>0.482</td><td>0.383</td><td>0.438</td><td>0.452</td><td>0.519</td></tr><tr><th scope="row">TranceptEVE-L</th><td>0.456</td><td>0.487</td><td>0.376</td><td>0.457</td><td>0.459</td><td>0.5</td></tr><tr><th scope="row">S3F-MSA</th><td>0.496</td><td>0.502</td><td>0.44</td><td>0.479</td><td>0.477</td><td>0.581</td></tr><tr><th scope="row">AIDO-Protein-RAG</th><td>0.518</td><td>0.517</td><td>0.426</td><td>0.522</td><td>0.491</td><td>0.635</td></tr><tr><th scope="row">VenusREM</th><td>0.518</td><td>0.495</td><td>0.454</td><td>0.533</td><td>0.459</td><td>0.65</td></tr><tr><th scope="row">DeepSeek-Reasoner</th><td>0.159</td><td>0.149</td><td>0.149</td><td>0.158</td><td>0.154</td><td>0.187</td></tr><tr><th scope="row">VenusRAR-Ensemble</th><td>0.542</td><td>0.533</td><td>0.478</td><td>0.556</td><td>0.485</td><td>0.661</td></tr><tr><th scope="row">VenusRAR-Rank</th><td>0.551</td><td>0.539</td><td>0.497</td><td>0.558</td><td>0.505</td><td>0.658</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  <figcaption class="figure-note">选择功能类别查看各项排名。全局列沿用论文报告的平均值。深蓝色标出 VenusRAR 的两种设置。切到稳定性一栏，两者会交换位置。 <a href="https://arxiv.org/pdf/2602.00197v2#page=5">表 1</a></figcaption>
+</figure>
+
+
+  <p>把 0.518 和 0.551 放在一起，很容易把 0.033 的差距都算到语言模型头上。但从单个模型换成等权平均，分数已经高了 0.024。保留同一组六个模型，只换一种办法综合它们的意见，差距是 0.009。分开看，结合这类任务从 0.478 升到 0.497，稳定性却从 0.661 略降到 0.658。</p>
+  <p>换一款语言模型来做判断呢？<a href="https://arxiv.org/pdf/2602.00197v2#page=18">附录表 11</a> 里，五款模型的全局分数从 0.543 到 0.551，最高的恰好是前面单独预测只得了 0.159 的 DeepSeek-Reasoner。让它自己排，和请它权衡六个专业模型的意见，考的是两种能力。</p>
+  <p class="figure-note">核对数据时我发现，表 1 和表 11 里，等权平均和 DeepSeek-Reasoner 两行的“表达”与“生物体适应度”数值顺序相反。上图按表 1 绘制，两表的全局分数一致。</p>
+</section>
+
+<section class="post-section" id="context">
+  <h2>如果只给做实验的同事看一张图</h2>
+  <p>我会选开头那张。30 个名额换来 14 个阳性，能看出这次 Agent 选中的候选有多大比例超过了野生型。再看最长的两根横条，就知道这次挑出来的好候选，究竟能好多少。单看 0.551 的秩相关系数，猜不出这两个答案。</p>
+  <p>在 <a href="/zh/blogs/baground/">BaGround 的抗体盲测</a>里，我们也碰到过类似的事。一个模型可以把整张表排得很好，却把第一个阳性排在第十二名。要是实验室只有十个名额，那一轮就一个也测不到了。</p>
+</section>
+
+      <section class="post-citation" id="cite">
+        <p><strong>引用</strong>
+          Yang Tan, Yuanxi Yu, Can Wu, Bozitao Zhong, Mingchen Li, Guisheng Fan, Jiankang Zhu, Yafeng Liang, Nanqing Dong, Liang Hong. <cite lang="en">Rank-and-Reason: Multi-Agent Collaboration Accelerates Zero-Shot Protein Mutation Prediction</cite>.
+          <a href="https://arxiv.org/abs/2602.00197">arXiv:2602.00197</a>.
+        </p>
+        <pre class="bibtex" lang="en">@misc{tan2026rankandreason,
+  title = {Rank-and-Reason: Multi-Agent Collaboration Accelerates Zero-Shot Protein Mutation Prediction},
+  author = {Yang Tan and Yuanxi Yu and Can Wu and Bozitao Zhong and Mingchen Li and Guisheng Fan and Jiankang Zhu and Yafeng Liang and Nanqing Dong and Liang Hong},
+  year = {2026},
+  eprint = {2602.00197},
+  archivePrefix = {arXiv},
+  primaryClass = {q-bio.QM},
+  url = {https://arxiv.org/abs/2602.00197}
+}</pre>
+      </section>
+      <footer class="post-footer">
+        <p class="post-footer-links">
+          <a href="/zh/blogs/">全部博客</a><span>·</span>
+          <a href="https://arxiv.org/pdf/2602.00197v2">PDF</a><span>·</span>
+          <a href="https://github.com/ai4protein/VenusRAR">GitHub</a><span>·</span>
+          <a href="https://proteingym.org/benchmarks">ProteinGym</a>
+        </p>
+      </footer>
+    </article>
+  
+<div class="siblings12"><a href="/zh/blogs/venusfactory2/"><b>上一篇</b>Self-evolving AI agents for protein discovery and directed evolution</a><a href="/zh/blogs/mfea-ssg/"><b>下一篇</b>Meta-Learning Inspired Single-Step Generative Model for Expensive Multitask Optimization Problems</a></div>
+<footer class="end12"><a href="/zh/blogs/?page=2">← 博客</a><a href="/zh/">Yang Tan</a><a href="#top">回到顶部 ↑</a></footer></main>
+<dialog id="zoom12"><button type="button" aria-label="关闭">×</button><img alt=""></dialog>
+{% include analytics.html %}
+</body></html>

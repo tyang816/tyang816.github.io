@@ -1,0 +1,162 @@
+<!DOCTYPE html><html lang="en" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
+<link rel="icon" href="/favicon.ico">
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusrem-harness/style.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/venus-study.css"><link rel="stylesheet" href="/portfolio/reader/reader12.css"><script defer src="/portfolio/reader/reader12.js"></script><script defer src="/portfolio/reader/assets/js/venus-study.js"></script></head>
+<body class="reading12 board12"><a class="skip12" href="#reading">Skip to article</a>
+<header class="topbar readerBar"><div class="readerLine"><a href="/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/blogs/?page=3">Blogs</a>
+<span class="spacer"></span><span class="readPercent" aria-label="Reading progress">0%</span><a class="language" hreflang="zh" href="/zh/blogs/prosst/">中文</a><button id="night12" type="button" aria-label="Toggle theme">☾</button></div>
+<div class="progress12"><i></i></div><div class="jump12"><nav aria-label="On this page"><a href="#vocabulary">Vocabulary</a>
+      
+      <a href="#attention">Attention</a>
+      
+      <a href="#bench">Results</a>
+      
+      <a href="#transfer">Transfer</a>
+      
+      <a href="#cite">Cite</a>
+    </nav></div></header>
+<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 9h6v6h-6Z"/><path fill="var(--mint)" d="M9 6h6v6h-6Z"/><path fill="var(--sun)" d="M18 3h6v6h-6Z"/><path fill="var(--blue)" d="M27 0h6v6h-6Z"/><path fill="var(--mint)" d="M36 9h6v6h-6Z"/><path fill="var(--sun)" d="M45 6h6v6h-6Z"/><path fill="var(--blue)" d="M54 3h6v6h-6Z"/><path fill="var(--mint)" d="M63 0h6v6h-6Z"/><path fill="var(--sun)" d="M72 9h6v6h-6Z"/><path fill="var(--blue)" d="M81 6h6v6h-6Z"/></svg><span>RESEARCH BLOG &nbsp; / &nbsp; 26</span><i></i><time datetime="2024-12-16" aria-label="Published · 2024.12.16" title="Published · 2024.12.16">Published · 2024.12.16</time></div><article class="research-post page">
+      <header class="post-header">
+        <p class="post-date">Protein language models · NeurIPS 2024</p>
+        <div class="post-title-row">
+          <h1 lang="en">ProSST: Protein Language Modeling with Quantized Structure and Disentangled Attention</h1>
+          <a class="post-paper-link" href="https://proceedings.neurips.cc/paper_files/paper/2024/file/3ed57b293db0aab7cc30c44f45262348-Paper-Conference.pdf" target="_blank" rel="noopener">Full paper →</a>
+        </div>
+        <p class="post-byline">
+          <span lang="en">Mingchen Li<sup>*</sup>,</span><span lang="en"><a href="/">Yang Tan</a><sup>*</sup>,</span><span lang="en">Xinzhu Ma,</span><span lang="en">Bozitao Zhong,</span><span lang="en">Huiqun Yu,</span><span lang="en">Ziyi Zhou,</span><span lang="en">Wanli Ouyang,</span><span lang="en">Bingxin Zhou,</span><span lang="en">Pan Tan,</span><span lang="en">Liang Hong</span>
+          <span class="author-note">* Equal contribution</span>
+        </p>
+      </header>
+      <section class="post-lede" id="overview">
+  <p>If we wrote a protein’s three-dimensional structure as a string of words, how many words would we need?</p>
+  <p>When we doubled the ProSST structural vocabulary from 2,048 to 4,096, validation perplexity fell from 9.033 to 8.880. From the training logs alone I would have picked the larger vocabulary. Then we ran the downstream evaluations. DeepLoc accuracy and all three ProteinGym metrics slipped a little. We went with <strong>2,048</strong>.</p>
+</section>
+
+<div class="stat-row">
+  <article><b>2,048</b><span>Structural vocabulary size</span></article><article><b>0.504</b><span>ProteinGym Spearman ρ</span></article><article><b>94.32%</b><span>DeepLoc accuracy</span></article><article><b>0.239</b><span>ProteinGym top-recall</span></article>
+</div>
+
+<section class="post-section" id="vocabulary">
+  <h2>Start with a vocabulary of one</h2>
+  <p>Amino acids next to each other in a sequence appear next to each other on the page. Once the protein folds, residues dozens of positions apart can become neighbors. ProSST gives each position a second token that describes the shape of its local neighborhood. Similar shapes can share a token.</p>
+  <p>My favorite control is K = 1. Every position gets the same structural token. The model gets an extra symbol to read, but that symbol cannot distinguish any two shapes. Spearman correlation on ProteinGym was 0.390, close to the 0.392 we measured without any structure tokens.</p>
+  
+
+
+
+
+<figure class="figure-card study-chart" data-plot="vocab" data-focus="K=2048" data-scales="100,0.6,0.8,0.25,14" data-lower="4" data-trend="8" data-type="single" data-decimals="3" data-limit="1" data-start="0" data-order="1">
+  <h3 id="title-vocab">From zero to 4,096 structural tokens</h3>
+  
+  
+  <div class="tablewrap study-data" data-label="ProSST · K" data-metric="" data-base="" tabindex="0" role="region" aria-label="ProSST · K">
+    <table>
+      <caption>ProSST · K</caption>
+      <thead><tr><th scope="col">Model</th><th scope="col">DeepLoc (%)</th><th scope="col">Spearman ρ</th><th scope="col">NDCG</th><th scope="col">Top-recall</th><th scope="col">Perplexity ↓</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">K=0</th><td>89.77</td><td>0.392</td><td>0.741</td><td>0.184</td><td>12.19</td></tr><tr><th scope="row">K=1</th><td>89.48</td><td>0.39</td><td>0.738</td><td>0.181</td><td>12.182</td></tr><tr><th scope="row">K=20</th><td>93.05</td><td>0.438</td><td>0.744</td><td>0.21</td><td>10.719</td></tr><tr><th scope="row">K=128</th><td>93.14</td><td>0.469</td><td>0.753</td><td>0.228</td><td>10.021</td></tr><tr><th scope="row">K=512</th><td>93.7</td><td>0.471</td><td>0.759</td><td>0.223</td><td>9.577</td></tr><tr><th scope="row">K=1024</th><td>93.43</td><td>0.485</td><td>0.76</td><td>0.231</td><td>9.333</td></tr><tr><th scope="row">K=2048</th><td>94.32</td><td>0.504</td><td>0.777</td><td>0.239</td><td>9.033</td></tr><tr><th scope="row">K=4096</th><td>93.88</td><td>0.498</td><td>0.773</td><td>0.233</td><td>8.88</td></tr><tr><th scope="row">Foldseek</th><td>93.08</td><td>0.468</td><td>0.759</td><td>0.228</td><td>10.049</td></tr><tr><th scope="row">DSSP</th><td>93.16</td><td>0.439</td><td>0.76</td><td>0.204</td><td>10.009</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  <figcaption class="figure-note">The line connects the eight K settings at equal intervals in experiment order. The bars also include Foldseek and DSSP. Lower perplexity is better. DeepLoc scores are the reported mean accuracies. <a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/3ed57b293db0aab7cc30c44f45262348-Paper-Conference.pdf#page=9">Table 3</a></figcaption>
+</figure>
+
+
+  <p>The first big change came between 1 and 20 tokens, when correlation rose from 0.390 to 0.438. The steps after that were uneven. Going from 128 to 512 added 0.002, while going from 1,024 to 2,048 added 0.019.</p>
+  <p>Now switch to perplexity. The curve keeps falling. During pretraining the model has to recover hidden amino acids. Getting better at that task needn’t make it better at ordering variants by experimental outcome. The 0.006 gap between the two largest vocabularies is a useful reason to keep the choice of 2,048 specific to this comparison.</p>
+</section>
+
+<section class="post-section" id="attention">
+  <h2>How should a model read two strings at once?</h2>
+  <p>Each position in ProSST has an amino acid and a structural token. When two positions interact, the model can ask several questions. How do their amino acids relate? Does the amino acid at one position fit the structural context at the other? How far apart are they in the sequence?</p>
+  <p>We score these relationships separately. That’s the disentangled attention in the paper’s title. Table 4 removes one part of the calculation at a time and measures what changes.</p>
+  
+
+
+
+
+<figure class="figure-card study-chart" data-plot="attention" data-focus="ProSST" data-scales="100,0.6,0.8,0.25,14" data-lower="4" data-trend="" data-type="single" data-decimals="3" data-limit="1" data-start="0" data-order="1">
+  <h3 id="title-attention">Which relationships matter for which scores?</h3>
+  
+  
+  <div class="tablewrap study-data" data-label="ProSST · Attention" data-metric="" data-base="" tabindex="0" role="region" aria-label="ProSST · Attention">
+    <table>
+      <caption>ProSST · Attention</caption>
+      <thead><tr><th scope="col">Model</th><th scope="col">DeepLoc (%)</th><th scope="col">Spearman ρ</th><th scope="col">NDCG</th><th scope="col">Top-recall</th><th scope="col">Perplexity ↓</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">ProSST</th><td>94.32</td><td>0.504</td><td>0.777</td><td>0.239</td><td>9.033</td></tr><tr><th scope="row">- P2R</th><td>91.31</td><td>0.478</td><td>0.778</td><td>0.227</td><td>9.173</td></tr><tr><th scope="row">- R2P</th><td>92.17</td><td>0.466</td><td>0.772</td><td>0.216</td><td>9.41</td></tr><tr><th scope="row">- R2S</th><td>90.48</td><td>0.438</td><td>0.766</td><td>0.208</td><td>12.142</td></tr><tr><th scope="row">- S2R</th><td>91.27</td><td>0.475</td><td>0.779</td><td>0.226</td><td>9.355</td></tr><tr><th scope="row">- PE</th><td>86.05</td><td>0.095</td><td>0.634</td><td>0.126</td><td>13.885</td></tr><tr><th scope="row">self-attention</th><td>90.37</td><td>0.401</td><td>0.728</td><td>0.189</td><td>12.346</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  <figcaption class="figure-note">R, S and P denote residue, structure and position. A minus sign marks the interaction removed, with PE denoting positional encoding. The full model is blue. Rows reorder with the metric. <a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/3ed57b293db0aab7cc30c44f45262348-Paper-Conference.pdf#page=9">Table 4</a></figcaption>
+</figure>
+
+
+  <p>Removing positional encoding took Spearman from 0.504 to 0.095. Standard self-attention gave 0.401. There are exceptions worth keeping in view. Removing the structure-to-residue interaction lowered Spearman to 0.475, yet NDCG edged up from 0.777 to 0.779.</p>
+</section>
+
+<section class="post-section" id="bench">
+  <h2>A different metric puts a different model first</h2>
+  <p>Spearman considers the ordering of the whole list. NDCG gives more weight to results near the top. Top-recall asks how many of the true high performers the model recovered. A single set of predictions can look quite different through each of those measures.</p>
+  
+
+
+
+
+<figure class="figure-card study-chart" data-plot="protein" data-focus="ProSST" data-scales="0.6,0.8,0.25" data-lower="" data-trend="" data-type="single" data-decimals="3" data-limit="1" data-start="0" data-order="0">
+  <h3 id="title-protein">Twenty model settings, three measures of ranking</h3>
+  
+  
+  <div class="tablewrap study-data" data-label="ProteinGym" data-metric="" data-base="" tabindex="0" role="region" aria-label="ProteinGym">
+    <table>
+      <caption>ProteinGym</caption>
+      <thead><tr><th scope="col">Model</th><th scope="col">Spearman ρ</th><th scope="col">NDCG</th><th scope="col">Top-recall</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">EVE</th><td>0.439</td><td>0.781</td><td>0.23</td></tr><tr><th scope="row">EVmutation</th><td>0.395</td><td>0.777</td><td>0.222</td></tr><tr><th scope="row">DeepSequence</th><td>0.407</td><td>0.774</td><td>0.225</td></tr><tr><th scope="row">WaveNet</th><td>0.373</td><td>0.761</td><td>0.203</td></tr><tr><th scope="row">GEMME</th><td>0.457</td><td>0.777</td><td>0.211</td></tr><tr><th scope="row">MSA-Transformer</th><td>0.434</td><td>0.779</td><td>0.217</td></tr><tr><th scope="row">Tranception</th><td>0.434</td><td>0.779</td><td>0.22</td></tr><tr><th scope="row">RITA</th><td>0.372</td><td>0.751</td><td>0.193</td></tr><tr><th scope="row">UniRep</th><td>0.19</td><td>0.647</td><td>0.139</td></tr><tr><th scope="row">ESM-1v</th><td>0.374</td><td>0.732</td><td>0.211</td></tr><tr><th scope="row">ESM-2</th><td>0.414</td><td>0.747</td><td>0.217</td></tr><tr><th scope="row">ProGen2</th><td>0.391</td><td>0.767</td><td>0.199</td></tr><tr><th scope="row">VESPA</th><td>0.394</td><td>0.759</td><td>0.201</td></tr><tr><th scope="row">ESM-IF</th><td>0.422</td><td>0.748</td><td>0.223</td></tr><tr><th scope="row">MIF-ST</th><td>0.401</td><td>0.765</td><td>0.226</td></tr><tr><th scope="row">Tranception-EVE</th><td>0.457</td><td>0.786</td><td>0.23</td></tr><tr><th scope="row">ESM-1v*</th><td>0.407</td><td>0.749</td><td>0.211</td></tr><tr><th scope="row">DeepSequence*</th><td>0.419</td><td>0.776</td><td>0.226</td></tr><tr><th scope="row">SaProt</th><td>0.457</td><td>0.768</td><td>0.233</td></tr><tr><th scope="row">ProSST</th><td>0.504</td><td>0.777</td><td>0.239</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  <figcaption class="figure-note">These are the ProteinGym results from the NeurIPS 2024 paper. Asterisks mark ensemble versions as in the original table. Select a row and switch metrics to follow one model. <a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/3ed57b293db0aab7cc30c44f45262348-Paper-Conference.pdf#page=7">Table 1</a></figcaption>
+</figure>
+
+
+  <p>ProSST led on Spearman at 0.504 and top-recall at 0.239. Select NDCG and Tranception-EVE moves to the top at 0.786. Whenever I describe a model as the best one here, I have to name the column.</p>
+</section>
+
+<section class="post-section" id="transfer">
+  <h2>Why did we go back to six vocabulary sizes?</h2>
+  <p>For a single model I would pick 2,048. Later, in <a href="/blogs/venusrem-harness/">VenusREM-Harness</a>, we used six different ProSST vocabulary sizes together in VenusREM2. Knowing which individual model scores highest tells us little about whether the models make the same mistakes.</p>
+  <p>In our earlier work on <a href="/blogs/protssn/">ProtSSN</a>, a graph network worked directly with spatial neighbors. In ProSST, we gave those neighborhoods names the language model could read. I like putting the two papers side by side to see where the same structural information enters each model.</p>
+</section>
+
+      <section class="post-citation" id="cite">
+        <p><strong>Citation</strong>
+          Mingchen Li, Yang Tan, Xinzhu Ma, Bozitao Zhong, Huiqun Yu, Ziyi Zhou, Wanli Ouyang, Bingxin Zhou, Pan Tan, Liang Hong. <cite lang="en">ProSST: Protein Language Modeling with Quantized Structure and Disentangled Attention</cite>.
+          <a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/3ed57b293db0aab7cc30c44f45262348-Paper-Conference.pdf">NeurIPS 2024</a>.
+        </p>
+        <pre class="bibtex" lang="en">@inproceedings{li2024prosst,
+  title={ProSST: Protein Language Modeling with Quantized Structure and Disentangled Attention},
+  author={Li, Mingchen and Tan, Yang and Ma, Xinzhu and Zhong, Bozitao and Yu, Huiqun and Zhou, Ziyi and Ouyang, Wanli and Zhou, Bingxin and Tan, Pan and Hong, Liang},
+  booktitle={Advances in Neural Information Processing Systems},
+  year={2024}
+}</pre>
+      </section>
+      <footer class="post-footer">
+        <p class="post-footer-links">
+          <a href="/blogs/">All blogs</a><span>·</span>
+          <a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/3ed57b293db0aab7cc30c44f45262348-Paper-Conference.pdf">PDF</a><span>·</span>
+          <a href="https://github.com/ai4protein/ProSST">GitHub</a><span>·</span>
+          <a href="https://tanyang.me/blogs/prosst/leaderboard/">Leaderboard</a>
+          
+        </p>
+      </footer>
+    </article>
+  
+<div class="siblings12"><a href="/blogs/protein-engineering-review/"><b>Previous</b>Protein engineering in the deep learning era</a><a href="/blogs/protsolm/"><b>Next</b>Disentangling Sequence, Fold, and Chemistry in Protein Solubility Prediction</a></div>
+<footer class="end12"><a href="/blogs/?page=3">← Blogs</a><a href="/">Yang Tan</a><a href="#top">Back to top ↑</a></footer></main>
+<dialog id="zoom12"><button type="button" aria-label="Close">×</button><img alt=""></dialog>
+{% include analytics.html %}
+</body></html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html><html lang="en" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
+<link rel="icon" href="/favicon.ico">
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css"><script defer src="/portfolio/reader/reader12.js"></script><script defer src="/portfolio/reader/assets/js/project-tabs.js"></script></head>
+<body class="reading12 prose12"><a class="skip12" href="#reading">Skip to article</a>
+<header class="topbar readerBar"><div class="readerLine"><a href="/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/blogs/?page=4">Blogs</a>
+<span class="spacer"></span><span class="readPercent" aria-label="Reading progress">0%</span><a class="language" hreflang="zh" href="/zh/blogs/medchatzh/">中文</a><button id="night12" type="button" aria-label="Toggle theme">☾</button></div>
+<div class="progress12"><i></i></div><div class="jump12"><nav aria-label="On this page"><a href="#part-1">Three Data Roles and Open-Source Tooling</a><a href="#part-2">Consultation Behavior and Sample Dialogue</a><a href="#part-3">Clinical Boundaries and Transferable Data Design</a><a href="#part-4">Citation</a></nav></div></header>
+<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 6h6v6h-6Z"/><path fill="var(--mint)" d="M9 3h6v6h-6Z"/><path fill="var(--sun)" d="M18 0h6v6h-6Z"/><path fill="var(--blue)" d="M27 9h6v6h-6Z"/><path fill="var(--mint)" d="M36 6h6v6h-6Z"/><path fill="var(--sun)" d="M45 3h6v6h-6Z"/><path fill="var(--blue)" d="M54 0h6v6h-6Z"/><path fill="var(--mint)" d="M63 9h6v6h-6Z"/><path fill="var(--sun)" d="M72 6h6v6h-6Z"/><path fill="var(--blue)" d="M81 3h6v6h-6Z"/></svg><span>RESEARCH BLOG &nbsp; / &nbsp; 37</span><i></i><time datetime="2024-03-13" aria-label="Published · 2024.03.13" title="Published · 2024.03.13">Published · 2024.03.13</time></div><section class="plain post12" itemprop="text">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+
+
+            <header class="project-hero">
+  <p class="project-kicker">Computers in Biology and Medicine 2024 · Clinical NLP · Chinese Medical LLM</p>
+  <h1>Adapting Language Models to Traditional Chinese Medicine Consultations</h1>
+  <p class="project-lede">
+    A fluent Chinese response still misses how a TCM consultation actually works. MedChatZH continues pretraining and instruction tuning from Baichuan-7B across three distinct data roles—classical texts, 764K curated medical dialogues, and 2M mixed dialogues—to align tone, domain vocabulary, and clinical referral boundaries.
+  </p>
+  <p class="project-authors">
+    Yang Tan, Zhixing Zhang, Mingchen Li, Fei Pan, Hao Duan, Zijie Huang, Hua Deng, Zhuohang Yu, Chen Yang, Guoyang Shen, Peng Qi, Chengyuan Yue, Yuxian Liu, Liang Hong, Huiqun Yu, Guisheng Fan, Yun Tang
+  </p>
+  <div class="project-cta">
+    <a class="project-btn project-btn--primary" href="https://doi.org/10.1016/j.compbiomed.2024.108290" target="_blank" rel="noopener noreferrer">Paper</a>
+    <a class="project-btn project-btn--ghost" href="https://www.researchgate.net/profile/Yang-Tan-33/publication/378954165_MedChatZH_A_tuning_LLM_for_traditional_Chinese_medicine_consultations/links/665fddc716dcf74fcec20c20/MedChatZH-A-tuning-LLM-for-traditional-Chinese-medicine-consultations.pdf" target="_blank" rel="noopener noreferrer">PDF</a>
+    <a class="project-btn project-btn--ghost" href="https://github.com/tyang816/MedChatZH" target="_blank" rel="noopener noreferrer">Code</a>
+    <a class="project-btn project-btn--ghost" href="https://huggingface.co/tyang816/MedChatZH" target="_blank" rel="noopener noreferrer">Model</a>
+    <a class="project-btn project-btn--ghost" href="https://huggingface.co/datasets/tyang816/MedChatZH" target="_blank" rel="noopener noreferrer">Dataset</a>
+  </div>
+</header>
+
+<p>
+  General-purpose Chinese language models can write fluent prose while still missing the structure of a traditional Chinese medicine (TCM) consultation—how syndromes are named, how formulas are referenced in context, and when an answer should stop and direct the patient to a clinician. Fluency alone does not teach consultation discipline.
+</p>
+<p>
+  MedChatZH, published in <em>Computers in Biology and Medicine</em> (2024), adapts Baichuan-7B for Chinese medical and TCM dialogue by separating domain knowledge from conversational skill. Rather than pooling all training data into one undifferentiated corpus, it assigns distinct roles to classical literature, clean consultation turns, and broader mixed dialogues—releasing both model weights and data for research use.
+</p>
+
+<section class="project-section">
+  <h2 id="part-1">Three Data Roles and Open-Source Tooling</h2>
+  <p>
+    Filtered from roughly 7 million raw dialogues alongside curated classical TCM texts, the released training mixture keeps each corpus responsible for a specific capability. Weights and datasets are hosted together at <a href="https://huggingface.co/tyang816/MedChatZH" target="_blank" rel="noopener noreferrer">tyang816/MedChatZH</a> on Hugging Face, accompanied by ready-to-run shell scripts for local interaction and inference:
+  </p>
+  <div class="project-table-wrap">
+    <div class="wide12" tabindex="0"><table class="project-table project-table--prose">
+      <thead>
+        <tr>
+          <th>Component</th>
+          <th>Scale / Entry Point</th>
+          <th>Role in MedChatZH</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Classical TCM texts</td>
+          <td>Curated traditional medical literature</td>
+          <td>Grounds the model in TCM doctrine, terminology, and formula names</td>
+        </tr>
+        <tr>
+          <td>Clean medical dialogues</td>
+          <td>764K high-quality medical instruction dialogues</td>
+          <td>Teaches focused, patient-facing consultation turns and structured advice</td>
+        </tr>
+        <tr>
+          <td>Mixed dialogues</td>
+          <td>2M combined medical and general dialogues</td>
+          <td>Preserves topical breadth so the model does not collapse onto a narrow set of formulas</td>
+        </tr>
+        <tr>
+          <td>Local workflows</td>
+          <td><code>scripts/dialog.sh</code>, <code>scripts/inference.sh</code>, <code>scripts/interface.sh</code></td>
+          <td>Runs interactive chat, batch inference, and the local web interface from <a href="https://github.com/tyang816/MedChatZH" target="_blank" rel="noopener noreferrer">tyang816/MedChatZH</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div></div>
+  <figure class="project-figure">
+    <img src="/portfolio/reader/medchatzh.png" alt="MedChatZH overview" loading="lazy" decoding="async">
+    <figcaption>MedChatZH overview. MedChatZH adapts Baichuan-7B with TCM literature and large-scale medical instruction data for Chinese clinical dialogue.</figcaption>
+  </figure>
+</section>
+
+<section class="project-section">
+  <h2 id="part-2">Consultation Behavior and Sample Dialogue</h2>
+  <p>
+    Across both simple triage questions and complex TCM consultations, MedChatZH is shaped to pair supportive guidance with explicit clinical escalation. Longer examples in the paper and README—covering alopecia, cerebral atrophy, adjunctive formulas in late-stage lung cancer, and acne with constipation—reference traditional formulas while preserving the same "advice plus referral boundary" structure.
+  </p>
+  <p>
+    On a routine pediatric abdominal pain query, the model suggests observation for mild symptoms, warm water or light saline, and bland, easily digestible food—while advising prompt medical evaluation if the pain is severe or persistent:
+  </p>
+  <div class="project-cite">
+<pre><code>User: 你好
+MedChatZH: 你好，有什么我可以帮助你的吗？
+
+User: 请问孩子肚子疼怎么办
+MedChatZH: 如果孩子的疼痛不是很严重的话，您可以先观察一下他的症状。
+如果他只是轻微的腹痛和腹泻，那么您可以给他喝些温水或者淡盐水来缓解不适感。
+但是如果孩子的疼痛非常剧烈或持续时间较长，建议及时就医以确定病因并进行治疗。
+同时，注意给孩子提供清淡易消化的食物，避免食用过于油腻、辛辣等刺激性食品。</code></pre>
+  </div>
+</section>
+
+<section class="project-section">
+  <h2 id="part-3">Clinical Boundaries and Transferable Data Design</h2>
+  <p>
+    Because classical literature states doctrine while a consultation answers an individual patient, outputs from MedChatZH must be treated strictly as consultation-style draft text. The release is licensed for research use: generated answers can be inaccurate or fail to refuse unsafe queries, and any formula name appearing in a paragraph is generated text—whether to use a formula and at what dosage remains strictly a clinician's decision.
+  </p>
+  <p>
+    Beyond TCM, the data split behind MedChatZH highlights a practical pattern for domain adaptation in specialized clinical settings: pairing canonical domain texts, clean task-specific dialogues, and a broad mixed corpus lets a compact backbone adopt specialized clinical discourse without narrowing into brittle, repetitive outputs.
+  </p>
+</section>
+
+<section class="project-section">
+  <h2 id="part-4">Citation</h2>
+  <p>If you use MedChatZH, please cite:</p>
+  <div class="project-cite">
+<pre><code>@article{tan2024medchatzh,
+  title={MedChatZH: A tuning LLM for traditional Chinese medicine consultations},
+  author={Tan, Yang and Zhang, Zhixing and Li, Mingchen and Pan, Fei and Duan, Hao and Huang, Zijie and Deng, Hua and Yu, Zhuohang and Yang, Chen and Shen, Guoyang and Qi, Peng and Yue, Chengyuan and Liu, Yuxian and Hong, Liang and Yu, Huiqun and Fan, Guisheng and Tang, Yun},
+  journal={Computers in Biology and Medicine},
+  volume={172},
+  pages={108290},
+  year={2024},
+  publisher={Elsevier},
+  doi={10.1016/j.compbiomed.2024.108290}
+}</code></pre>
+  </div>
+</section>
+
+          </section>
+        
+<div class="siblings12"><a href="/blogs/protlgn/"><b>Previous</b>Protein Engineering with Lightweight Graph Denoising Neural Networks</a></div>
+<footer class="end12"><a href="/blogs/?page=4">← Blogs</a><a href="/">Yang Tan</a><a href="#top">Back to top ↑</a></footer></main>
+<dialog id="zoom12"><button type="button" aria-label="Close">×</button><img alt=""></dialog>
+{% include analytics.html %}
+</body></html>

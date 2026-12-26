@@ -1,8 +1,8 @@
 ---
 permalink: /blogs/
 title: Blogs
-seo_title: Blogs by Yang Tan | Protein AI, PLM & TCM LLMs
-layout: default
+seo_title: "Research blogs and evaluations | Yang Tan"
+layout: pixel-blogs
 lang: en
 alt_url: /zh/blogs/
 author_profile: true
@@ -27,8 +27,5 @@ keywords:
 - VenusREM
 - TCM LLM
 - AI for Biology
+last_modified_at: 2026-12-27
 ---
-
-<span class='anchor' id='open-projects'></span>
-
-{% include project-hub.html %}

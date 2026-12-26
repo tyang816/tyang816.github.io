@@ -4,7 +4,7 @@ title: "Paper Notes"
 seo_title: "Paper Notes by Yang Tan | AI for Biology & Protein Models"
 lang: en
 alt_url: /zh/notes/
-layout: default
+layout: pixel-notes
 author_profile: true
 sidebar_sticky: false
 sidebar_collapsed: true
@@ -28,8 +28,5 @@ redirect_from:
   - /categories/papernote/
   - /tags/
   - /tag/
+last_modified_at: 2026-12-27
 ---
-
-<span class='anchor' id='notes'></span>
-
-{% include notes-hub.html %}

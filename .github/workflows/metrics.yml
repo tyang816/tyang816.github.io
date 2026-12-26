@@ -1,0 +1,65 @@
+name: Update public research metrics
+
+on:
+  schedule:
+    # 00:00 Asia/Shanghai (UTC+8)
+    - cron: '0 16 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/metrics.yml'
+      - 'scripts/update_metrics.py'
+      - 'scripts/metrics_display.py'
+      - 'scripts/test_metrics.py'
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: public-research-metrics
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          sparse-checkout: |
+            scripts
+            _data/metrics
+      - name: Check counter parsing and fallback behavior
+        run: |
+          python3 -m pip install 'lxml>=5,<7'
+          python3 -B -m unittest discover -s scripts -p 'test_metrics.py'
+      - name: Refresh Google Scholar, GitHub and Hugging Face
+        id: sources
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/update_metrics.py --data-dir _data/metrics
+      - name: Publish valid snapshots only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git add -- _data/metrics/{display,profile,git-stats,hf-stats}.json
+          if git diff --cached --quiet; then
+            echo "No new metrics."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh research metrics for $(TZ=Asia/Shanghai date +%F)"
+          git push origin HEAD:main
+          # A GITHUB_TOKEN push does not trigger a branch-based Pages rebuild.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+      - name: Report any stale source
+        if: steps.sources.outcome == 'failure'
+        run: |
+          echo "::error::One or more sources could not refresh. See the source warnings. Last valid values were retained."
+          exit 1

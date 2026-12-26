@@ -1,7 +1,7 @@
 # English nav (default)
 main:
-  - title: "News"
-    url: "/#-news"
+  - title: "Homepage"
+    url: "/"
 
   - title: "Matvenus"
     url: "https://matvenus.com/"
@@ -11,6 +11,9 @@ main:
 
   - title: "TCM LLMs"
     url: "https://tcmlm.cn/"
+
+  - title: "Community"
+    url: "/community/"
 
   - title: "Blogs"
     url: "/blogs/"
@@ -23,8 +26,8 @@ main:
 
 # Chinese nav
 main_zh:
-  - title: "我的新闻"
-    url: "/zh/#-news"
+  - title: "首页"
+    url: "/zh/"
 
   - title: "晓鹜"
     url: "https://matvenus.com/"
@@ -34,6 +37,9 @@ main_zh:
 
   - title: "中医大模型"
     url: "https://tcmlm.cn/"
+
+  - title: "社区"
+    url: "/zh/community/"
 
   - title: "博客"
     url: "/zh/blogs/"

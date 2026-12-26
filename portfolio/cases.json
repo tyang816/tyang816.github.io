@@ -1,0 +1,1866 @@
+{
+  "scholar": "https://scholar.google.com/citations?user=dnDHy6YAAAAJ&hl=en&pagesize=100",
+  "scope": [
+    {
+      "project": "ProSST",
+      "title": "ProSST: Protein Language Modeling with Quantized Structure and Disentangled Attention",
+      "credit": "co-first",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dnDHy6YAAAAJ&pagesize=100&citation_for_view=dnDHy6YAAAAJ:Y0pCki6q_DkC",
+      "uses": [
+        "p450tt",
+        "mscct",
+        "malic",
+        "hapscore",
+        "tus",
+        "proteinttt",
+        "graphfla",
+        "evoif",
+        "vesm",
+        "rsalor",
+        "aster",
+        "sjtusoft",
+        "aliquome",
+        "malicpu",
+        "deltacata",
+        "qdpr",
+        "cyp71review",
+        "lazarca",
+        "decisionbench"
+      ]
+    },
+    {
+      "project": "MedChatZH",
+      "title": "MedChatZH: A tuning LLM for traditional Chinese medicine consultations",
+      "credit": "first",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dnDHy6YAAAAJ&pagesize=100&citation_for_view=dnDHy6YAAAAJ:UeHWp8X0CEIC",
+      "uses": [
+        "tcmreview",
+        "himerge",
+        "medasst"
+      ]
+    },
+    {
+      "project": "VenusREM",
+      "title": "From high-throughput evaluation to wet-lab studies: advancing mutation effect prediction with a retrieval-enhanced model",
+      "credit": "first",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dnDHy6YAAAAJ&pagesize=100&citation_for_view=dnDHy6YAAAAJ:QIV2ME_5wuYC",
+      "uses": [
+        "prizm",
+        "graphfla",
+        "evoif",
+        "poet2",
+        "zjutpatent",
+        "lazarca",
+        "pgllm",
+        "decisionbench"
+      ]
+    },
+    {
+      "project": "ProtSSN",
+      "title": "Semantical and Geometrical Protein Encoding Toward Enhanced Bioactivity and Thermostability",
+      "credit": "first",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dnDHy6YAAAAJ&pagesize=100&citation_for_view=dnDHy6YAAAAJ:2osOgNQ5qMEC",
+      "uses": [
+        "cytotape",
+        "ais",
+        "hong",
+        "evoif",
+        "s3f",
+        "njtech",
+        "sjtusoft",
+        "cjb",
+        "knutd",
+        "denet"
+      ]
+    },
+    {
+      "project": "ProtLGN",
+      "title": "Protein engineering with lightweight graph denoising neural networks",
+      "credit": "co-first",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dnDHy6YAAAAJ&pagesize=100&citation_for_view=dnDHy6YAAAAJ:zYLM7Y9cAGgC",
+      "uses": []
+    },
+    {
+      "project": "ProtSolM",
+      "title": "Protsolm: Protein solubility prediction with multi-modal features",
+      "credit": "first",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dnDHy6YAAAAJ&pagesize=100&citation_for_view=dnDHy6YAAAAJ:YsMSGLbcyi4C",
+      "uses": [
+        "petase",
+        "prosolnet",
+        "aikisol"
+      ]
+    },
+    {
+      "project": "SES-Adapter",
+      "title": "Simple, efficient, and scalable structure-aware adapter boosts protein language models",
+      "credit": "first",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dnDHy6YAAAAJ&pagesize=100&citation_for_view=dnDHy6YAAAAJ:Tyk-4Ss8FVUC",
+      "uses": [
+        "efficientplms"
+      ]
+    },
+    {
+      "project": "PETA",
+      "title": "PETA: evaluating the impact of protein transfer learning with sub-word tokenization on downstream applications",
+      "credit": "first",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dnDHy6YAAAAJ&pagesize=100&citation_for_view=dnDHy6YAAAAJ:d1gkVwhDpl0C",
+      "uses": [
+        "acenet"
+      ]
+    },
+    {
+      "project": "VenusVaccine",
+      "title": "Immunogenicity Prediction with Dual Attention Enables Vaccine Target Selection",
+      "credit": "co-first",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dnDHy6YAAAAJ&pagesize=100&citation_for_view=dnDHy6YAAAAJ:UebtZRa9Y70C",
+      "uses": []
+    },
+    {
+      "project": "VenusFactory",
+      "title": "VenusFactory: An Integrated System for Protein Engineering with Data Retrieval and Language Model Fine-Tuning",
+      "credit": "first",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dnDHy6YAAAAJ&pagesize=100&citation_for_view=dnDHy6YAAAAJ:dhFuZR0502QC",
+      "uses": [
+        "fdca",
+        "ergo",
+        "acenet"
+      ]
+    },
+    {
+      "project": "VenusX",
+      "title": "VenusX: unlocking fine-grained functional understanding of proteins",
+      "credit": "first",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dnDHy6YAAAAJ&pagesize=100&citation_for_view=dnDHy6YAAAAJ:Wp0gIr-vW9MC",
+      "uses": [
+        "bioblobs"
+      ]
+    },
+    {
+      "project": "ProtLOCA",
+      "title": "Protein representation learning with sequence information embedding: Does it always lead to a better performance?",
+      "credit": "first",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dnDHy6YAAAAJ&pagesize=100&citation_for_view=dnDHy6YAAAAJ:eQOLeE2rZwMC",
+      "uses": []
+    },
+    {
+      "project": "VenusRAR",
+      "title": "Rank-and-Reason: Multi-Agent Collaboration Accelerates Zero-Shot Protein Mutation Prediction",
+      "credit": "first",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dnDHy6YAAAAJ&pagesize=100&citation_for_view=dnDHy6YAAAAJ:IWHjjKOFINEC",
+      "uses": []
+    },
+    {
+      "project": "VenusFactory2",
+      "title": "Self-evolving AI agents for protein discovery and directed evolution",
+      "credit": "first",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dnDHy6YAAAAJ&pagesize=100&citation_for_view=dnDHy6YAAAAJ:hC7cP41nSMkC",
+      "uses": []
+    },
+    {
+      "project": "VenusREM2",
+      "title": "A General Harness for Protein Foundation Model Fitness Prediction",
+      "credit": "first",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dnDHy6YAAAAJ&pagesize=100&citation_for_view=dnDHy6YAAAAJ:R3hNpaxXUhUC",
+      "uses": []
+    },
+    {
+      "project": "BaGround",
+      "title": "Benchmarking large language models for antibody binding prediction with BaGround",
+      "credit": "first",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dnDHy6YAAAAJ&pagesize=100&citation_for_view=dnDHy6YAAAAJ:j3f4tGmQtD8C",
+      "uses": []
+    }
+  ],
+  "supplementary": [
+    "https://arxiv.org/abs/2406.19755",
+    "https://pubs.acs.org/doi/abs/10.1021/acs.jcim.4c00036"
+  ],
+  "order": [
+    "lazarca",
+    "cytotape",
+    "fdca",
+    "hong",
+    "malic",
+    "malicpu",
+    "mscct",
+    "prizm",
+    "tus",
+    "bioblobs",
+    "decisionbench",
+    "deltacata",
+    "denet",
+    "ergo",
+    "hapscore",
+    "pgllm",
+    "zjutpatent",
+    "acenet",
+    "aikisol",
+    "aster",
+    "njtech",
+    "prosolnet",
+    "proteinttt",
+    "vesm",
+    "aliquome",
+    "cyp71review",
+    "efficientplms",
+    "evoif",
+    "petase",
+    "p450tt",
+    "ais",
+    "graphfla",
+    "himerge",
+    "poet2",
+    "rsalor",
+    "sjtusoft",
+    "knutd",
+    "qdpr",
+    "tcmreview",
+    "cjb",
+    "medasst",
+    "s3f"
+  ],
+  "cases": [
+    {
+      "project": "VenusREM",
+      "projects": [
+        "VenusREM",
+        "ProSST"
+      ],
+      "id": "lazarca",
+      "subject": "Carbonic anhydrase",
+      "label": [
+        "4,365",
+        "4,365"
+      ],
+      "measure": [
+        "Variants measured",
+        "个实测变体"
+      ],
+      "title": "Machine learning guided cell-free expression maps the biochemical landscape of carbonic anhydrase",
+      "byline": "John T. Lazar, Evan Komp, Irene Martinez, Kyle S. Zolkin, Pascal Notin, Samer Saleh, Grant M. Landwehr, Kyung G. Kim, Anru Tian, Benjamin A. Shapero, Ashty S. Karim, Debora S. Marks, Gregg T. Beckham, Michael C. Jewett",
+      "venue": "bioRxiv",
+      "year": 2026,
+      "article": "https://www.biorxiv.org/content/10.64898/2026.07.07.736810v1.full",
+      "citation": [
+        "bioRxiv v1 · DOI 10.64898/2026.07.07.736810 · Abstract and Fig. 2G–H, Spearman ρ",
+        "bioRxiv v1 · DOI 10.64898/2026.07.07.736810 · Abstract and Fig. 2G–H, Spearman ρ"
+      ],
+      "note": [
+        "The authors collected the measurements themselves. Figure 2 reports rank agreement for both models on the same dataset. This preprint counts once.",
+        "这是团队自行测得的新数据。图 2 在同一批数据上比较了两个模型的排序表现。这篇预印本只计一次。"
+      ],
+      "body": [
+        "Lazar and colleagues tested 4,365 carbonic anhydrase variants. Comparing the model rankings with the new measurements yielded Spearman correlations of 0.355 for VenusREM and 0.235 for ProSST.",
+        "Lazar 等人实测了 4,365 个碳酸酐酶变体。将模型排序与这批实测数据对照，VenusREM 的 Spearman 相关系数为 0.355，ProSST 为 0.235。"
+      ],
+      "type": "wet",
+      "kind": "wet",
+      "validation": "wet",
+      "featured": true
+    },
+    {
+      "project": "ProtSSN",
+      "id": "cytotape",
+      "subject": "CytoTape",
+      "label": [
+        "3 weeks",
+        "3 周"
+      ],
+      "measure": [
+        "Longest recording",
+        "最长记录时间"
+      ],
+      "author": "Zheng",
+      "citation": [
+        "Abstract and Methods, CytoTape design",
+        "摘要和方法中的 CytoTape 设计部分"
+      ],
+      "body": [
+        "Zheng and colleagues used ProtSSN and CPDiffusion to design CytoTape. The recorder tracked changes in gene regulation for up to three weeks.",
+        "Zheng 等人用 ProtSSN 和 CPDiffusion 设计了 CytoTape。实验中，这套系统连续记录基因调控变化的时间最长达三周。"
+      ],
+      "note": [
+        "The recording time describes the whole system. Two authors also contributed to the ProtSSN paper.",
+        "记录时长是整套系统的表现。两位作者也参与了 ProtSSN 论文。"
+      ],
+      "glyph": "calendar",
+      "venue": "Nature",
+      "year": 2026,
+      "doi": "10.1038/s41586-026-10156-9",
+      "article": "https://www.nature.com/articles/s41586-026-10156-9",
+      "title": "Scalable and multiplexed recorders of gene regulation dynamics across weeks",
+      "byline": "Lirong Zheng et al.",
+      "type": "journal",
+      "validation": "wet",
+      "kind": "wet",
+      "projects": [
+        "ProtSSN"
+      ],
+      "featured": true
+    },
+    {
+      "project": "VenusFactory",
+      "id": "fdca",
+      "subject": "EcALDH · FDCA",
+      "label": [
+        "94.8%",
+        "94.8%"
+      ],
+      "measure": [
+        "Overall FDCA molar yield",
+        "FDCA 总摩尔收率"
+      ],
+      "author": "Cui",
+      "venue": "Bioresource Technology",
+      "year": 2026,
+      "article": "https://doi.org/10.1016/j.biortech.2026.134989",
+      "citation": [
+        "Abstract and article preview, EcALDH analysis",
+        "论文摘要及原文预览中的 EcALDH 分析"
+      ],
+      "body": [
+        "Cui’s team compared EcALDH variants on the VenusFactory platform. With additional changes to the production process, they measured a 94.8% molar yield of FDCA.",
+        "Cui 等人用 VenusFactory 平台比较 EcALDH 变体。团队还改进了生产流程，最终测得 FDCA 的总摩尔收率为 94.8%。"
+      ],
+      "note": [
+        "The authors calculated yield relative to the HMF input. This figure describes the process as a whole.",
+        "论文按投入的 HMF 计算摩尔收率。这个数值衡量的是整个生产流程。"
+      ],
+      "glyph": "yield",
+      "doi": "10.1016/j.biortech.2026.134989",
+      "title": "Multi-dimensional metabolic engineering and enzyme engineering in Escherichia coli for highly efficient biosynthesis of 2,5-furandicarboxylic acid",
+      "byline": "Cui Y, Zhang P, Miao R, Zhao M, Fan L, Li X, Qiu Y, Deng C, Zhao L.",
+      "type": "journal",
+      "validation": "wet",
+      "kind": "wet",
+      "projects": [
+        "VenusFactory"
+      ],
+      "featured": false
+    },
+    {
+      "id": "hong",
+      "project": "ProtSSN",
+      "subject": "Hong et al.",
+      "venue": "Nature Communications",
+      "author": "Hong",
+      "year": 2026,
+      "title": "High-diversity base mutagenesis via simultaneous adenine, cytosine and guanine editing",
+      "doi": "10.1038/s41467-026-76020-6",
+      "article": "https://doi.org/10.1038/s41467-026-76020-6",
+      "byline": "Hong M, Luan C, Yuan M, Huang H, Guo X, Meng D, Huang M, Xu Y, Zhao S, Chen K, Chen J, Li D, Chen L.",
+      "type": "journal",
+      "citation": [
+        "Supplementary Fig. 20",
+        "补充图 20"
+      ],
+      "label": [
+        "42",
+        "42"
+      ],
+      "measure": [
+        "Variants tested",
+        "受测变体"
+      ],
+      "body": [
+        "Hong and colleagues tested 42 variants with guidance from ProtSSN. Some individual measurements exceeded the reference, but the authors found no significant reduction in dependence on sequence context.",
+        "Hong 等人参考 ProtSSN 的预测，测试了 42 个变体。部分变体在单项测量中超过了参照值，但作者发现，编辑效果对序列背景的依赖并未显著减弱。"
+      ],
+      "note": [
+        "The paper reports results for each measurement separately. It gives no common threshold or overall hit count for these 42 variants.",
+        "论文分别报告了各项读数，没有给这 42 个变体设统一的阳性阈值，也没有报告总阳性数。"
+      ],
+      "glyph": "grid",
+      "figure": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13518996.1/41467_2026_76020_MOESM1_ESM.pdf#page=26",
+      "validation": "wet",
+      "kind": "wet",
+      "projects": [
+        "ProtSSN"
+      ],
+      "featured": false
+    },
+    {
+      "id": "malic",
+      "project": "ProSST",
+      "subject": "Malic enzyme",
+      "cn": "苹果酸酶",
+      "venue": "CN121991907A",
+      "author": "Li",
+      "year": 2026,
+      "title": "一种苹果酸酶突变体及其应用",
+      "article": "https://patents.google.com/patent/CN121991907A/zh",
+      "byline": "李柯铖、蒲中机、管佳明、来关学",
+      "type": "patent",
+      "citation": [
+        "Published patent application, Fig. 1 and reported results",
+        "专利申请公开文本，图 1 及有益效果"
+      ],
+      "label": [
+        "1.46×",
+        "1.46×"
+      ],
+      "measure": [
+        "Efficiency vs. wild type",
+        "催化效率相对于野生型"
+      ],
+      "body": [
+        "Li and colleagues used four models, including ProSST. Their patent application reports a catalytic efficiency 1.46 times that of the wild-type enzyme.",
+        "李柯铖等人使用了包括 ProSST 在内的四个模型。专利申请中报告，苹果酸酶的实测催化效率为野生型的 1.46 倍。"
+      ],
+      "note": [
+        "The source is a patent application published on May 8, 2026. The authors report the combined result of the study.",
+        "申请于 2026 年 5 月 8 日公开。该数值来自申请人的实验报告，反映多个模型参与的整体结果。"
+      ],
+      "glyph": "bars1",
+      "validation": "wet",
+      "kind": "wet",
+      "projects": [
+        "ProSST"
+      ],
+      "featured": false
+    },
+    {
+      "project": "ProSST",
+      "projects": [
+        "ProSST"
+      ],
+      "id": "malicpu",
+      "subject": "Malic enzyme · Pu et al.",
+      "label": [
+        "1.35×",
+        "1.35×"
+      ],
+      "measure": [
+        "Activity vs. wild type",
+        "催化活性相对野生型"
+      ],
+      "title": "一种苹果酸酶突变体及其应用",
+      "byline": "蒲中机、李柯铖、杨丽芳、管佳明",
+      "venue": "CN121950737A",
+      "year": 2026,
+      "article": "https://patents.google.com/patent/CN121950737A/zh",
+      "citation": [
+        "CN121950737A · 2026-05-01 · 说明书“具体实施方式”四种模型、“发明内容”1.35 倍；申请号 CN202610091652.3A。",
+        "CN121950737A · 2026-05-01 · 说明书“具体实施方式”四种模型、“发明内容”1.35 倍；申请号 CN202610091652.3A。"
+      ],
+      "note": [
+        "This application and CN121991907A share an applicant and several inventors. The two filings report different measurements and count as separate public records from one team.",
+        "与 CN121991907A 来自同一申请人，部分发明人重合。两份申请报告的实测结果不同，按公开来源分别收录，来自同一团队。"
+      ],
+      "body": [
+        "Pu and colleagues used ProSST alongside three other models. Their patent application reports a measured activity of 1.35 times that of the wild type.",
+        "蒲中机等人使用了包括 ProSST 在内的四个模型。专利申请报告的实测催化活性为野生型的 1.35 倍。"
+      ],
+      "type": "wet",
+      "kind": "wet",
+      "validation": "wet",
+      "featured": false
+    },
+    {
+      "project": "ProSST",
+      "id": "mscct",
+      "subject": "MsCCT",
+      "label": [
+        "2.4×",
+        "2.4×"
+      ],
+      "measure": [
+        "Activity vs. wild type",
+        "催化活性相对于野生型"
+      ],
+      "author": "Zhang",
+      "citation": [
+        "Abstract and highlights",
+        "论文摘要和研究亮点"
+      ],
+      "body": [
+        "Zhang and colleagues used ProSST alongside ProGen and SaProt to assess MsCCT variants. The team measured 2.4 times the catalytic activity of the wild-type enzyme.",
+        "Zhang 等人结合 ProSST、ProGen 和 SaProt 评估 MsCCT 变体。改造后，酶的实测催化活性达到野生型的 2.4 倍。"
+      ],
+      "note": [
+        "The comparison is for the enzyme’s catalytic activity. The paper reports the final product yield separately.",
+        "这里比较的是酶的催化活性，论文另行报告了最终产量。"
+      ],
+      "glyph": "bars2",
+      "venue": "Chemical Engineering Journal",
+      "year": 2026,
+      "doi": "10.1016/j.cej.2026.178324",
+      "article": "https://www.sciencedirect.com/science/article/pii/S1385894726057852",
+      "title": "AI-guided evolution of membrane-associated cytidylyltransferase and systems metabolic engineering enable high-titer CDP-choline biosynthesis",
+      "byline": "Xinran Zhang, Shaomei Yang, Tengteng Wang, Shouying Fu, Jiaxin Yu, Menglei Xia, Yunju Zhang, Qinyuan Ma, Xiuzhen Gao",
+      "type": "journal",
+      "validation": "wet",
+      "kind": "wet",
+      "projects": [
+        "ProSST"
+      ],
+      "featured": false
+    },
+    {
+      "project": "VenusREM",
+      "id": "prizm",
+      "subject": "PRIZM · TOGT1_1",
+      "label": [
+        "3 / 7",
+        "3 / 7"
+      ],
+      "measure": [
+        "More active than wild type",
+        "活性超过野生型"
+      ],
+      "author": "Harding-Larsen",
+      "venue": "Bioinformatics Advances",
+      "year": 2026,
+      "article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13760221/",
+      "citation": [
+        "Results and the TOGT1_1 activity comparison",
+        "结果部分及 TOGT1_1 活性对比图"
+      ],
+      "body": [
+        "The PRIZM team used VenusREM scores to choose TOGT1_1 variants for testing. Three of seven beat the wild type. The best showed about 20% higher activity.",
+        "PRIZM 团队参考 VenusREM 评分，选了 7 个 TOGT1_1 变体做实验。3 个变体的活性超过野生型，最高的一个高出约 20%。"
+      ],
+      "note": [
+        "The paper reports the best of the seven at 119.9% of wild-type activity.",
+        "论文报告的最高相对活性为野生型的 119.9%，这里展示的是最佳值。"
+      ],
+      "glyph": "hits7",
+      "doi": "10.1093/bioadv/vbag299",
+      "title": "PRIZM: combining low-N data and zero-shot models to design enhanced protein variants",
+      "byline": "Harding-Larsen D, Lax BM, Escorial García M, Mendonça C, Mejia-Otalvaro F, Welner DH, Mazurenko S.",
+      "type": "journal",
+      "validation": "wet",
+      "kind": "wet",
+      "projects": [
+        "VenusREM"
+      ],
+      "featured": false
+    },
+    {
+      "id": "tus",
+      "project": "ProSST",
+      "subject": "ACCD · TUS-Japan",
+      "venue": "iGEM",
+      "author": "TUS-Japan",
+      "year": 2026,
+      "title": "Model | ACCD Anchoring · TUS-Japan",
+      "article": "https://2026.igem.wiki/tus-japan/model/accd/",
+      "byline": "TUS-Japan",
+      "type": "computation",
+      "citation": [
+        "Team model report, section 4.2",
+        "项目建模报告第 4.2 节"
+      ],
+      "label": [
+        "31",
+        "31"
+      ],
+      "measure": [
+        "Candidates ranked",
+        "个候选参与排序"
+      ],
+      "body": [
+        "TUS-Japan used ProSST as one of several ways to rank 31 ACCD candidates. The team published the ranking in its modeling report.",
+        "TUS-Japan 在 ACCD 项目中将 ProSST 用于 31 个候选的排序。团队公开了模型评估的依据。"
+      ],
+      "note": [
+        "The count is the number ranked. The report does not establish an experimental hit rate for ProSST.",
+        "31 是参与计算排序的候选数量，不能换算成湿实验阳性率。"
+      ],
+      "glyph": "grid",
+      "validation": "dry",
+      "kind": "analysis",
+      "projects": [
+        "ProSST"
+      ],
+      "featured": false
+    },
+    {
+      "project": "VenusX",
+      "projects": [
+        "VenusX"
+      ],
+      "id": "bioblobs",
+      "subject": "BioBlobs",
+      "label": [
+        "0.747",
+        "0.747"
+      ],
+      "measure": [
+        "Motif AUROC",
+        "Motif 任务 AUROC"
+      ],
+      "title": "BioBlobs: Unsupervised Discovery of Functional Substructures",
+      "byline": "Xin Wang, Kaiwen Shi, Carlos Oliver",
+      "venue": "NeurIPS",
+      "year": 2026,
+      "article": "https://arxiv.org/abs/2510.01632v4",
+      "citation": [
+        "arXiv:2510.01632v4 · Table 2, p. 7 · SaProt-650M, AUROC, Motif",
+        "arXiv:2510.01632v4 · Table 2, p. 7 · SaProt-650M, AUROC, Motif"
+      ],
+      "note": [
+        "Table 2 gives means across three seeds. The score belongs to BioBlobs without seed alignment. VenusX supplied the benchmark.",
+        "表 2 报告 3 次不同随机种子的均值。这里取未加种子对齐的 BioBlobs 一行。VenusX 是这次评测使用的基准。"
+      ],
+      "body": [
+        "Wang and colleagues evaluated BioBlobs on all four VenusX site-localization datasets. On Motif, BioBlobs with SaProt-650M scored 0.747 AUROC, compared with 0.678 for attention pooling.",
+        "Wang 等用 VenusX 的 4 个数据集评测 BioBlobs 定位功能位点的能力。在 Motif 上，同样使用 SaProt-650M，BioBlobs 和注意力池化的 AUROC 分别为 0.747 和 0.678。"
+      ],
+      "type": "analysis",
+      "kind": "analysis",
+      "validation": "dry",
+      "figure": "https://arxiv.org/pdf/2510.01632v4#page=7",
+      "featured": true
+    },
+    {
+      "project": "VenusREM",
+      "projects": [
+        "VenusREM",
+        "ProSST"
+      ],
+      "id": "decisionbench",
+      "subject": "DecisionBench",
+      "label": [
+        "0.536",
+        "0.536"
+      ],
+      "measure": [
+        "Mean |ρ| · VenusREM",
+        "VenusREM 平均 |ρ|"
+      ],
+      "title": "Decision benchmarking reveals when protein foundation models add experimental value",
+      "byline": "Wenze Ding, Chenlin Lu, Yao Li, Haipeng Gong, Zhiyong Wang",
+      "venue": "bioRxiv",
+      "year": 2026,
+      "article": "https://www.biorxiv.org/content/10.64898/2026.10.13.758966v1.full",
+      "citation": [
+        "bioRxiv v1 (20 Oct 2026) · Fig. 2a,b and Supplementary Table 5 · DOI 10.64898/2026.10.13.758966",
+        "bioRxiv v1 (20 Oct 2026) · Fig. 2a,b and Supplementary Table 5 · DOI 10.64898/2026.10.13.758966"
+      ],
+      "note": [
+        "This retrospective analysis used existing scores. The paper averages absolute correlations, so these values differ from benchmarks that average signed correlations.",
+        "这项回顾性分析使用已有评分。文中先取相关系数的绝对值再平均，与直接平均带符号相关系数的榜单口径不同。"
+      ],
+      "body": [
+        "Ding and colleagues compared 95 predictors across 217 ProteinGym assays. VenusREM and ProSST-2048 led the global ranking by mean absolute Spearman correlation at 0.536 and 0.523.",
+        "Ding 等人利用 ProteinGym 的 217 项测试比较了 95 个预测器。按 Spearman 相关系数绝对值的均值排名，VenusREM 和 ProSST-2048 分列前两位，分别为 0.536 和 0.523。"
+      ],
+      "type": "analysis",
+      "kind": "analysis",
+      "validation": "dry",
+      "featured": false
+    },
+    {
+      "project": "ProSST",
+      "projects": [
+        "ProSST"
+      ],
+      "id": "deltacata",
+      "subject": "DeltaCata",
+      "label": [
+        "3",
+        "3"
+      ],
+      "measure": [
+        "DMS datasets",
+        "组 DMS 数据"
+      ],
+      "title": "Effective enzyme engineering through modeling kinetic parameter changes upon mutations with geometric deep learning",
+      "byline": "Qianmu Yuan, Mingming Zhu, Pei Xu, Jiahua Rao, Lichuang Cao, Jianzhong Liu, Yutong Lu, Yuedong Yang",
+      "venue": "Nature Communications",
+      "year": 2026,
+      "article": "https://doi.org/10.1038/s41467-026-79287-x",
+      "citation": [
+        "Fig. 6b–d, Supplementary Table 8 · https://www.nature.com/articles/s41467-026-79287-x_reference.pdf",
+        "Fig. 6b–d, Supplementary Table 8 · https://www.nature.com/articles/s41467-026-79287-x_reference.pdf"
+      ],
+      "note": [
+        "The comparison in Fig. 6b–d is computational. The paper’s separate laboratory study tested DeltaCata.",
+        "图 6b–d 展示的是计算评测。文中的另一项湿实验验证的是 DeltaCata，因此这里只计入干实验。"
+      ],
+      "body": [
+        "Yuan and colleagues included ProSST as a baseline on three published deep mutational scanning datasets. Figure 6 compares the models side by side.",
+        "Yuan 等人在三组已发表的深度突变扫描数据上比较多种模型，图 6 单独给出了 ProSST 的表现。"
+      ],
+      "type": "analysis",
+      "kind": "analysis",
+      "validation": "dry",
+      "featured": false
+    },
+    {
+      "project": "ProtSSN",
+      "projects": [
+        "ProtSSN"
+      ],
+      "id": "denet",
+      "subject": "DENet",
+      "label": [
+        "45",
+        "45"
+      ],
+      "measure": [
+        "DMS datasets",
+        "组 DMS 数据"
+      ],
+      "title": "Navigating high-order protein fitness landscapes via deep learning on directed evolution trajectories",
+      "byline": "Chengzhi Song, Liang Ma, Lingfeng Xue, Yingfan Xu, Qihan Zhang, Yuxi Liu, Chen Song, Yihan Lin",
+      "venue": "PNAS",
+      "year": 2026,
+      "article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13229225/",
+      "citation": [
+        "PNAS 123(22) · Fig. 2D · DOI 10.1073/pnas.2520561123",
+        "PNAS 123(22) · Fig. 2D · DOI 10.1073/pnas.2520561123"
+      ],
+      "note": [
+        "Figure 2D compares rankings across existing datasets. Other experiments in the same paper do not count as additional tests of ProtSSN.",
+        "图 2D 使用已有数据比较模型排序。文中其他实验不作为 ProtSSN 的额外实测记录。"
+      ],
+      "body": [
+        "Song and colleagues benchmarked DENet against five baselines on 45 deep mutational scanning datasets. ProtSSN and SaProt were the two unsupervised baselines.",
+        "Song 等人在 45 组深度突变扫描数据上，将 DENet 与五种基线模型进行了比较。ProtSSN 和 SaProt 是其中两种无监督模型。"
+      ],
+      "type": "analysis",
+      "kind": "analysis",
+      "validation": "dry",
+      "featured": false
+    },
+    {
+      "id": "ergo",
+      "project": "VenusFactory",
+      "subject": "GreenErgo · Egt1",
+      "venue": "iGEM",
+      "author": "SZSAIS-BaoAn",
+      "year": 2026,
+      "title": "Model | GreenErgo · SZSAIS-BaoAn",
+      "article": "https://2026.igem.wiki/szsais-baoan/model",
+      "byline": "SZSAIS-BaoAn",
+      "type": "computation",
+      "citation": [
+        "Team modeling report, Egt1",
+        "团队建模报告中关于 Egt1 的部分"
+      ],
+      "label": [
+        "Egt1",
+        "Egt1"
+      ],
+      "measure": [
+        "Model assessment",
+        "模型评估"
+      ],
+      "body": [
+        "The GreenErgo team drew on VenusFactory and MatVenus predictions in its assessment of Egt1. The team also consulted published studies.",
+        "GreenErgo 团队在评估 Egt1 时参考了 VenusFactory 和 MatVenus 的预测，并结合已有文献进行判断。"
+      ],
+      "note": [
+        "The team documents its use of the platform. No experimental gain is attributed to VenusFactory here.",
+        "原文能确认平台用途，尚未核实可单独归给平台的实测增益。"
+      ],
+      "glyph": "grid",
+      "validation": "dry",
+      "kind": "analysis",
+      "projects": [
+        "VenusFactory"
+      ],
+      "featured": false
+    },
+    {
+      "id": "hapscore",
+      "project": "ProSST",
+      "subject": "HapScoreDB",
+      "venue": "Nucleic Acids Research",
+      "author": "Mazza",
+      "year": 2026,
+      "title": "HapScoreDB: a database of protein language model functional scores for haplotype-resolved protein sequences",
+      "doi": "10.1093/nar/gkaf1184",
+      "article": "https://doi.org/10.1093/nar/gkaf1184",
+      "byline": "Mazza F, Gastaldello F, Dalfovo D, Lattanzi G, Romanel A.",
+      "type": "computation",
+      "citation": [
+        "Abstract and functional scoring",
+        "摘要及功能评分部分"
+      ],
+      "label": [
+        "130k+",
+        "13 万+"
+      ],
+      "measure": [
+        "Protein sequences",
+        "条蛋白序列"
+      ],
+      "body": [
+        "HapScoreDB used ProSST, ESM-2 and PoET to score more than 130,000 distinct protein sequences representing human haplotypes.",
+        "HapScoreDB 收录了超过 13 万条不同的人类单倍型蛋白序列。Mazza 等人用 ProSST、ESM-2 和 PoET 分别为这些序列打分。"
+      ],
+      "note": [
+        "This is the size of the database. Scores are computational predictions.",
+        "数字表示数据库规模。库中记录的是模型预测分数。"
+      ],
+      "glyph": "grid",
+      "validation": "dry",
+      "kind": "analysis",
+      "projects": [
+        "ProSST"
+      ],
+      "featured": false
+    },
+    {
+      "project": "VenusREM",
+      "projects": [
+        "VenusREM"
+      ],
+      "id": "pgllm",
+      "subject": "PG-LLM",
+      "label": [
+        "0.523",
+        "0.523"
+      ],
+      "measure": [
+        "VenusREM · Spearman ρ",
+        "VenusREM 的 ρ"
+      ],
+      "title": "PG-LLM: Benchmarking General-Purpose Language Models for Protein Variant Ranking",
+      "byline": "Rohit Arora, Leo Tianlai Chen, Melissa Du, Debora S. Marks, George M. Church",
+      "venue": "bioRxiv",
+      "year": 2026,
+      "article": "https://www.biorxiv.org/content/10.64898/2026.07.27.741045v2.full.pdf",
+      "citation": [
+        "bioRxiv v2 (3 Aug 2026) · abstract, p. 4 and p. 14 (shared assays) · DOI 10.64898/2026.07.27.741045",
+        "bioRxiv v2 (3 Aug 2026) · abstract, p. 4 and p. 14 (shared assays) · DOI 10.64898/2026.07.27.741045"
+      ],
+      "note": [
+        "The authors compared published predictor scores with LLM results. The 40 counts assays where Opus 5 had a higher correlation, not the number of individual variants.",
+        "团队用已有预测分数和通用大模型的输出做比较。40 指的是 Opus 5 排序相关性更高的测试数，统计单位为测试项目。"
+      ],
+      "body": [
+        "Arora and colleagues used VenusREM as a reference for general-purpose language models. They report a Spearman correlation of 0.523 for VenusREM. Opus 5 ranked higher on 40 of 188 shared assays.",
+        "Arora 等人把通用大模型与专用模型放在同一评测中。VenusREM 的 Spearman 相关系数为 0.523。在双方都参加的 188 项测试中，Opus 5 有 40 项得分更高。"
+      ],
+      "type": "analysis",
+      "kind": "analysis",
+      "validation": "dry",
+      "featured": false
+    },
+    {
+      "project": "VenusREM",
+      "projects": [
+        "VenusREM"
+      ],
+      "id": "zjutpatent",
+      "subject": "VenusMutHub · ZJUT",
+      "label": [
+        "0.321",
+        "0.321"
+      ],
+      "measure": [
+        "Authors’ method · ρ",
+        "专利方法的 ρ"
+      ],
+      "title": "一种蛋白质突变预测方法和装置",
+      "byline": "赵猛、瞿洋、黄国兴、郑建萍、钱四化",
+      "venue": "CN121789773B",
+      "year": 2026,
+      "article": "https://patents.google.com/patent/CN121789773B/zh",
+      "citation": [
+        "CN121789773B · 2026-07-28 · 表二及说明，VenusMutHub / VenusREM",
+        "CN121789773B · 2026-07-28 · 表二及说明，VenusMutHub / VenusREM"
+      ],
+      "note": [
+        "Table 2 and its discussion identify VenusREM as a baseline. The patent text does not establish whether the authors reran VenusREM.",
+        "表二及其说明列出了 VenusREM 作为对照。公开文本未说明团队是否重跑了 VenusREM，故标记为计算对比。"
+      ],
+      "body": [
+        "Zhao and colleagues included VenusREM in a comparison on VenusMutHub. Their own model scored 0.321 by Spearman correlation.",
+        "赵猛等人在 VenusMutHub 上比较了包括 VenusREM 在内的多种模型。他们在专利中报告，自研模型的 Spearman 相关系数为 0.321。"
+      ],
+      "type": "analysis",
+      "kind": "analysis",
+      "validation": "dry",
+      "featured": false
+    },
+    {
+      "project": "PETA",
+      "projects": [
+        "PETA",
+        "VenusFactory"
+      ],
+      "id": "acenet",
+      "subject": "ACENet",
+      "label": [
+        "4",
+        "4"
+      ],
+      "measure": [
+        "PETA models",
+        "个 PETA 模型"
+      ],
+      "title": "ACENet: a graph neural network for predicting enzyme pHmin using structure and sequence insights",
+      "byline": "Shantong Hu, Tong Pan, Jiayu Wang, Huan Yee Koh, Zhikang Wang, Yumeng Zhang, Lingxuan Zhu, Zhuoqian Li, Geoffrey I. Webb, Jiangning Song, Guimin Zhang",
+      "venue": "bioRxiv",
+      "year": 2026,
+      "article": "https://www.biorxiv.org/content/10.64898/2026.03.11.711222v1.full.pdf#page=24",
+      "citation": [
+        "§4.3.3, Comparative Model Analysis · Fig. 2D · bioRxiv v1",
+        "§4.3.3, Comparative Model Analysis · Fig. 2D · bioRxiv v1"
+      ],
+      "note": [
+        "Section 4.3.3 lists two BPE and two Unigram models. Figure 2D shows the two test splits. This single study used both PETA and VenusFactory.",
+        "第 4.3.3 节列出两种 BPE 和两种 Unigram 模型。图 2D 列出两组测试结果。这项研究同时使用 PETA 和 VenusFactory，合计为一个案例。"
+      ],
+      "body": [
+        "Hu and colleagues used VenusFactory to compare four PETA models with ACENet. They reported each model’s rank correlation on both the full test set and a low-similarity subset.",
+        "Hu 等通过 VenusFactory 重跑了 4 个 PETA 模型，与 ACENet 对比。论文分别在完整测试集和低相似度子集上报告了各模型的秩相关系数。"
+      ],
+      "type": "rerun",
+      "kind": "rerun",
+      "validation": "dry",
+      "featured": false
+    },
+    {
+      "project": "ProtSolM",
+      "projects": [
+        "ProtSolM"
+      ],
+      "id": "aikisol",
+      "subject": "Aiki-Sol",
+      "label": [
+        "8,474",
+        "8,474"
+      ],
+      "measure": [
+        "Proteins scored",
+        "个蛋白参与重测"
+      ],
+      "title": "Protein solubility depends on centrifugation: Aiki-Sol, a per-regime predictor for E. coli",
+      "byline": "Riya Rajagopalan, Radheesh Sharma Meda, Shankar Shastry, Venkatesh Mysore",
+      "venue": "bioRxiv",
+      "year": 2026,
+      "article": "https://www.biorxiv.org/content/10.64898/2026.05.14.725067v1.full.pdf#page=3",
+      "citation": [
+        "§2.1 · Table 1, ProtSolM (fold 0 partial), notes c–d · bioRxiv v1",
+        "§2.1 · Table 1, ProtSolM (fold 0 partial), notes c–d · bioRxiv v1"
+      ],
+      "note": [
+        "Table 1 labels the ProtSolM row as a partial evaluation of fold 0, with a pooled AUC of 0.655 ± 0.006. This number covers only the scored subset.",
+        "表 1 脚注明确指出，ProtSolM 只在第 0 折的部分样本上重跑。合并 AUC 为 0.655 ± 0.006，不能当作完整五折结果。"
+      ],
+      "body": [
+        "The Aiki-Sol team ran the released ProtSolM model on 8,474 proteins. The pooled AUC was 0.655 across the subset they tested.",
+        "Aiki-Sol 团队用公开的 ProtSolM 模型重新评估了 8,474 个蛋白。合并这批样本后，AUC 为 0.655。"
+      ],
+      "type": "rerun",
+      "kind": "rerun",
+      "validation": "dry",
+      "featured": false
+    },
+    {
+      "project": "ProSST",
+      "projects": [
+        "ProSST"
+      ],
+      "id": "aster",
+      "subject": "Aster · ProteinGym",
+      "label": [
+        "0.524",
+        "0.524"
+      ],
+      "measure": [
+        "Mean Spearman",
+        "平均 Spearman"
+      ],
+      "title": "Scaling Autonomous Research to Thousands of Agents",
+      "byline": "Emmett Bicker & Olivia Long",
+      "venue": "Aster",
+      "year": 2026,
+      "article": "https://www.asterlab.ai/research/scaling_autonomous_research_to_thousands_of_agents",
+      "citation": [
+        "Effectively coordinating thousands of agents · ProteinGym",
+        "Effectively coordinating thousands of agents · ProteinGym"
+      ],
+      "note": [
+        "The higher number belongs to Aster’s scoring method. This is a team report.",
+        "0.524 是 Aster 调整评分方式后的结果，来自团队技术报告。"
+      ],
+      "body": [
+        "Aster started with a frozen ProSST model on ProteinGym. Its mean Spearman score went from 0.507 to 0.524 in the team’s evaluation.",
+        "Aster 在 ProteinGym 上测试了冻结权重的 ProSST。团队报告，调整评分方式后，平均 Spearman 相关系数从 0.507 升至 0.524。"
+      ],
+      "type": "rerun",
+      "kind": "rerun",
+      "validation": "dry",
+      "featured": false
+    },
+    {
+      "project": "ProtSSN",
+      "projects": [
+        "ProtSSN"
+      ],
+      "id": "njtech",
+      "subject": "NJTECH-CHINA-A",
+      "label": [
+        "24",
+        "24"
+      ],
+      "measure": [
+        "Proteins evaluated",
+        "评测蛋白数"
+      ],
+      "title": "Model · NJTECH-CHINA-A",
+      "byline": "NJTECH-CHINA-A",
+      "venue": "iGEM",
+      "year": 2026,
+      "article": "https://2026.igem.wiki/njtech-china-a/model",
+      "citation": [
+        "Results · Matched Comparison and Base Model Selection, Fig. 2",
+        "Results · Matched Comparison and Base Model Selection, Fig. 2"
+      ],
+      "note": [
+        "The team reported a protein-level macro average of 0.992938 for the ensemble.",
+        "原文中三模型组合的宏平均绝对误差为 0.992938。"
+      ],
+      "body": [
+        "NJTECH compared 11 configurations on the same 24 proteins. The three-model ensemble that included ProtSSN had a mean absolute error of 0.993.",
+        "NJTECH-CHINA-A在同一组 24 个蛋白上对比了 11 种配置。包含 ProtSSN 的三模型组合，按蛋白平均的绝对误差为 0.993。"
+      ],
+      "type": "rerun",
+      "kind": "rerun",
+      "validation": "dry",
+      "featured": false
+    },
+    {
+      "project": "ProtSolM",
+      "projects": [
+        "ProtSolM"
+      ],
+      "id": "prosolnet",
+      "subject": "ProSolNet",
+      "label": [
+        "0.801",
+        "0.801"
+      ],
+      "measure": [
+        "Test F1",
+        "测试集 F1"
+      ],
+      "title": "Integrating multimodal features with deep learning for protein solubility prediction",
+      "byline": "Zechen Wang, Lai Heng Tan, Liangzhen Zheng, Jagath C. Rajapakse, Yuguang Mu",
+      "venue": "Journal of Cheminformatics",
+      "year": 2026,
+      "article": "https://link.springer.com/article/10.1186/s13321-026-01225-2",
+      "citation": [
+        "Fig. 2a, c, e, g · Methods, Baseline protocol · ref. 21",
+        "Fig. 2a, c, e, g · Methods, Baseline protocol · ref. 21"
+      ],
+      "note": [
+        "The baseline protocol specifies public inference code. Figure 2 reports the main and external test sets separately. These numbers come from the main set.",
+        "方法部分说明团队使用了公开的推理代码。图 2 分列主测试集和外部测试集，这里取主测试集。"
+      ],
+      "body": [
+        "Wang and colleagues reran ProtSolM alongside seven other baselines for ProSolNet. ProtSolM scored 0.801 on F1 and 0.794 on accuracy on their main test set.",
+        "Wang 等为评估 ProSolNet，重跑了包括 ProtSolM 在内的 8 个基线模型。ProtSolM 在主测试集上的 F1 为 0.801，准确率为 0.794。"
+      ],
+      "type": "rerun",
+      "kind": "rerun",
+      "validation": "dry",
+      "featured": true
+    },
+    {
+      "project": "ProSST",
+      "projects": [
+        "ProSST"
+      ],
+      "id": "proteinttt",
+      "subject": "ProteinTTT",
+      "label": [
+        "0.5087",
+        "0.5087"
+      ],
+      "measure": [
+        "ProSST + ProteinTTT, Spearman ρ",
+        "加入 ProteinTTT 后的 ρ"
+      ],
+      "title": "One Protein Is All You Need",
+      "byline": "Anton Bushuiev, Roman Bushuiev, Olga Pimenova, Nikola Zadorozhny, Raman Samusevich, Elisabet Manaskova, Rachel Seongeun Kim, Hannes Stärk, Jiri Sedlar, Martin Steinegger, Tomáš Pluskal, Josef Sivic",
+      "venue": "ICLR",
+      "year": 2026,
+      "article": "https://openreview.net/pdf?id=5zAde2jch7",
+      "citation": [
+        "§4.2, Table 2, Avg. Spearman · ProSST (K=2048) and ProSST + ProteinTTT. Appendix, pp. 30–31.",
+        "§4.2, Table 2, Avg. Spearman · ProSST (K=2048) and ProSST + ProteinTTT. Appendix, pp. 30–31."
+      ],
+      "note": [
+        "The authors ran the adapted model. Table 2 reports the average over five phenotype groups and lists the unmodified ProSST baseline separately.",
+        "作者实际运行了加入 ProteinTTT 的模型。表 2 按五类表型取平均，并单列原版 ProSST 的分数。"
+      ],
+      "body": [
+        "Bushuiev and colleagues tested ProteinTTT on ProSST. On ProteinGym, the average Spearman correlation rose from 0.5068 to 0.5087.",
+        "Bushuiev 等人在 ProSST 上测试了 ProteinTTT。ProteinGym 的平均 Spearman 相关系数从 0.5068 升到 0.5087。"
+      ],
+      "type": "rerun",
+      "kind": "rerun",
+      "validation": "dry",
+      "featured": false
+    },
+    {
+      "project": "ProSST",
+      "projects": [
+        "ProSST"
+      ],
+      "id": "vesm",
+      "subject": "VESM",
+      "label": [
+        "0.812",
+        "0.812"
+      ],
+      "measure": [
+        "ProSST, ClinVar AUC",
+        "ClinVar 评测 AUC"
+      ],
+      "title": "Compressing the collective knowledge of ESM into a single protein language model",
+      "byline": "Tuan Dinh, Seon-Kyeong Jang, Noah Zaitlen, Vasilis Ntranos",
+      "venue": "Nature Methods",
+      "year": 2026,
+      "article": "https://doi.org/10.1038/s41592-026-03050-9",
+      "citation": [
+        "Methods, Comparisons with state-of-the-art PLMs and VEP methods · Fig. 4a, Extended Data Fig. 5b, ProSST-2048.",
+        "Methods, Comparisons with state-of-the-art PLMs and VEP methods · Fig. 4a, Extended Data Fig. 5b, ProSST-2048."
+      ],
+      "note": [
+        "The methods list ProSST among the models the team ran directly. The values here come from the ProSST-2048 row in Extended Data Fig. 5b.",
+        "方法部分明确列出由团队重新计算分数的模型，其中包括 ProSST。两项数值均取自扩展数据图 5b 的 ProSST-2048 行。"
+      ],
+      "body": [
+        "Dinh and colleagues reran ProSST-2048 for their VESM comparison. On the ProteinGym ClinVar benchmark covering 2,227 genes, they reported an AUC of 0.812 and an AUPRC of 0.855.",
+        "Dinh 等人为评测 VESM，重新运行了 ProSST-2048。在覆盖 2,227 个基因的 ProteinGym ClinVar 基准上，ProSST 的 AUC 为 0.812，AUPRC 为 0.855。"
+      ],
+      "type": "rerun",
+      "kind": "rerun",
+      "validation": "dry",
+      "featured": true
+    },
+    {
+      "project": "ProSST",
+      "projects": [
+        "ProSST"
+      ],
+      "id": "aliquome",
+      "subject": "Aliquome · ProteinGym",
+      "label": [
+        "0.507",
+        "0.507"
+      ],
+      "measure": [
+        "Mean Spearman",
+        "平均 Spearman"
+      ],
+      "title": "ProSST (K=2048) · ProteinGym 144fe22",
+      "byline": "Aliquome",
+      "venue": "Aliquome",
+      "year": 2026,
+      "article": "https://benchmarks.rewirebio.io/database/result/vep-lit-20261014-result-pg-dms-prosst-k-2048-average-spearman/",
+      "citation": [
+        "ProteinGym 144fe22 · Average_Spearman · K=2048",
+        "ProteinGym 144fe22 · Average_Spearman · K=2048"
+      ],
+      "note": [
+        "A versioned benchmark record, counted once as a numeric citation.",
+        "这条带版本的数据库记录按数字引用收录。"
+      ],
+      "body": [
+        "Aliquome archives a ProSST score of 0.507 across 217 ProteinGym substitution assays. It links the score to a specific benchmark release.",
+        "Aliquome 收录了 ProSST 在 ProteinGym 217 项替换实验上的平均 Spearman 相关系数 0.507，并注明了对应的榜单版本。"
+      ],
+      "type": "quoted",
+      "kind": "quoted",
+      "validation": "dry",
+      "featured": false
+    },
+    {
+      "project": "ProSST",
+      "projects": [
+        "ProSST"
+      ],
+      "id": "cyp71review",
+      "subject": "CYP71 · Review",
+      "label": [
+        "≈4×",
+        "≈4×"
+      ],
+      "measure": [
+        "Result quoted in review",
+        "综述引用数值"
+      ],
+      "title": "Harnessing CYP71 Enzymes for Terpenoid Indole Alkaloid Production: A Synthetic Biology Perspective from Discovery to Application",
+      "byline": "Jiaxin Gao, Honghao Li, Yunzi Luo",
+      "venue": "Chem & Bio Engineering",
+      "year": 2026,
+      "article": "https://doi.org/10.1021/cbe.6c00087",
+      "citation": [
+        "Review · 6 Oct 2026 · ProSST / P450TT, ref. 146 · https://pubs.acs.org/cbehb5/article/doi/10.1021/cbe.6c00087/5444882",
+        "Review · 6 Oct 2026 · ProSST / P450TT, ref. 146 · https://pubs.acs.org/cbehb5/article/doi/10.1021/cbe.6c00087/5444882"
+      ],
+      "note": [
+        "The source is Wang et al. in ACS Catalysis, also listed among the wet lab cases. This review did not repeat the experiment.",
+        "数字来自湿实验区已收录的 Wang 等人的 ACS Catalysis 论文。该综述只作引用，未重做实验。"
+      ],
+      "body": [
+        "Gao and colleagues cite the P450TT study and name ProSST among the models used. They round the reported improvement to about fourfold.",
+        "Gao 等人在 CYP71 综述中介绍了 P450TT 研究，明确提到 ProSST，并将原文的提升幅度概括为约 4 倍。"
+      ],
+      "type": "quoted",
+      "kind": "quoted",
+      "validation": "dry",
+      "featured": false
+    },
+    {
+      "project": "SES-Adapter",
+      "projects": [
+        "SES-Adapter"
+      ],
+      "id": "efficientplms",
+      "subject": "Efficient protein language models",
+      "label": [
+        "3%",
+        "3%"
+      ],
+      "measure": [
+        "Mean gain cited",
+        "引用的平均提升"
+      ],
+      "title": "A Survey on Efficient Protein Language Models",
+      "byline": "Shouren Wang, Debargha Ganguly, Vinooth Rao Kulkarni, Wang Yang, Zhuoran Qiao, Daniel Blankenberg, Vipin Chaudhary, Xiaotian Han",
+      "venue": "TMLR",
+      "year": 2026,
+      "article": "https://openreview.net/forum?id=PTReuOwsXz",
+      "citation": [
+        "§4.3 · Efficient Fine-Tuning Methods, SES-Adapter · TMLR 2026, preprint 2025",
+        "§4.3 · Efficient Fine-Tuning Methods, SES-Adapter · TMLR 2026, preprint 2025"
+      ],
+      "note": [
+        "The survey quotes the results from the SES-Adapter paper. The figures describe gains over the original protein language models. The survey did not rerun the tests.",
+        "综述转引了原论文相对基础蛋白语言模型的提升幅度，未独立重跑。"
+      ],
+      "body": [
+        "Wang and colleagues cited the SES-Adapter results in their review of efficient fine-tuning. Across nine benchmarks, the original study reported a 3% gain on average and 11% at most.",
+        "Wang 等在讨论高效微调的综述中引用了 SES-Adapter 的评测结果。原研究在 9 个基准上报告的性能提升平均为 3%，最高为 11%。"
+      ],
+      "type": "quoted",
+      "kind": "quoted",
+      "validation": "dry",
+      "figure": "https://www.preprints.org/manuscript/202512.2131",
+      "featured": false
+    },
+    {
+      "project": "ProtSSN",
+      "projects": [
+        "ProtSSN",
+        "ProSST",
+        "VenusREM"
+      ],
+      "id": "evoif",
+      "subject": "EvoIF",
+      "label": [
+        "0.442",
+        "0.442"
+      ],
+      "measure": [
+        "ProtSSN, Spearman ρ",
+        "ProtSSN 的 Spearman ρ"
+      ],
+      "title": "Evolutionary profiles for protein fitness prediction",
+      "byline": "Xiaoran Jiao, Shengdong Lin, Jigang Fan, Zhanming Liang, Weian Mao, Hao Chen, Chunhua Shen",
+      "venue": "Bioinformatics",
+      "year": 2026,
+      "article": "https://doi.org/10.1093/bioinformatics/btag525",
+      "citation": [
+        "§3.2, Table 1 · ProteinGym, Spearman column, ProtSSN / ProSST (K=2048) / VenusREM.",
+        "§3.2, Table 1 · ProteinGym, Spearman column, ProtSSN / ProSST (K=2048) / VenusREM."
+      ],
+      "note": [
+        "Table 1 also reports AUC, MCC, NDCG and recall. The three baseline rows count as one source. A separate rerun of these baselines is unconfirmed.",
+        "表 1 还列出了 AUC、MCC、NDCG 和召回率。三个模型出自同一篇论文，合计一项。尚未核实作者是否重跑了这些基线。"
+      ],
+      "body": [
+        "Jiao and colleagues listed ProtSSN, ProSST and VenusREM as baselines for EvoIF. The ProteinGym table reports Spearman correlations of 0.442, 0.507 and 0.518, respectively.",
+        "Jiao 等人在评测 EvoIF 时列出了三种基线。ProtSSN、ProSST 和 VenusREM 在 ProteinGym 上的 Spearman 相关系数分别为 0.442、0.507 和 0.518。"
+      ],
+      "type": "quoted",
+      "kind": "quoted",
+      "validation": "dry",
+      "featured": false
+    },
+    {
+      "project": "ProtSolM",
+      "id": "petase",
+      "subject": "KbPETase",
+      "label": [
+        "+32 °C",
+        "+32 °C"
+      ],
+      "measure": [
+        "Melting temperature vs. IsPETase",
+        "熔解温度比 IsPETase 高"
+      ],
+      "author": "Wu",
+      "venue": "Nature Communications",
+      "year": 2025,
+      "article": "https://www.nature.com/articles/s41467-025-61599-z",
+      "citation": [
+        "Abstract and the solubility assessment citing Ref. 49",
+        "摘要及正文中引用文献 49 的溶解性评估"
+      ],
+      "body": [
+        "To find enzymes that break down PET, Wu’s team used ProtSolM to assess solubility. In a separate test, KbPETase had a melting temperature 32 °C above that of IsPETase.",
+        "Wu 等人在寻找 PET 水解酶时用 ProtSolM 评估溶解性。随后，团队实测了热稳定性，发现 KbPETase 的熔解温度比 IsPETase 高 32 °C。"
+      ],
+      "note": [
+        "ProtSolM assessed solubility. The researchers measured melting temperature separately. The two papers share a coauthor.",
+        "ProtSolM 负责溶解性预测，温度差来自另一项实测。两篇论文有共同作者。"
+      ],
+      "glyph": "temp",
+      "doi": "10.1038/s41467-025-61599-z",
+      "title": "Harnessing protein language model for structure-based discovery of highly efficient and robust PET hydrolases",
+      "byline": "Wu B, Zhong B, Zheng L, Huang R, Jiang S, Li M, Hong L, Tan P.",
+      "type": "journal",
+      "validation": "wet",
+      "kind": "wet",
+      "projects": [
+        "ProtSolM"
+      ],
+      "featured": true
+    },
+    {
+      "project": "ProSST",
+      "id": "p450tt",
+      "subject": "P450TT",
+      "label": [
+        "≈4.1×",
+        "≈4.1×"
+      ],
+      "measure": [
+        "Turnover frequency vs. M1",
+        "周转频率相对于 M1"
+      ],
+      "author": "Wang",
+      "citation": [
+        "Abstract",
+        "摘要"
+      ],
+      "body": [
+        "Wang’s team evaluated P450TT variants with ProSST, SaProt and EVmutation. The measured turnover frequency was about 4.1 times that of M1.",
+        "Wang 等人用 ProSST、SaProt 和 EVmutation 评估 P450TT 变体。实测周转频率约为 M1 对照的 4.1 倍。"
+      ],
+      "note": [
+        "The ratio comes from the two reported rates, 6.1 and 1.5. M1 is the reference for this comparison.",
+        "将论文报告的两组周转频率 6.1 和 1.5 相除，得到约 4.1 倍。论文以 M1 为对照。"
+      ],
+      "glyph": "bars4",
+      "venue": "ACS Catalysis",
+      "year": 2025,
+      "doi": "10.1021/acscatal.5c01569",
+      "article": "https://pubs.acs.org/doi/abs/10.1021/acscatal.5c01569",
+      "title": "Rational Engineering of Self-Sufficient P450s to Boost Catalytic Efficiency of Carbene-Mediated C–S Bond Formation",
+      "byline": "Binhao Wang, Tai-Ping Zhou, Yu Shen, Jie Hu, Jieyu Zhou, Jin Tang, Ruizhi Han, Guochao Xu, Ulrich Schwaneberg, Binju Wang, Ye Ni",
+      "type": "journal",
+      "validation": "wet",
+      "kind": "wet",
+      "projects": [
+        "ProSST"
+      ],
+      "featured": true
+    },
+    {
+      "project": "ProtSSN",
+      "id": "ais",
+      "subject": "SULT1A1",
+      "label": [
+        "1 / 12",
+        "1 / 12"
+      ],
+      "measure": [
+        "Higher conversion than wild type",
+        "转化效率超过野生型"
+      ],
+      "author": "AIS-China",
+      "citation": [
+        "Team report, Fig. 2.4",
+        "团队报告图 2.4"
+      ],
+      "body": [
+        "AIS-China used ProtSSN alongside other tools in its SULT1A1 project. Just one of twelve variants outperformed the wild type, reaching roughly 2.5 times its conversion efficiency.",
+        "AIS-China 团队借助 ProtSSN 等工具评估 SULT1A1 变体。12 个受测变体中只有 1 个超过野生型，转化效率约为野生型的 2.5 倍。"
+      ],
+      "note": [
+        "The numbers come from the team’s public iGEM report. This entry is counted separately from journal articles.",
+        "数据来自参赛团队公开的 iGEM 项目报告，在这里单独列出。"
+      ],
+      "glyph": "hits12",
+      "report": true,
+      "venue": "iGEM",
+      "year": 2025,
+      "article": "https://2025.igem.wiki/ais-china/engineering",
+      "title": "Engineering | AIS-China",
+      "byline": "AIS-China",
+      "type": "team report",
+      "validation": "wet",
+      "kind": "wet",
+      "projects": [
+        "ProtSSN"
+      ],
+      "featured": false
+    },
+    {
+      "project": "VenusREM",
+      "projects": [
+        "VenusREM",
+        "ProSST"
+      ],
+      "id": "graphfla",
+      "subject": "GraphFLA",
+      "label": [
+        "53%",
+        "53%"
+      ],
+      "measure": [
+        "Tasks led vs. ProSST",
+        "与 ProSST 逐项比较的领先比例"
+      ],
+      "title": "Augmenting Biological Fitness Prediction Benchmarks with Landscapes Features from GraphFLA",
+      "byline": "Mingyu Huang, Shasha Zhou, Ke Li",
+      "venue": "NeurIPS",
+      "year": 2025,
+      "article": "https://papers.neurips.cc/paper_files/paper/2025/file/323fcf83a0f26c7c04eae0d91125d518-Paper-Datasets_and_Benchmarks_Track.pdf#page=9",
+      "citation": [
+        "§4.4, Fig. 5a · VenusREM vs ProSST (K=2048), p. 9.",
+        "§4.4, Fig. 5a · VenusREM vs ProSST (K=2048), p. 9."
+      ],
+      "note": [
+        "This is a head-to-head comparison of benchmark scores. The two mean Spearman correlations were 0.518 and 0.507, respectively.",
+        "这是两种模型在同一基准上的逐项比较。两者的平均 Spearman 相关系数分别为 0.518 和 0.507。"
+      ],
+      "body": [
+        "Huang and colleagues compared VenusREM with ProSST across 217 ProteinGym tasks. VenusREM led on 53% of tasks and ProSST on 47%.",
+        "Huang 等人把 ProteinGym 的 217 项任务逐一对比。VenusREM 在 53% 的任务上领先，ProSST 在其余 47% 上领先。"
+      ],
+      "type": "analysis",
+      "kind": "analysis",
+      "validation": "dry",
+      "featured": false
+    },
+    {
+      "project": "MedChatZH",
+      "projects": [
+        "MedChatZH"
+      ],
+      "id": "himerge",
+      "subject": "Hi-Merging",
+      "label": [
+        "11.30",
+        "11.30"
+      ],
+      "measure": [
+        "Mean QA score",
+        "问答指标均分"
+      ],
+      "title": "Training-free LLM Merging for Multi-task Learning",
+      "byline": "Zichuan Fu, Xian Wu, Yejing Wang, Wanyu Wang, Shanshan Ye, Hongzhi Yin, Yi Chang, Yefeng Zheng, Xiangyu Zhao",
+      "venue": "ACL",
+      "year": 2025,
+      "article": "https://aclanthology.org/2025.acl-long.1588/",
+      "citation": [
+        "Table 10, MedChatZH column · Fig. 4 · ACL 2025",
+        "Table 10, MedChatZH column · Fig. 4 · ACL 2025"
+      ],
+      "note": [
+        "Table 10 lists 11.2958 and 8.0654 in the MedChatZH column. The authors averaged BLEU-4, ROUGE-1, ROUGE-2 and ROUGE-L. MedChatZH was the evaluation dataset here.",
+        "表 10 的 MedChatZH 一列给出 11.2958 和 8.0654。均分取自 BLEU-4、ROUGE-1、ROUGE-2 和 ROUGE-L。该研究使用了 MedChatZH 数据集。"
+      ],
+      "body": [
+        "Fu and colleagues evaluated model merging across 12 medical datasets. On MedChatZH, Hi-Merging scored 11.30 on average across four text metrics, compared with 8.07 for Qwen2-7B-Instruct.",
+        "Fu 等在 12 个医学数据集上评估模型合并方法。在 MedChatZH 数据集上，Hi-Merging 的四项文本指标均分为 11.30，Qwen2-7B-Instruct 为 8.07。"
+      ],
+      "type": "analysis",
+      "kind": "analysis",
+      "validation": "dry",
+      "figure": "https://aclanthology.org/2025.acl-long.1588.pdf#page=14",
+      "featured": false
+    },
+    {
+      "project": "VenusREM",
+      "projects": [
+        "VenusREM"
+      ],
+      "id": "poet2",
+      "subject": "PoET-2",
+      "label": [
+        "0.543",
+        "0.543"
+      ],
+      "measure": [
+        "Ensemble Spearman ρ",
+        "组合模型的 Spearman ρ"
+      ],
+      "title": "Understanding protein function with a multimodal retrieval-augmented foundation model",
+      "byline": "Timothy F. Truong Jr, Tristan Bepler",
+      "venue": "NeurIPS",
+      "year": 2025,
+      "article": "https://openreview.net/pdf?id=fKerD2AQai#page=7",
+      "citation": [
+        "§4.1.2, Table 1 · Substitutions, All, p. 7. Table 2 and Appendix D.3.",
+        "§4.1.2, Table 1 · Substitutions, All, p. 7. Table 2 and Appendix D.3."
+      ],
+      "note": [
+        "Table 1 gives the overall scores for substitutions. Table 2 shows a different pattern for variants with three or more substitutions, where PoET-2 alone scored higher than the combination.",
+        "表 1 报告替换任务的总体分数。表 2 按替换数量拆开后，含三处及以上替换的子集上，PoET-2 单独使用的分数更高。"
+      ],
+      "body": [
+        "Truong and Bepler combined PoET-2 and VenusREM scores. On the ProteinGym substitution benchmark, the ensemble reached 0.543, compared with 0.500 for PoET-2 and 0.519 for VenusREM.",
+        "Truong 和 Bepler 将 PoET-2 与 VenusREM 的分数合并。在 ProteinGym 替换任务上，两者单独的相关系数为 0.500 和 0.519，组合后达到 0.543。"
+      ],
+      "type": "analysis",
+      "kind": "analysis",
+      "validation": "dry",
+      "featured": true
+    },
+    {
+      "project": "ProSST",
+      "projects": [
+        "ProSST"
+      ],
+      "id": "rsalor",
+      "subject": "RSALOR",
+      "label": [
+        "0.522",
+        "0.522"
+      ],
+      "measure": [
+        "Mean per-assay Spearman ρ",
+        "各实验的平均 ρ"
+      ],
+      "title": "Residue conservation and solvent accessibility are (almost) all you need for predicting mutational effects in proteins",
+      "byline": "Matsvei Tsishyn, Pauline Hermans, Marianne Rooman, Fabrizio Pucci",
+      "venue": "Bioinformatics",
+      "year": 2025,
+      "article": "https://doi.org/10.1093/bioinformatics/btaf322",
+      "citation": [
+        "§4, Table 1, Overall column, footnote a · single-site substitutions.",
+        "§4, Table 1, Overall column, footnote a · single-site substitutions."
+      ],
+      "note": [
+        "The authors averaged correlations across individual assays. Table 1, note a, explains why the figures differ from the ProteinGym leaderboard.",
+        "作者先计算每个实验的相关系数，再对各实验取平均。表 1 的脚注 a 说明了该算法与 ProteinGym 榜单的差异。"
+      ],
+      "body": [
+        "Tsishyn and colleagues compared 27 models on single substitutions. ProSST-2048 was the only model to exceed RSALOR in this comparison, with a mean Spearman correlation of 0.522 versus 0.473.",
+        "Tsishyn 等人在单点替换任务中比较了 27 个模型。ProSST-2048 的平均 Spearman 相关系数为 0.522，是其中唯一超过 RSALOR（0.473）的模型。"
+      ],
+      "type": "analysis",
+      "kind": "analysis",
+      "validation": "dry",
+      "featured": false
+    },
+    {
+      "project": "ProSST",
+      "projects": [
+        "ProSST",
+        "ProtSSN"
+      ],
+      "id": "sjtusoft",
+      "subject": "SJTU-Software",
+      "label": [
+        "4",
+        "4"
+      ],
+      "measure": [
+        "Models combined",
+        "组合模型数"
+      ],
+      "title": "Model · SJTU-Software",
+      "byline": "SJTU-Software",
+      "venue": "iGEM",
+      "year": 2025,
+      "article": "https://2025.igem.wiki/sjtu-software/model",
+      "citation": [
+        "Sequence-Level Design · DMS Score Prediction Tool",
+        "Sequence-Level Design · DMS Score Prediction Tool"
+      ],
+      "note": [
+        "One project uses two of our models. The four counts the components of the tool.",
+        "该工具涉及两个收录模型，整个项目只计一次。数字 4 表示工具组合的模型数。"
+      ],
+      "body": [
+        "SJTU-Software’s DMS prediction tool combines four models. It uses ProSST and ProtSSN alongside ESM2 and SaProt.",
+        "SJTU-Software 的 DMS 预测工具整合了四个模型，其中包括 ProSST 和 ProtSSN，另外两个是 ESM2 和 SaProt。"
+      ],
+      "type": "analysis",
+      "kind": "analysis",
+      "validation": "dry",
+      "featured": false
+    },
+    {
+      "project": "ProtSSN",
+      "projects": [
+        "ProtSSN"
+      ],
+      "id": "knutd",
+      "subject": "KNUTD · ProteinGym",
+      "label": [
+        "0.467",
+        "0.467"
+      ],
+      "measure": [
+        "Mean Spearman ρ",
+        "平均 Spearman ρ"
+      ],
+      "title": "Leveraging biological experimental mutation and functional data to validate an AI-based protein design method",
+      "byline": "Wang Weiyan",
+      "venue": "KNUTD · BSc thesis",
+      "year": 2025,
+      "article": "https://er.knutd.edu.ua/handle/123456789/30926",
+      "citation": [
+        "Wang Weiyan (June 2025) · KNUTD thesis, §2.2.3, Fig. 2.1 · https://er.knutd.edu.ua/bitstream/123456789/30926/1/Leveraging%20biological%20experimental%20mutation%20and%20functional%20data%20.pdf",
+        "Wang Weiyan (June 2025) · KNUTD thesis, §2.2.3, Fig. 2.1 · https://er.knutd.edu.ua/bitstream/123456789/30926/1/Leveraging%20biological%20experimental%20mutation%20and%20functional%20data%20.pdf"
+      ],
+      "note": [
+        "Section 2.2.3 explicitly describes a reproduction and separates 148 single-substitution datasets from 69 mixed datasets. All measurements came from an existing benchmark.",
+        "论文第 2.2.3 节明确说明进行了复现，并将 148 组单点数据与 69 组混合数据分开分析。实验读数来自已有基准。"
+      ],
+      "body": [
+        "For a bachelor’s thesis at Kyiv National University of Technologies and Design, Wang reran ProtSSN on 217 ProteinGym datasets and reported a mean Spearman correlation of 0.467.",
+        "Wang Weiyan 在基辅国立技术与设计大学的本科论文中重跑了 ProtSSN，在 ProteinGym 的 217 组数据上得到 0.467 的平均 Spearman 相关系数。"
+      ],
+      "type": "rerun",
+      "kind": "rerun",
+      "validation": "dry",
+      "featured": false
+    },
+    {
+      "project": "ProSST",
+      "projects": [
+        "ProSST"
+      ],
+      "id": "qdpr",
+      "subject": "QDPR",
+      "label": [
+        "100",
+        "100"
+      ],
+      "measure": [
+        "Simulations per setting",
+        "次独立模拟／组"
+      ],
+      "title": "Quantified Dynamics-Property Relationships: Data-Efficient Protein Engineering with Machine Learning of Protein Dynamics",
+      "byline": "T. Emme Burgin",
+      "venue": "J. Chem. Inf. Model.",
+      "year": 2025,
+      "article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12606628/",
+      "citation": [
+        "Machine Learning-Guided Protein Engineering · Results and Discussion, Simulated Protein Engineering Campaigns · DOI 10.1021/acs.jcim.5c01813",
+        "Machine Learning-Guided Protein Engineering · Results and Discussion, Simulated Protein Engineering Campaigns · DOI 10.1021/acs.jcim.5c01813"
+      ],
+      "note": [
+        "The study used the existing ProSST weights. Stronger overall ranking did not consistently translate to better performance among the top-ranked candidates.",
+        "研究直接使用已有的 ProSST 权重。整体排序指标的提升没有在头部候选的表现上一致体现。"
+      ],
+      "body": [
+        "Burgin compared four approaches on two published datasets. The combination of QDPR and ProSST ranked highest by average NDCG at the end of the simulations.",
+        "Burgin 在两组公开数据上比较了四种方法。模拟结束时，QDPR 与 ProSST 的组合在两组数据上的平均排名得分（NDCG）均最高。"
+      ],
+      "type": "rerun",
+      "kind": "rerun",
+      "validation": "dry",
+      "featured": false
+    },
+    {
+      "project": "MedChatZH",
+      "projects": [
+        "MedChatZH"
+      ],
+      "id": "tcmreview",
+      "subject": "MedChatZH · systematic review",
+      "label": [
+        "21.77",
+        "21.77"
+      ],
+      "measure": [
+        "Quoted ROUGE-L",
+        "引用的 ROUGE-L"
+      ],
+      "title": "Large language models in traditional Chinese medicine: a systematic review",
+      "byline": "Zhe Chen, Hui Wang, Chengxian Li, Chunxiang Liu, Fengwen Yang, Dong Zhang, Alice Josephine Fauci, Junhua Zhang",
+      "venue": "Acupuncture and Herbal Medicine",
+      "year": 2025,
+      "article": "https://doi.org/10.1097/HM9.0000000000000143",
+      "citation": [
+        "Table 2, MedChatZH · review PDF p. 6 · ref. 6, Table 3",
+        "Table 2, MedChatZH · review PDF p. 6 · ref. 6, Table 3"
+      ],
+      "note": [
+        "Table 2 reproduces the original scores. These metrics compare generated answers with reference text and do not measure clinical accuracy.",
+        "综述表 2 转引原论文的分数。指标衡量生成回答与参考文本的相似程度，不能推断临床准确率。"
+      ],
+      "body": [
+        "Chen and colleagues included eight published MedChatZH scores in a systematic review of TCM language models. The webMedQA results included ROUGE-L of 21.77 and BLEU-4 of 9.17.",
+        "Chen 等在中医大模型系统综述中收录了 MedChatZH 的 8 项评测结果。其中，webMedQA 上的 ROUGE-L 为 21.77，BLEU-4 为 9.17。"
+      ],
+      "type": "quoted",
+      "kind": "quoted",
+      "validation": "dry",
+      "figure": "https://jf2.hep.com.cn/a4af25e20c7d4136896b72f9ac3705db.pdf?response-content-disposition=attachment%3B+filename%3D%22Large+language+models+in+traditional+Chinese+medicine%3A+a+systematic+review.pdf%22#page=6",
+      "featured": false
+    },
+    {
+      "project": "ProtSSN",
+      "projects": [
+        "ProtSSN"
+      ],
+      "id": "cjb",
+      "subject": "ProtSSN · ProteinGym review",
+      "label": [
+        "0.449",
+        "0.449"
+      ],
+      "measure": [
+        "ProteinGym average",
+        "ProteinGym 平均分"
+      ],
+      "title": "Research progress in mutation effect prediction based on protein language models",
+      "byline": "Liang Zhang, Pan Tan & Liang Hong",
+      "venue": "Chinese Journal of Biotechnology",
+      "year": 2025,
+      "article": "https://cjb.ijournals.cn/html/cjbcn/2025/3/04240683.htm",
+      "citation": [
+        "Table 1 · ProtSSN (ensemble), Average · DOI 10.13345/j.cjb.240683",
+        "Table 1 · ProtSSN (ensemble), Average · DOI 10.13345/j.cjb.240683"
+      ],
+      "note": [
+        "This review cites an earlier ProteinGym table. Its value belongs to that benchmark snapshot.",
+        "这篇综述转引了当时的 ProteinGym 测试表。不同版本的榜单可能会有差异。"
+      ],
+      "body": [
+        "Zhang and colleagues list a ProteinGym average of 0.449 for the ProtSSN ensemble, alongside four task scores.",
+        "张良、谈攀和洪亮在综述表 1 中列出 ProtSSN 集成模型的 ProteinGym 平均分 0.449，以及四类任务的分数。"
+      ],
+      "type": "quoted",
+      "kind": "quoted",
+      "validation": "dry",
+      "featured": false
+    },
+    {
+      "project": "MedChatZH",
+      "projects": [
+        "MedChatZH"
+      ],
+      "id": "medasst",
+      "subject": "MedAsst",
+      "label": [
+        "763,629",
+        "763,629"
+      ],
+      "measure": [
+        "Training dialogues",
+        "训练对话"
+      ],
+      "title": "医疗电商平台中大语言模型驱动的中文医学对话系统研究",
+      "byline": "Liuhai Gun, Na Wu & Yichun Zeng",
+      "venue": "E-Commerce Letters",
+      "year": 2024,
+      "article": "https://doi.org/10.12677/ecl.2024.1341314",
+      "citation": [
+        "Table 1 · MedChatZH, p. 1615",
+        "Table 1 · MedChatZH, p. 1615"
+      ],
+      "note": [
+        "Table 1 gives the size of the MedChatZH training split the authors used.",
+        "表 1 按来源列出了各数据集的规模。这里统计的是 MedChatZH 的训练集。"
+      ],
+      "body": [
+        "The MedAsst paper lists 763,629 training dialogues from MedChatZH. It is one of four datasets in the study.",
+        "滚流海等人在 MedAsst 论文中列出了四个数据集，其中 763,629 条训练对话来自 MedChatZH。"
+      ],
+      "type": "analysis",
+      "kind": "analysis",
+      "validation": "dry",
+      "figure": "https://pdf.hanspub.org/ecl2024134_2002311769.pdf#page=5",
+      "featured": false
+    },
+    {
+      "project": "ProtSSN",
+      "projects": [
+        "ProtSSN"
+      ],
+      "id": "s3f",
+      "subject": "S3F",
+      "label": [
+        "0.743",
+        "0.743"
+      ],
+      "measure": [
+        "ProtSSN, ProteinGym AUC",
+        "ProtSSN 的 ProteinGym AUC"
+      ],
+      "title": "Multi-Scale Representation Learning for Protein Fitness Prediction",
+      "byline": "Zuobai Zhang, Pascal Notin, Yining Huang, Aurélie Lozano, Vijil Chenthamarakshan, Debora Marks, Payel Das, Jian Tang",
+      "venue": "NeurIPS",
+      "year": 2024,
+      "article": "https://proceedings.neurips.cc/paper_files/paper/2024/file/b7d795e655c1463d7299688d489e8ef4-Paper-Conference.pdf",
+      "citation": [
+        "Table 1 · ProteinGym, ProtSSN and S3F rows. Table 2 · Spearman uncertainty.",
+        "Table 1 · ProteinGym, ProtSSN and S3F rows. Table 2 · Spearman uncertainty."
+      ],
+      "note": [
+        "Table 1 compares models that do not require an MSA. The ProtSSN row also gives a Spearman correlation of 0.442. The baseline comes from ProteinGym.",
+        "表 1 将这两个模型归入无需多序列比对的组。ProtSSN 的 Spearman 相关系数为 0.442，基线结果来自 ProteinGym。"
+      ],
+      "body": [
+        "Zhang and colleagues used ProtSSN as a sequence-and-structure baseline for S3F. Their ProteinGym table lists AUCs of 0.743 for ProtSSN and 0.757 for S3F.",
+        "Zhang 等人在评测 S3F 时，将 ProtSSN 列为同时使用序列与结构信息的基线。论文报告的 ProteinGym AUC 分别为 ProtSSN 0.743、S3F 0.757。"
+      ],
+      "type": "quoted",
+      "kind": "quoted",
+      "validation": "dry",
+      "featured": false
+    }
+  ],
+  "validation": {
+    "total": 42,
+    "wet": 11,
+    "dry": 31,
+    "byEvidence": {
+      "wet": 11,
+      "analysis": 15,
+      "rerun": 9,
+      "quoted": 7
+    },
+    "unit": "One record per publication, public report, dataset entry or patent application. A source using two models appears under both filters and counts once. Numeric citations are dry cases, not new measurements. Yang Tan is absent from the application byline."
+  },
+  "featured": {
+    "wet": [
+      "cytotape",
+      "p450tt",
+      "lazarca",
+      "petase"
+    ],
+    "dry": [
+      "vesm",
+      "poet2",
+      "prosolnet",
+      "bioblobs"
+    ]
+  },
+  "carousel": [
+    "cytotape",
+    "p450tt",
+    "prizm",
+    "petase",
+    "fdca",
+    "mscct",
+    "ais",
+    "hong",
+    "malic",
+    "hapscore",
+    "tus",
+    "ergo"
+  ]
+}

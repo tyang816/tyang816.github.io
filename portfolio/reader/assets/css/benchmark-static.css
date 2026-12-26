@@ -1,0 +1,4 @@
+/* Loaded inside <noscript>. The default leaderboard and captions remain visible. */
+.board-block .controls,
+.board-block .figure-card,
+#gains .board-intro { display: none; }

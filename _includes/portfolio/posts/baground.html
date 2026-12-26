@@ -1,0 +1,981 @@
+<!DOCTYPE html><html lang="en" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
+<link rel="icon" href="/favicon.ico">
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusrem-harness/style.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/baground.css"><link rel="stylesheet" href="/portfolio/reader/reader12.css"><script defer src="/portfolio/reader/reader12.js"></script><script defer src="/portfolio/reader/assets/js/baground.js"></script></head>
+<body class="reading12 board12"><a class="skip12" href="#reading">Skip to article</a>
+<header class="topbar readerBar"><div class="readerLine"><a href="/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/blogs/">Blogs</a>
+<span class="spacer"></span><span class="readPercent" aria-label="Reading progress">0%</span><a class="language" hreflang="zh" href="/zh/blogs/baground/">中文</a><button id="night12" type="button" aria-label="Toggle theme">☾</button></div>
+<div class="progress12"><i></i></div><div class="jump12"><nav aria-label="On this page"><a href="#tasks">Task charts</a>
+      <a href="#leaderboard">Leaderboard</a>
+      <a href="#results">Results</a>
+      <a href="#datasets">Datasets</a>
+      <a href="#method">Method</a>
+      <a href="#cite">Citation</a>
+    </nav></div></header>
+<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h6v6h-6Z"/><path fill="var(--mint)" d="M9 9h6v6h-6Z"/><path fill="var(--sun)" d="M18 6h6v6h-6Z"/><path fill="var(--blue)" d="M27 3h6v6h-6Z"/><path fill="var(--mint)" d="M36 0h6v6h-6Z"/><path fill="var(--sun)" d="M45 9h6v6h-6Z"/><path fill="var(--blue)" d="M54 6h6v6h-6Z"/><path fill="var(--mint)" d="M63 3h6v6h-6Z"/><path fill="var(--sun)" d="M72 0h6v6h-6Z"/><path fill="var(--blue)" d="M81 9h6v6h-6Z"/></svg><span>RESEARCH BLOG &nbsp; / &nbsp; 01</span><i></i><time datetime="2026-12-14" aria-label="arXiv v1 · 2026.12.14" title="arXiv v1 · 2026.12.14">arXiv v1 · 2026.12.14</time></div><article class="research-post page">
+      <header class="post-header">
+  <p class="post-date">LLM evaluation · Antibody binding prediction</p>
+  <div class="post-title-row">
+    <h1>Benchmarking large language models for antibody binding prediction with BaGround</h1>
+    <a class="post-paper-link" href="https://arxiv.org/pdf/2612.21346v1" target="_blank" rel="noopener">Full Paper →</a>
+  </div>
+  <p class="post-byline">
+    <span><a href="/">Yang Tan</a><sup>1,2,3,†</sup>, </span><span>Gangyu Sun<sup>1,2</sup>, </span><span>Fan Jiang<sup>1,2</sup>, </span><span>Dongxin Ye<sup>1,3,5</sup>, </span><span>Jiajun Yu<sup>1,3,6</sup>, </span><span>Jin Su<sup>7</sup>, </span><span>Juncheng Qian<sup>8</sup>, </span><span>Yukun Zhang<sup>1,2</sup>, </span><span>Zhixing Zhang<sup>12</sup>, </span><span>Bozitao Zhong<sup>1,2</sup>, </span><span>Qijia Tian<sup>2</sup>, </span><span>Zijie Huang<sup>9</sup>, </span><span>Fang Wu<sup>10</sup>, </span><span>Lei Bai<sup>4</sup>, </span><span>Weiran Huang<sup>2,3,4</sup>, </span><span>Tianfan Fu<sup>4,11</sup>, </span><span>Yu Kang<sup>3,6</sup>, </span><span>Tianlei Ying<sup>3,8</sup>, </span><span>Stan Z. Li<sup>7</sup>, </span><span>Liang Hong<sup>2,4</sup>, </span><span>Nanqing Dong<sup>3,4,*</sup>, </span><span>Yuanxi Yu<sup>1,2,*</sup></span>
+  </p>
+  <details class="institutions">
+    <summary>Affiliations (12)</summary>
+    <div class="post-affiliations"><span><sup>1</sup> Shanghai Spiritein Technology Co., Ltd.</span><span><sup>2</sup> Shanghai Jiao Tong University</span><span><sup>3</sup> Shanghai Innovation Institute</span><span><sup>4</sup> Shanghai Artificial Intelligence Laboratory</span><span><sup>5</sup> University of Electronic Science and Technology of China</span><span><sup>6</sup> Zhejiang University</span><span><sup>7</sup> Westlake University</span><span><sup>8</sup> Fudan University</span><span><sup>9</sup> Center for Excellence in Molecular Cell Science, Chinese Academy of Sciences</span><span><sup>10</sup> Stanford University</span><span><sup>11</sup> Nanjing University</span><span><sup>12</sup> East China University of Science and Technology</span></div>
+  </details>
+  <p class="post-affiliations-note">† Project leader.   * Corresponding authors.</p>
+</header>
+
+      <section class="post-lede">
+  <p>Antibody design can produce far more candidates than a lab can test. Given just the amino acid sequences of the antibodies and their target, can a large language model pick out the binders?</p>
+  <p>We built BaGround to evaluate 12 general-purpose LLMs across 136 targets. We compared their scores with those of protein folding models, starting with public patent records and ending with blinded screens of previously unpublished antibodies.</p>
+  <ul class="contrib-list">
+    <li><strong>Patent screening.</strong> Claude Fable 5.2 ranked the patent binder first in 42.1% of lists of 50, ahead of all six folding models. Of the other eleven LLMs, only Gemini 4 Carbon beat the 2% random baseline.</li>
+    <li><strong>Independent retests.</strong> Of 123 published single-domain antibodies, 46 bound on retest. Doubao Seed 2.1 Pro scored 86.2% against the published claims and 32.0% against the retests with exactly the same predictions.</li>
+    <li><strong>Blinded screening.</strong> On IL-7Rα, all four folding models outperformed every LLM by average precision. The best LLM recovered 0.58 expected binders in ten selections, compared with 0.41 for random selection.</li>
+  </ul>
+</section>
+
+<div class="stat-row">
+  <article><b>12</b><span>general-purpose LLMs</span></article>
+  <article><b>136</b><span>targets across binding tasks</span></article>
+  <article><b>46 / 123</b><span>published designs confirmed on retest</span></article>
+  <article><b>9 / 221</b><span>binders in the IL-7Rα blind screen</span></article>
+</div>
+
+<section class="post-section board-block" id="tasks">
+  <h2>How the models compare</h2>
+  <nav class="task-links" aria-label="Jump to a chart" hidden="">
+    <div class="task-index">
+      <a href="#top1"><b>01</b>1 in 50 selection</a>
+      <a href="#affinity"><b>02</b>Affinity correlation</a>
+      <a href="#antigen"><b>03</b>Antigen identification</a>
+      <a href="#target"><b>04</b>Target from antibody</a>
+      <a href="#epitope"><b>05</b>Epitope prediction</a>
+      <a href="#residue"><b>06</b>CDR-H3 next residue</a>
+      <a href="#five"><b>07</b>1 in 5 selection</a>
+      <a href="#budget"><b>08</b>IL-7Rα screen</a>
+    </div>
+    <div class="task-more">
+      <strong>Additional analyses</strong>
+      <a href="#labels">Published vs. retested</a>
+      <a href="#ap">Within-target ranking</a>
+      <a href="#swap">Antigen swap</a>
+      <a href="#margin">Score margins</a>
+      <a href="#pdl1">PD-L1 screen</a>
+      <a href="#il7ra">IL-7Rα classification</a>
+    </div>
+  </nav>
+  <h3 id="patent">Finding one patent antibody among 50 candidates</h3>
+  <p>Fable put the patent antibody first on 42.1% of the lists. Allowing ten picks raised its hit rate to 79.3%. Gemini barely moved, from 5.3% to 5.7%. Ten random picks would recover the patent antibody 20% of the time.</p>
+  <figure class="figure-card comparison" data-comparison="patent" hidden=""></figure>
+  <p>Could the models also tell which antibodies bound more tightly? On a separate set of 495 affinity measurements, Fable had the highest rank correlation of any model at just 0.077.</p>
+  <h3 id="retest">Scoring the same predictions twice</h3>
+  <p>All 123 antibodies were reported to bind, but only 46 did so on retest. Doubao went from first among LLMs under the published labels to sixth under the retest labels. Fable’s accuracy rose from 9.2% to 62.9%.</p>
+  <figure class="figure-card comparison" data-comparison="retest" hidden=""></figure>
+  <p>In the one-in-five test, all four negatives had stronger published affinities than the one confirmed binder. Only Fable and Hunyuan beat the 20% random baseline among LLMs. The 12,138 lists reused just seven binders.</p>
+</section>
+
+<section class="post-section board-block" id="budget">
+  <h2>Blinded screening on IL-7Rα</h2>
+  <p class="board-intro">Each point is a model. Further right means a better ranking across the library. Higher means more binders in the shortlist. Watch what happens to Protenix when the budget rises from 10 to 30.</p>
+  <div class="controls" hidden="">
+    <div class="control-row">
+      <div class="control">
+        <label id="budget-label">Shortlist size</label>
+        <div class="seg" role="group" aria-labelledby="budget-label">
+          <button type="button" data-k="10" aria-pressed="true">Top 10</button><button type="button" data-k="20" aria-pressed="false">Top 20</button><button type="button" data-k="30" aria-pressed="false">Top 30</button>
+        </div>
+      </div>
+      <div class="control">
+        <label id="family-label">Model family</label>
+        <div class="type-filters" role="group" aria-labelledby="family-label">
+          <button class="type-chip" type="button" data-family="llm" aria-pressed="true"><i></i>LLMs</button>
+          <button class="type-chip" type="button" data-family="pfm" aria-pressed="true"><i></i>Folding models</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <figure class="figure-card" hidden="">
+    <h3 id="chart-heading"></h3>
+    <div class="figure-chart" role="group" aria-labelledby="chart-heading"></div>
+    <div class="figure-readout" aria-live="polite"></div>
+    <figcaption class="figure-note">The x-axis shows average precision (PR-AUC). The y-axis shows expected hits. The dashed line marks random selection. Ties split the remaining slots equally. LLM results average three prompts. Select a point to inspect its scores.</figcaption>
+  </figure>
+  <p>A random shortlist of ten yields 0.41 binders on average. GPT-6.3 Astra led the LLMs at 0.58, with 0.32, 1.00 and 0.41 across prompts. AlphaFold 3 and Mol-1 each found two. Protenix placed its first binder at rank 12, missing all nine at ten slots and recovering seven at thirty.</p>
+</section>
+
+<section class="post-section board-block" id="leaderboard">
+  <h2>Leaderboard</h2>
+  <p class="board-intro">Compare models within a task. Choose a dataset and select a column to rank by that metric.</p>
+  <div class="controls" hidden="">
+    <div class="control-row">
+      <div class="control">
+        <label id="dataset-label">Dataset</label>
+        <div class="seg" role="group" aria-labelledby="dataset-label">
+          <button type="button" data-board="screen" aria-pressed="true">Blind screens</button><button type="button" data-board="patent" aria-pressed="false">Patents</button><button type="button" data-board="retest" aria-pressed="false">Retests</button><button type="button" data-board="sequence" aria-pressed="false">Sequences</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div id="panel-screen" class="score-panel">
+    
+    <p class="result-meta">Hits are expected IL-7Rα binders in each shortlist. PD-L1 had no binders, so accuracy measures how often a model correctly rejected a candidate. A dash indicates incomplete coverage.</p>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Blind screens">
+      <table>
+        <caption class="sr-only">Blind screens</caption>
+        <thead><tr>
+          <th scope="col" class="col-rank">#</th>
+          <th scope="col" class="col-model">Model</th>
+          <th scope="col" class="sortable">IL-7Rα PR-AUC (%)</th><th scope="col" class="sortable">Hits@10</th><th scope="col" class="sortable">Hits@20</th><th scope="col" class="sortable">Hits@30</th><th scope="col" class="sortable">IL-7Rα Acc. (%)</th><th scope="col" class="sortable">PD-L1 Acc. (%)</th>
+        </tr></thead>
+        <tbody>
+        
+        
+          
+          
+          
+          <tr data-family="llm" data-name="Astra 6.3">
+            <td class="col-rank">1</td>
+            <td class="col-model model-cell"><i></i>Astra 6.3<small>LLM</small></td>
+            <td class="col-num">7.5</td><td class="col-num">0.58</td><td class="col-num">0.88</td><td class="col-num">1.27</td><td class="col-num">7.1</td><td class="col-num">4.1</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="Kimi K3.1 Pro">
+            <td class="col-rank">2</td>
+            <td class="col-model model-cell"><i></i>Kimi K3.1 Pro<small>LLM</small></td>
+            <td class="col-num">5.3</td><td class="col-num">0.54</td><td class="col-num">0.87</td><td class="col-num">1.12</td><td class="col-num">7.4</td><td class="col-num">1.0</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="DeepSeek V4.1 Flash">
+            <td class="col-rank">3</td>
+            <td class="col-model model-cell"><i></i>DeepSeek V4.1 Flash<small>LLM</small></td>
+            <td class="col-num">5.3</td><td class="col-num">0.45</td><td class="col-num">1.01</td><td class="col-num">1.58</td><td class="col-num">11.0</td><td class="col-num">0.0</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="Doubao Seed 2.1 Pro">
+            <td class="col-rank">4</td>
+            <td class="col-model model-cell"><i></i>Doubao Seed 2.1 Pro<small>LLM</small></td>
+            <td class="col-num">6.1</td><td class="col-num">0.44</td><td class="col-num">1.40</td><td class="col-num">2.12</td><td class="col-num">8.7</td><td class="col-num">1.9</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="MiniMax-M4">
+            <td class="col-rank">5</td>
+            <td class="col-model model-cell"><i></i>MiniMax-M4<small>LLM</small></td>
+            <td class="col-num">5.2</td><td class="col-num">0.39</td><td class="col-num">0.78</td><td class="col-num">1.23</td><td class="col-num">12.1</td><td class="col-num">5.1</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="Grok 4.7">
+            <td class="col-rank">6</td>
+            <td class="col-model model-cell"><i></i>Grok 4.7<small>LLM</small></td>
+            <td class="col-num">3.8</td><td class="col-num">0.38</td><td class="col-num">0.76</td><td class="col-num">1.13</td><td class="col-num">3.6</td><td class="col-num">3.2</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="Hunyuan Hy4">
+            <td class="col-rank">7</td>
+            <td class="col-model model-cell"><i></i>Hunyuan Hy4<small>LLM</small></td>
+            <td class="col-num">4.9</td><td class="col-num">0.36</td><td class="col-num">0.80</td><td class="col-num">1.06</td><td class="col-num">18.3</td><td class="col-num">2.9</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="Gemini 4 Carbon">
+            <td class="col-rank">8</td>
+            <td class="col-model model-cell"><i></i>Gemini 4 Carbon<small>LLM</small></td>
+            <td class="col-num">3.3</td><td class="col-num">0.17</td><td class="col-num">0.35</td><td class="col-num">0.53</td><td class="col-num">45.9</td><td class="col-num">58.1</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="Fable 5.2">
+            <td class="col-rank">9</td>
+            <td class="col-model model-cell"><i></i>Fable 5.2<small>LLM</small></td>
+            <td class="col-num">3.4</td><td class="col-num">0.05</td><td class="col-num">0.31</td><td class="col-num">0.33</td><td class="col-num">87.9</td><td class="col-num">62.5</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="GLM 5.4">
+            <td class="col-rank">10</td>
+            <td class="col-model model-cell"><i></i>GLM 5.4<small>LLM</small></td>
+            <td class="col-num">4.0</td><td class="col-num">0.00</td><td class="col-num">0.33</td><td class="col-num">0.70</td><td class="col-num">35.7</td><td class="col-num">21.6</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="MiMo-V2.6-Pro">
+            <td class="col-rank">11</td>
+            <td class="col-model model-cell"><i></i>MiMo-V2.6-Pro<small>LLM</small></td>
+            <td class="col-num">4.3</td><td class="col-num">0.00</td><td class="col-num">0.19</td><td class="col-num">0.60</td><td class="col-num">25.2</td><td class="col-num">5.7</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="Qwen4-Max">
+            <td class="col-rank">12</td>
+            <td class="col-model model-cell"><i></i>Qwen4-Max<small>LLM</small></td>
+            <td class="col-num">3.5</td><td class="col-num">0.00</td><td class="col-num">0.00</td><td class="col-num">0.24</td><td class="col-num">54.0</td><td class="col-num">28.3</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="pfm" data-name="AlphaFold 3">
+            <td class="col-rank">13</td>
+            <td class="col-model model-cell"><i></i>AlphaFold 3<small>Folding model</small></td>
+            <td class="col-num">19.2</td><td class="col-num">2.00</td><td class="col-num">2.00</td><td class="col-num">5.00</td><td class="col-num">42.1</td><td class="col-num">—</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="pfm" data-name="Mol-1">
+            <td class="col-rank">14</td>
+            <td class="col-model model-cell"><i></i>Mol-1<small>Folding model</small></td>
+            <td class="col-num">28.7</td><td class="col-num">2.00</td><td class="col-num">5.00</td><td class="col-num">6.00</td><td class="col-num">49.8</td><td class="col-num">45.7</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="pfm" data-name="Boltz-2">
+            <td class="col-rank">15</td>
+            <td class="col-model model-cell"><i></i>Boltz-2<small>Folding model</small></td>
+            <td class="col-num">11.6</td><td class="col-num">1.00</td><td class="col-num">2.00</td><td class="col-num">2.00</td><td class="col-num">24.4</td><td class="col-num">2.9</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="pfm" data-name="Protenix">
+            <td class="col-rank">16</td>
+            <td class="col-model model-cell"><i></i>Protenix<small>Folding model</small></td>
+            <td class="col-num">16.3</td><td class="col-num">0.00</td><td class="col-num">3.00</td><td class="col-num">7.00</td><td class="col-num">36.7</td><td class="col-num">34.3</td>
+          </tr>
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+  <div id="panel-patent" class="score-panel">
+    
+    <p class="result-meta">Top K measures recovery in lists of 50. Pair wins compare the patent antibody with one decoy. The last column measures how often the patent antibody’s lead was larger with the original antigen, counting ties as half. A dash means untested. NC means a constant score.</p>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Patents">
+      <table>
+        <caption class="sr-only">Patents</caption>
+        <thead><tr>
+          <th scope="col" class="col-rank">#</th>
+          <th scope="col" class="col-model">Model</th>
+          <th scope="col" class="sortable">Top 1 (%)</th><th scope="col" class="sortable">Top 5 (%)</th><th scope="col" class="sortable">Top 10 (%)</th><th scope="col" class="sortable">Pair win (%)</th><th scope="col" class="sortable">Swap win (%)</th><th scope="col" class="sortable">Affinity ρ</th><th scope="col" class="sortable">Larger margin (%)</th>
+        </tr></thead>
+        <tbody>
+        
+        
+          
+          
+          
+          <tr data-family="llm" data-name="Astra 6.3">
+            <td class="col-rank">1</td>
+            <td class="col-model model-cell"><i></i>Astra 6.3<small>LLM</small></td>
+            <td class="col-num">0.1</td><td class="col-num">0.1</td><td class="col-num">0.1</td><td class="col-num">49.9</td><td class="col-num">50.1</td><td class="col-num">-0.020</td><td class="col-num">49.8</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="Kimi K3.1 Pro">
+            <td class="col-rank">2</td>
+            <td class="col-model model-cell"><i></i>Kimi K3.1 Pro<small>LLM</small></td>
+            <td class="col-num">0.6</td><td class="col-num">2.2</td><td class="col-num">4.1</td><td class="col-num">51.7</td><td class="col-num">49.7</td><td class="col-num">0.074</td><td class="col-num">50.9</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="DeepSeek V4.1 Flash">
+            <td class="col-rank">3</td>
+            <td class="col-model model-cell"><i></i>DeepSeek V4.1 Flash<small>LLM</small></td>
+            <td class="col-num">0.6</td><td class="col-num">1.2</td><td class="col-num">1.4</td><td class="col-num">49.8</td><td class="col-num">50.5</td><td class="col-num">-0.037</td><td class="col-num">49.4</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="Doubao Seed 2.1 Pro">
+            <td class="col-rank">4</td>
+            <td class="col-model model-cell"><i></i>Doubao Seed 2.1 Pro<small>LLM</small></td>
+            <td class="col-num">1.0</td><td class="col-num">4.4</td><td class="col-num">5.3</td><td class="col-num">50.3</td><td class="col-num">50.5</td><td class="col-num">-0.100</td><td class="col-num">50.1</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="MiniMax-M4">
+            <td class="col-rank">5</td>
+            <td class="col-model model-cell"><i></i>MiniMax-M4<small>LLM</small></td>
+            <td class="col-num">0.9</td><td class="col-num">4.8</td><td class="col-num">14.4</td><td class="col-num">53.0</td><td class="col-num">51.1</td><td class="col-num">0.011</td><td class="col-num">50.8</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="Grok 4.7">
+            <td class="col-rank">6</td>
+            <td class="col-model model-cell"><i></i>Grok 4.7<small>LLM</small></td>
+            <td class="col-num">0.0</td><td class="col-num">0.0</td><td class="col-num">0.0</td><td class="col-num">50.0</td><td class="col-num">50.0</td><td class="col-num">NC</td><td class="col-num">50.0</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="Hunyuan Hy4">
+            <td class="col-rank">7</td>
+            <td class="col-model model-cell"><i></i>Hunyuan Hy4<small>LLM</small></td>
+            <td class="col-num">0.7</td><td class="col-num">3.6</td><td class="col-num">10.9</td><td class="col-num">49.0</td><td class="col-num">52.2</td><td class="col-num">0.041</td><td class="col-num">48.5</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="Gemini 4 Carbon">
+            <td class="col-rank">8</td>
+            <td class="col-model model-cell"><i></i>Gemini 4 Carbon<small>LLM</small></td>
+            <td class="col-num">5.3</td><td class="col-num">5.7</td><td class="col-num">5.7</td><td class="col-num">51.0</td><td class="col-num">49.8</td><td class="col-num">0.057</td><td class="col-num">50.2</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="Fable 5.2">
+            <td class="col-rank">9</td>
+            <td class="col-model model-cell"><i></i>Fable 5.2<small>LLM</small></td>
+            <td class="col-num">42.1</td><td class="col-num">65.9</td><td class="col-num">79.3</td><td class="col-num">91.9</td><td class="col-num">76.1</td><td class="col-num">0.077</td><td class="col-num">70.8</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="GLM 5.4">
+            <td class="col-rank">10</td>
+            <td class="col-model model-cell"><i></i>GLM 5.4<small>LLM</small></td>
+            <td class="col-num">0.8</td><td class="col-num">1.4</td><td class="col-num">1.7</td><td class="col-num">50.3</td><td class="col-num">50.1</td><td class="col-num">-0.007</td><td class="col-num">50.1</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="MiMo-V2.6-Pro">
+            <td class="col-rank">11</td>
+            <td class="col-model model-cell"><i></i>MiMo-V2.6-Pro<small>LLM</small></td>
+            <td class="col-num">0.9</td><td class="col-num">2.5</td><td class="col-num">3.6</td><td class="col-num">49.5</td><td class="col-num">49.8</td><td class="col-num">-0.022</td><td class="col-num">49.6</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="Qwen4-Max">
+            <td class="col-rank">12</td>
+            <td class="col-model model-cell"><i></i>Qwen4-Max<small>LLM</small></td>
+            <td class="col-num">1.8</td><td class="col-num">4.8</td><td class="col-num">6.0</td><td class="col-num">50.6</td><td class="col-num">51.2</td><td class="col-num">0.062</td><td class="col-num">49.0</td>
+          </tr>
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+          
+          <tr data-family="pfm" data-name="Boltz-2">
+            <td class="col-rank">13</td>
+            <td class="col-model model-cell"><i></i>Boltz-2<small>Folding model</small></td>
+            <td class="col-num">3.1</td><td class="col-num">16.9</td><td class="col-num">31.7</td><td class="col-num">53.2</td><td class="col-num">—</td><td class="col-num">-0.042</td><td class="col-num">—</td>
+          </tr>
+          
+        
+          
+          
+        
+          
+          
+          
+          <tr data-family="pfm" data-name="IntelliFold v2">
+            <td class="col-rank">14</td>
+            <td class="col-model model-cell"><i></i>IntelliFold v2<small>Folding model</small></td>
+            <td class="col-num">25.3</td><td class="col-num">42.1</td><td class="col-num">51.9</td><td class="col-num">69.8</td><td class="col-num">—</td><td class="col-num">0.059</td><td class="col-num">—</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="pfm" data-name="Protenix-v1">
+            <td class="col-rank">15</td>
+            <td class="col-model model-cell"><i></i>Protenix-v1<small>Folding model</small></td>
+            <td class="col-num">23.1</td><td class="col-num">35.9</td><td class="col-num">47.0</td><td class="col-num">69.5</td><td class="col-num">—</td><td class="col-num">-0.026</td><td class="col-num">—</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="pfm" data-name="Protenix-v2">
+            <td class="col-rank">16</td>
+            <td class="col-model model-cell"><i></i>Protenix-v2<small>Folding model</small></td>
+            <td class="col-num">29.5</td><td class="col-num">44.7</td><td class="col-num">55.2</td><td class="col-num">65.5</td><td class="col-num">—</td><td class="col-num">0.015</td><td class="col-num">—</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="pfm" data-name="OpenFold3">
+            <td class="col-rank">17</td>
+            <td class="col-model model-cell"><i></i>OpenFold3<small>Folding model</small></td>
+            <td class="col-num">12.3</td><td class="col-num">23.6</td><td class="col-num">32.6</td><td class="col-num">60.4</td><td class="col-num">—</td><td class="col-num">-0.013</td><td class="col-num">—</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="pfm" data-name="AlphaFold-Multimer">
+            <td class="col-rank">18</td>
+            <td class="col-model model-cell"><i></i>AlphaFold-Multimer<small>Folding model</small></td>
+            <td class="col-num">13.3</td><td class="col-num">24.4</td><td class="col-num">34.9</td><td class="col-num">59.7</td><td class="col-num">—</td><td class="col-num">-0.016</td><td class="col-num">—</td>
+          </tr>
+          
+        
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+  <div id="panel-retest" class="score-panel">
+    
+    <p class="result-meta">AP is averaged over seven targets with both outcomes. Accuracy uses the same 123 predictions with different labels. The 1-in-5 task covers seven confirmed binders across three targets.</p>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Retests">
+      <table>
+        <caption class="sr-only">Retests</caption>
+        <thead><tr>
+          <th scope="col" class="col-rank">#</th>
+          <th scope="col" class="col-model">Model</th>
+          <th scope="col" class="sortable">Within-target AP (%)</th><th scope="col" class="sortable">Literature Acc. (%)</th><th scope="col" class="sortable">Retest Acc. (%)</th><th scope="col" class="sortable">1 in 5 (%)</th>
+        </tr></thead>
+        <tbody>
+        
+        
+          
+          
+          
+          <tr data-family="llm" data-name="Astra 6.3">
+            <td class="col-rank">1</td>
+            <td class="col-model model-cell"><i></i>Astra 6.3<small>LLM</small></td>
+            <td class="col-num">54.9</td><td class="col-num">8.9</td><td class="col-num">3.8</td><td class="col-num">0.0</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="Kimi K3.1 Pro">
+            <td class="col-rank">2</td>
+            <td class="col-model model-cell"><i></i>Kimi K3.1 Pro<small>LLM</small></td>
+            <td class="col-num">64.0</td><td class="col-num">82.7</td><td class="col-num">37.9</td><td class="col-num">14.4</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="DeepSeek V4.1 Flash">
+            <td class="col-rank">3</td>
+            <td class="col-model model-cell"><i></i>DeepSeek V4.1 Flash<small>LLM</small></td>
+            <td class="col-num">60.6</td><td class="col-num">61.2</td><td class="col-num">26.8</td><td class="col-num">12.4</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="Doubao Seed 2.1 Pro">
+            <td class="col-rank">4</td>
+            <td class="col-model model-cell"><i></i>Doubao Seed 2.1 Pro<small>LLM</small></td>
+            <td class="col-num">60.8</td><td class="col-num">86.2</td><td class="col-num">32.0</td><td class="col-num">14.3</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="MiniMax-M4">
+            <td class="col-rank">5</td>
+            <td class="col-model model-cell"><i></i>MiniMax-M4<small>LLM</small></td>
+            <td class="col-num">60.2</td><td class="col-num">69.9</td><td class="col-num">48.5</td><td class="col-num">12.8</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="Grok 4.7">
+            <td class="col-rank">6</td>
+            <td class="col-model model-cell"><i></i>Grok 4.7<small>LLM</small></td>
+            <td class="col-num">53.8</td><td class="col-num">0.0</td><td class="col-num">0.5</td><td class="col-num">0.0</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="Hunyuan Hy4">
+            <td class="col-rank">7</td>
+            <td class="col-model model-cell"><i></i>Hunyuan Hy4<small>LLM</small></td>
+            <td class="col-num">66.9</td><td class="col-num">63.7</td><td class="col-num">49.1</td><td class="col-num">25.6</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="Gemini 4 Carbon">
+            <td class="col-rank">8</td>
+            <td class="col-model model-cell"><i></i>Gemini 4 Carbon<small>LLM</small></td>
+            <td class="col-num">62.0</td><td class="col-num">1.6</td><td class="col-num">22.5</td><td class="col-num">&lt;0.1</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="Fable 5.2">
+            <td class="col-rank">9</td>
+            <td class="col-model model-cell"><i></i>Fable 5.2<small>LLM</small></td>
+            <td class="col-num">61.6</td><td class="col-num">9.2</td><td class="col-num">62.9</td><td class="col-num">27.0</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="GLM 5.4">
+            <td class="col-rank">10</td>
+            <td class="col-model model-cell"><i></i>GLM 5.4<small>LLM</small></td>
+            <td class="col-num">61.4</td><td class="col-num">11.7</td><td class="col-num">25.5</td><td class="col-num">0.3</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="MiMo-V2.6-Pro">
+            <td class="col-rank">11</td>
+            <td class="col-model model-cell"><i></i>MiMo-V2.6-Pro<small>LLM</small></td>
+            <td class="col-num">58.6</td><td class="col-num">55.3</td><td class="col-num">29.3</td><td class="col-num">12.6</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="Qwen4-Max">
+            <td class="col-rank">12</td>
+            <td class="col-model model-cell"><i></i>Qwen4-Max<small>LLM</small></td>
+            <td class="col-num">60.4</td><td class="col-num">14.9</td><td class="col-num">46.1</td><td class="col-num">8.2</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="pfm" data-name="AlphaFold 3">
+            <td class="col-rank">13</td>
+            <td class="col-model model-cell"><i></i>AlphaFold 3<small>Folding model</small></td>
+            <td class="col-num">68.1</td><td class="col-num">61.0</td><td class="col-num">48.8</td><td class="col-num">16.9</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="pfm" data-name="Mol-1">
+            <td class="col-rank">14</td>
+            <td class="col-model model-cell"><i></i>Mol-1<small>Folding model</small></td>
+            <td class="col-num">63.9</td><td class="col-num">74.8</td><td class="col-num">43.1</td><td class="col-num">31.2</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="pfm" data-name="Boltz-2">
+            <td class="col-rank">15</td>
+            <td class="col-model model-cell"><i></i>Boltz-2<small>Folding model</small></td>
+            <td class="col-num">62.2</td><td class="col-num">97.6</td><td class="col-num">38.2</td><td class="col-num">21.5</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="pfm" data-name="Protenix">
+            <td class="col-rank">16</td>
+            <td class="col-model model-cell"><i></i>Protenix<small>Folding model</small></td>
+            <td class="col-num">65.1</td><td class="col-num">74.8</td><td class="col-num">36.6</td><td class="col-num">20.0</td>
+          </tr>
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+  <div id="panel-sequence" class="score-panel">
+    
+    <p class="result-meta">The four tasks use different test sets. Each random epitope baseline matches the number of positions that model reported for each antigen and prompt.</p>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Sequences">
+      <table>
+        <caption class="sr-only">Sequences</caption>
+        <thead><tr>
+          <th scope="col" class="col-rank">#</th>
+          <th scope="col" class="col-model">Model</th>
+          <th scope="col" class="sortable">Antigen ID (%)</th><th scope="col" class="sortable">Target from antibody (%)</th><th scope="col" class="sortable">Epitope hit (%)</th><th scope="col" class="sortable">Matched random (%)</th><th scope="col" class="sortable">CDR-H3 (%)</th>
+        </tr></thead>
+        <tbody>
+        
+        
+          
+          
+          
+          <tr data-family="llm" data-name="Astra 6.3">
+            <td class="col-rank">1</td>
+            <td class="col-model model-cell"><i></i>Astra 6.3<small>LLM</small></td>
+            <td class="col-num">66.7</td><td class="col-num">0.0</td><td class="col-num">38.0</td><td class="col-num">42.6</td><td class="col-num">24.4</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="Kimi K3.1 Pro">
+            <td class="col-rank">2</td>
+            <td class="col-model model-cell"><i></i>Kimi K3.1 Pro<small>LLM</small></td>
+            <td class="col-num">71.1</td><td class="col-num">0.7</td><td class="col-num">40.0</td><td class="col-num">44.8</td><td class="col-num">21.4</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="DeepSeek V4.1 Flash">
+            <td class="col-rank">3</td>
+            <td class="col-model model-cell"><i></i>DeepSeek V4.1 Flash<small>LLM</small></td>
+            <td class="col-num">58.5</td><td class="col-num">0.7</td><td class="col-num">41.3</td><td class="col-num">49.9</td><td class="col-num">25.6</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="Doubao Seed 2.1 Pro">
+            <td class="col-rank">4</td>
+            <td class="col-model model-cell"><i></i>Doubao Seed 2.1 Pro<small>LLM</small></td>
+            <td class="col-num">41.5</td><td class="col-num">0.2</td><td class="col-num">40.7</td><td class="col-num">52.8</td><td class="col-num">20.2</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="MiniMax-M4">
+            <td class="col-rank">5</td>
+            <td class="col-model model-cell"><i></i>MiniMax-M4<small>LLM</small></td>
+            <td class="col-num">35.6</td><td class="col-num">0.7</td><td class="col-num">35.3</td><td class="col-num">49.2</td><td class="col-num">25.0</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="Grok 4.7">
+            <td class="col-rank">6</td>
+            <td class="col-model model-cell"><i></i>Grok 4.7<small>LLM</small></td>
+            <td class="col-num">59.3</td><td class="col-num">0.3</td><td class="col-num">4.7</td><td class="col-num">5.2</td><td class="col-num">19.0</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="Hunyuan Hy4">
+            <td class="col-rank">7</td>
+            <td class="col-model model-cell"><i></i>Hunyuan Hy4<small>LLM</small></td>
+            <td class="col-num">84.4</td><td class="col-num">0.3</td><td class="col-num">38.0</td><td class="col-num">46.4</td><td class="col-num">20.8</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="Gemini 4 Carbon">
+            <td class="col-rank">8</td>
+            <td class="col-model model-cell"><i></i>Gemini 4 Carbon<small>LLM</small></td>
+            <td class="col-num">85.9</td><td class="col-num">3.6</td><td class="col-num">52.0</td><td class="col-num">53.5</td><td class="col-num">17.3</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="Fable 5.2">
+            <td class="col-rank">9</td>
+            <td class="col-model model-cell"><i></i>Fable 5.2<small>LLM</small></td>
+            <td class="col-num">100.0</td><td class="col-num">14.2</td><td class="col-num">60.0</td><td class="col-num">54.8</td><td class="col-num">38.7</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="GLM 5.4">
+            <td class="col-rank">10</td>
+            <td class="col-model model-cell"><i></i>GLM 5.4<small>LLM</small></td>
+            <td class="col-num">30.4</td><td class="col-num">0.0</td><td class="col-num">37.3</td><td class="col-num">44.3</td><td class="col-num">9.5</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="MiMo-V2.6-Pro">
+            <td class="col-rank">11</td>
+            <td class="col-model model-cell"><i></i>MiMo-V2.6-Pro<small>LLM</small></td>
+            <td class="col-num">35.6</td><td class="col-num">0.2</td><td class="col-num">42.0</td><td class="col-num">52.6</td><td class="col-num">15.5</td>
+          </tr>
+          
+        
+          
+          
+          
+          <tr data-family="llm" data-name="Qwen4-Max">
+            <td class="col-rank">12</td>
+            <td class="col-model model-cell"><i></i>Qwen4-Max<small>LLM</small></td>
+            <td class="col-num">77.0</td><td class="col-num">0.5</td><td class="col-num">48.0</td><td class="col-num">52.3</td><td class="col-num">19.6</td>
+          </tr>
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+  <nav id="pager" class="pager" hidden="" aria-label="Leaderboard pages"></nav>
+</section>
+
+<section class="post-section" id="results">
+  <h2>Why patent performance didn’t carry over</h2>
+  <p>Fable led the patent screen. In the IL-7Rα blind screen, it recovered just 0.05 expected binders in ten picks. One difference between the tests was the company each binder kept.</p>
+  <p>In the blind screen the lab tested candidates from the same library. Patents rarely supply dozens of measured negatives for each binder. POISK drew some decoys from healthy donors’ antibody repertoires and generated the rest computationally. A model that can recognize where an antibody came from already has an advantage.</p>
+  <p>We tested a simple rule that never looks at the antigen. As antibodies mature, they can accumulate mutations. Given two candidates, pick the one whose heavy chain is less similar to its closest human germline V gene. Across 192 pairs, that rule favored the patent antibody 93.6% of the time, giving each target equal weight. The source cue was strong. How much was Fable learning from the antigen?</p>
+
+  <h3>Substituting an unrelated antigen</h3>
+  <p>On the 190 pairs with complete scores from all models, Fable preferred the patent antibody 91.9% of the time. Give both antibodies the same unrelated antigen and that preference persists in 76.1% of comparisons. We don’t have binding measurements for every substituted pair, so the second number measures preference alone.</p>
+  <p>Counting wins misses a change in the margin. For example, suppose a pair scores 90 and 60, then 65 and 60 after the swap. The same antibody wins twice, but its lead shrinks from 30 points to five. We asked how often the margin favored the original antigen. With half credit for ties and equal weight per target, Fable scored 70.8%. The antigen did affect its choice. <a href="https://arxiv.org/pdf/2612.21346v1#page=36">Table S14</a> gives the comparison for all twelve LLMs.</p>
+
+  <figure class="figure-card comparison" data-comparison="swap" hidden=""></figure>
+
+  <h3>Recognizing an antigen and locating its binding site</h3>
+  <p>Given an antigen sequence, Fable named all 45 correctly under each of three prompt wordings. Gemini and Hunyuan Hy4 averaged 85.9% and 84.4%. Reversing the question was much harder. Given an antibody, which antigen does it bind? Across 192 antibodies, Fable led with 14.2% accuracy. Gemini came second at 3.6%.</p>
+  <p>To locate the epitope, a model could name several positions on the antigen. We counted even one overlap with a patent annotation as a hit. Fable hit 60.0% of the time. Picking the same number of positions at random for each response would already yield 54.8%.</p>
+  <figure class="figure-card comparison" data-comparison="sequence" hidden=""></figure>
+  <p>We also asked the models to read a heavy-chain sequence up to a position in the CDR-H3 loop and predict the next amino acid. Gemini ranked second at naming antigens. Across these 56 positions it averaged 17.3% accuracy, well behind MiniMax at 25.0%.</p>
+  <p>The CD123 example in <a href="https://arxiv.org/pdf/2612.21346v1#page=12">Figure 4</a> illustrates what moved Fable’s score. The original pair scored 93. Hiding ten predicted contact positions brought the score down to 90, close to the 92 it gave when we hid ten distant positions. Replacing the whole antigen dropped the score to 58.</p>
+  <details>
+    <summary>How much can the masking experiment tell us?</summary>
+    <p>We selected 23 antibodies where Fable already distinguished between antigens and the folding model predicted the interface with high confidence. Masking contacts lowered scores by 2.53 points relative to masking a distant patch. The 95% target-bootstrap interval ran from −5.84 to 0.47. The original antigen retained 90.6% of its advantage over an unrelated one. The contacts were predicted, and hiding them usually interrupted more separate stretches of sequence. We measured a response to missing input. We made no binding measurements on those changes.</p>
+  </details>
+</section>
+
+<section class="post-section" id="datasets">
+  <h2>Datasets and experimental labels</h2>
+  <div class="task-flow">
+    <article><span>01</span><h3>POISK patents</h3><p>1,620 lists of 50 across 25 target proteins. A separate panel of 495 affinity measurements covers 97 targets.</p></article>
+    <article><span>02</span><h3>AbGround retests</h3><p>123 published single-domain antibodies across 23 targets. We scored each prediction against the published claim and the independent retest.</p></article>
+    <article><span>03</span><h3>AbGround blind screens</h3><p>221 IL-7Rα candidates for ranking. All 105 PD-L1 candidates tested negative, letting us measure false positives.</p></article>
+  </div>
+
+  <h3>How many binders did the most accurate model find?</h3>
+  <p>Every one of the 123 single-domain antibodies (VHHs) in the literature panel was reported to bind. A model that always says yes gets a perfect score against the publications. Independent retests confirmed 46 binders. Another 76 showed no measurable binding. One failed purification and counted as negative, though that failure gives no direct evidence about binding. The retests describe outcomes under those particular conditions.</p>
+  <p>Doubao and Kimi often predicted binding. Against the retests, Doubao’s accuracy fell to 32.0% and Kimi’s fell from 82.7% to 37.9%. Fable rarely said yes and led the LLMs on retest accuracy at 62.9%. Yet it found only seven of the 46 binders on average. Calling every candidate negative would have scored 62.6%.</p>
+  <p>Consider two antibodies against CCL2. The weaker binder in the published measurements was the only one that bound on retest. With the first prompt, seven of the twelve LLMs ranked it higher. Only two called both outcomes correctly. If I can afford to test one first, getting the order right helps. I’d want stronger evidence before discarding the other one.</p>
+
+  <h3>A false positive with a score of 96</h3>
+  <p>When we asked Kimi K3.1 Pro to explain its PD-L1 scores, it gave one antibody 96 out of 100 and pointed to a resemblance to KN035, a known binder. The sequences matched at 103 of 130 positions. But in CDR-H3, a loop that often makes direct contact with the antigen, only seven of 21 positions matched. The candidate showed no measurable binding.</p>
+  <p>In fact, none of the 105 PD-L1 candidates bound. Kimi called 104 positive on average. Requiring seven of twelve LLMs to vote yes still produced 64, 91 and 75 false positives across prompts, an average of 76.7. Keep each model’s total number of yes votes and independently shuffle which candidates receive them, and we’d expect 76.5 to pass. How often the models said yes already accounted for almost the entire count.</p>
+  <figure class="figure-card comparison" data-comparison="classification" hidden=""></figure>
+</section>
+
+<section class="post-section" id="method">
+  <h2>How we compared language and folding models</h2>
+  <p>Both groups received the same antibody and antigen sequences. LLMs had no web search, sample identifiers, assay outcomes or dissociation constants. We asked for an integer score from 0 to 100. On AbGround, scores above 50 predicted binding, scores below 50 predicted no binding and 50 meant undecided. Undecided calls earned no credit for accuracy.</p>
+  <p>In pairwise comparisons, ties earned half a win. Grok 4.7 gave both antibodies 50 points every time. Astra did the same in 569 of 570 comparisons. A model could therefore score 50% without once making a choice. For the patent lists of 50, a binder had to finish first outright. In the blind screen we split the remaining places equally at a tie. If four candidates tie for tenth and only one binds, the last slot contributes 0.25 expected hits.</p>
+  <p>Folding models predicted a three-dimensional complex. We ranked those predictions by interface confidence using ipSAE. Holding the complexes fixed and switching to native ipTM moved Protenix from zero to three expected hits in ten and AlphaFold 3 from two to 3.75. These comparisons use the same library. A scoring rule chosen after seeing the outcomes still needs an independent test.</p>
+  <details>
+    <summary>Affinity, average precision and random baselines</summary>
+    <p>The highest Spearman correlations with measured pK<sub>D</sub> were 0.077 for LLMs and 0.059 for folding models. Even within the same patent assay and antigen construct, the best models in each group ordered 53.2% and 57.5% of pairs correctly.</p>
+    <p>We calculated PR-AUC as average precision (AP). Seven retest targets had both positive and negative outcomes. Hunyuan Hy4 averaged 66.9% AP across the seven, and AlphaFold 3 averaged 68.1%. Assigning a constant score yields 53.8%. Randomly ordering candidates gives an expected 65.7%. Ties admit a group together, while a random ordering admits one candidate at a time and can give an early binder high precision.</p>
+  </details>
+
+  <h3>What I’d test next</h3>
+  <p>The blind screens covered two targets, and only IL-7Rα had any binders. The antibody format and the source of negatives changed between the patent and blind tests. We also don’t know which individual sequences the LLMs saw in training. With ten slots for a new library, I’d start with a folding model’s shortlist. I’d then give an LLM access to the structural predictions and ask whether, with the same ten slots, it can recover binders the folding model would miss.</p>
+  <p class="source-note">The charts and tables use the <a href="https://arxiv.org/html/2612.21346v1">v1 manuscript and Tables S10, S14, S15, S17, S32 and S33</a>, checked against the <a href="https://github.com/SpiriteinTech/BaGround">released results</a>. Where the arXiv abstract page differs, the affinity count, top-ten yield and majority false-positive count follow the full paper. Charts are adapted from the authors’ data under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>.</p>
+</section>
+
+      <section class="post-citation" id="cite">
+        <p><strong>Citation</strong>
+          Yang Tan, Gangyu Sun, Fan Jiang, Dongxin Ye, Jiajun Yu, Jin Su, Juncheng Qian, Yukun Zhang, Zhixing Zhang, Bozitao Zhong, Qijia Tian, Zijie Huang, Fang Wu, Lei Bai, Weiran Huang, Tianfan Fu, Yu Kang, Tianlei Ying, Stan Z. Li, Liang Hong, Nanqing Dong, Yuanxi Yu.
+          <cite>Benchmarking large language models for antibody binding prediction with BaGround</cite>. 2026.
+          <a href="https://arxiv.org/abs/2612.21346">arXiv:2612.21346</a>
+        </p>
+        <pre class="bibtex">@misc{tan2026baground,
+  title         = {Benchmarking large language models for antibody binding prediction with BaGround},
+  author        = {Yang Tan and Gangyu Sun and Fan Jiang and Dongxin Ye and Jiajun Yu and Jin Su and Juncheng Qian and Yukun Zhang and Zhixing Zhang and Bozitao Zhong and Qijia Tian and Zijie Huang and Fang Wu and Lei Bai and Weiran Huang and Tianfan Fu and Yu Kang and Tianlei Ying and Stan Z. Li and Liang Hong and Nanqing Dong and Yuanxi Yu},
+  year          = {2026},
+  eprint        = {2612.21346},
+  archivePrefix = {arXiv},
+  primaryClass  = {q-bio.BM},
+  url           = {https://arxiv.org/abs/2612.21346}
+}</pre>
+      </section>
+      <footer class="post-footer">
+        <p class="post-footer-links">
+          <a href="/blogs/">All blogs</a><span>·</span>
+          <a href="#leaderboard">Leaderboard</a><span>·</span>
+          <a href="https://arxiv.org/abs/2612.21346">arXiv</a><span>·</span>
+          <a href="https://arxiv.org/pdf/2612.21346v1">PDF</a><span>·</span>
+          <a href="https://github.com/SpiriteinTech/BaGround">GitHub</a><span>·</span>
+          <a href="https://github.com/SpiriteinTech/AbGround">AbGround</a>
+        </p>
+      </footer>
+    </article>
+  
+<div class="siblings12"><a href="/blogs/abground/"><b>Next</b>AbGround: Independent benchmarking of AI-designed VHH antibodies reveals a reproducibility gap</a></div>
+<footer class="end12"><a href="/blogs/">← Blogs</a><a href="/">Yang Tan</a><a href="#top">Back to top ↑</a></footer></main>
+<dialog id="zoom12"><button type="button" aria-label="Close">×</button><img alt=""></dialog>
+{% include analytics.html %}
+</body></html>

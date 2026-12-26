@@ -1,0 +1,183 @@
+<!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
+<link rel="icon" href="/favicon.ico">
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusrem-harness/style.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/venus-study.css"><link rel="stylesheet" href="/portfolio/reader/reader12.css"><script defer src="/portfolio/reader/reader12.js"></script><script defer src="/portfolio/reader/assets/js/venus-study.js"></script></head>
+<body class="reading12 board12"><a class="skip12" href="#reading">跳到正文</a>
+<header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=3">博客</a>
+<span class="spacer"></span><span class="readPercent" aria-label="阅读进度">0%</span><a class="language" hreflang="en" href="/blogs/protssn/">EN</a><button id="night12" type="button" aria-label="切换主题">☾</button></div>
+<div class="progress12"><i></i></div><div class="jump12"><nav aria-label="文章目录"><a href="#stability">稳定性</a>
+      
+      <a href="#geometry">几何</a>
+      
+      <a href="#structures">结构来源</a>
+      
+      <a href="#reading">解读</a>
+      
+      <a href="#cite">引用</a>
+    </nav></div></header>
+<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 9h6v6h-6Z"/><path fill="var(--mint)" d="M9 6h6v6h-6Z"/><path fill="var(--sun)" d="M18 3h6v6h-6Z"/><path fill="var(--blue)" d="M27 0h6v6h-6Z"/><path fill="var(--mint)" d="M36 9h6v6h-6Z"/><path fill="var(--sun)" d="M45 6h6v6h-6Z"/><path fill="var(--blue)" d="M54 3h6v6h-6Z"/><path fill="var(--mint)" d="M63 0h6v6h-6Z"/><path fill="var(--sun)" d="M72 9h6v6h-6Z"/><path fill="var(--blue)" d="M81 6h6v6h-6Z"/></svg><span>研究博客 &nbsp; / &nbsp; 22</span><i></i><time datetime="2025-05-02" aria-label="正式发表 · 2025.05.02" title="正式发表 · 2025.05.02">正式发表 · 2025.05.02</time></div><article class="research-post page">
+      <header class="post-header">
+        <p class="post-date">序列与几何 · eLife · 2025</p>
+        <div class="post-title-row">
+          <h1 lang="en">Semantical and geometrical protein encoding toward enhanced bioactivity and thermostability</h1>
+          <a class="post-paper-link" href="https://elifesciences.org/articles/98033" target="_blank" rel="noopener">论文全文 →</a>
+        </div>
+        <p class="post-byline">
+          <span lang="en"><a href="/zh/">Yang Tan</a>,</span><span lang="en">Bingxin Zhou,</span><span lang="en">Lirong Zheng,</span><span lang="en">Guisheng Fan,</span><span lang="en">Liang Hong</span>
+          
+        </p>
+      </header>
+      <section class="post-lede" id="overview">
+  <p>翻开 ProtSSN 论文的第一张表，先看 ΔTm 和 ΔΔG 两列。最高分都来自 ProtSSN。再往右读，同一张表里还有一列叫 Stability，排第一的却是 ESM-IF1。</p>
+  <p>三列都和蛋白质稳定性有关。为什么结论会变？要弄明白这件事，得先看三列分数各自来自哪些实验。</p>
+</section>
+
+<div class="stat-row">
+  <article><b>0.425</b><span>ΔTm 秩相关</span></article><article><b>0.440</b><span>ΔΔG 秩相关</span></article><article><b>0.451</b><span>ProteinGym v1 总体秩相关</span></article><article><b>0.568</b><span>ProteinGym v1 稳定性秩相关</span></article>
+</div>
+
+<section class="post-section" id="stability">
+  <h2>同一张表里的三种“稳定性”</h2>
+  <p>ΔTm 记录熔解温度的变化，ΔΔG 记录自由能的变化。论文分别整理了 66 组和 36 组实验。ProteinGym 的 Stability 则是另一批深度突变扫描实验按功能分组后的一个子集。三列都用 Spearman 秩相关系数，但各自要排的名单不同。</p>
+  
+
+
+
+
+<figure class="figure-card study-chart" data-plot="stability" data-focus="ProtSSN" data-scales="" data-lower="" data-trend="" data-type="single" data-decimals="3" data-limit="0.7" data-start="0" data-order="1">
+  <h3 id="title-stability">30 种模型配置在不同实验上的表现</h3>
+  
+  
+  <div class="tablewrap study-data" data-label="Spearman ρ" data-metric="" data-base="" tabindex="0" role="region" aria-label="Spearman ρ">
+    <table>
+      <caption>Spearman ρ</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">ProteinGym 总体</th><th scope="col">ΔTm</th><th scope="col">ΔΔG</th><th scope="col">活性</th><th scope="col">结合</th><th scope="col">表达</th><th scope="col">生物体适应度</th><th scope="col">稳定性</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">RITA Small</th><td>0.304</td><td>0.122</td><td>0.143</td><td>0.294</td><td>0.275</td><td>0.337</td><td>0.327</td><td>0.289</td></tr><tr><th scope="row">RITA Medium</th><td>0.35</td><td>0.131</td><td>0.188</td><td>0.352</td><td>0.274</td><td>0.406</td><td>0.371</td><td>0.348</td></tr><tr><th scope="row">RITA Large</th><td>0.366</td><td>0.213</td><td>0.236</td><td>0.359</td><td>0.291</td><td>0.422</td><td>0.374</td><td>0.383</td></tr><tr><th scope="row">RITA xlarge</th><td>0.373</td><td>0.221</td><td>0.264</td><td>0.402</td><td>0.302</td><td>0.423</td><td>0.387</td><td>0.445</td></tr><tr><th scope="row">ProGen2 Small</th><td>0.336</td><td>0.135</td><td>0.194</td><td>0.333</td><td>0.275</td><td>0.384</td><td>0.337</td><td>0.349</td></tr><tr><th scope="row">ProGen2 Medium</th><td>0.38</td><td>0.226</td><td>0.214</td><td>0.393</td><td>0.296</td><td>0.436</td><td>0.381</td><td>0.396</td></tr><tr><th scope="row">ProGen2 Base</th><td>0.379</td><td>0.197</td><td>0.253</td><td>0.396</td><td>0.294</td><td>0.444</td><td>0.379</td><td>0.383</td></tr><tr><th scope="row">ProGen2 Large</th><td>0.381</td><td>0.181</td><td>0.226</td><td>0.406</td><td>0.294</td><td>0.429</td><td>0.379</td><td>0.396</td></tr><tr><th scope="row">ProGen2 xlarge</th><td>0.392</td><td>0.232</td><td>0.27</td><td>0.402</td><td>0.302</td><td>0.423</td><td>0.387</td><td>0.445</td></tr><tr><th scope="row">ProtTrans bert</th><td>—</td><td>0.268</td><td>0.313</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">ProtTrans bert_bfd</th><td>—</td><td>0.217</td><td>0.293</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">ProtTrans t5_xl_uniref50</th><td>—</td><td>0.31</td><td>0.365</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">ProtTrans t5_xl_bfd</th><td>—</td><td>0.239</td><td>0.334</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">Tranception Small</th><td>0.288</td><td>0.119</td><td>0.169</td><td>0.287</td><td>0.349</td><td>0.319</td><td>0.27</td><td>0.258</td></tr><tr><th scope="row">Tranception Medium</th><td>0.349</td><td>0.189</td><td>0.256</td><td>0.349</td><td>0.285</td><td>0.409</td><td>0.362</td><td>0.342</td></tr><tr><th scope="row">Tranception Large</th><td>0.375</td><td>0.197</td><td>0.284</td><td>0.401</td><td>0.289</td><td>0.415</td><td>0.389</td><td>0.381</td></tr><tr><th scope="row">ESM-1v</th><td>0.385</td><td>0.279</td><td>0.266</td><td>0.39</td><td>0.268</td><td>0.431</td><td>0.362</td><td>0.476</td></tr><tr><th scope="row">ESM-1b</th><td>0.399</td><td>0.271</td><td>0.343</td><td>0.428</td><td>0.289</td><td>0.427</td><td>0.351</td><td>0.5</td></tr><tr><th scope="row">ESM2 t12</th><td>0.325</td><td>0.214</td><td>0.216</td><td>0.314</td><td>0.292</td><td>0.364</td><td>0.218</td><td>0.439</td></tr><tr><th scope="row">ESM2 t30</th><td>0.392</td><td>0.288</td><td>0.317</td><td>0.391</td><td>0.328</td><td>0.425</td><td>0.305</td><td>0.51</td></tr><tr><th scope="row">ESM2 t33</th><td>0.419</td><td>0.33</td><td>0.392</td><td>0.425</td><td>0.339</td><td>0.415</td><td>0.338</td><td>0.523</td></tr><tr><th scope="row">ESM2 t36</th><td>0.41</td><td>0.327</td><td>0.351</td><td>0.417</td><td>0.322</td><td>0.425</td><td>0.379</td><td>0.509</td></tr><tr><th scope="row">ESM2 t48</th><td>0.405</td><td>0.311</td><td>0.252</td><td>0.405</td><td>0.318</td><td>0.425</td><td>0.388</td><td>0.488</td></tr><tr><th scope="row">CARP</th><td>0.373</td><td>0.288</td><td>0.333</td><td>0.395</td><td>0.274</td><td>0.419</td><td>0.364</td><td>0.414</td></tr><tr><th scope="row">ESM-if1</th><td>0.422</td><td>0.395</td><td>0.409</td><td>0.368</td><td>0.392</td><td>0.403</td><td>0.324</td><td>0.624</td></tr><tr><th scope="row">MIF-ST</th><td>0.401</td><td>0.4</td><td>0.406</td><td>0.39</td><td>0.323</td><td>0.432</td><td>0.373</td><td>0.486</td></tr><tr><th scope="row">SaProt Masked</th><td>0.456</td><td>0.382</td><td>—</td><td>0.459</td><td>0.382</td><td>0.485</td><td>0.371</td><td>0.583</td></tr><tr><th scope="row">SaProt Unmasked</th><td>0.447</td><td>0.376</td><td>0.359</td><td>0.45</td><td>0.376</td><td>0.46</td><td>0.372</td><td>0.577</td></tr><tr><th scope="row">ProtSSN k20_h512</th><td>0.444</td><td>0.419</td><td>0.442</td><td>0.458</td><td>0.371</td><td>0.436</td><td>0.387</td><td>0.566</td></tr><tr><th scope="row">ProtSSN Ensemble</th><td>0.451</td><td>0.425</td><td>0.44</td><td>0.466</td><td>0.371</td><td>0.451</td><td>0.398</td><td>0.568</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  <figcaption class="figure-note">蓝色标出 ProtSSN 单模型和集成版本。横线表示原表缺少这一项。ΔTm 与 ΔΔG 来自两套独立评测，其他六列是 ProteinGym v1 的总体和分项结果。 <a href="https://elifesciences.org/articles/98033/figures#table1">表 1</a></figcaption>
+</figure>
+
+
+  <p>先点一下 ProtSSN Ensemble。ΔTm 一栏是 0.425，ΔΔG 是 0.440。后者还略低于单模型的 0.442。切到 ProteinGym 稳定性，ESM-IF1 得到 0.624，ProtSSN 集成是 0.568。再看 ProteinGym 总体，两者的顺序又反了，分别是 0.422 和 0.451。</p>
+  <p>旧版博客里还有一个 0.449。它来自 2023 年 12 月项目记录的榜单快照。这里把图表和正文统一到 eLife 正式论文的表 1，方便逐行复核。</p>
+</section>
+
+<section class="post-section" id="geometry">
+  <h2>一个残基有两群邻居</h2>
+  <p>把一条氨基酸序列写在纸上，某个位置的左右邻居一目了然。等它折叠起来，原本相隔很远的位置也可能挨到一起。序列中的上下文和空间里的邻居都在描述同一个残基，只是从不同的角度看它。</p>
+  <p>我们先用 ESM2 表示序列上下文，再把空间相邻的残基连成图。图网络处理相对几何关系。把整个蛋白质转一个角度，相对位置向量会跟着转，模型对同一个变体的判断应该保持一致。这是等变性在这里的意义。</p>
+  <p>ProtSSN 在给新蛋白质打分时不需要另做多序列比对。模型在预训练时已经从大量序列学到了规律。“不用比对”描述的是预测时需要提供什么信息。</p>
+</section>
+
+<section class="post-section" id="structures">
+  <h2>如果把结构换成另一份预测呢？</h2>
+  <p>有时我们拿到的是两份坐标。它们对应同一条序列，一份来自 AlphaFold2，一份来自 ESMFold。如果模型真在读几何信息，换一份结构会带来多大变化？</p>
+  
+
+
+
+
+<figure class="figure-card study-chart" data-plot="fold" data-focus="" data-scales="" data-lower="" data-trend="" data-type="multi" data-decimals="3" data-limit="0.5" data-start="0" data-order="0">
+  <h3 id="title-fold">换结构来源，保持打分模型不变</h3>
+  
+  
+  <div class="tablewrap study-data" data-label="ΔTm" data-metric="Spearman ρ" data-base="" tabindex="0" role="region" aria-label="ΔTm">
+    <table>
+      <caption>ΔTm · Spearman ρ</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">AlphaFold2</th><th scope="col">ESMFold</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">ESM-if1</th><td>0.395</td><td>0.371</td></tr><tr><th scope="row">MIF-ST</th><td>0.4</td><td>0.378</td></tr><tr><th scope="row">k30_h1280</th><td>0.384</td><td>0.37</td></tr><tr><th scope="row">k30_h768</th><td>0.359</td><td>0.356</td></tr><tr><th scope="row">k30_h512</th><td>0.413</td><td>0.399</td></tr><tr><th scope="row">k20_h1280</th><td>0.415</td><td>0.391</td></tr><tr><th scope="row">k20_h768</th><td>0.415</td><td>0.403</td></tr><tr><th scope="row">k20_h512</th><td>0.419</td><td>0.395</td></tr><tr><th scope="row">k10_h1280</th><td>0.406</td><td>0.391</td></tr><tr><th scope="row">k10_h768</th><td>0.4</td><td>0.391</td></tr><tr><th scope="row">k10_h512</th><td>0.383</td><td>0.364</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="ΔΔG" data-metric="Spearman ρ" data-base="" tabindex="0" role="region" aria-label="ΔΔG">
+    <table>
+      <caption>ΔΔG · Spearman ρ</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">AlphaFold2</th><th scope="col">ESMFold</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">ESM-if1</th><td>0.457</td><td>0.488</td></tr><tr><th scope="row">MIF-ST</th><td>0.438</td><td>0.423</td></tr><tr><th scope="row">k30_h1280</th><td>0.396</td><td>0.39</td></tr><tr><th scope="row">k30_h768</th><td>0.378</td><td>0.366</td></tr><tr><th scope="row">k30_h512</th><td>0.408</td><td>0.394</td></tr><tr><th scope="row">k20_h1280</th><td>0.429</td><td>0.41</td></tr><tr><th scope="row">k20_h768</th><td>0.419</td><td>0.397</td></tr><tr><th scope="row">k20_h512</th><td>0.441</td><td>0.432</td></tr><tr><th scope="row">k10_h1280</th><td>0.426</td><td>0.411</td></tr><tr><th scope="row">k10_h768</th><td>0.414</td><td>0.4</td></tr><tr><th scope="row">k10_h512</th><td>0.424</td><td>0.414</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="ProteinGym · 相互作用" data-metric="Spearman ρ" data-base="" tabindex="0" role="region" aria-label="ProteinGym · 相互作用">
+    <table>
+      <caption>ProteinGym · 相互作用 · Spearman ρ</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">AlphaFold2</th><th scope="col">ESMFold</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">ESM-if1</th><td>0.351</td><td>0.259</td></tr><tr><th scope="row">MIF-ST</th><td>0.39</td><td>0.327</td></tr><tr><th scope="row">k30_h1280</th><td>0.398</td><td>0.373</td></tr><tr><th scope="row">k30_h768</th><td>0.4</td><td>0.374</td></tr><tr><th scope="row">k30_h512</th><td>0.4</td><td>0.372</td></tr><tr><th scope="row">k20_h1280</th><td>0.399</td><td>0.365</td></tr><tr><th scope="row">k20_h768</th><td>0.401</td><td>0.37</td></tr><tr><th scope="row">k20_h512</th><td>0.406</td><td>0.371</td></tr><tr><th scope="row">k10_h1280</th><td>0.396</td><td>0.365</td></tr><tr><th scope="row">k10_h768</th><td>0.379</td><td>0.349</td></tr><tr><th scope="row">k10_h512</th><td>0.389</td><td>0.364</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="ProteinGym · 催化" data-metric="Spearman ρ" data-base="" tabindex="0" role="region" aria-label="ProteinGym · 催化">
+    <table>
+      <caption>ProteinGym · 催化 · Spearman ρ</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">AlphaFold2</th><th scope="col">ESMFold</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">ESM-if1</th><td>0.386</td><td>0.368</td></tr><tr><th scope="row">MIF-ST</th><td>0.408</td><td>0.388</td></tr><tr><th scope="row">k30_h1280</th><td>0.443</td><td>0.439</td></tr><tr><th scope="row">k30_h768</th><td>0.442</td><td>0.436</td></tr><tr><th scope="row">k30_h512</th><td>0.447</td><td>0.442</td></tr><tr><th scope="row">k20_h1280</th><td>0.446</td><td>0.441</td></tr><tr><th scope="row">k20_h768</th><td>0.449</td><td>0.442</td></tr><tr><th scope="row">k20_h512</th><td>0.449</td><td>0.439</td></tr><tr><th scope="row">k10_h1280</th><td>0.44</td><td>0.434</td></tr><tr><th scope="row">k10_h768</th><td>0.431</td><td>0.421</td></tr><tr><th scope="row">k10_h512</th><td>0.44</td><td>0.432</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  <figcaption class="figure-note">四组对照来自表 2。前两行是参照模型，后九行是 ProtSSN 的不同配置。每一行只比较两种结构来源下报告的秩相关系数。 <a href="https://elifesciences.org/articles/98033/figures#table2">表 2</a></figcaption>
+</figure>
+
+
+  <p>以 k20_h512 为例。相互作用这一组，换结构后分数从 0.406 变成 0.371，差了 0.035。催化这一组从 0.449 到 0.439，差了 0.010。换成 ESM-IF1，在同一组相互作用数据上，差距是 0.092。</p>
+  <p>还可以看一个反例。表 2 的 ΔΔG 一栏里，ESM-IF1 用 ESMFold 结构时反而得分更高。这里比较的是下游排名，不能据此给两种折叠方法排一个通用的高低。</p>
+</section>
+
+<section class="post-section" id="reading">
+  <h2>为什么要把结构来源和模型名一起写？</h2>
+  <p>如果只告诉我“稳定性得了 0.568”，我连该翻哪张表都不知道。现在我会写全，ProtSSN 集成在 ProteinGym v1 稳定性子集上的 Spearman 是 0.568。只多写了几个词，比较对象就清楚了。</p>
+  <p>后来我们尝试了另一种表达几何的方式。<a href="/zh/blogs/prosst/">ProSST</a> 把局部形状压成离散的词，再让语言模型读这些词。到了 <a href="/zh/blogs/venusrem/">VenusREM</a>，我们又把同源家族的信息加了回来。这几篇各自改变了一件事，合在一起看，更容易分清模型在预测时究竟看到了什么。</p>
+</section>
+
+      <section class="post-citation" id="cite">
+        <p><strong>引用</strong>
+          Yang Tan, Bingxin Zhou, Lirong Zheng, Guisheng Fan, Liang Hong. <cite lang="en">Semantical and geometrical protein encoding toward enhanced bioactivity and thermostability</cite>.
+          <a href="https://elifesciences.org/articles/98033">eLife · 2025</a>.
+        </p>
+        <pre class="bibtex" lang="en">@article{tan2025protssn,
+  article_type = {journal},
+  title = {Semantical and geometrical protein encoding toward enhanced bioactivity and thermostability},
+  author = {Tan, Yang and Zhou, Bingxin and Zheng, Lirong and Fan, Guisheng and Hong, Liang},
+  editor = {Koo, Peter and Cui, Qiang},
+  volume = 13,
+  year = 2025,
+  month = {may},
+  pub_date = {2025-05-02},
+  pages = {RP98033},
+  citation = {eLife 2025;13:RP98033},
+  doi = {10.7554/eLife.98033},
+  url = {https://doi.org/10.7554/eLife.98033},
+  journal = {eLife},
+  issn = {2050-084X},
+  publisher = {eLife Sciences Publications, Ltd},
+}</pre>
+      </section>
+      <footer class="post-footer">
+        <p class="post-footer-links">
+          <a href="/zh/blogs/">全部博客</a><span>·</span>
+          <a href="https://elifesciences.org/articles/98033">论文全文</a><span>·</span>
+          <a href="https://github.com/ai4protein/ProtSSN">GitHub</a><span>·</span>
+          <a href="https://tanyang.me/blogs/protssn/leaderboard/">排行榜</a>
+          
+        </p>
+      </footer>
+    </article>
+  
+<div class="siblings12"><a href="/zh/blogs/srpm-sol/"><b>上一篇</b>SRPM-Sol: A Structure Robust Protein Multimodal Model for Solubility Prediction</a><a href="/zh/blogs/venusvaccine/"><b>下一篇</b>不靠序列相似性，给保护性抗原排序</a></div>
+<footer class="end12"><a href="/zh/blogs/?page=3">← 博客</a><a href="/zh/">Yang Tan</a><a href="#top">回到顶部 ↑</a></footer></main>
+<dialog id="zoom12"><button type="button" aria-label="关闭">×</button><img alt=""></dialog>
+{% include analytics.html %}
+</body></html>

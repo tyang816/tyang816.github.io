@@ -10,7 +10,7 @@ baground:
   desc_en: "How well do 12 general-purpose LLMs predict antibody binding? Compare models across 136 targets, from patent data to retests and blind screens."
   desc_zh: "大语言模型能从序列判断抗体是否结合靶点吗？切换专利数据、独立复测和盲测结果，对照 12 个通用大模型与蛋白质折叠模型的表现。"
   published: "2026-12-24"
-  modified: "2026-12-26"
+  modified: "2026-12-27"
   paper_date: "2026-12-14"
 
 venusrem-harness:
@@ -19,7 +19,7 @@ venusrem-harness:
   desc_en: "Inspect scores before and after calibration for 71 model configurations. Compare results on ProteinGym, VenusMutHub and VenusViroHub."
   desc_zh: "在 ProteinGym、VenusMutHub 和 VenusViroHub 间切换，比较 71 种模型配置校正前后的得分，看看哪些模型受益最大。"
   published: "2026-11-28"
-  modified: "2026-12-26"
+  modified: "2026-12-27"
   paper_date: "2026-09-28"
   paper_authors: ["Yang Tan", "Qijia Tian", "Bingxin Zhou", "Gangyu Sun", "Bozitao Zhong", "Mingchen Li", "Yuanxi Yu", "Nanqing Dong", "Liang Hong"]
 
@@ -29,7 +29,7 @@ venusfactory2:
   desc_en: "Compare 12 systems on 148 prompts in VenusAgentEval. See how rankings change across tasks and how pairwise judging shapes the scores."
   desc_zh: "VenusAgentEval 怎样给智能体的研究方案打分？通过 148 道题比较 12 套系统，查看任务难度和两两评判对排名的影响。"
   published: "2026-08-02"
-  modified: "2026-12-26"
+  modified: "2026-12-27"
   paper_date: "2026-03-28"
 
 venusrar:
@@ -38,7 +38,7 @@ venusrar:
   desc_en: "Fourteen of the 30 variants selected by VenusRAR outperformed the reference in lab tests. Compare the hit rate with recall and ranking scores."
   desc_zh: "VenusRAR 选出的 30 个候选中，14 个在实验中超过野生型，阳性率为 46.7%。对照命中数、召回率和排名，看看这些指标各自说明了什么。"
   published: "2026-08-02"
-  modified: "2026-12-26"
+  modified: "2026-12-27"
   paper_date: "2026-01-30"
 
 venusx:
@@ -47,7 +47,7 @@ venusx:
   desc_en: "Compare models across residue, fragment and pair tasks in VenusX. Switch between mixed-family and cross-family splits to see how performance changes."
   desc_zh: "模型能否在从未见过的蛋白质家族中定位功能？切换残基、片段和配对任务，对照混合家族与跨家族划分下的得分和排名。"
   published: "2026-08-02"
-  modified: "2026-12-26"
+  modified: "2026-12-27"
   paper_authors: ["Yang Tan", "Wenrui Gou", "Bozitao Zhong", "Huiqun Yu", "Liang Hong", "Bingxin Zhou"]
 
 venusrem:
@@ -56,7 +56,7 @@ venusrem:
   desc_en: "Eight of ten candidates improved activity and three also improved thermal stability. Compare the lab results with rankings across 217 ProteinGym assays."
   desc_zh: "十个候选里，八个活性提高，三个同时改善了热稳定性。结合 217 组 ProteinGym 实验的模型排名，看看检索增强模型的分数能解释多少实测结果。"
   published: "2026-08-02"
-  modified: "2026-12-26"
+  modified: "2026-12-27"
   paper_date: "2025-07-15"
 
 venusfactory:
@@ -65,7 +65,7 @@ venusfactory:
   desc_en: "Compare four protein language models on 22 datasets. See how freezing weights, LoRA and SES-Adapter affect accuracy and parameter counts."
   desc_zh: "冻结参数、LoRA 和 SES-Adapter 对模型表现有何影响？切换 22 个数据集，比较四种蛋白质语言模型的分数与可训练参数量。"
   published: "2026-08-02"
-  modified: "2026-12-26"
+  modified: "2026-12-27"
 
 protssn:
   title_en: "ProtSSN – Protein stability and structure benchmarks | Yang Tan"
@@ -73,7 +73,7 @@ protssn:
   desc_en: "Why do three stability benchmarks rank the same models differently? Compare 30 configurations and see how the choice of structure affects each score."
   desc_zh: "为什么同一套模型在三项稳定性评测中的排名不同？对照 30 种配置，并比较 AlphaFold2 与 ESMFold 结构下的预测表现。"
   published: "2026-08-02"
-  modified: "2026-12-26"
+  modified: "2026-12-27"
   paper_date: "2025-05-02"
 
 venusvaccine:
@@ -82,7 +82,7 @@ venusvaccine:
   desc_en: "How much does sequence similarity tell us about a protective antigen? Read how VenusVaccine combines sequence, structure and physicochemical information."
   desc_zh: "仅凭序列相似性，能否判断保护性抗原的排序？了解 VenusVaccine 如何结合序列、空间结构和理化特征，以及论文分别评估了哪些数据。"
   published: "2026-08-02"
-  modified: "2026-12-26"
+  modified: "2026-12-27"
   paper_title: "Immunogenicity Prediction with Dual Attention Enables Vaccine Target Selection"
   paper_authors: ["Song Li", "Yang Tan", "Song Ke", "Liang Hong", "Bingxin Zhou\n    <br><span style=\"font-size:0.9em;\">(* equal contribution)</span>"]
 
@@ -92,7 +92,7 @@ prosst:
   desc_en: "Why did ProSST perform best with 2,048 structural tokens? Compare vocabulary sizes, attention ablations and three ProteinGym ranking metrics."
   desc_zh: "词表从 2,048 扩展到 4,096，预训练困惑度继续下降，下游得分却有所回落。通过三张交互图对照词表大小、注意力机制和模型排名。"
   published: "2026-08-02"
-  modified: "2026-12-26"
+  modified: "2026-12-27"
 
 protloca:
   title_en: "ProtLOCA – Protein structural homology from geometry | Yang Tan"
@@ -100,7 +100,7 @@ protloca:
   desc_en: "Can a model recognize related structures without amino acid identities? Explore how ProtLOCA represents global folds and local motifs."
   desc_zh: "如果模型看不到氨基酸的种类，只凭主链几何能否找出同源结构？了解 ProtLOCA 如何同时表示整体折叠和局部结构。"
   published: "2026-08-02"
-  modified: "2026-12-26"
+  modified: "2026-12-27"
   paper_title: "Protein representation learning with sequence information embedding: Does it always lead to a better performance?"
   paper_authors: ["Yang Tan", "Lirong Zheng", "Bozitao Zhong", "Liang Hong", "Bingxin Zhou"]
 
@@ -110,7 +110,7 @@ protsolm:
   desc_en: "What can a predicted fold add to protein solubility estimates? See how ProtSolM combines sequence, structure and chemistry, and where confidence matters."
   desc_zh: "蛋白质序列、预测结构和理化特征各自为溶解度预测提供了哪些信息？结合 ProtSolM 的结果，了解结构置信度如何影响解读。"
   published: "2026-08-02"
-  modified: "2026-12-26"
+  modified: "2026-12-27"
   paper_title: "ProtSolM: Protein Solubility Prediction with Multi-modal Features"
   paper_authors: ["Yang Tan", "Jia Zheng", "Liang Hong", "Bingxin Zhou"]
 
@@ -120,7 +120,7 @@ ses-adapter:
   desc_en: "How can a protein language model use structural information during fine-tuning? Read how SES-Adapter works and compare reported accuracy and training time."
   desc_zh: "能否在微调阶段给已有的蛋白质语言模型补上三维结构信息？了解 SES-Adapter 的跨模态注意力，并比较论文报告的准确率和训练时间。"
   published: "2026-08-02"
-  modified: "2026-12-26"
+  modified: "2026-12-27"
   paper_title: "Simple, Efficient, and Scalable Structure-Aware Adapter Boosts Protein Language Models"
   paper_authors: ["Yang Tan", "Mingchen Li", "Bingxin Zhou", "Bozitao Zhong", "Lirong Zheng", "Pan Tan", "Ziyi Zhou", "Huiqun Yu", "Guisheng Fan", "Liang Hong"]
 
@@ -130,7 +130,7 @@ peta:
   desc_en: "Do protein language models need one token per residue? Compare residue, BPE and Unigram tokenizers under matched pretraining and fine-tuning conditions."
   desc_zh: "蛋白质语言模型是否应该把每个氨基酸当成一个词？在相同的预训练和微调条件下，对照单残基、BPE 和 Unigram 分词在不同任务中的表现。"
   published: "2026-08-02"
-  modified: "2026-12-26"
+  modified: "2026-12-27"
   paper_date: "2024-08-02"
   paper_title: "PETA: evaluating the impact of protein transfer learning with sub-word tokenization on downstream applications"
   paper_authors: ["Yang Tan", "Mingchen Li", "Ziyi Zhou", "Pan Tan", "Huiqun Yu", "Guisheng Fan", "Liang Hong"]
@@ -141,6 +141,246 @@ medchatzh:
   desc_en: "How does MedChatZH adapt Baichuan-7B to traditional Chinese medicine dialogue? Explore the roles of classical texts, curated consultations and mixed data."
   desc_zh: "MedChatZH 如何让百川模型适应中医问诊对话？从古籍、整理后的问诊记录和混合对话三类数据出发，理解训练目标和模型能力的边界。"
   published: "2026-08-02"
-  modified: "2026-12-26"
+  modified: "2026-12-27"
   paper_title: "MedChatZH: A tuning LLM for traditional Chinese medicine consultations"
   paper_authors: ["Yang Tan", "Zhixing Zhang", "Mingchen Li", "Fei Pan", "Hao Duan", "Zijie Huang", "Hua Deng", "Zhuohang Yu", "Chen Yang", "Guoyang Shen", "Peng Qi", "Chengyuan Yue", "Yuxian Liu", "Liang Hong", "Huiqun Yu", "Guisheng Fan", "Yun Tang"]
+
+abground:
+  title_en: "AbGround – Independent VHH benchmark and reproducibility | Yang Tan"
+  title_zh: "AbGround 独立评测与 VHH 抗体研究的可复现性 | 谭扬"
+  desc_en: "When an independent team revisits 124 published single-domain antibodies, what counts as a reproduced result?"
+  desc_zh: "独立团队重新评估了 124 个已经发表的单域抗体。怎样才算复现了原来的结果？"
+  paper_title: "AbGround: Independent benchmarking of AI-designed VHH antibodies reveals a reproducibility gap"
+  published: "2026-12-27"
+  modified: "2026-12-27"
+  paper_date: "2026-12-02"
+  paper_authors: ["Yukun Zhang","Gangyu Sun","Huiyi Li","Liang Zhang","Bozitao Zhong","Wei Huang","Yang Tan","Fang Wu","Fan Jiang","Yuanxi Yu"]
+
+ravec:
+  title_en: "RAVEC – Reward-aligned visual evidence correction | Yang Tan"
+  title_zh: "RAVEC 如何用奖励信号纠正视觉证据 | 谭扬"
+  desc_en: "A model changes its answer when part of an image disappears. What would show that the missing region actually helped it reason?"
+  desc_zh: "遮住图片的一角，模型就改了答案。怎样判断它原先看到的东西确实帮它答对了题？"
+  paper_title: "RAVEC: Reward-Aligned Visual Evidence Correction"
+  published: "2026-12-27"
+  modified: "2026-12-27"
+  paper_date: "2026-11-22"
+  paper_authors: ["Junjie Yang","Rui Qian","Xutao Mao","Yuhe Wu","Mingda Zhang","Jiaxuan Luo","Yang Tan","Qiang Huang","Zhisheng Chen","Yanfeng Li","Dawen Tian","Changmiao Wang","Tao Tan"]
+
+venusbrz:
+  title_en: "VenusBRZ – Brazzein and sweet taste receptor activation | Yang Tan"
+  title_zh: "VenusBRZ 巴西甜味蛋白的受体活性与感官评测 | 谭扬"
+  desc_en: "VenusBraz showed a 36.9-fold gain in sweet-receptor activation potency. How much sweeter did people find it?"
+  desc_zh: "VenusBraz 激活甜味受体的效力达到野生型的 36.9 倍。人尝起来，也会觉得甜了这么多吗？"
+  paper_title: "Deep Learning-Initiated Closed-Loop Engineering of Brazzein for Enhanced Sweet-Taste Receptor Activation"
+  published: "2026-12-27"
+  modified: "2026-12-27"
+  paper_date: "2026-11-13"
+
+venusgenome:
+  title_en: "VenusGenome – Microbial genome representation learning | Yang Tan"
+  title_zh: "VenusGenome 如何学习微生物基因组表征 | 谭扬"
+  desc_en: "When two genes appear next to each other in a file, are they neighbors in the genome? A gap in the assembly changes the answer."
+  desc_zh: "文件里排在一起的两个基因，在基因组里也是邻居吗？一处拼接边界可能就会改变答案。"
+  paper_title: "VenusGenome: Genome-Aware Masked Autoencoding for Microbial Genome Representation Learning"
+  published: "2026-12-27"
+  modified: "2026-12-27"
+  paper_date: "2026-10-27"
+  paper_authors: ["Liang Zhang","Yukun Zhang","Yang Tan","Fan Jiang","Bozitao Zhong","Xiaoran Cheng","Liang Hong","Mingchen Li","Yuanxi Yu"]
+
+virobench:
+  title_en: "ViroBench – Evaluating nucleotide foundation models | Yang Tan"
+  title_zh: "ViroBench 核酸基础模型的病毒基因组任务评测 | 谭扬"
+  desc_en: "A model can do well on familiar data and stumble on a later sample. A benchmark of 66 models asks how much a score tells us about performance beyond the test set."
+  desc_zh: "同一个模型，测试数据换个年代，分数就会变。比较 66 个模型时，最值得追问的是那张成绩单能说明多远的事。"
+  paper_title: "ViroBench: Benchmarking Nucleotide Foundation Models on Viral Genomics Tasks"
+  published: "2026-12-27"
+  modified: "2026-12-27"
+  paper_date: "2026-08-08"
+  paper_authors: ["Dongxin Ye","Fang Hu","Han Hu","Shu Hu","Yang Tan","Wanli Ouyang","Stan Z. Li","Jie Cui","Nanqing Dong"]
+
+venuspetase:
+  title_en: "VenusPETase – Crystalline PET and enzyme evaluation | Yang Tan"
+  title_zh: "VenusPETase 与结晶 PET 水解酶评测 | 谭扬"
+  desc_en: "A discarded bottle and a polyester shirt can both be PET. What counts as success when a recycling study moves from one to the other?"
+  desc_zh: "饮料瓶和涤纶衣服都可能由 PET 制成。从瓶片换到旧衣服，怎样才算把材料回收了？"
+  paper_title: "Deep learning-guided design of hydrolases for crystalline PET depolymerization"
+  published: "2026-12-27"
+  modified: "2026-12-27"
+  paper_date: "2026-06-05"
+  paper_authors: ["Banghao Wu","Mingchen Li","Jiaxing Zhang","Jingchuan Li","Xuling Wang","Bozitao Zhong","Jiawei Liu","Yunjie Liu","Bowen Wang","Yang Tan","Wei Qi","Pan Tan","Weishu Zhao","Lirong Zheng","Liang Hong"]
+
+plasma:
+  title_en: "PLASMA – Local protein structure alignment | Yang Tan"
+  title_zh: "PLASMA 如何比对蛋白质局部结构 | 谭扬"
+  desc_en: "Two proteins can share a small, important feature while looking quite different overall. Can a model tell us where the resemblance lies?"
+  desc_zh: "两条蛋白质的整体形状相差很远，局部却可能相似。模型能把相似的那一小块指出来吗？"
+  paper_title: "Fast and Interpretable Protein Substructure Alignment via Optimal Transport"
+  published: "2026-12-27"
+  modified: "2026-12-27"
+  paper_date: "2026-04-20"
+  paper_authors: ["Zhiyu Wang","Bingxin Zhou","Weishu Zhao","Yang Tan","Jing Wang","Pietro Lio","Liang Hong"]
+
+mfea-ssg:
+  title_en: "MFEA-SSG – Single-step generation in multitask optimization | Yang Tan"
+  title_zh: "MFEA-SSG 单步生成与高成本多任务优化 | 谭扬"
+  desc_en: "When a single evaluation is expensive, the best answer at the end of a long run may come too late. The early part of the curve matters."
+  desc_zh: "如果每次给候选解打分都很贵，一条收敛曲线的前半段，可能比最终名次更值得看。"
+  paper_title: "Meta-Learning Inspired Single-Step Generative Model for Expensive Multitask Optimization Problems"
+  published: "2026-12-27"
+  modified: "2026-12-27"
+  paper_date: "2025-10-02"
+  paper_authors: ["Ruilin Wang","Xiang Feng","Huiqun Yu","Yang Tan","Edmund M.-K. Lai"]
+
+best:
+  title_en: "BEST – Measuring enzyme search performance | Yang Tan"
+  title_zh: "BEST 酶检索的速度与评测口径 | 谭扬"
+  desc_en: "The BEST abstract reports three speedups, from 3.92× to more than 4,000×. The gap makes sense once you ask where each stopwatch started and stopped."
+  desc_zh: "BEST 的摘要里有三个加速倍数，从 3.92 倍到四千多倍。把每只秒表的起点和终点标出来，这个差距就好理解了。"
+  paper_title: "BEST: Basic Embedding Search Tool Enhancing Discovery of Novel Enzyme"
+  published: "2026-12-27"
+  modified: "2026-12-27"
+  paper_date: "2025-08-11"
+  paper_authors: ["Yuxuan Wu","Xiao Yi","Yang Tan","Huiqun Yu","Guisheng Fan","Gaowei Zheng"]
+
+protattba:
+  title_en: "ProtAttBA – Antibody binding affinity benchmarks | Yang Tan"
+  title_zh: "ProtAttBA 抗体亲和力变化的序列预测评测 | 谭扬"
+  desc_en: "ProtAttBA was tested on three public benchmarks. Two share a data source, and all three ask about a change in affinity. Both details matter when reading the results."
+  desc_zh: "ProtAttBA 在三套公开基准上接受评测。三套都在问亲和力变化了多少，其中两套还来自同一个数据库。这两点会影响我们怎样理解结果。"
+  paper_title: "Sequence-only prediction of binding affinity changes: a robust and interpretable model for antibody engineering"
+  published: "2026-12-27"
+  modified: "2026-12-27"
+  paper_date: "2025-08-09"
+  paper_authors: ["Chen Liu","Mingchen Li","Yang Tan","Wenrui Gou","Guisheng Fan","Bingxin Zhou"]
+
+gwr:
+  title_en: "GwR – Protein graphs and multimodal representations | Yang Tan"
+  title_zh: "GwR 残基关系图与跨模态蛋白质表征 | 谭扬"
+  desc_en: "Two residues can be closely related in a language model and far apart in space. GwR keeps both kinds of relationship visible."
+  desc_zh: "语言模型认为关系密切的两个残基，空间上也一定相邻吗？GwR 把两种关系分别画成图。"
+  paper_title: "Graph with Residue-Based Cross-Modal Framework Enhances Cell Function-Related Protein Properties Prediction"
+  published: "2026-12-27"
+  modified: "2026-12-27"
+  paper_date: "2025-07-03"
+  paper_authors: ["Wenrui Gou","Yang Tan","Chen Liu","Mingchen Li","Guisheng Fan","Huiqun Yu"]
+
+deepseek:
+  title_en: "DeepSeek and protein language models | Yang Tan"
+  title_zh: "从 DeepSeek 看蛋白质语言模型 | 谭扬"
+  desc_en: "Which parts of the DeepSeek efficiency story carry over to protein language models? It depends on what the model spends most of its time doing."
+  desc_zh: "DeepSeek 的哪些经验能迁移到蛋白质语言模型？关键在于，两类模型花费算力的地方有多相似。"
+  paper_title: "DeepSeek model analysis and its applications in AI-assistant protein engineering"
+  published: "2026-12-27"
+  modified: "2026-12-27"
+  paper_date: "2025-06-27"
+  paper_authors: ["Mingchen Li","Bozitao Zhong","Yuanxi Yu","Fan Jiang","Liang Zhang","Yang Tan","Huiqun Yu","Guisheng Fan","Liang Hong"]
+
+cpe-pro:
+  title_en: "CPE-Pro – Protein representation and structure provenance | Yang Tan"
+  title_zh: "CPE-Pro 怎样识别蛋白质结构的来源 | 谭扬"
+  desc_en: "A structure can reveal where it came from even after its label is gone. How much does that tell us about whether its coordinates are right?"
+  desc_zh: "把结构文件的来源标签去掉，模型还能认出它来自哪种方法。这个结果对坐标本身是否准确，又能说明多少？"
+  paper_title: "CPE-Pro: A Structure-Sensitive Deep Learning Method for Protein Representation and Origin Evaluation"
+  published: "2026-12-27"
+  modified: "2026-12-27"
+  paper_date: "2025-06-08"
+  paper_authors: ["Wenrui Gou","Wenhui Ge","Yang Tan","Mingchen Li","Guisheng Fan","Huiqun Yu"]
+
+srpm-sol:
+  title_en: "SRPM-Sol – Multimodal protein solubility prediction | Yang Tan"
+  title_zh: "SRPM-Sol 的蛋白质溶解性预测与结构误差 | 谭扬"
+  desc_en: "What happens to a solubility predictor when its structural input is uncertain? A single accuracy score can hide the answer."
+  desc_zh: "预测结构本身就有不确定性，用它预测溶解度，结果还可靠吗？把所有样本合在一起打分，很容易漏掉这个问题。"
+  paper_title: "SRPM-Sol: A Structure Robust Protein Multimodal Model for Solubility Prediction"
+  published: "2026-12-27"
+  modified: "2026-12-27"
+  paper_date: "2025-05-12"
+  paper_authors: ["Wenhui Ge","Yang Tan","Huiqun Yu","Guisheng Fan","Mingchen Li"]
+
+venusmuthub:
+  title_en: "VenusMutHub – Evaluating predictors on small datasets | Yang Tan"
+  title_zh: "VenusMutHub 小样本实测数据上的模型评测 | 谭扬"
+  desc_en: "Of the 905 datasets in VenusMutHub, 540 concern stability and 47 concern selectivity. What happens to the meaning of an average when the mix is that uneven?"
+  desc_zh: "905 组数据里，540 组测稳定性，只有 47 组测选择性。面对这样的分布，一个平均分能代表什么？"
+  paper_title: "VenusMutHub: A systematic evaluation of protein mutation effect predictors on small-scale experimental data"
+  published: "2026-12-27"
+  modified: "2026-12-27"
+  paper_date: "2025-03-14"
+  paper_authors: ["Liang Zhang","Hua Pang","Chenghao Zhang","Song Li","Yang Tan","Fan Jiang","Mingchen Li","Yuanxi Yu","Ziyi Zhou","Banghao Wu","Bingxin Zhou","Hao Liu","Pan Tan","Liang Hong"]
+
+protein-engineering-review:
+  title_en: "Protein engineering in the deep learning era | Yang Tan"
+  title_zh: "深度学习时代的蛋白质工程综述 | 谭扬"
+  desc_en: "A sequence model and a geometric model can both claim to understand a protein. What information does each get to see, and what evidence would support either claim?"
+  desc_zh: "语言模型和几何模型都说自己读懂了蛋白质。它们各自看到了什么，又拿什么证明自己读懂了？"
+  paper_title: "Protein engineering in the deep learning era"
+  published: "2026-12-27"
+  modified: "2026-12-27"
+  paper_date: "2024-12-26"
+  paper_authors: ["Bingxin Zhou","Yang Tan","Yutong Hu","Lirong Zheng","Bozitao Zhong","Liang Hong"]
+
+cpdiffusion-ss:
+  title_en: "CPDiffusion-SS – Assessing structure-guided generation | Yang Tan"
+  title_zh: "CPDiffusion-SS 的结构一致性与新颖性评测 | 谭扬"
+  desc_en: "On 50 structural templates, CPDiffusion-SS led on nine of ten metrics. The exception tells us why generating something new and following a template can pull in different directions."
+  desc_zh: "50 个结构模板，10 项指标，CPDiffusion-SS 在 9 项上领先。剩下那一项，恰好解释了新颖性和结构一致性之间的矛盾。"
+  paper_title: "Secondary Structure-Guided Novel Protein Sequence Generation with Latent Graph Diffusion"
+  published: "2026-12-27"
+  modified: "2026-12-27"
+  paper_date: "2024-12-03"
+  paper_authors: ["Yutong Hu","Yang Tan","Andi Han","Lirong Zheng","Liang Hong","Bingxin Zhou"]
+
+prime:
+  title_en: "PRIME – Comparing benchmarks with experimental evidence | Yang Tan"
+  title_zh: "PRIME 的公开基准与前瞻性实验 | 谭扬"
+  desc_en: "PRIME reports results from 283 public assays and a separate study of five proteins. Each number answers a different question about how far the model’s results travel."
+  desc_zh: "PRIME 论文里有两组数字。283 组公开测定和 5 种蛋白的前瞻性实验，各自能说明模型的哪一部分能力？"
+  paper_title: "A general temperature-guided language model to design proteins of enhanced stability and activity"
+  published: "2026-12-27"
+  modified: "2026-12-27"
+  paper_date: "2024-11-27"
+  paper_authors: ["Fan Jiang","Mingchen Li","Jiajun Dong","Yuanxi Yu","Xinyu Sun","Banghao Wu","Jin Huang","Liqi Kang","Yufeng Pei","Liang Zhang","Shaojie Wang","Wenxue Xu","Jingyao Xin","Wanli Ouyang","Guisheng Fan","Lirong Zheng","Yang Tan","Zhiqiang Hu","Yi Xiong","Yan Feng","Guangyu Yang","Qian Liu","Jie Song","Jia Liu","Liang Hong","Pan Tan"]
+
+proedit:
+  title_en: "ProEdit – Measuring selective machine unlearning | Yang Tan"
+  title_zh: "ProEdit 如何评估模型的选择性遗忘 | 谭扬"
+  desc_en: "If a model scores lower after an intervention, how can we tell selective forgetting from damage to the whole model?"
+  desc_zh: "干预后，模型分数下降了。怎样分辨它是选择性地遗忘，还是整体能力都受损了？"
+  paper_title: "Unlearning Virus Knowledge Toward Safe and Responsible Mutation Effect Predictions"
+  published: "2026-12-27"
+  modified: "2026-12-27"
+  paper_date: "2024-10-03"
+  paper_authors: ["Mingchen Li","Bingxin Zhou","Yang Tan","Liang Hong"]
+
+cpdiffusion:
+  title_en: "CPDiffusion – Evaluating Ago protein activity | Yang Tan"
+  title_zh: "CPDiffusion 的 Ago 蛋白活性评测 | 谭扬"
+  desc_en: "How often did an Ago design retain activity, and how often did it beat its natural reference? Those questions have different answers."
+  desc_zh: "设计出来的 Ago，有多少仍有活性？有多少能超过野生型？两个问题，两个答案。"
+  paper_title: "A conditional protein diffusion model generates artificial programmable endonuclease sequences with enhanced activity"
+  published: "2026-12-27"
+  modified: "2026-12-27"
+  paper_date: "2024-09-10"
+
+protein-hydration:
+  title_en: "Protein hydration dynamics around 200 K | Yang Tan"
+  title_zh: "蛋白质与表面水在 200 K 附近的动力学变化 | 谭扬"
+  desc_en: "Protein motion and the motion of nearby water both change near 200 K. Changing the observation time separates two effects that once looked synchronized."
+  desc_zh: "蛋白质和表面的水都在约 200 K 出现运动变化。把观察时间缩短，两条原先仿佛同步的曲线就分开了。"
+  paper_title: "Decoupling of the onset of anharmonicity between a protein and its surface water around 200 K"
+  published: "2026-12-27"
+  modified: "2026-12-27"
+  paper_date: "2024-08-19"
+  paper_authors: ["Lirong Zheng","Bingxin Zhou","Banghao Wu","Yang Tan","Juan Huang","Madhusudan Tyagi","Victoria García Sakai","Takeshi Yamada","Hugh O'Neill","Qiu Zhang","Liang Hong"]
+
+protlgn:
+  title_en: "ProtLGN – Lightweight graph denoising networks | Yang Tan"
+  title_zh: "ProtLGN 轻量图去噪网络与实测阳性率 | 谭扬"
+  desc_en: "ProtLGN reported a hit rate above 40% for tested single substitutions. Which set of proteins does that number describe?"
+  desc_zh: "ProtLGN 报告单点变体的实测阳性率超过 40%。读懂这个数字，先要看清分母。"
+  paper_title: "Protein Engineering with Lightweight Graph Denoising Neural Networks"
+  published: "2026-12-27"
+  modified: "2026-12-27"
+  paper_date: "2024-04-17"
+  paper_authors: ["Bingxin Zhou","Lirong Zheng","Banghao Wu","Yang Tan","Outongyi Lv","Kai Yi","Guisheng Fan","Liang Hong"]

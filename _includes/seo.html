@@ -1,5 +1,5 @@
 <!-- begin SEO -->
-{% assign seo_url = site.url | default: site.github.url | default: "https://tyang816.github.io" %}
+{% assign seo_url = site.url | default: site.github.url | default: "https://tanyang.me" %}
 {% assign page_lang = page.lang | default: site.lang | default: "en" %}
 {% if page_lang == "zh-CN" or page_lang == "zh" %}
   {% assign og_locale = "zh_CN" %}
@@ -45,6 +45,9 @@
   {% assign brand_suffix = " | Yang Tan" %}
 {% endif %}
 {% comment %} Keep the paper's full heading separate from the localized search snippet. {% endcomment %}
+{% if page.project and seo_project == false %}
+  {% assign seo_project = site.data.additional_papers[page.project] | default: false %}
+{% endif %}
 {% assign blog_meta = nil %}
 {% if seo_project and page.section == "overview" %}
   {% assign blog_meta = site.data.blog_seo[page.project] %}

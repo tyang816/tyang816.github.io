@@ -1,8 +1,8 @@
 ---
 permalink: /zh/blogs/
 title: 博客
-seo_title: 谭扬的博客 | 蛋白质语言模型、适应度预测与中医大模型
-layout: default
+seo_title: "谭扬的研究博客 | 论文与评测"
+layout: pixel-blogs
 lang: zh-CN
 alt_url: /blogs/
 author_profile: true
@@ -25,8 +25,5 @@ redirect_from:
 - /zh/project/
 - /zh/blog/
 - /zh/blog
+last_modified_at: 2026-12-27
 ---
-
-<span class='anchor' id='open-projects'></span>
-
-{% include project-hub.html %}

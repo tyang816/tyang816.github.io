@@ -1,0 +1,181 @@
+{
+  "baground": [
+    {
+      "url": "https://github.com/SpiriteinTech/BaGround",
+      "stars": 7,
+      "asOf": "2026-12-26",
+      "source": "https://github.com/SpiriteinTech/BaGround"
+    }
+  ],
+  "venusrem-harness": [
+    {
+      "url": "https://github.com/ai4protein/VenusREM-Harness",
+      "stars": 12,
+      "asOf": "2026-12-26",
+      "source": "https://github.com/ai4protein/VenusREM-Harness"
+    }
+  ],
+  "venusfactory2": [
+    {
+      "url": "https://github.com/ai4protein/VenusFactory2",
+      "stars": 257,
+      "asOf": "2026-12-26",
+      "source": "https://github.com/ai4protein/VenusFactory2"
+    }
+  ],
+  "venusrar": [
+    {
+      "url": "https://github.com/ai4protein/VenusRAR",
+      "stars": null,
+      "asOf": null,
+      "source": "https://github.com/ai4protein/VenusRAR",
+      "error": "HTTP Error 404: Not Found"
+    }
+  ],
+  "venusx": [
+    {
+      "url": "https://github.com/ai4protein/VenusX",
+      "stars": 27,
+      "asOf": "2026-12-26",
+      "source": "https://github.com/ai4protein/VenusX"
+    }
+  ],
+  "venusrem": [
+    {
+      "url": "https://github.com/ai4protein/VenusREM",
+      "stars": 150,
+      "asOf": "2026-12-26",
+      "source": "https://github.com/ai4protein/VenusREM"
+    }
+  ],
+  "venusfactory": [
+    {
+      "url": "https://github.com/ai4protein/VenusFactory",
+      "stars": 257,
+      "asOf": "2026-12-26",
+      "source": "https://github.com/ai4protein/VenusFactory2",
+      "redirectedTo": "https://github.com/ai4protein/VenusFactory2"
+    }
+  ],
+  "protssn": [
+    {
+      "url": "https://github.com/ai4protein/ProtSSN",
+      "stars": 102,
+      "asOf": "2026-12-26",
+      "source": "https://github.com/ai4protein/ProtSSN"
+    }
+  ],
+  "venusvaccine": [
+    {
+      "url": "https://github.com/ai4protein/VenusVaccine",
+      "stars": 20,
+      "asOf": "2026-12-26",
+      "source": "https://github.com/ai4protein/VenusVaccine"
+    }
+  ],
+  "prosst": [
+    {
+      "url": "https://github.com/ai4protein/ProSST",
+      "stars": 167,
+      "asOf": "2026-12-26",
+      "source": "https://github.com/ai4protein/ProSST"
+    }
+  ],
+  "ses-adapter": [
+    {
+      "url": "https://github.com/tyang816/SES-Adapter",
+      "stars": 26,
+      "asOf": "2026-12-26",
+      "source": "https://github.com/tyang816/SES-Adapter"
+    }
+  ],
+  "peta": [
+    {
+      "url": "https://github.com/mingchen-li/ProteinPretraining",
+      "stars": 33,
+      "asOf": "2026-12-26",
+      "source": "https://github.com/mingchen-li/ProteinPretraining"
+    }
+  ],
+  "medchatzh": [
+    {
+      "url": "https://github.com/tyang816/MedChatZH",
+      "stars": 111,
+      "asOf": "2026-12-26",
+      "source": "https://github.com/tyang816/MedChatZH"
+    }
+  ],
+  "awesome-tcm-llm": [
+    {
+      "url": "https://github.com/tyang816/Awesome-TCM-LLM",
+      "stars": 162,
+      "asOf": "2026-12-26",
+      "source": "https://github.com/tyang816/Awesome-TCM-LLM"
+    }
+  ],
+  "protloca": [
+    {
+      "url": "https://github.com/tyang816/ProtLOCA",
+      "stars": 6,
+      "asOf": "2026-12-26",
+      "source": "https://github.com/tyang816/ProtLOCA"
+    }
+  ],
+  "protsolm": [
+    {
+      "url": "https://github.com/tyang816/ProtSolM",
+      "stars": 36,
+      "asOf": "2026-12-26",
+      "source": "https://github.com/tyang816/ProtSolM"
+    }
+  ],
+  "cpdiffusion": [
+    {
+      "group": "extra",
+      "listed": "bzho3923/CPDiffusion",
+      "repo": "bzho3923/CPDiffusion",
+      "stars": 26,
+      "url": "https://github.com/bzho3923/CPDiffusion",
+      "asOf": "2026-12-26"
+    }
+  ],
+  "abground": [
+    {
+      "group": "SpiriteinTech",
+      "repo": "SpiriteinTech/AbGround",
+      "stars": 10,
+      "url": "https://github.com/SpiriteinTech/AbGround",
+      "asOf": "2026-12-26"
+    }
+  ],
+  "protlgn": [
+    {
+      "group": "extra",
+      "listed": "bzho3923/ProtLGN",
+      "repo": "bzho3923/ProtLGN",
+      "stars": 31,
+      "url": "https://github.com/bzho3923/ProtLGN",
+      "asOf": "2026-12-26"
+    }
+  ],
+  "cpdiffusion-ss": [
+    {
+      "group": "extra",
+      "listed": "ai4protein/CPDiffusion-SS",
+      "repo": "ai4protein/CPDiffusion-SS",
+      "stars": 24,
+      "url": "https://github.com/ai4protein/CPDiffusion-SS",
+      "asOf": "2026-12-26"
+    }
+  ],
+  "prime": [
+    {
+      "group": "extra",
+      "listed": "ai4protein/Pro-Prime",
+      "repo": "ai4protein/Pro-Prime",
+      "stars": 87,
+      "url": "https://github.com/ai4protein/Pro-Prime",
+      "asOf": "2026-12-26"
+    }
+  ]
+}

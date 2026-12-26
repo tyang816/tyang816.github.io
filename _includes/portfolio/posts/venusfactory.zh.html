@@ -1,0 +1,387 @@
+<!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
+<link rel="icon" href="/favicon.ico">
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusrem-harness/style.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/venus-study.css"><link rel="stylesheet" href="/portfolio/reader/reader12.css"><script defer src="/portfolio/reader/reader12.js"></script><script defer src="/portfolio/reader/assets/js/venus-study.js"></script></head>
+<body class="reading12 board12"><a class="skip12" href="#reading">跳到正文</a>
+<header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=2">博客</a>
+<span class="spacer"></span><span class="readPercent" aria-label="阅读进度">0%</span><a class="language" hreflang="en" href="/blogs/venusfactory/">EN</a><button id="night12" type="button" aria-label="切换主题">☾</button></div>
+<div class="progress12"><i></i></div><div class="jump12"><nav aria-label="文章目录"><a href="#tasks">任务对比</a>
+      
+      <a href="#sizes">参数量</a>
+      
+      <a href="#system">系统设计</a>
+      
+      <a href="#reading">结果解读</a>
+      
+      <a href="#cite">引用</a>
+    </nav></div></header>
+<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 3h6v6h-6Z"/><path fill="var(--mint)" d="M9 0h6v6h-6Z"/><path fill="var(--sun)" d="M18 9h6v6h-6Z"/><path fill="var(--blue)" d="M27 6h6v6h-6Z"/><path fill="var(--mint)" d="M36 3h6v6h-6Z"/><path fill="var(--sun)" d="M45 0h6v6h-6Z"/><path fill="var(--blue)" d="M54 9h6v6h-6Z"/><path fill="var(--mint)" d="M63 6h6v6h-6Z"/><path fill="var(--sun)" d="M72 3h6v6h-6Z"/><path fill="var(--blue)" d="M81 0h6v6h-6Z"/></svg><span>研究博客 &nbsp; / &nbsp; 18</span><i></i><time datetime="2025-07" aria-label="正式发表 · 2025.07" title="正式发表 · 2025.07">正式发表 · 2025.07</time></div><article class="research-post page">
+      <header class="post-header">
+        <p class="post-date">蛋白质语言模型 · ACL 2025 · System Demonstrations</p>
+        <div class="post-title-row">
+          <h1 lang="en">VenusFactory: An Integrated System for Protein Engineering with Data Retrieval and Language Model Fine-Tuning</h1>
+          <a class="post-paper-link" href="https://aclanthology.org/2025.acl-demo.23.pdf" target="_blank" rel="noopener">论文全文 →</a>
+        </div>
+        <p class="post-byline">
+          <span lang="en"><a href="/zh/">Yang Tan</a><sup>*</sup>,</span><span lang="en">Chen Liu<sup>*</sup>,</span><span lang="en">Jingyuan Gao<sup>*</sup>,</span><span lang="en">Banghao Wu,</span><span lang="en">Mingchen Li,</span><span lang="en">Ruilin Wang,</span><span lang="en">Lingrong Zhang,</span><span lang="en">Huiqun Yu,</span><span lang="en">Guisheng Fan,</span><span lang="en">Liang Hong,</span><span lang="en">Bingxin Zhou</span>
+          <span class="author-note">* 共同第一作者</span>
+        </p>
+      </header>
+      <section class="post-lede" id="overview">
+  <p>把 ESM2 的主干参数冻结，只训练输出层，在 DeepSol 上能得到 66.52% 的准确率。改用 LoRA，准确率升到 74.41%。如果只看这组结果，我大概会说，微调很值得。</p>
+  <p>再翻到同一张表的 GO-CC 一栏。还是 ESM2，还是这两种训练方式，F₁ 最大值却从 57.74 降到了 46.09。更有意思的是，换掉 ESM2，另外三个模型在这两项任务上也都一升一降。</p>
+  <p>这正是我们做 VenusFactory 时想让人看清的事。读到“微调有用”，我想知道它在哪些数据集上成立，换个模型之后还成不成立。为此，我们把数据检索、训练和评测放进了同一个开源工具包。</p>
+</section>
+
+<div class="stat-row">
+  <article><b>4</b><span>参与比较的蛋白质语言模型</span></article><article><b>22</b><span>评测数据集</span></article><article><b>3</b><span>训练方式</span></article><article><b>236</b><span>论文报告的任务得分</span></article>
+</div>
+
+<section class="post-section" id="tasks">
+  <h2>同一个问题，换个数据集再问一遍</h2>
+  <p>DeepSol 要判断蛋白质是否可溶。GO-CC 要标出蛋白质与哪些细胞组分有关，一个蛋白质可以有多个标签。两者用的指标不同，所以我会先在同一组数据里比较训练方式，再看换了任务，结论有没有变。</p>
+  
+
+
+
+
+<figure class="figure-card study-chart" data-plot="tasks" data-focus="" data-scales="" data-lower="" data-trend="" data-type="multi" data-decimals="2" data-limit="100" data-start="3" data-order="0">
+  <h3 id="title-tasks">四个主干模型在 22 个数据集上的表现</h3>
+  
+  
+  <div class="tablewrap study-data" data-label="DeepLoc2Multi" data-metric="F₁ max" data-base="" tabindex="0" role="region" aria-label="DeepLoc2Multi">
+    <table>
+      <caption>DeepLoc2Multi · F₁ max</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Freeze</th><th scope="col">LoRA</th><th scope="col">SES-Adapter</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">ESM2-650M</th><td>81.22</td><td>81.74</td><td>80</td></tr><tr><th scope="row">Ankh-Large</th><td>79.51</td><td>76.39</td><td>81.11</td></tr><tr><th scope="row">ProtBert</th><td>77.85</td><td>43.25</td><td>78.85</td></tr><tr><th scope="row">ProtT5-XL-U50</th><td>82.5</td><td>81.94</td><td>82.89</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="DeepLocBinary" data-metric="Accuracy" data-base="" tabindex="0" role="region" aria-label="DeepLocBinary">
+    <table>
+      <caption>DeepLocBinary · Accuracy</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Freeze</th><th scope="col">LoRA</th><th scope="col">SES-Adapter</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">ESM2-650M</th><td>90.97</td><td>93.4</td><td>93.5</td></tr><tr><th scope="row">Ankh-Large</th><td>90.34</td><td>93.69</td><td>92.71</td></tr><tr><th scope="row">ProtBert</th><td>87.85</td><td>92.3</td><td>92.71</td></tr><tr><th scope="row">ProtT5-XL-U50</th><td>91.78</td><td>93.11</td><td>92.71</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="DeepLocMulti" data-metric="Accuracy" data-base="" tabindex="0" role="region" aria-label="DeepLocMulti">
+    <table>
+      <caption>DeepLocMulti · Accuracy</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Freeze</th><th scope="col">LoRA</th><th scope="col">SES-Adapter</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">ESM2-650M</th><td>80.63</td><td>83.04</td><td>82.9</td></tr><tr><th scope="row">Ankh-Large</th><td>80.53</td><td>83.04</td><td>82.93</td></tr><tr><th scope="row">ProtBert</th><td>74.54</td><td>78.59</td><td>77.57</td></tr><tr><th scope="row">ProtT5-XL-U50</th><td>81.18</td><td>84.06</td><td>85.19</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="DeepSol" data-metric="Accuracy" data-base="" tabindex="0" role="region" aria-label="DeepSol">
+    <table>
+      <caption>DeepSol · Accuracy</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Freeze</th><th scope="col">LoRA</th><th scope="col">SES-Adapter</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">ESM2-650M</th><td>66.52</td><td>74.41</td><td>75.51</td></tr><tr><th scope="row">Ankh-Large</th><td>64.82</td><td>74.06</td><td>73.16</td></tr><tr><th scope="row">ProtBert</th><td>66.32</td><td>75.81</td><td>74.76</td></tr><tr><th scope="row">ProtT5-XL-U50</th><td>69.22</td><td>74.86</td><td>75.26</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="DeepSoluE" data-metric="Accuracy" data-base="" tabindex="0" role="region" aria-label="DeepSoluE">
+    <table>
+      <caption>DeepSoluE · Accuracy</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Freeze</th><th scope="col">LoRA</th><th scope="col">SES-Adapter</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">ESM2-650M</th><td>54.58</td><td>54.23</td><td>54.23</td></tr><tr><th scope="row">Ankh-Large</th><td>55.52</td><td>55.19</td><td>55.13</td></tr><tr><th scope="row">ProtBert</th><td>53.55</td><td>55.32</td><td>54.94</td></tr><tr><th scope="row">ProtT5-XL-U50</th><td>55.13</td><td>54.03</td><td>54.94</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="ProtSolM" data-metric="Accuracy" data-base="" tabindex="0" role="region" aria-label="ProtSolM">
+    <table>
+      <caption>ProtSolM · Accuracy</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Freeze</th><th scope="col">LoRA</th><th scope="col">SES-Adapter</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">ESM2-650M</th><td>64.63</td><td>64.3</td><td>65.88</td></tr><tr><th scope="row">Ankh-Large</th><td>64.4</td><td>66.71</td><td>66.59</td></tr><tr><th scope="row">ProtBert</th><td>61.79</td><td>62.34</td><td>62.34</td></tr><tr><th scope="row">ProtT5-XL-U50</th><td>66.08</td><td>65.17</td><td>67.59</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="eSOL" data-metric="Spearman ρ × 100" data-base="" tabindex="0" role="region" aria-label="eSOL">
+    <table>
+      <caption>eSOL · Spearman ρ × 100</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Freeze</th><th scope="col">LoRA</th><th scope="col">SES-Adapter</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">ESM2-650M</th><td>73.16</td><td>74.15</td><td>72.47</td></tr><tr><th scope="row">Ankh-Large</th><td>71.49</td><td>76.16</td><td>69.12</td></tr><tr><th scope="row">ProtBert</th><td>69.59</td><td>66.22</td><td>67.07</td></tr><tr><th scope="row">ProtT5-XL-U50</th><td>73.22</td><td>72.77</td><td>73.11</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="EC" data-metric="F₁ max" data-base="" tabindex="0" role="region" aria-label="EC">
+    <table>
+      <caption>EC · F₁ max</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Freeze</th><th scope="col">LoRA</th><th scope="col">SES-Adapter</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">ESM2-650M</th><td>84.32</td><td>85.15</td><td>84.8</td></tr><tr><th scope="row">Ankh-Large</th><td>85.14</td><td>75.58</td><td>86.03</td></tr><tr><th scope="row">ProtBert</th><td>70.08</td><td>76.41</td><td>76.56</td></tr><tr><th scope="row">ProtT5-XL-U50</th><td>82.57</td><td>87.35</td><td>84.56</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="GO-BP" data-metric="F₁ max" data-base="" tabindex="0" role="region" aria-label="GO-BP">
+    <table>
+      <caption>GO-BP · F₁ max</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Freeze</th><th scope="col">LoRA</th><th scope="col">SES-Adapter</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">ESM2-650M</th><td>48.36</td><td>48.31</td><td>46.63</td></tr><tr><th scope="row">Ankh-Large</th><td>45.9</td><td>28.68</td><td>47.54</td></tr><tr><th scope="row">ProtBert</th><td>42.04</td><td>24.52</td><td>41.47</td></tr><tr><th scope="row">ProtT5-XL-U50</th><td>48.84</td><td>46.4</td><td>49.49</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="GO-CC" data-metric="F₁ max" data-base="" tabindex="0" role="region" aria-label="GO-CC">
+    <table>
+      <caption>GO-CC · F₁ max</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Freeze</th><th scope="col">LoRA</th><th scope="col">SES-Adapter</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">ESM2-650M</th><td>57.74</td><td>46.09</td><td>52.59</td></tr><tr><th scope="row">Ankh-Large</th><td>54.7</td><td>38.15</td><td>49.64</td></tr><tr><th scope="row">ProtBert</th><td>54.55</td><td>31.61</td><td>49.52</td></tr><tr><th scope="row">ProtT5-XL-U50</th><td>59.07</td><td>56.55</td><td>56.86</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="GO-MF" data-metric="F₁ max" data-base="" tabindex="0" role="region" aria-label="GO-MF">
+    <table>
+      <caption>GO-MF · F₁ max</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Freeze</th><th scope="col">LoRA</th><th scope="col">SES-Adapter</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">ESM2-650M</th><td>63.99</td><td>66.42</td><td>63.38</td></tr><tr><th scope="row">Ankh-Large</th><td>61.29</td><td>48.62</td><td>64.48</td></tr><tr><th scope="row">ProtBert</th><td>52.31</td><td>16.09</td><td>54.58</td></tr><tr><th scope="row">ProtT5-XL-U50</th><td>64.39</td><td>67.35</td><td>65.11</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="PETA-CHS" data-metric="Spearman ρ × 100" data-base="" tabindex="0" role="region" aria-label="PETA-CHS">
+    <table>
+      <caption>PETA-CHS · Spearman ρ × 100</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Freeze</th><th scope="col">LoRA</th><th scope="col">SES-Adapter</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">ESM2-650M</th><td>26.68</td><td>35.66</td><td>—</td></tr><tr><th scope="row">Ankh-Large</th><td>32.33</td><td>37.48</td><td>—</td></tr><tr><th scope="row">ProtBert</th><td>13.49</td><td>19.22</td><td>—</td></tr><tr><th scope="row">ProtT5-XL-U50</th><td>37.58</td><td>43.84</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="PETA-LGK" data-metric="Spearman ρ × 100" data-base="" tabindex="0" role="region" aria-label="PETA-LGK">
+    <table>
+      <caption>PETA-LGK · Spearman ρ × 100</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Freeze</th><th scope="col">LoRA</th><th scope="col">SES-Adapter</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">ESM2-650M</th><td>27.74</td><td>30.17</td><td>—</td></tr><tr><th scope="row">Ankh-Large</th><td>41.23</td><td>36.27</td><td>—</td></tr><tr><th scope="row">ProtBert</th><td>20.5</td><td>10.56</td><td>—</td></tr><tr><th scope="row">ProtT5-XL-U50</th><td>38.78</td><td>27.06</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="PETA-TEM" data-metric="Spearman ρ × 100" data-base="" tabindex="0" role="region" aria-label="PETA-TEM">
+    <table>
+      <caption>PETA-TEM · Spearman ρ × 100</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Freeze</th><th scope="col">LoRA</th><th scope="col">SES-Adapter</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">ESM2-650M</th><td>13.93</td><td>30.37</td><td>—</td></tr><tr><th scope="row">Ankh-Large</th><td>20.33</td><td>20.52</td><td>—</td></tr><tr><th scope="row">ProtBert</th><td>15.51</td><td>14.09</td><td>—</td></tr><tr><th scope="row">ProtT5-XL-U50</th><td>31.1</td><td>34.68</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="FLIP-AAV (sampled)" data-metric="Spearman ρ × 100" data-base="" tabindex="0" role="region" aria-label="FLIP-AAV (sampled)">
+    <table>
+      <caption>FLIP-AAV (sampled) · Spearman ρ × 100</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Freeze</th><th scope="col">LoRA</th><th scope="col">SES-Adapter</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">ESM2-650M</th><td>70.58</td><td>93.75</td><td>—</td></tr><tr><th scope="row">Ankh-Large</th><td>69.23</td><td>93.89</td><td>—</td></tr><tr><th scope="row">ProtBert</th><td>65.96</td><td>94.05</td><td>—</td></tr><tr><th scope="row">ProtT5-XL-U50</th><td>63.62</td><td>94.09</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="FLIP-GB1 (sampled)" data-metric="Spearman ρ × 100" data-base="" tabindex="0" role="region" aria-label="FLIP-GB1 (sampled)">
+    <table>
+      <caption>FLIP-GB1 (sampled) · Spearman ρ × 100</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Freeze</th><th scope="col">LoRA</th><th scope="col">SES-Adapter</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">ESM2-650M</th><td>71.48</td><td>93.96</td><td>—</td></tr><tr><th scope="row">Ankh-Large</th><td>76.32</td><td>94.6</td><td>—</td></tr><tr><th scope="row">ProtBert</th><td>67.26</td><td>94.41</td><td>—</td></tr><tr><th scope="row">ProtT5-XL-U50</th><td>75.52</td><td>95.13</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="TAPE Stability" data-metric="Spearman ρ × 100" data-base="" tabindex="0" role="region" aria-label="TAPE Stability">
+    <table>
+      <caption>TAPE Stability · Spearman ρ × 100</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Freeze</th><th scope="col">LoRA</th><th scope="col">SES-Adapter</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">ESM2-650M</th><td>68.33</td><td>78.16</td><td>—</td></tr><tr><th scope="row">Ankh-Large</th><td>67.54</td><td>62.95</td><td>—</td></tr><tr><th scope="row">ProtBert</th><td>65.35</td><td>75.11</td><td>—</td></tr><tr><th scope="row">ProtT5-XL-U50</th><td>74.5</td><td>83.5</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="TAPE Fluorescence" data-metric="Spearman ρ × 100" data-base="" tabindex="0" role="region" aria-label="TAPE Fluorescence">
+    <table>
+      <caption>TAPE Fluorescence · Spearman ρ × 100</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Freeze</th><th scope="col">LoRA</th><th scope="col">SES-Adapter</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">ESM2-650M</th><td>45.32</td><td>50.69</td><td>—</td></tr><tr><th scope="row">Ankh-Large</th><td>52.5</td><td>68.13</td><td>—</td></tr><tr><th scope="row">ProtBert</th><td>43.73</td><td>42.85</td><td>—</td></tr><tr><th scope="row">ProtT5-XL-U50</th><td>48.46</td><td>66</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="SortingSignal" data-metric="F₁ max" data-base="" tabindex="0" role="region" aria-label="SortingSignal">
+    <table>
+      <caption>SortingSignal · F₁ max</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Freeze</th><th scope="col">LoRA</th><th scope="col">SES-Adapter</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">ESM2-650M</th><td>88.72</td><td>90.09</td><td>90.83</td></tr><tr><th scope="row">Ankh-Large</th><td>84.41</td><td>87.63</td><td>91.35</td></tr><tr><th scope="row">ProtBert</th><td>84.83</td><td>87.22</td><td>90.94</td></tr><tr><th scope="row">ProtT5-XL-U50</th><td>88.17</td><td>89.13</td><td>91.35</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="MetalIonBinding" data-metric="Accuracy" data-base="" tabindex="0" role="region" aria-label="MetalIonBinding">
+    <table>
+      <caption>MetalIonBinding · Accuracy</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Freeze</th><th scope="col">LoRA</th><th scope="col">SES-Adapter</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">ESM2-650M</th><td>67.82</td><td>73.38</td><td>68.87</td></tr><tr><th scope="row">Ankh-Large</th><td>75.49</td><td>74.07</td><td>78.35</td></tr><tr><th scope="row">ProtBert</th><td>66.77</td><td>68.42</td><td>67.97</td></tr><tr><th scope="row">ProtT5-XL-U50</th><td>75.79</td><td>76.69</td><td>74.14</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="DeepET-Topt" data-metric="Spearman ρ × 100" data-base="" tabindex="0" role="region" aria-label="DeepET-Topt">
+    <table>
+      <caption>DeepET-Topt · Spearman ρ × 100</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Freeze</th><th scope="col">LoRA</th><th scope="col">SES-Adapter</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">ESM2-650M</th><td>67.15</td><td>60.59</td><td>68.22</td></tr><tr><th scope="row">Ankh-Large</th><td>64.31</td><td>64.84</td><td>63.71</td></tr><tr><th scope="row">ProtBert</th><td>64.83</td><td>64.82</td><td>64.84</td></tr><tr><th scope="row">ProtT5-XL-U50</th><td>69.15</td><td>67.42</td><td>70.7</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="Thermostability" data-metric="Spearman ρ × 100" data-base="" tabindex="0" role="region" aria-label="Thermostability">
+    <table>
+      <caption>Thermostability · Spearman ρ × 100</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Freeze</th><th scope="col">LoRA</th><th scope="col">SES-Adapter</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">ESM2-650M</th><td>68.85</td><td>70.8</td><td>66.32</td></tr><tr><th scope="row">Ankh-Large</th><td>66.52</td><td>69.68</td><td>69.21</td></tr><tr><th scope="row">ProtBert</th><td>65.58</td><td>67.05</td><td>66.68</td></tr><tr><th scope="row">ProtT5-XL-U50</th><td>69.15</td><td>68.46</td><td>69.71</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  <figcaption class="figure-note">从 DeepSol 切到 GO-CC 看每一行的变化。准确率和最大 F₁ 用百分制，Spearman 相关系数乘以 100。另有 7 个数据集只报告了 Freeze 和 LoRA，表中横线表示未报告。 <a href="https://aclanthology.org/2025.acl-demo.23.pdf#page=4">表 2、3</a></figcaption>
+</figure>
+
+
+  <p>只换一份可溶性数据，也足以改变结论。在 DeepSol 上，四个模型的 LoRA 分数都高于 Freeze。切到 DeepSoluE，只有 ProtBert 还在涨，从 53.55 到 55.32。ESM2 的差距很小，54.58 对 54.23。单次实验里这 0.35 个百分点的差距，值得用不同随机种子再试几次。</p>
+  <p>我把两张表中同一模型、同一数据集下的 LoRA 和 Freeze 逐一配对。88 组里，LoRA 有 56 组更高，32 组更低。这样的计数能保留每次比较的方向，不过在两个任务上各赢一次，差距可能是零点几分，也可能是十几分。</p>
+</section>
+
+<section class="post-section" id="sizes">
+  <h2>冻结了主干，为什么还有一百多万个参数要训练？</h2>
+  <p>以 ESM2-650M 为例。Freeze 固定了预训练模型，接在后面的预测层仍然要学。论文表 7 里，这部分有 166 万个可训练参数。LoRA 让模型内部的一小部分新增参数也参与学习，总数变成 367 万。SES-Adapter 还要处理结构信息，表中列出的是 1,486 万。</p>
+  
+
+
+
+
+<figure class="figure-card study-chart" data-plot="sizes" data-focus="" data-scales="" data-lower="" data-trend="" data-type="multi" data-decimals="2" data-limit="" data-start="0" data-order="0">
+  <h3 id="title-sizes">可训练的参数有多少？</h3>
+  
+  
+  <div class="tablewrap study-data" data-label="可训练参数量（百万）" data-metric="" data-base="" tabindex="0" role="region" aria-label="可训练参数量（百万）">
+    <table>
+      <caption>可训练参数量（百万）</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Freeze</th><th scope="col">LoRA</th><th scope="col">SES-Adapter</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">ESM2-650M</th><td>1.66</td><td>3.67</td><td>14.86</td></tr><tr><th scope="row">Ankh-Large</th><td>2.38</td><td>5.31</td><td>21.71</td></tr><tr><th scope="row">ProtBert</th><td>1.06</td><td>2.53</td><td>9.52</td></tr><tr><th scope="row">ProtT5-XL-U50</th><td>1.05</td><td>4</td><td>9.71</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  <div class="tablewrap study-data" data-label="占总参数的比例（%）" data-metric="" data-base="" tabindex="0" role="region" aria-label="占总参数的比例（%）">
+    <table>
+      <caption>占总参数的比例（%）</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">Freeze</th><th scope="col">LoRA</th><th scope="col">SES-Adapter</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">ESM2-650M</th><td>0.25</td><td>0.56</td><td>2.23</td></tr><tr><th scope="row">Ankh-Large</th><td>0.21</td><td>0.46</td><td>1.85</td></tr><tr><th scope="row">ProtBert</th><td>0.25</td><td>0.6</td><td>2.22</td></tr><tr><th scope="row">ProtT5-XL-U50</th><td>0.09</td><td>0.33</td><td>0.8</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  <figcaption class="figure-note">在百万参数和占比之间切换。占比的分母是各自模型的总参数量。图表采用论文的统计口径，实际显存和耗时还受输入长度、结构处理等因素影响。 <a href="https://aclanthology.org/2025.acl-demo.23.pdf#page=11">表 7</a></figcaption>
+</figure>
+
+
+  <p>换成 ProtT5-XL-U50，LoRA 有 400 万个参数要训练，比 ESM2 多，占比却只有 0.33%，低于 ESM2 的 0.56%。两个数字都对。谈训练规模时，我会把分子和分母一起写出来。</p>
+  <p>还要留意输入的差别。论文里的 SES-Adapter 多看了结构信息。它和 LoRA 相差几分，里面既有适配方式的影响，也有输入的影响。要单独量出结构信息的贡献，需要另外做一组控制输入的实验。</p>
+</section>
+
+<section class="post-section" id="system">
+  <h2>如果结果不同，先看大家用的是哪份数据</h2>
+  <p>看到两个都叫“定位预测”的结果，很容易以为它们能直接比较。论文里有三个名字相近的数据集。DeepLocBinary 是二分类，DeepLocMulti 是多分类，DeepLoc2Multi 允许多个标签。前两个报准确率，最后一个报最大 F₁。连测试集大小也不同，分别是 1,728、2,742 和 2,744。</p>
+  <p>这些区别藏在<a href="https://aclanthology.org/2025.acl-demo.23.pdf#page=12">附录表 8</a>里，却决定了前面的分数应该怎么读。VenusFactory 把数据拆分、标签与评测方式一起整理，保留每个任务自己的定义。网页界面和命令行用的是同一套数据约定。</p>
+  <p>另一个常见问题是同一个蛋白质有好几份记录。UniProt 提供序列和注释，RCSB PDB 收录实验结构，AlphaFold DB 提供预测结构，InterPro 描述家族和功能域。把检索和评测放在一起，复查一个结果时就更容易分清数据来自哪里。</p>
+</section>
+
+<section class="post-section" id="reading">
+  <h2>论文里有 40 多个模型，图里为什么只有四个？</h2>
+  <p>ACL 2025 论文发布时，工具包支持 40 多个蛋白质语言模型和 40 多个数据集。实际出现在主结果表里的是四个主干、22 个数据集。前者讲软件能接什么，后者才是这篇论文做过的比较。这里的图表严格按后者绘制。</p>
+  <p>这次整理数据时，我最想保留的恰好是 GO-CC 那一列。它提醒我，每次看到一个方法在新任务上提高了分数，都该回头看看，最简单的冻结基线能做到多少。</p>
+  <p>后来我们又做了 <a href="/zh/blogs/venusfactory2/">VenusFactory2</a>。第一版把不同实验放在一起比较，第二版开始追问，如果研究者只写下问题，智能体能否把问题讲清楚、把结果查明白？</p>
+</section>
+
+      <section class="post-citation" id="cite">
+        <p><strong>引用</strong>
+          Yang Tan, Chen Liu, Jingyuan Gao, Banghao Wu, Mingchen Li, Ruilin Wang, Lingrong Zhang, Huiqun Yu, Guisheng Fan, Liang Hong, Bingxin Zhou. <cite lang="en">VenusFactory: An Integrated System for Protein Engineering with Data Retrieval and Language Model Fine-Tuning</cite>.
+          <a href="https://aclanthology.org/2025.acl-demo.23/">ACL 2025 · System Demonstrations</a>.
+        </p>
+        <pre class="bibtex" lang="en">@inproceedings{tan-etal-2025-venusfactory,
+  title = {VenusFactory: An Integrated System for Protein Engineering with Data Retrieval and Language Model Fine-Tuning},
+  author = {Yang Tan and Chen Liu and Jingyuan Gao and Banghao Wu and Mingchen Li and Ruilin Wang and Lingrong Zhang and Huiqun Yu and Guisheng Fan and Liang Hong and Bingxin Zhou},
+  year = {2025},
+  booktitle = {Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 3: System Demonstrations)},
+  pages = {230--241},
+  publisher = {Association for Computational Linguistics},
+  doi = {10.18653/v1/2025.acl-demo.23},
+  url = {https://aclanthology.org/2025.acl-demo.23/}
+}</pre>
+      </section>
+      <footer class="post-footer">
+        <p class="post-footer-links">
+          <a href="/zh/blogs/">全部博客</a><span>·</span>
+          <a href="https://aclanthology.org/2025.acl-demo.23.pdf">PDF</a><span>·</span>
+          <a href="https://github.com/ai4protein/VenusFactory">GitHub</a><span>·</span>
+          <a href="https://venusfactory.bio">在线平台</a>
+          
+        </p>
+      </footer>
+    </article>
+  
+<div class="siblings12"><a href="/zh/blogs/gwr/"><b>上一篇</b>Graph with Residue-Based Cross-Modal Framework Enhances Cell Function-Related Protein Properties Prediction</a><a href="/zh/blogs/deepseek/"><b>下一篇</b>DeepSeek model analysis and its applications in AI-assistant protein engineering</a></div>
+<footer class="end12"><a href="/zh/blogs/?page=2">← 博客</a><a href="/zh/">Yang Tan</a><a href="#top">回到顶部 ↑</a></footer></main>
+<dialog id="zoom12"><button type="button" aria-label="关闭">×</button><img alt=""></dialog>
+{% include analytics.html %}
+</body></html>

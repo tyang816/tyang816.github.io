@@ -1,0 +1,226 @@
+{
+  "abground": {
+    "name": "AbGround",
+    "slug": "abground",
+    "name_zh": "AbGround",
+    "post_title": "AbGround: Independent benchmarking of AI-designed VHH antibodies reveals a reproducibility gap",
+    "paper": "https://doi.org/10.64898/2026.11.30.770269",
+    "venue": "bioRxiv",
+    "url": "/blogs/abground/",
+    "url_zh": "/zh/blogs/abground/",
+    "code": "https://github.com/SpiriteinTech/AbGround"
+  },
+  "ravec": {
+    "name": "RAVEC",
+    "slug": "ravec",
+    "name_zh": "RAVEC",
+    "post_title": "RAVEC: Reward-Aligned Visual Evidence Correction",
+    "paper": "https://arxiv.org/abs/2611.29142",
+    "venue": "arXiv",
+    "url": "/blogs/ravec/",
+    "url_zh": "/zh/blogs/ravec/"
+  },
+  "venusbrz": {
+    "name": "venusbrz",
+    "slug": "venusbrz",
+    "name_zh": "venusbrz",
+    "post_title": "Deep Learning-Initiated Closed-Loop Engineering of Brazzein for Enhanced Sweet-Taste Receptor Activation",
+    "paper": "https://doi.org/10.1021/acs.jafc.6c11441",
+    "venue": "JAFC",
+    "url": "/blogs/venusbrz/",
+    "url_zh": "/zh/blogs/venusbrz/"
+  },
+  "venusgenome": {
+    "name": "VenusGenome",
+    "slug": "venusgenome",
+    "name_zh": "VenusGenome",
+    "post_title": "VenusGenome: Genome-Aware Masked Autoencoding for Microbial Genome Representation Learning",
+    "paper": "https://www.biorxiv.org/content/10.64898/2026.10.24.761516v1",
+    "venue": "bioRxiv",
+    "url": "/blogs/venusgenome/",
+    "url_zh": "/zh/blogs/venusgenome/"
+  },
+  "virobench": {
+    "name": "ViroBench",
+    "slug": "virobench",
+    "name_zh": "ViroBench",
+    "post_title": "ViroBench: Benchmarking Nucleotide Foundation Models on Viral Genomics Tasks",
+    "paper": "https://doi.org/10.1145/3770855.3819057",
+    "venue": "KDD",
+    "url": "/blogs/virobench/",
+    "url_zh": "/zh/blogs/virobench/"
+  },
+  "venuspetase": {
+    "name": "VenusPETase",
+    "slug": "venuspetase",
+    "name_zh": "VenusPETase",
+    "post_title": "Deep learning-guided design of hydrolases for crystalline PET depolymerization",
+    "paper": "https://www.biorxiv.org/content/10.64898/2026.06.04.730138v1",
+    "venue": "bioRxiv",
+    "url": "/blogs/venuspetase/",
+    "url_zh": "/zh/blogs/venuspetase/"
+  },
+  "plasma": {
+    "name": "PLASMA",
+    "slug": "plasma",
+    "name_zh": "PLASMA",
+    "post_title": "Fast and Interpretable Protein Substructure Alignment via Optimal Transport",
+    "paper": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/3eafe85662f3d5aa4cd2d12f63eca529-Abstract-Conference.html",
+    "venue": "ICLR",
+    "url": "/blogs/plasma/",
+    "url_zh": "/zh/blogs/plasma/"
+  },
+  "mfea-ssg": {
+    "name": "MFEA-SSG",
+    "slug": "mfea-ssg",
+    "name_zh": "MFEA-SSG",
+    "post_title": "Meta-Learning Inspired Single-Step Generative Model for Expensive Multitask Optimization Problems",
+    "paper": "https://doi.org/10.1109/TEVC.2025.3617343",
+    "venue": "IEEE TEVC",
+    "url": "/blogs/mfea-ssg/",
+    "url_zh": "/zh/blogs/mfea-ssg/"
+  },
+  "best": {
+    "name": "BEST",
+    "slug": "best",
+    "name_zh": "BEST",
+    "post_title": "BEST: Basic Embedding Search Tool Enhancing Discovery of Novel Enzyme",
+    "paper": "https://link.springer.com/article/10.1007/s12539-025-00753-z",
+    "venue": "Interdisciplinary Sciences: Computational Life Sciences",
+    "url": "/blogs/best/",
+    "url_zh": "/zh/blogs/best/"
+  },
+  "protattba": {
+    "name": "ProtAttBA",
+    "slug": "protattba",
+    "name_zh": "ProtAttBA",
+    "post_title": "Sequence-only prediction of binding affinity changes: a robust and interpretable model for antibody engineering",
+    "paper": "https://academic.oup.com/bioinformatics/article/41/8/btaf446/8229597",
+    "venue": "Bioinformatics",
+    "url": "/blogs/protattba/",
+    "url_zh": "/zh/blogs/protattba/"
+  },
+  "gwr": {
+    "name": "GwR",
+    "slug": "gwr",
+    "name_zh": "GwR",
+    "post_title": "Graph with Residue-Based Cross-Modal Framework Enhances Cell Function-Related Protein Properties Prediction",
+    "paper": "https://pubs.acs.org/doi/10.1021/acs.jcim.5c00856",
+    "venue": "JCIM",
+    "url": "/blogs/gwr/",
+    "url_zh": "/zh/blogs/gwr/"
+  },
+  "deepseek": {
+    "name": "DeepSeek",
+    "slug": "deepseek",
+    "name_zh": "DeepSeek",
+    "post_title": "DeepSeek model analysis and its applications in AI-assistant protein engineering",
+    "paper": "https://synbioj.cip.com.cn/EN/10.12211/2096-8280.2025-041",
+    "venue": "Synthetic Biology Journal",
+    "url": "/blogs/deepseek/",
+    "url_zh": "/zh/blogs/deepseek/"
+  },
+  "cpe-pro": {
+    "name": "CPE-Pro",
+    "slug": "cpe-pro",
+    "name_zh": "CPE-Pro",
+    "post_title": "CPE-Pro: A Structure-Sensitive Deep Learning Method for Protein Representation and Origin Evaluation",
+    "paper": "https://link.springer.com/article/10.1007/s12539-025-00732-4",
+    "venue": "Interdisciplinary Sciences",
+    "url": "/blogs/cpe-pro/",
+    "url_zh": "/zh/blogs/cpe-pro/"
+  },
+  "srpm-sol": {
+    "name": "SRPM-Sol",
+    "slug": "srpm-sol",
+    "name_zh": "SRPM-Sol",
+    "post_title": "SRPM-Sol: A Structure Robust Protein Multimodal Model for Solubility Prediction",
+    "paper": "https://doi.org/10.1109/TCBBIO.2025.3569286",
+    "venue": "IEEE TCBB",
+    "url": "/blogs/srpm-sol/",
+    "url_zh": "/zh/blogs/srpm-sol/"
+  },
+  "venusmuthub": {
+    "name": "VenusMutHub",
+    "slug": "venusmuthub",
+    "name_zh": "VenusMutHub",
+    "post_title": "VenusMutHub: A systematic evaluation of protein mutation effect predictors on small-scale experimental data",
+    "paper": "https://doi.org/10.1016/j.apsb.2025.03.028",
+    "venue": "Acta Pharmaceutica Sinica B",
+    "url": "/blogs/venusmuthub/",
+    "url_zh": "/zh/blogs/venusmuthub/"
+  },
+  "protein-engineering-review": {
+    "name": "Protein engineering review",
+    "slug": "protein-engineering-review",
+    "name_zh": "Protein engineering review",
+    "post_title": "Protein engineering in the deep learning era",
+    "paper": "https://doi.org/10.1002/mlf2.12157",
+    "venue": "mLife",
+    "url": "/blogs/protein-engineering-review/",
+    "url_zh": "/zh/blogs/protein-engineering-review/"
+  },
+  "cpdiffusion-ss": {
+    "name": "CPDiffusion-SS",
+    "slug": "cpdiffusion-ss",
+    "name_zh": "CPDiffusion-SS",
+    "post_title": "Secondary Structure-Guided Novel Protein Sequence Generation with Latent Graph Diffusion",
+    "paper": "https://doi.org/10.1109/BIBM62325.2024.10822117",
+    "venue": "IEEE BIBM",
+    "url": "/blogs/cpdiffusion-ss/",
+    "url_zh": "/zh/blogs/cpdiffusion-ss/",
+    "code": "https://github.com/ai4protein/CPDiffusion-SS"
+  },
+  "prime": {
+    "name": "PRIME",
+    "slug": "prime",
+    "name_zh": "PRIME",
+    "post_title": "A general temperature-guided language model to design proteins of enhanced stability and activity",
+    "paper": "https://doi.org/10.1126/sciadv.adr2641",
+    "venue": "Science Advances",
+    "url": "/blogs/prime/",
+    "url_zh": "/zh/blogs/prime/",
+    "code": "https://github.com/ai4protein/Pro-Prime"
+  },
+  "proedit": {
+    "name": "ProEdit",
+    "slug": "proedit",
+    "name_zh": "ProEdit",
+    "post_title": "Unlearning Virus Knowledge Toward Safe and Responsible Mutation Effect Predictions",
+    "paper": "https://www.biorxiv.org/content/10.1101/2024.10.02.616274v1",
+    "venue": "bioRxiv",
+    "url": "/blogs/proedit/",
+    "url_zh": "/zh/blogs/proedit/"
+  },
+  "cpdiffusion": {
+    "name": "cpdiffusion",
+    "slug": "cpdiffusion",
+    "name_zh": "cpdiffusion",
+    "post_title": "A conditional protein diffusion model generates artificial programmable endonuclease sequences with enhanced activity",
+    "paper": "https://www.nature.com/articles/s41421-024-00728-2",
+    "venue": "Cell Discovery",
+    "url": "/blogs/cpdiffusion/",
+    "url_zh": "/zh/blogs/cpdiffusion/"
+  },
+  "protein-hydration": {
+    "name": "Protein hydration",
+    "slug": "protein-hydration",
+    "name_zh": "Protein hydration",
+    "post_title": "Decoupling of the onset of anharmonicity between a protein and its surface water around 200 K",
+    "paper": "https://elifesciences.org/articles/95665",
+    "venue": "eLife",
+    "url": "/blogs/protein-hydration/",
+    "url_zh": "/zh/blogs/protein-hydration/"
+  },
+  "protlgn": {
+    "name": "ProtLGN",
+    "slug": "protlgn",
+    "name_zh": "ProtLGN",
+    "post_title": "Protein Engineering with Lightweight Graph Denoising Neural Networks",
+    "paper": "https://pubs.acs.org/doi/10.1021/acs.jcim.4c00036",
+    "venue": "JCIM",
+    "url": "/blogs/protlgn/",
+    "url_zh": "/zh/blogs/protlgn/",
+    "code": "https://github.com/bzho3923/ProtLGN"
+  }
+}

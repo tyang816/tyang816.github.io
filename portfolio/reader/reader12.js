@@ -1,0 +1,68 @@
+(()=> {
+const q=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s))
+const cn=document.documentElement.lang==='zh-CN'
+const night=()=>document.documentElement.classList.contains('night')
+const label=()=>{q('#night12').textContent=night()?'☀':'☾';q('#night12').setAttribute('aria-pressed',night())}
+label()
+function carry(a){
+ if(!a||a.hash&&a.getAttribute('href').startsWith('#')||!a.href||!a.href.startsWith('file:')&&a.origin!==location.origin)return
+ const u=new URL(a.href)
+ if(night())u.searchParams.set('theme','dark');else u.searchParams.delete('theme')
+ a.href=u.href
+}
+document.addEventListener('click',e=>carry(e.target.closest('a')),true)
+q('#night12').onclick=()=>{
+ document.documentElement.classList.toggle('night');label()
+ const u=new URL(location.href);if(night())u.searchParams.set('theme','dark');else u.searchParams.delete('theme')
+ try{history.replaceState(null,'',u)}catch{}
+}
+if(q('.note12') && q('.jump12 nav')){
+ const headings=all('.note12 h2[id],.note12 h3[id]')
+ for(const h of headings){
+  const a=document.createElement('a')
+  a.textContent=h.textContent
+  a.href='#'+h.id
+  q('.jump12 nav').append(a)
+ }
+ q('.jump12').hidden=!headings.length
+}
+const links=all('.jump12 a'),nav=q('.jump12 nav')
+let last=null,queued=false
+const tick=()=>{
+ queued=false
+ const gap=document.documentElement.scrollHeight-innerHeight
+ const percent=Math.min(100,Math.max(0,gap>0?scrollY*100/gap:100))
+ q('.progress12 i').style.width=percent+'%';q('.readPercent').textContent=Math.round(percent)+'%'
+ const here=links.filter(a=>{const h=document.getElementById(decodeURIComponent(a.hash.slice(1)));return h&&h.getBoundingClientRect().top<170}).at(-1)
+ if(here!==last){
+  last?.removeAttribute('data-here');last=here
+  if(here){here.dataset.here='true';nav.scrollLeft=here.offsetLeft-nav.clientWidth/3}
+ }
+}
+addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(tick)}},{passive:true})
+addEventListener('resize',tick);addEventListener('load',tick);tick()
+const z=q('#zoom12')
+z.onclick=()=>z.close()
+all('.plain img').forEach((img,i)=>{
+ if(img.closest('a'))return
+ const address=img.src
+ const description=img.alt.trim()||(cn?'图 ':'Figure ')+(i+1)
+ const show=()=>{
+  if(!img.naturalWidth)return
+  z.querySelector('img').src=address;z.querySelector('img').alt=description
+  z.showModal()
+ }
+ const failed=()=>{
+   if(!address.startsWith('http')||!img.isConnected)return
+   const a=document.createElement('a')
+   a.href=address;a.target='_blank';a.rel='noopener noreferrer';a.className='missing12'
+   a.textContent=(cn?'在线查看原图':'View original figure')+' ↗  '+description.slice(0,88)
+   img.replaceWith(a)
+ }
+ img.addEventListener('error',failed)
+ if(img.complete&&!img.naturalWidth)failed()
+ img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label',(cn?'放大':'Enlarge ')+description)
+ img.onclick=show;img.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();show()}}
+})
+window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']],processEscapes:true,processEnvironments:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre']},svg:{fontCache:'local'}}
+})();

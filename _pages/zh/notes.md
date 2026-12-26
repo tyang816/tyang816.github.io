@@ -4,7 +4,7 @@ title: "论文笔记"
 seo_title: "谭扬论文笔记 | AI for Biology 与蛋白质模型"
 lang: zh-CN
 alt_url: /notes/
-layout: default
+layout: pixel-notes
 author_profile: true
 sidebar_sticky: false
 sidebar_collapsed: true
@@ -25,8 +25,5 @@ redirect_from:
   - /zh/notes/OS/
   - /zh/categories/
   - /zh/tags/
+last_modified_at: 2026-12-27
 ---
-
-<span class='anchor' id='notes'></span>
-
-{% include notes-hub.html %}

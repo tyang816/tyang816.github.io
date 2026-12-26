@@ -36,12 +36,20 @@ def check(root):
     assert main and notes and not (main.keys() & notes.keys())
     assert translated.keys() <= main.keys(), translated.keys() - main.keys()
     entries = {**main, **translated, **notes}
+    root_url = "https://" + (root / "CNAME").read_text().strip()
+    assert all(loc.startswith(root_url + "/") for loc in entries)
+    assert all(root_url + prefix + "community/" in translated for prefix in ("/", "/zh/"))
+    declared = set(re.findall(r"(?m)^Sitemap: (.+)$", (root / "robots.txt").read_text()))
+    assert {root_url + "/" + x for x in ("sitemap.xml", "sitemap_notes.xml", "sitemap_i18n.xml")} <= declared
     titles = set()
     counts = Counter()
     for loc, alternates in entries.items():
         path = urlsplit(loc).path
         assert not path.startswith('/scripts/'), loc
         page = html.fromstring(local(root, loc).read_text(encoding="utf-8"))
+        # Browser template content is inert until a script inserts it.
+        for template in page.xpath('//template'):
+            template.drop_tree()
         xp = page.xpath
         assert not xp('//meta[@http-equiv="refresh"]'), loc
         assert xp('//link[@rel="canonical"]/@href') == [loc], loc

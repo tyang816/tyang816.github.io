@@ -1,6 +1,15 @@
 {% assign entry = include.item %}
 {% assign loc = entry.url | remove: 'index.html' | absolute_url %}
 {% assign updated = entry.last_modified_at %}
+{% if entry.collection == "posts" and updated == nil %}
+  {% comment %} Legacy notes moved to the bilingual layout on this date. {% endcomment %}
+  {% assign published = entry.date | date: "%Y-%m-%d" %}
+  {% if published > "2026-12-27" %}
+    {% assign updated = published %}
+  {% else %}
+    {% assign updated = "2026-12-27" %}
+  {% endif %}
+{% endif %}
 {% if entry.section == 'overview' and entry.project %}
   {% assign info = site.data.blog_seo[entry.project] %}
   {% if entry.lang == 'zh-CN' %}

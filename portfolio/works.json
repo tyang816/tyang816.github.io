@@ -1,0 +1,406 @@
+{
+  "credits": {
+    "lead": "First listed, including shared first authorship",
+    "shared": "Co-first author listed after the first author"
+  },
+  "areas": {
+    "gnn": "GNN",
+    "plm": "PLM",
+    "agent": "Agent",
+    "benchmark": "Benchmark",
+    "llm": "LLM"
+  },
+  "works": [
+    {
+      "key": "baground",
+      "name": [
+        "BaGround",
+        "BaGround"
+      ],
+      "project": "BaGround",
+      "title": "Benchmarking large language models for antibody binding prediction with BaGround",
+      "credit": "lead",
+      "themes": [
+        "benchmark"
+      ],
+      "summary": [
+        "Can LLMs tell which antibodies bind a given target?",
+        "换到没见过的靶点，大语言模型还能判断抗体是否结合吗？"
+      ],
+      "date": "2026-12-14",
+      "venue": "arXiv",
+      "publication": "preprint",
+      "article": "https://arxiv.org/abs/2612.21346",
+      "blog": "baground",
+      "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dnDHy6YAAAAJ&pagesize=100&citation_for_view=dnDHy6YAAAAJ:j3f4tGmQtD8C",
+      "evidence": "https://arxiv.org/abs/2612.21346"
+    },
+    {
+      "key": "venusrem-harness",
+      "name": [
+        "VenusREM-Harness · VenusREM2",
+        "VenusREM-Harness · VenusREM2"
+      ],
+      "project": "VenusREM2",
+      "title": "A General Harness for Protein Foundation Model Fitness Prediction",
+      "credit": "lead",
+      "themes": [
+        "plm",
+        "benchmark"
+      ],
+      "summary": [
+        "How consistently does score calibration help across 71 model configurations?",
+        "同一种分数校正方法，在 71 种模型配置上都管用吗？"
+      ],
+      "date": "2026-09-28",
+      "venue": "arXiv",
+      "publication": "preprint",
+      "article": "https://arxiv.org/abs/2609.34654",
+      "blog": "venusrem-harness",
+      "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dnDHy6YAAAAJ&pagesize=100&citation_for_view=dnDHy6YAAAAJ:R3hNpaxXUhUC",
+      "evidence": "https://arxiv.org/abs/2609.34654"
+    },
+    {
+      "key": "venusx",
+      "name": [
+        "VenusX",
+        "VenusX"
+      ],
+      "project": "VenusX",
+      "title": "VenusX: unlocking fine-grained functional understanding of proteins",
+      "credit": "lead",
+      "themes": [
+        "benchmark",
+        "plm"
+      ],
+      "summary": [
+        "Do protein models recognize which individual residues matter for function?",
+        "模型读懂了整条序列，能不能指出哪些残基与功能有关？"
+      ],
+      "date": "2026-04-20",
+      "venue": "ICLR",
+      "publication": "published",
+      "article": "https://openreview.net/forum?id=zcmL592XRG",
+      "blog": "venusx",
+      "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dnDHy6YAAAAJ&pagesize=100&citation_for_view=dnDHy6YAAAAJ:Wp0gIr-vW9MC",
+      "evidence": "https://openreview.net/forum?id=zcmL592XRG"
+    },
+    {
+      "key": "venusfactory2",
+      "name": [
+        "VenusFactory2",
+        "VenusFactory2"
+      ],
+      "project": "VenusFactory2",
+      "title": "Self-evolving AI agents for protein discovery and directed evolution",
+      "credit": "lead",
+      "themes": [
+        "agent",
+        "benchmark"
+      ],
+      "summary": [
+        "VenusAgentEval tests 12 agents on 148 tasks, from short questions to full research projects.",
+        "用 VenusAgentEval 的 148 道题，比较 12 套智能体从单题问答到完成研究项目的表现。"
+      ],
+      "date": "2026-03-28",
+      "venue": "arXiv",
+      "publication": "preprint",
+      "article": "https://arxiv.org/abs/2603.27303",
+      "blog": "venusfactory2",
+      "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dnDHy6YAAAAJ&pagesize=100&citation_for_view=dnDHy6YAAAAJ:hC7cP41nSMkC",
+      "evidence": "https://arxiv.org/abs/2603.27303"
+    },
+    {
+      "key": "venusrar",
+      "name": [
+        "VenusRAR",
+        "VenusRAR"
+      ],
+      "project": "VenusRAR",
+      "title": "Rank-and-Reason: Multi-Agent Collaboration Accelerates Zero-Shot Protein Mutation Prediction",
+      "credit": "lead",
+      "themes": [
+        "agent"
+      ],
+      "summary": [
+        "How do agents combine model rankings with evidence from the literature?",
+        "模型给出不同排序时，多个智能体怎样结合文献做判断？"
+      ],
+      "date": "2026-01-30",
+      "venue": "arXiv",
+      "publication": "preprint",
+      "article": "https://arxiv.org/abs/2602.00197",
+      "blog": "venusrar",
+      "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dnDHy6YAAAAJ&pagesize=100&citation_for_view=dnDHy6YAAAAJ:IWHjjKOFINEC",
+      "evidence": "https://arxiv.org/abs/2602.00197"
+    },
+    {
+      "key": "venusrem",
+      "name": [
+        "VenusREM",
+        "VenusREM"
+      ],
+      "project": "VenusREM",
+      "title": "From high-throughput evaluation to wet-lab studies: advancing mutation effect prediction with a retrieval-enhanced model",
+      "credit": "lead",
+      "themes": [
+        "plm"
+      ],
+      "summary": [
+        "How well do rankings from large datasets hold up in prospective experiments?",
+        "在大规模数据集上得到的排序，到了前瞻性实验还可靠吗？"
+      ],
+      "date": "2025-07-15",
+      "venue": "Bioinformatics",
+      "publication": "published",
+      "article": "https://academic.oup.com/bioinformatics/article/41/Supplement_1/i401/8199374",
+      "blog": "venusrem",
+      "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dnDHy6YAAAAJ&pagesize=100&citation_for_view=dnDHy6YAAAAJ:QIV2ME_5wuYC",
+      "evidence": "https://academic.oup.com/bioinformatics/article/41/Supplement_1/i401/8199374"
+    },
+    {
+      "key": "venusfactory",
+      "name": [
+        "VenusFactory",
+        "VenusFactory"
+      ],
+      "project": "VenusFactory",
+      "title": "VenusFactory: An Integrated System for Protein Engineering with Data Retrieval and Language Model Fine-Tuning",
+      "credit": "lead",
+      "themes": [
+        "plm"
+      ],
+      "summary": [
+        "A single workspace for finding data, fine-tuning protein models and comparing results.",
+        "把数据检索、蛋白质语言模型微调和结果比较放进同一个平台。"
+      ],
+      "date": "2025-07",
+      "venue": "ACL",
+      "publication": "published",
+      "article": "https://aclanthology.org/2025.acl-demo.23/",
+      "blog": "venusfactory",
+      "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dnDHy6YAAAAJ&pagesize=100&citation_for_view=dnDHy6YAAAAJ:dhFuZR0502QC",
+      "evidence": "https://aclanthology.org/2025.acl-demo.23/"
+    },
+    {
+      "key": "protssn",
+      "name": [
+        "ProtSSN",
+        "ProtSSN"
+      ],
+      "project": "ProtSSN",
+      "title": "Semantical and Geometrical Protein Encoding Toward Enhanced Bioactivity and Thermostability",
+      "credit": "lead",
+      "themes": [
+        "gnn",
+        "plm"
+      ],
+      "summary": [
+        "What do nearby residues in 3D tell us that sequence alone misses?",
+        "空间上相邻的残基，能为序列模型补充哪些信息？"
+      ],
+      "date": "2025-05-02",
+      "venue": "eLife",
+      "publication": "published",
+      "article": "https://elifesciences.org/articles/98033",
+      "blog": "protssn",
+      "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dnDHy6YAAAAJ&pagesize=100&citation_for_view=dnDHy6YAAAAJ:2osOgNQ5qMEC",
+      "evidence": "https://elifesciences.org/articles/98033"
+    },
+    {
+      "key": "venusvaccine",
+      "name": [
+        "VenusVaccine",
+        "VenusVaccine"
+      ],
+      "project": "VenusVaccine",
+      "title": "Immunogenicity Prediction with Dual Attention Enables Vaccine Target Selection",
+      "credit": "shared",
+      "themes": [
+        "plm"
+      ],
+      "summary": [
+        "Dual attention brings sequence, structure and chemical properties into one prediction.",
+        "用双注意力整合序列、结构与理化性质，比较抗原的免疫原性。"
+      ],
+      "date": "2025-05-01",
+      "venue": "ICLR",
+      "publication": "published",
+      "article": "https://openreview.net/forum?id=hWmwL9gizZ",
+      "blog": "venusvaccine",
+      "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dnDHy6YAAAAJ&pagesize=100&citation_for_view=dnDHy6YAAAAJ:UebtZRa9Y70C",
+      "evidence": "https://proceedings.iclr.cc/paper_files/paper/2025/file/a9e8e05221b60d4161a26a00a8fd6c78-Paper-Conference.pdf#page=1"
+    },
+    {
+      "key": "prosst",
+      "name": [
+        "ProSST",
+        "ProSST"
+      ],
+      "project": "ProSST",
+      "title": "ProSST: Protein Language Modeling with Quantized Structure and Disentangled Attention",
+      "credit": "shared",
+      "themes": [
+        "plm",
+        "gnn"
+      ],
+      "summary": [
+        "Can a language model read local 3D shapes as a second vocabulary?",
+        "把局部三维结构编码成词，语言模型能读出什么？"
+      ],
+      "date": "2024-12-16",
+      "venue": "NeurIPS",
+      "publication": "published",
+      "article": "https://proceedings.neurips.cc/paper_files/paper/2024/file/3ed57b293db0aab7cc30c44f45262348-Paper-Conference.pdf",
+      "blog": "prosst",
+      "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dnDHy6YAAAAJ&pagesize=100&citation_for_view=dnDHy6YAAAAJ:Y0pCki6q_DkC",
+      "evidence": "https://proceedings.neurips.cc/paper_files/paper/2024/file/3ed57b293db0aab7cc30c44f45262348-Paper-Conference.pdf"
+    },
+    {
+      "key": "protsolm",
+      "name": [
+        "ProtSolM",
+        "ProtSolM"
+      ],
+      "project": "ProtSolM",
+      "title": "Protsolm: Protein solubility prediction with multi-modal features",
+      "credit": "lead",
+      "themes": [
+        "plm",
+        "gnn"
+      ],
+      "summary": [
+        "Comparing sequence, geometry and chemical features in solubility prediction.",
+        "预测蛋白质溶解度时，序列、几何和理化特征各贡献了多少？"
+      ],
+      "date": "2024-12-03",
+      "venue": "BIBM",
+      "publication": "published",
+      "article": "https://ieeexplore.ieee.org/document/10822310",
+      "blog": "protsolm",
+      "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dnDHy6YAAAAJ&pagesize=100&citation_for_view=dnDHy6YAAAAJ:YsMSGLbcyi4C",
+      "evidence": "https://ieeexplore.ieee.org/document/10822310"
+    },
+    {
+      "key": "protloca",
+      "name": [
+        "ProtLOCA",
+        "ProtLOCA"
+      ],
+      "project": "ProtLOCA",
+      "title": "Protein representation learning with sequence information embedding: Does it always lead to a better performance?",
+      "credit": "lead",
+      "themes": [
+        "gnn"
+      ],
+      "summary": [
+        "Does including residue identity always improve structural alignment?",
+        "做结构比对时，告诉模型每个位置的氨基酸类型总是有用吗？"
+      ],
+      "date": "2024-12-03",
+      "venue": "BIBM",
+      "publication": "published",
+      "article": "https://doi.org/10.1109/BIBM62325.2024.10822035",
+      "blog": "protloca",
+      "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dnDHy6YAAAAJ&pagesize=100&citation_for_view=dnDHy6YAAAAJ:eQOLeE2rZwMC",
+      "evidence": "https://doi.org/10.1109/BIBM62325.2024.10822035"
+    },
+    {
+      "key": "ses-adapter",
+      "name": [
+        "SES-Adapter",
+        "SES-Adapter"
+      ],
+      "project": "SES-Adapter",
+      "title": "Simple, efficient, and scalable structure-aware adapter boosts protein language models",
+      "credit": "lead",
+      "themes": [
+        "plm"
+      ],
+      "summary": [
+        "A lightweight adapter lets a language model use structural information during fine-tuning.",
+        "给蛋白质语言模型加一个轻量适配器，让它在微调时也能读到结构信息。"
+      ],
+      "date": "2024-08-07",
+      "venue": "JCIM",
+      "publication": "published",
+      "article": "https://pubs.acs.org/doi/10.1021/acs.jcim.4c00689",
+      "blog": "ses-adapter",
+      "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dnDHy6YAAAAJ&pagesize=100&citation_for_view=dnDHy6YAAAAJ:Tyk-4Ss8FVUC",
+      "evidence": "https://pubs.acs.org/doi/10.1021/acs.jcim.4c00689"
+    },
+    {
+      "key": "peta",
+      "name": [
+        "PETA",
+        "PETA"
+      ],
+      "project": "PETA",
+      "title": "PETA: evaluating the impact of protein transfer learning with sub-word tokenization on downstream applications",
+      "credit": "lead",
+      "themes": [
+        "benchmark",
+        "plm"
+      ],
+      "summary": [
+        "Does grouping amino acids into larger tokens help models transfer to new tasks?",
+        "把多个氨基酸合成一个词，模型迁移到下游任务时会更好吗？"
+      ],
+      "date": "2024-08-02",
+      "venue": "J. Cheminform.",
+      "publication": "published",
+      "article": "https://link.springer.com/article/10.1186/s13321-024-00884-3",
+      "blog": "peta",
+      "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dnDHy6YAAAAJ&pagesize=100&citation_for_view=dnDHy6YAAAAJ:d1gkVwhDpl0C",
+      "evidence": "https://link.springer.com/article/10.1186/s13321-024-00884-3"
+    },
+    {
+      "key": "protlgn",
+      "name": [
+        "ProtLGN",
+        "ProtLGN"
+      ],
+      "project": "ProtLGN",
+      "title": "Protein engineering with lightweight graph denoising neural networks",
+      "credit": "shared",
+      "themes": [
+        "gnn"
+      ],
+      "summary": [
+        "A lightweight graph network learns local geometry by denoising protein structures.",
+        "轻量图网络如何从带噪的蛋白质结构中学到局部几何？"
+      ],
+      "date": "2024-04-17",
+      "venue": "JCIM",
+      "publication": "published",
+      "article": "https://pubs.acs.org/doi/10.1021/acs.jcim.4c00036",
+      "blog": "protlgn",
+      "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dnDHy6YAAAAJ&pagesize=100&citation_for_view=dnDHy6YAAAAJ:zYLM7Y9cAGgC",
+      "evidence": "https://www.biorxiv.org/content/10.1101/2023.11.05.565665v1.full.pdf#page=1"
+    },
+    {
+      "key": "medchatzh",
+      "name": [
+        "MedChatZH",
+        "MedChatZH"
+      ],
+      "project": "MedChatZH",
+      "title": "MedChatZH: A tuning LLM for traditional Chinese medicine consultations",
+      "credit": "lead",
+      "themes": [
+        "llm"
+      ],
+      "summary": [
+        "A Chinese language model for consultations in traditional Chinese medicine.",
+        "面向中医问诊的中文大语言模型，研究如何用专业语料改进对话。"
+      ],
+      "date": "2024-03-13",
+      "venue": "Comput. Biol. Med.",
+      "publication": "published",
+      "article": "https://doi.org/10.1016/j.compbiomed.2024.108290",
+      "blog": "medchatzh",
+      "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dnDHy6YAAAAJ&pagesize=100&citation_for_view=dnDHy6YAAAAJ:UeHWp8X0CEIC",
+      "evidence": "https://doi.org/10.1016/j.compbiomed.2024.108290"
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+<!DOCTYPE html><html lang="en" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
+<link rel="icon" href="/favicon.ico">
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css"><script defer src="/portfolio/reader/reader12.js"></script><script defer src="/portfolio/reader/assets/js/project-tabs.js"></script></head>
+<body class="reading12 prose12"><a class="skip12" href="#reading">Skip to article</a>
+<header class="topbar readerBar"><div class="readerLine"><a href="/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/blogs/?page=4">Blogs</a>
+<span class="spacer"></span><span class="readPercent" aria-label="Reading progress">0%</span><a class="language" hreflang="zh" href="/zh/blogs/peta/">中文</a><button id="night12" type="button" aria-label="Toggle theme">☾</button></div>
+<div class="progress12"><i></i></div><div class="jump12"><nav aria-label="On this page"><a href="#part-1">Controlled Comparison Across Tokenizer Families</a><a href="#part-2">Compression, Vocabulary Size, and Task-Dependent Transfer</a><a href="#part-3">Quick Start</a><a href="#part-4">Choosing Token Resolution by Task</a><a href="#part-5">Citation</a></nav></div></header>
+<main id="reading"><div class="tagline12"><svg class="bits12" aria-hidden="true" viewBox="0 0 90 15" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 3h6v6h-6Z"/><path fill="var(--mint)" d="M9 0h6v6h-6Z"/><path fill="var(--sun)" d="M18 9h6v6h-6Z"/><path fill="var(--blue)" d="M27 6h6v6h-6Z"/><path fill="var(--mint)" d="M36 3h6v6h-6Z"/><path fill="var(--sun)" d="M45 0h6v6h-6Z"/><path fill="var(--blue)" d="M54 9h6v6h-6Z"/><path fill="var(--mint)" d="M63 6h6v6h-6Z"/><path fill="var(--sun)" d="M72 3h6v6h-6Z"/><path fill="var(--blue)" d="M81 0h6v6h-6Z"/></svg><span>RESEARCH BLOG &nbsp; / &nbsp; 35</span><i></i><time datetime="2024-08-02" aria-label="Published · 2024.08.02" title="Published · 2024.08.02">Published · 2024.08.02</time></div><section class="plain post12" itemprop="text">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+
+
+            <header class="project-hero">
+  <p class="project-kicker">Journal of Cheminformatics 2024 · Tokenization · Protein Transfer Learning</p>
+  <h1>Rethinking the Default Protein Tokenizer Under Controlled Pretraining</h1>
+  <p class="project-lede">
+    Treating one amino acid as one token is a design choice, not a requirement. PETA benchmarks per-residue, BPE, and Unigram tokenizers from vocab 50 to 3,200 under matched pretraining and fine-tuning—showing how token granularity reshapes both compression and downstream transfer.
+  </p>
+  <p class="project-authors">
+    Yang Tan, Mingchen Li, Ziyi Zhou, Pan Tan, Huiqun Yu, Guisheng Fan, Liang Hong
+  </p>
+  <div class="project-cta">
+    <a class="project-btn project-btn--primary" href="https://link.springer.com/article/10.1186/s13321-024-00884-3" target="_blank" rel="noopener noreferrer">Paper</a>
+    <a class="project-btn project-btn--ghost" href="https://github.com/mingchen-li/ProteinPretraining" target="_blank" rel="noopener noreferrer">Code</a>
+  </div>
+</header>
+
+<p>
+  Almost every protein language model inherits the same default: one amino acid equals one token. That convention keeps the vocabulary compact and centers pretraining on single-residue prediction, at the cost of long sequence contexts on large proteins. In natural language processing, subword tokenization trades a larger vocabulary for shorter sequences by merging frequent fragments into single units—changing both compression and the fundamental unit the model predicts.
+</p>
+<p>
+  Because "one residue, one token" became an unexamined default, few benchmarks have isolated what actually happens when protein models switch to subwords without changing everything else at the same time. PETA, published in the <em>Journal of Cheminformatics</em> (2024), holds the model architecture, pretraining budget, and fine-tuning recipe fixed while varying only the tokenizer—allowing the effect of compression and prediction granularity on downstream transfer to be measured cleanly on its own.
+</p>
+
+<section class="project-section">
+  <h2 id="part-1">Controlled Comparison Across Tokenizer Families</h2>
+  <p>
+    All models are pretrained on <a href="https://github.com/mingchen-li/ProteinPretraining" target="_blank" rel="noopener noreferrer">ProteinPretraining</a> under roughly matched architecture and compute budgets, comparing a per-residue baseline against BPE and Unigram subword tokenizers spanning vocabulary sizes from 50 to 3,200. Downstream adaptation runs through <code>peta/train.py</code> with pooling, numerical precision, and backbone update rules held identical across vocabularies so training-recipe differences never confound the comparison.
+  </p>
+  <div class="project-table-wrap">
+    <div class="wide12" tabindex="0"><table class="project-table project-table--prose">
+      <thead>
+        <tr>
+          <th>Component</th>
+          <th>Configuration / Checkpoints</th>
+          <th>Role in PETA</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Per-residue baseline</td>
+          <td><code>AI4Protein/deep_base</code> (vocab size 33)</td>
+          <td>Reference one-residue-per-token model</td>
+        </tr>
+        <tr>
+          <td>Subword families</td>
+          <td><code>AI4Protein/deep_bpe_*</code> (BPE) and <code>AI4Protein/deep_unigram_*</code> (Unigram), vocab 50 to 3,200</td>
+          <td>Varies sequence compression and prediction unit while holding pretraining fixed</td>
+        </tr>
+        <tr>
+          <td>Tokenization effect</td>
+          <td><code>MSLGAKPFGEKKFIEIKGRRM</code> (21 residues) → <code>M SLG AK PF GE KK FI EI KG RR M</code> (11 tokens under <code>deep_bpe_3200</code>)</td>
+          <td>Compresses frequent local motifs into multi-residue subword units</td>
+        </tr>
+        <tr>
+          <td>Matched fine-tuning</td>
+          <td><code>peta/train.py</code> on ProteinPretraining-derived checkpoints</td>
+          <td>Locks pooling, precision, and backbone update settings across all vocabularies</td>
+        </tr>
+      </tbody>
+    </table>
+  </div></div>
+  <figure class="project-figure">
+    <img src="/portfolio/reader/peta.webp" alt="PETA overview" loading="lazy" decoding="async">
+    <figcaption>PETA overview. PETA compares per-residue and sub-word protein tokenizers under matched pretraining and fine-tuning protocols.</figcaption>
+  </figure>
+</section>
+
+<section class="project-section">
+  <h2 id="part-2">Compression, Vocabulary Size, and Task-Dependent Transfer</h2>
+  <p>
+    Under matched training and fine-tuning, sequence compression and downstream transfer move together—and shift differently depending on both the task and the vocabulary size. No single tokenizer leads every downstream application.
+  </p>
+  <p>
+    Crucially, stating "we used subwords" is incomplete without specifying vocabulary size. A 50-token vocabulary adds only a small handful of merges on top of the 33-token base alphabet, leaving sequences relatively long and close to residue-level segmentation. Scaling up to 3,200 tokens merges many frequent multi-residue fragments, shortening sequences substantially and shifting the model's prediction unit well beyond single amino acids. Keeping the fine-tuning recipe strictly locked across that sweep ensures those performance shifts reflect tokenization itself rather than hyperparameter drift.
+  </p>
+</section>
+
+<section class="project-section">
+  <h2 id="part-3">Quick Start</h2>
+  <p>
+    Every checkpoint is tied to its own vocabulary and segmentation boundaries—always load the matching tokenizer alongside the model (for example, pairing <code>AI4Protein/deep_bpe_3200</code> with its 3,200-vocab tokenizer):
+  </p>
+  <div class="project-cite">
+<pre><code>from transformers import AutoTokenizer, AutoModelForMaskedLM
+
+tokenizer = AutoTokenizer.from_pretrained("AI4Protein/deep_bpe_3200")
+model = AutoModelForMaskedLM.from_pretrained("AI4Protein/deep_bpe_3200")
+
+sequence = "MSLGAKPFGEKKFIEIKGRRM"
+print(tokenizer.tokenize(sequence))
+# ['M', 'SLG', 'AK', 'PF', 'GE', 'KK', 'FI', 'EI', 'KG', 'RR', 'M']</code></pre>
+  </div>
+</section>
+
+<section class="project-section">
+  <h2 id="part-4">Choosing Token Resolution by Task</h2>
+  <p>
+    In protein pretraining, the definition of a token does not have to stay fixed across every problem. Future models can treat tokenization granularity as a task-aligned design choice—leaning on stronger subword merges when long contexts must be compressed, and preserving finer vocabularies when downstream decisions live at single-residue resolution. PETA provides the controlled reference to weigh that trade-off directly.
+  </p>
+</section>
+
+<section class="project-section">
+  <h2 id="part-5">Citation</h2>
+  <p>If you use PETA, please cite:</p>
+  <div class="project-cite">
+<pre><code>@article{tan2024peta,
+  title={PETA: evaluating the impact of protein transfer learning with sub-word tokenization on downstream applications},
+  author={Tan, Yang and Li, Mingchen and Zhou, Ziyi and Tan, Pan and Yu, Huiqun and Fan, Guisheng and Hong, Liang},
+  journal={Journal of Cheminformatics},
+  volume={16},
+  number={1},
+  pages={92},
+  year={2024},
+  publisher={Springer},
+  doi={10.1186/s13321-024-00884-3}
+}</code></pre>
+  </div>
+</section>
+
+          </section>
+        
+<div class="siblings12"><a href="/blogs/ses-adapter/"><b>Previous</b>Adding 3D Structure to Protein Language Models at Fine-Tuning Time</a><a href="/blogs/protlgn/"><b>Next</b>Protein Engineering with Lightweight Graph Denoising Neural Networks</a></div>
+<footer class="end12"><a href="/blogs/?page=4">← Blogs</a><a href="/">Yang Tan</a><a href="#top">Back to top ↑</a></footer></main>
+<dialog id="zoom12"><button type="button" aria-label="Close">×</button><img alt=""></dialog>
+{% include analytics.html %}
+</body></html>
