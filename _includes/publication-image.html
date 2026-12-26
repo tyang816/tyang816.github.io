@@ -1,0 +1,17 @@
+{% assign pub_orig = '/images/papers/' | append: include.slug | append: '.png' | relative_url %}
+{% assign pub_thumb = '/images/papers/thumbs/' | append: include.slug | relative_url %}
+{% assign pub_alt = include.alt %}
+{% if pubs_lang == "zh-CN" or pubs_lang == "zh" %}{% assign pub_alt = include.alt_zh %}{% endif %}
+<div class="paper-box-image">
+  <div style="width: min(100%, 400px)">
+    <div class="badge">{{ include.venue | escape }}</div>
+    <a href="{{ pub_orig }}">
+      <picture>
+        <source type="image/webp" srcset="{{ pub_thumb }}-400.webp 400w, {{ pub_thumb }}-800.webp 800w"
+                sizes="(min-width: 48em) min(40vw, 400px), min(100vw, 400px)">
+        <img src="{{ pub_orig }}" width="{{ include.width }}" height="{{ include.height }}"
+             alt="{{ pub_alt | escape }}" loading="lazy" decoding="async">
+      </picture>
+    </a>
+  </div>
+</div>

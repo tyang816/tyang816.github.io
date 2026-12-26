@@ -44,7 +44,22 @@
 {% else %}
   {% assign brand_suffix = " | Yang Tan" %}
 {% endif %}
-{% if page.seo_title %}
+{% comment %} Keep the paper's full heading separate from the localized search snippet. {% endcomment %}
+{% assign blog_meta = nil %}
+{% if seo_project and page.section == "overview" %}
+  {% assign blog_meta = site.data.blog_seo[page.project] %}
+{% endif %}
+{% if blog_meta %}
+  {% if is_zh_page %}
+    {% assign seo_title = blog_meta.title_zh %}
+    {% assign published_on = blog_meta.published_zh | default: blog_meta.published %}
+    {% assign modified_on = blog_meta.modified_zh | default: blog_meta.modified %}
+  {% else %}
+    {% assign seo_title = blog_meta.title_en %}
+    {% assign published_on = blog_meta.published %}
+    {% assign modified_on = blog_meta.modified %}
+  {% endif %}
+{% elsif page.seo_title %}
   {% assign seo_title = page.seo_title %}
 {% elsif page.tcm_item_id and raw_title != "" %}
   {% assign seo_title = raw_title %}
@@ -95,34 +110,11 @@
 {% endif %}
 
 {% assign seo_description = page.description | default: page.seo_description %}
-{% if seo_project and page.tcm_item_id == nil and page.section != "leaderboard" %}
+{% if blog_meta %}
   {% if is_zh_page %}
-    {% assign project_summary = seo_project.summary_zh | default: seo_project.summary %}
+    {% assign seo_description = blog_meta.desc_zh %}
   {% else %}
-    {% assign project_summary = seo_project.summary %}
-  {% endif %}
-  {% assign project_summary = project_summary | strip %}
-  {% assign page_desc_plain = seo_description | default: "" | strip %}
-  {% assign prefer_summary = false %}
-  {% if project_summary != "" %}
-    {% if page_desc_plain == "" %}
-      {% assign prefer_summary = true %}
-    {% else %}
-      {% assign name_colon = seo_project.name | append: ":" %}
-      {% assign name_colon_fw = seo_project.name | append: "：" %}
-      {% assign name_dash = seo_project.name | append: " —" %}
-      {% assign name_dash_fw = seo_project.name | append: "——" %}
-      {% if page_desc_plain contains name_colon or page_desc_plain contains name_colon_fw or page_desc_plain contains name_dash or page_desc_plain contains name_dash_fw %}
-        {% if page_desc_plain.size < 180 %}
-          {% assign prefer_summary = true %}
-        {% endif %}
-      {% elsif page_desc_plain.size < project_summary.size %}
-        {% assign prefer_summary = true %}
-      {% endif %}
-    {% endif %}
-  {% endif %}
-  {% if prefer_summary %}
-    {% assign seo_description = project_summary %}
+    {% assign seo_description = blog_meta.desc_en %}
   {% endif %}
 {% elsif seo_project and seo_description == nil %}
   {% if is_zh_page %}
@@ -155,7 +147,7 @@
     {% if post_html contains "</blockquote>" %}
       {% assign first_bq_text = post_html | split: "</blockquote>" | first | strip_html %}
       {% if first_bq_text contains "Paper:" or first_bq_text contains "Project:" or first_bq_text contains "论文地址" or first_bq_text contains "论文实现" or first_bq_text contains "项目地址" %}
-        {% assign post_html = post_html | split: "</blockquote>" | last %}
+        {% assign post_html = post_html | split: "</blockquote>" | slice: 1, 999 | join: " " %}
       {% endif %}
     {% endif %}
     {% assign chunk = post_html %}
@@ -172,79 +164,50 @@
       {% assign chunk = h2_parts[1] %}
     {% endif %}
     {% assign chunk = chunk | default: post_html | split: "<h2" | first | split: "<h3" | first %}
-    {% assign desc_candidate = chunk | replace: "</p>", " " | replace: "</li>", " " | replace: "<br />", " " | replace: "<br>", " " | strip_html | newline_to_br | replace: "<br />", " " | replace: "<br>", " " | strip %}
-    {% assign desc_candidate = desc_candidate | replace: "  ", " " | replace: "  ", " " | replace: "  ", " " | replace: " 。", "。" | replace: " ，", "，" %}
+    {% assign desc_candidate = chunk | replace: "</p>", " " | replace: "</li>", " " | replace: "<br />", " " | replace: "<br>", " " | strip_html | strip %}
+    {% comment %} Notes with an empty abstract may start with a figure, a list or a subheading. {% endcomment %}
+    {% if desc_candidate == empty %}
+      {% assign paragraphs = post_html | split: "<p>" %}
+      {% assign desc_candidate = paragraphs | slice: 1, 3 | join: " " | replace: "</li>", " " | replace: "</p>", " " | strip_html | strip %}
+    {% endif %}
+    {% assign desc_candidate = desc_candidate | normalize_whitespace | replace: " 。", "。" | replace: " ，", "，" %}
     {% assign lead = desc_candidate | slice: 0, 1 %}
-    {% if lead == "." or lead == "。" or lead == ":" %}
+    {% if lead == "." or lead == "。" or lead == ":" or lead == "：" %}
       {% assign desc_candidate = desc_candidate | remove_first: lead | strip %}
     {% endif %}
-    {% assign clip = "" %}
-    {% assign joiner = ". " %}
-    {% if desc_candidate contains "。" %}
-      {% assign pieces = desc_candidate | split: "。" %}
-      {% assign joiner = "。" %}
-    {% else %}
-      {% assign pieces = desc_candidate | split: ". " %}
-    {% endif %}
-    {% for piece in pieces %}
-      {% assign piece = piece | strip %}
-      {% if piece == blank %}{% continue %}{% endif %}
-      {% if clip == blank %}
-        {% assign trial = piece %}
+    {% if desc_candidate == empty %}{% assign desc_candidate = raw_title %}{% endif %}
+
+    {% comment %} Prefer full sentences. Never shorten the first sentence to just an introductory clause. {% endcomment %}
+    {% assign clip = desc_candidate %}
+    {% if desc_candidate.size > 155 %}
+      {% assign joiner = ". " %}
+      {% if desc_candidate contains "。" %}{% assign joiner = "。" %}{% endif %}
+      {% assign pieces = desc_candidate | split: joiner %}
+      {% assign clip = "" %}
+      {% for piece in pieces %}
+        {% assign piece = piece | strip %}
+        {% if piece == empty %}{% continue %}{% endif %}
+        {% if clip == empty %}
+          {% assign trial = piece %}
+        {% else %}
+          {% assign trial = clip | append: joiner | append: piece %}
+        {% endif %}
+        {% if trial.size > 154 %}{% break %}{% endif %}
+        {% assign clip = trial %}
+      {% endfor %}
+      {% if clip.size < 55 %}
+        {% assign clip = desc_candidate | truncate: 155, "…" %}
+        {% unless is_zh_page %}
+          {% assign words = clip | split: " " %}
+          {% assign complete = words.size | minus: 1 %}
+          {% if complete > 4 %}
+            {% assign clip = words | slice: 0, complete | join: " " | append: "…" %}
+          {% endif %}
+        {% endunless %}
       {% else %}
-        {% assign trial = clip | append: joiner | append: piece %}
+        {% assign clip = clip | append: joiner | strip %}
       {% endif %}
-      {% if trial.size > 155 and clip != blank %}
-        {% break %}
-      {% endif %}
-      {% if trial.size > 170 and clip == blank %}
-        {% assign short = "" %}
-        {% assign cjoiner = ", " %}
-        {% assign bits = piece | split: ", " %}
-        {% if bits.size == 1 %}
-          {% assign bits = piece | split: "，" %}
-          {% assign cjoiner = "，" %}
-        {% endif %}
-        {% for bit in bits %}
-          {% assign bit = bit | strip %}
-          {% if bit == blank %}{% continue %}{% endif %}
-          {% if short == blank %}
-            {% assign bit_trial = bit %}
-          {% else %}
-            {% assign bit_trial = short | append: cjoiner | append: bit %}
-          {% endif %}
-          {% if bit_trial.size > 150 and short != blank %}{% break %}{% endif %}
-          {% if bit_trial.size > 170 %}
-            {% assign short = bit | truncate: 150 %}
-            {% break %}
-          {% endif %}
-          {% assign short = bit_trial %}
-        {% endfor %}
-        {% if short == blank %}
-          {% assign clip = piece | truncate: 155 %}
-        {% else %}
-          {% assign clip = short %}
-        {% endif %}
-        {% break %}
-      {% endif %}
-      {% assign clip = trial %}
-    {% endfor %}
-    {% if clip == blank %}
-      {% assign clip = desc_candidate | truncate: 155 %}
     {% endif %}
-    {% unless clip contains "…" or clip contains "..." %}
-      {% assign clip = clip | strip %}
-      {% assign last_char = clip | slice: -1, 1 %}
-      {% if last_char != "." and last_char != "。" and last_char != "!" and last_char != "?" and last_char != "？" %}
-        {% if is_zh_page %}
-          {% assign clip = clip | append: "。" %}
-        {% elsif joiner == "。" %}
-          {% assign clip = clip | append: "。" %}
-        {% else %}
-          {% assign clip = clip | append: "." %}
-        {% endif %}
-      {% endif %}
-    {% endunless %}
     {% assign seo_description = clip %}
   {% else %}
     {% assign excerpt_plain = page.excerpt | default: "" | markdownify | strip_html | replace: ">", "> " | strip | replace: "  ", " " %}
@@ -271,11 +234,12 @@
   {% assign seo_description = seo_description | default: site.description %}
 {% endif %}
 {% if seo_description %}
-  {% assign seo_description = seo_description | markdownify | strip_html | strip_newlines | strip %}
+  {% assign seo_description = seo_description | strip_html | strip_newlines | strip %}
   {% if seo_description.size > 160 %}
     {% assign seo_description = seo_description | truncate: 157 %}
   {% endif %}
-  {% assign seo_description = seo_description | escape_once %}
+  {% assign seo_description_raw = seo_description | replace: "&amp;", "&" | replace: "&quot;", '"' | replace: "&#39;", "'" %}
+  {% assign seo_description = seo_description_raw | escape_once %}
 {% endif %}
 
 {% assign seo_keywords = page.keywords | default: site.keywords %}
@@ -351,8 +315,12 @@
 {% endif %}
 {% if og_image %}
   <meta property="og:image" content="{{ og_image }}">
+  {% if page.image_alt %}<meta property="og:image:alt" content="{{ page.image_alt | escape }}">{% endif %}
 {% endif %}
-{% if is_post and page.date %}
+{% if blog_meta %}
+  {% if published_on %}<meta property="article:published_time" content="{{ published_on }}">{% endif %}
+  {% if modified_on %}<meta property="article:modified_time" content="{{ modified_on }}">{% endif %}
+{% elsif is_post and page.date %}
   <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
   {% if _post_cat and _post_cat != "" %}
     <meta property="article:section" content="{{ _post_cat | escape }}">
@@ -399,6 +367,7 @@
 {% endunless %}
 {% if og_image %}
   <meta name="twitter:image" content="{{ og_image }}">
+  {% if page.image_alt %}<meta name="twitter:image:alt" content="{{ page.image_alt | escape }}">{% endif %}
 {% endif %}
 
 {% if site.google_site_verification %}

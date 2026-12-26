@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-26
 permalink: /zh/
 title: ""
 lang: zh-CN
@@ -97,17 +98,17 @@ author_profile: true
 
 ## 📖 教育经历
 {:.home-section}
-- *2025.09 - 至今*，<a class="exp-org" href="https://www.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/sjtu.png' | relative_url }}" alt="">上海交通大学</a> & <a class="exp-org" href="https://www.sii.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/sii-mark.png' | relative_url }}" alt="">上海创智学院</a>，计算机科学博士在读，GPA 3.7/4.0
-- *2022.06 - 2025.06*，<a class="exp-org" href="https://www.ecust.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/ecust.png' | relative_url }}" alt="">华东理工大学</a>，计算机科学与技术硕士，GPA 3.8/4.0，专业第一
-- *2018.09 - 2022.06*，<a class="exp-org" href="https://www.ecust.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/ecust.png' | relative_url }}" alt="">华东理工大学</a>，软件工程学士，GPA 3.8/4.0，专业第一
+- *2025.09 - 至今*，<a class="exp-org" href="https://www.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/thumbs/sjtu.png' | relative_url }}" width="60" height="60" loading="lazy" decoding="async" alt="">上海交通大学</a> & <a class="exp-org" href="https://www.sii.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/thumbs/sii-mark.png' | relative_url }}" width="40" height="60" loading="lazy" decoding="async" alt="">上海创智学院</a>，计算机科学博士在读，GPA 3.7/4.0
+- *2022.06 - 2025.06*，<a class="exp-org" href="https://www.ecust.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/thumbs/ecust.png' | relative_url }}" width="58" height="60" loading="lazy" decoding="async" alt="">华东理工大学</a>，计算机科学与技术硕士，GPA 3.8/4.0，专业第一
+- *2018.09 - 2022.06*，<a class="exp-org" href="https://www.ecust.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/thumbs/ecust.png' | relative_url }}" width="58" height="60" loading="lazy" decoding="async" alt="">华东理工大学</a>，软件工程学士，GPA 3.8/4.0，专业第一
 
 <span class='anchor' id='-experience'></span>
 
 ## 💼 工作经历
 {:.home-section}
-- *2025.11 - 至今*，<a class="exp-org" href="https://www.matwings.com/" target="_blank" rel="noopener noreferrer"><img class="exp-logo exp-logo--mono" src="{{ '/images/logos/matwings.svg' | relative_url }}" alt="">上海天鹜科技有限公司</a>，智能体研发负责人
-- *2023.09 - 2025.06*，<a class="exp-org" href="https://www.shlab.org.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo exp-logo--mono" src="{{ '/images/logos/shlab.webp' | relative_url }}" alt="">上海人工智能实验室</a>，科学智能算法实习生
-- *2023.07 - 2023.08*，<a class="exp-org" href="https://www.sciai.com.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo exp-logo--mono" src="{{ '/images/logos/sjtu-cq.svg' | relative_url }}" alt="">沪渝人工智能研究院</a>，大模型开发实习生
+- *2025.11 - 至今*，<a class="exp-org" href="https://www.matwings.com/" target="_blank" rel="noopener noreferrer"><img class="exp-logo exp-logo--mono" src="{{ '/images/logos/matwings.svg' | relative_url }}" width="135" height="60" loading="lazy" decoding="async" alt="">上海天鹜科技有限公司</a>，智能体研发负责人
+- *2023.09 - 2025.06*，<a class="exp-org" href="https://www.shlab.org.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo exp-logo--mono" src="{{ '/images/logos/thumbs/shlab.webp' | relative_url }}" width="160" height="19" loading="lazy" decoding="async" alt="">上海人工智能实验室</a>，科学智能算法实习生
+- *2023.07 - 2023.08*，<a class="exp-org" href="https://www.sciai.com.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo exp-logo--mono" src="{{ '/images/logos/sjtu-cq.svg' | relative_url }}" width="348" height="51" loading="lazy" decoding="async" alt="">沪渝人工智能研究院</a>，大模型开发实习生
 
 <span class='anchor' id='-links'></span>
 

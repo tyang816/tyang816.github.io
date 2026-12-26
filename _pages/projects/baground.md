@@ -3,6 +3,8 @@ permalink: /blogs/baground/
 title: "Benchmarking large language models for antibody binding prediction with BaGround"
 layout: baground
 project: baground
+image: /images/social/baground-en.png
+image_alt: "BaGround compares 12 LLMs across 136 targets and three antibody binding evaluation settings."
 section: overview
 lang: en
 alt_url: /zh/blogs/baground/

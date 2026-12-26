@@ -1,0 +1,146 @@
+# Dates are quoted ISO strings in Asia/Shanghai. Project-page launches are
+# from commits 2d28aea, 62be55f and 8b02ca7, including later URL migrations.
+# Advance modified only for meaningful changes to an article or its markup.
+# The optional paper_date is the journal date or first arXiv submission.
+# For a localized launch or revision, override with published_zh or modified_zh.
+
+baground:
+  title_en: "BaGround – Interactive LLM benchmark for antibody binding | Yang Tan"
+  title_zh: "BaGround 评测大语言模型的抗体结合预测能力 | 谭扬"
+  desc_en: "How well do 12 general-purpose LLMs predict antibody binding? Compare models across 136 targets, from patent data to retests and blind screens."
+  desc_zh: "大语言模型能从序列判断抗体是否结合靶点吗？切换专利数据、独立复测和盲测结果，对照 12 个通用大模型与蛋白质折叠模型的表现。"
+  published: "2026-12-24"
+  modified: "2026-12-26"
+  paper_date: "2026-12-14"
+
+venusrem-harness:
+  title_en: "VenusREM-Harness – Zero-shot protein fitness prediction | Yang Tan"
+  title_zh: "VenusREM-Harness 蛋白质适应度零样本预测 | 谭扬"
+  desc_en: "Inspect scores before and after calibration for 71 model configurations. Compare results on ProteinGym, VenusMutHub and VenusViroHub."
+  desc_zh: "在 ProteinGym、VenusMutHub 和 VenusViroHub 间切换，比较 71 种模型配置校正前后的得分，看看哪些模型受益最大。"
+  published: "2026-11-28"
+  modified: "2026-12-26"
+  paper_date: "2026-09-28"
+  paper_authors: ["Yang Tan", "Qijia Tian", "Bingxin Zhou", "Gangyu Sun", "Bozitao Zhong", "Mingchen Li", "Yuanxi Yu", "Nanqing Dong", "Liang Hong"]
+
+venusfactory2:
+  title_en: "VenusFactory2 – Evaluating AI agents for protein research | Yang Tan"
+  title_zh: "VenusFactory2 如何评测蛋白质研究中的 AI 智能体 | 谭扬"
+  desc_en: "Compare 12 systems on 148 prompts in VenusAgentEval. See how rankings change across tasks and how pairwise judging shapes the scores."
+  desc_zh: "VenusAgentEval 怎样给智能体的研究方案打分？通过 148 道题比较 12 套系统，查看任务难度和两两评判对排名的影响。"
+  published: "2026-08-02"
+  modified: "2026-12-26"
+  paper_date: "2026-03-28"
+
+venusrar:
+  title_en: "VenusRAR – AI agent rankings and lab hit rates | Yang Tan"
+  title_zh: "VenusRAR 蛋白质智能体的阳性率与湿实验结果 | 谭扬"
+  desc_en: "Fourteen of the 30 variants selected by VenusRAR outperformed the reference in lab tests. Compare the hit rate with recall and ranking scores."
+  desc_zh: "VenusRAR 选出的 30 个候选中，14 个在实验中超过野生型，阳性率为 46.7%。对照命中数、召回率和排名，看看这些指标各自说明了什么。"
+  published: "2026-08-02"
+  modified: "2026-12-26"
+  paper_date: "2026-01-30"
+
+venusx:
+  title_en: "VenusX – ICLR 2026 protein function benchmark | Yang Tan"
+  title_zh: "VenusX 蛋白质功能细粒度评测与 ICLR 2026 榜单 | 谭扬"
+  desc_en: "Compare models across residue, fragment and pair tasks in VenusX. Switch between mixed-family and cross-family splits to see how performance changes."
+  desc_zh: "模型能否在从未见过的蛋白质家族中定位功能？切换残基、片段和配对任务，对照混合家族与跨家族划分下的得分和排名。"
+  published: "2026-08-02"
+  modified: "2026-12-26"
+  paper_authors: ["Yang Tan", "Wenrui Gou", "Bozitao Zhong", "Huiqun Yu", "Liang Hong", "Bingxin Zhou"]
+
+venusrem:
+  title_en: "VenusREM – Protein fitness rankings and lab results | Yang Tan"
+  title_zh: "VenusREM 检索增强模型的预测排名与湿实验结果 | 谭扬"
+  desc_en: "Eight of ten candidates improved activity and three also improved thermal stability. Compare the lab results with rankings across 217 ProteinGym assays."
+  desc_zh: "十个候选里，八个活性提高，三个同时改善了热稳定性。结合 217 组 ProteinGym 实验的模型排名，看看检索增强模型的分数能解释多少实测结果。"
+  published: "2026-08-02"
+  modified: "2026-12-26"
+  paper_date: "2025-07-15"
+
+venusfactory:
+  title_en: "VenusFactory – Comparing protein model fine-tuning methods | Yang Tan"
+  title_zh: "VenusFactory 蛋白质语言模型微调方法对比 | 谭扬"
+  desc_en: "Compare four protein language models on 22 datasets. See how freezing weights, LoRA and SES-Adapter affect accuracy and parameter counts."
+  desc_zh: "冻结参数、LoRA 和 SES-Adapter 对模型表现有何影响？切换 22 个数据集，比较四种蛋白质语言模型的分数与可训练参数量。"
+  published: "2026-08-02"
+  modified: "2026-12-26"
+
+protssn:
+  title_en: "ProtSSN – Protein stability and structure benchmarks | Yang Tan"
+  title_zh: "ProtSSN 蛋白质稳定性预测与结构来源对比 | 谭扬"
+  desc_en: "Why do three stability benchmarks rank the same models differently? Compare 30 configurations and see how the choice of structure affects each score."
+  desc_zh: "为什么同一套模型在三项稳定性评测中的排名不同？对照 30 种配置，并比较 AlphaFold2 与 ESMFold 结构下的预测表现。"
+  published: "2026-08-02"
+  modified: "2026-12-26"
+  paper_date: "2025-05-02"
+
+venusvaccine:
+  title_en: "VenusVaccine – Ranking protective antigens | Yang Tan"
+  title_zh: "VenusVaccine 保护性抗原的多模态评测 | 谭扬"
+  desc_en: "How much does sequence similarity tell us about a protective antigen? Read how VenusVaccine combines sequence, structure and physicochemical information."
+  desc_zh: "仅凭序列相似性，能否判断保护性抗原的排序？了解 VenusVaccine 如何结合序列、空间结构和理化特征，以及论文分别评估了哪些数据。"
+  published: "2026-08-02"
+  modified: "2026-12-26"
+  paper_title: "Immunogenicity Prediction with Dual Attention Enables Vaccine Target Selection"
+  paper_authors: ["Song Li", "Yang Tan", "Song Ke", "Liang Hong", "Bingxin Zhou\n    <br><span style=\"font-size:0.9em;\">(* equal contribution)</span>"]
+
+prosst:
+  title_en: "ProSST – Structural tokens and disentangled attention | Yang Tan"
+  title_zh: "ProSST 结构词表与解耦注意力的消融实验 | 谭扬"
+  desc_en: "Why did ProSST perform best with 2,048 structural tokens? Compare vocabulary sizes, attention ablations and three ProteinGym ranking metrics."
+  desc_zh: "词表从 2,048 扩展到 4,096，预训练困惑度继续下降，下游得分却有所回落。通过三张交互图对照词表大小、注意力机制和模型排名。"
+  published: "2026-08-02"
+  modified: "2026-12-26"
+
+protloca:
+  title_en: "ProtLOCA – Protein structural homology from geometry | Yang Tan"
+  title_zh: "ProtLOCA 用空间几何识别蛋白质结构同源性 | 谭扬"
+  desc_en: "Can a model recognize related structures without amino acid identities? Explore how ProtLOCA represents global folds and local motifs."
+  desc_zh: "如果模型看不到氨基酸的种类，只凭主链几何能否找出同源结构？了解 ProtLOCA 如何同时表示整体折叠和局部结构。"
+  published: "2026-08-02"
+  modified: "2026-12-26"
+  paper_title: "Protein representation learning with sequence information embedding: Does it always lead to a better performance?"
+  paper_authors: ["Yang Tan", "Lirong Zheng", "Bozitao Zhong", "Liang Hong", "Bingxin Zhou"]
+
+protsolm:
+  title_en: "ProtSolM – Multimodal protein solubility prediction | Yang Tan"
+  title_zh: "ProtSolM 蛋白质溶解度预测的三类特征 | 谭扬"
+  desc_en: "What can a predicted fold add to protein solubility estimates? See how ProtSolM combines sequence, structure and chemistry, and where confidence matters."
+  desc_zh: "蛋白质序列、预测结构和理化特征各自为溶解度预测提供了哪些信息？结合 ProtSolM 的结果，了解结构置信度如何影响解读。"
+  published: "2026-08-02"
+  modified: "2026-12-26"
+  paper_title: "ProtSolM: Protein Solubility Prediction with Multi-modal Features"
+  paper_authors: ["Yang Tan", "Jia Zheng", "Liang Hong", "Bingxin Zhou"]
+
+ses-adapter:
+  title_en: "SES-Adapter – Structure-aware protein model fine-tuning | Yang Tan"
+  title_zh: "SES-Adapter 在蛋白质语言模型微调中引入结构 | 谭扬"
+  desc_en: "How can a protein language model use structural information during fine-tuning? Read how SES-Adapter works and compare reported accuracy and training time."
+  desc_zh: "能否在微调阶段给已有的蛋白质语言模型补上三维结构信息？了解 SES-Adapter 的跨模态注意力，并比较论文报告的准确率和训练时间。"
+  published: "2026-08-02"
+  modified: "2026-12-26"
+  paper_title: "Simple, Efficient, and Scalable Structure-Aware Adapter Boosts Protein Language Models"
+  paper_authors: ["Yang Tan", "Mingchen Li", "Bingxin Zhou", "Bozitao Zhong", "Lirong Zheng", "Pan Tan", "Ziyi Zhou", "Huiqun Yu", "Guisheng Fan", "Liang Hong"]
+
+peta:
+  title_en: "PETA – Comparing tokenizers for protein language models | Yang Tan"
+  title_zh: "PETA 蛋白质语言模型分词方法对比 | 谭扬"
+  desc_en: "Do protein language models need one token per residue? Compare residue, BPE and Unigram tokenizers under matched pretraining and fine-tuning conditions."
+  desc_zh: "蛋白质语言模型是否应该把每个氨基酸当成一个词？在相同的预训练和微调条件下，对照单残基、BPE 和 Unigram 分词在不同任务中的表现。"
+  published: "2026-08-02"
+  modified: "2026-12-26"
+  paper_date: "2024-08-02"
+  paper_title: "PETA: evaluating the impact of protein transfer learning with sub-word tokenization on downstream applications"
+  paper_authors: ["Yang Tan", "Mingchen Li", "Ziyi Zhou", "Pan Tan", "Huiqun Yu", "Guisheng Fan", "Liang Hong"]
+
+medchatzh:
+  title_en: "MedChatZH – Language models for Chinese medicine dialogue | Yang Tan"
+  title_zh: "MedChatZH 中医问诊对话模型的训练与评测 | 谭扬"
+  desc_en: "How does MedChatZH adapt Baichuan-7B to traditional Chinese medicine dialogue? Explore the roles of classical texts, curated consultations and mixed data."
+  desc_zh: "MedChatZH 如何让百川模型适应中医问诊对话？从古籍、整理后的问诊记录和混合对话三类数据出发，理解训练目标和模型能力的边界。"
+  published: "2026-08-02"
+  modified: "2026-12-26"
+  paper_title: "MedChatZH: A tuning LLM for traditional Chinese medicine consultations"
+  paper_authors: ["Yang Tan", "Zhixing Zhang", "Mingchen Li", "Fei Pan", "Hao Duan", "Zijie Huang", "Hua Deng", "Zhuohang Yu", "Chen Yang", "Guoyang Shen", "Peng Qi", "Chengyuan Yue", "Yuxian Liu", "Liang Hong", "Huiqun Yu", "Guisheng Fan", "Yun Tang"]

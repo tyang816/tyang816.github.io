@@ -1,7 +1,7 @@
 # SEO 与收录操作指南
 
-站点已支持全站双语（`/` ↔ `/zh/`）、`hreflang`、项目页 OG/JSON-LD，以及优先 sitemap。  
-**Google Search Console 验证已完成。** 当前瓶颈通常不是再抠 meta，而是 **部署上线 + 站外回链 + GSC 提交**。
+站点提供中英文页面、`hreflang`、分享卡片、结构化数据和站点地图。
+站点已配置 Google 验证。网页是否已收录、Google 选择的规范网址和最近一次抓取时间，以 Search Console 网址检查为准。
 
 ## 规范 URL
 
@@ -13,7 +13,7 @@
 | 博客（中） | `https://tyang816.github.io/zh/blogs/` |
 | 中医大模型目录 | `https://tcmlm.cn/` |
 | 全站 sitemap | `https://tyang816.github.io/sitemap.xml` |
-| 双语优先 sitemap | `https://tyang816.github.io/sitemap_i18n.xml` |
+| 双语 sitemap | `https://tyang816.github.io/sitemap_i18n.xml` |
 | 论文笔记 sitemap | `https://tyang816.github.io/sitemap_notes.xml` |
 | robots | `https://tyang816.github.io/robots.txt` |
 | llms.txt（给 Gemini / ChatGPT / Perplexity） | `https://tyang816.github.io/llms.txt` |
@@ -26,15 +26,22 @@
 
 ## 0. 上线前（仓库侧，优先）
 
-本地已做的站内优化：
+### 新增或修订文章
 
-- Hub / 首页补齐 `seo_title`、`seo_description`、`keywords`
-- `sitemap_i18n.xml`：首页 + notes/timeline/blogs hub + 全部博客双语对 + 英文 leaderboard；含 `lastmod` / `priority`
-- 笔记 posts 默认 `sitemap: false`（仍可从 `/notes/` 发现，完整清单在 `sitemap_notes.xml`）
-- `jekyll-redirect-from` 加入 `whitelist`，保证旧 URL 跳转在 `--safe` / Pages 场景生效
-- `robots.txt` 声明双 sitemap
+1. 在 `_data/blog_seo.yml` 用项目 slug 维护中英文搜索标题和摘要，正文 H1 保留论文名。搜索标题优先写明项目名，并描述页面所提供的比较或数据。
+2. 用真实上线日期填写 `published`，正文或结构化数据有实质变化时更新 `modified`。两种语言日期不同时填写 `published_zh` 或 `modified_zh`。论文日期填入单独的 `paper_date`，无法核实可留空。
+3. 中英文页面互填 `alt_url`。博客页使用 `section: overview`。独立榜单使用 `section: leaderboard`。历史跳转页标记 `sitemap: false`。首页和其他非博客页可用 `last_modified_at` 记录实质修订。
+4. 修改 Harness 或 VenusX 的数据、默认筛选和排行榜脚本后，运行 `node scripts/prerender-boards.cjs` 更新正文中的静态表格。脚本依赖 Playwright 和 Chromium，可用 `CHROME_PATH` 指定浏览器路径。
 
-**你必须完成：** 改动 push 到 `main` 后，GitHub Pages 才会更新线上标题和 sitemap。
+### 本地检查
+
+```bash
+JEKYLL_ENV=production bundle exec jekyll build
+python3 scripts/check-seo.py _site
+node scripts/prerender-boards.cjs --check
+```
+
+Python 检查依赖 lxml。主地图列出站点入口、博客和独立榜单。双语地图从已发布页面生成，笔记地图从各语言的实际文章生成。没有可靠更新时间的条目省略 `lastmod`。笔记摘要模板用 `empty` 判断去除空白后的字符串。
 
 部署后自检：
 
@@ -73,7 +80,7 @@ curl -sL https://tyang816.github.io/blogs/venusx/ | rg 'og:image|SoftwareSourceC
 bing_site_verification: "粘贴这里"
 ```
 
-4. 提交上述两个 sitemap，并对重点 URL 提交收录
+4. 提交上述三份 sitemap，并对重点 URL 提交收录
 
 ---
 
@@ -97,6 +104,7 @@ GitHub Pages 在国内访问与百度抓取均不稳定，**可跳过**。若仍
 
 | 仓库 | 链接 |
 |------|------|
+| SpiriteinTech/BaGround | `https://tyang816.github.io/blogs/baground/` |
 | ai4protein/VenusX | `https://tyang816.github.io/blogs/venusx/` |
 | ai4protein/VenusREM | `https://tyang816.github.io/blogs/venusrem/` |
 | ai4protein/ProSST | `https://tyang816.github.io/blogs/prosst/` |

@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Usage: python3 scripts/check-seo.py _site   (requires lxml)."""
+from collections import Counter
+import json
+from pathlib import Path
+import re
+import sys
+from urllib.parse import unquote, urlsplit
+from lxml import etree, html
+
+
+def urls(root, name):
+    result = {}
+    for node in etree.parse(str(root / name)).getroot():
+        loc = node.findtext('{*}loc')
+        assert loc.startswith('https://') and loc not in result, (name, loc)
+        result[loc] = {link.get("hreflang"): link.get("href")
+                       for link in node.findall('{*}link')}
+    return result
+
+
+def local(root, url):
+    path = urlsplit(url).path.lstrip('/')
+    if not path or path.endswith('/'):
+        path += 'index.html'
+    for name in (unquote(path), path):
+        if (root / name).is_file():
+            return root / name
+    raise ValueError(f"Missing file for {url}")
+
+
+def check(root):
+    main = urls(root, 'sitemap.xml')
+    translated = urls(root, 'sitemap_i18n.xml')
+    notes = urls(root, 'sitemap_notes.xml')
+    assert main and notes and not (main.keys() & notes.keys())
+    assert translated.keys() <= main.keys(), translated.keys() - main.keys()
+    entries = {**main, **translated, **notes}
+    titles = set()
+    counts = Counter()
+    for loc, alternates in entries.items():
+        path = urlsplit(loc).path
+        assert not path.startswith('/scripts/'), loc
+        page = html.fromstring(local(root, loc).read_text(encoding="utf-8"))
+        xp = page.xpath
+        assert not xp('//meta[@http-equiv="refresh"]'), loc
+        assert xp('//link[@rel="canonical"]/@href') == [loc], loc
+        assert not any('noindex' in s.lower() for s in xp('//meta[@name="robots" or @name="googlebot"]/@content')), loc
+        title = xp('//head/title/text()')
+        assert len(title) == 1 and title[0].strip() and title[0] not in titles, (loc, title)
+        titles.add(title[0])
+        assert len(xp('//h1')) == 1, loc
+        descriptions = xp('//meta[@name="description"]/@content')
+        assert len(descriptions) == 1, loc
+        desc = descriptions[0].strip()
+        assert desc and desc[0] not in '.。:：' and re.search(r'\w', desc), (loc, desc)
+        for selector in ('@property="og:description"', '@name="twitter:description"'):
+            assert xp(f'//meta[{selector}]/@content') == [desc], loc
+        actual = {link.get('hreflang'): link.get('href') for link in xp('//link[@hreflang]')}
+        assert actual == alternates, (loc, actual, alternates)
+        if actual:
+            assert actual[page.get('lang')] == loc, loc
+            assert actual['x-default'] == actual['en'], loc
+            assert entries[actual['zh-CN']] == entries[actual['en']] == actual, loc
+            counts['paired URLs'] += 1
+        graph = []
+        for block in xp('//script[@type="application/ld+json"]/text()'):
+            data = json.loads(block)
+            graph.extend(data if isinstance(data, list) else data.get('@graph', [data]))
+        assert graph, loc
+        if loc in notes:
+            counts['notes'] += 1
+        match = re.fullmatch(r'/(?:zh/)?blogs/([^/]+)/', path)
+        if match:
+            counts['articles'] += 1
+            assert actual and loc in translated
+            blog = [item for item in graph if item.get('@type') == 'BlogPosting']
+            assert len(blog) == 1 and blog[0]['url'] == loc, loc
+            if path.startswith('/zh/'):
+                assert re.search('[一-龥]', title[0].split('|')[0]), (loc, title)
+            for img in xp('//meta[@property="og:image"]/@content'):
+                if urlsplit(img).netloc == urlsplit(loc).netloc:
+                    local(root, img)
+            if match[1] in ('venusrem-harness', 'venusx'):
+                assert xp('//table[@id="board"]/thead//th') and xp('//table[@id="board"]/tbody/tr'), loc
+                counts['static boards'] += 1
+        if path in ('/', '/zh/'):
+            assert not xp('//img[not(@alt)]'), loc
+            assert not xp('//a[starts-with(@href,"/projects/") or starts-with(@href,"/zh/projects/")]'), loc
+            for srcset in xp('//picture/source/@srcset'):
+                for src in srcset.split(','):
+                    local(root, src.split()[0])
+    print(f"Verified {len(entries)} URLs", dict(counts))
+
+
+if __name__ == '__main__':
+    check(Path(sys.argv[1] if len(sys.argv) > 1 else '_site'))

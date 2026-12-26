@@ -5,7 +5,14 @@
 <div itemscope itemtype="http://schema.org/Person" class="profile_box">
 
   <div class="author__avatar">
-    <img src="{{ author.avatar | relative_url }}" class="author__avatar" alt="{{ author.name }}">
+    {% if author.avatar contains "images/profile.png" %}
+    <picture>
+      <source type="image/webp" srcset="{{ '/images/thumbs/profile-175.webp' | relative_url }} 175w, {{ '/images/thumbs/profile-350.webp' | relative_url }} 350w" sizes="(min-width: 64em) 175px, 75px">
+      <img src="{{ author.avatar | relative_url }}" class="author__avatar" width="400" height="400" alt="{{ author.name | escape }}" fetchpriority="high">
+    </picture>
+    {% else %}
+    <img src="{{ author.avatar | relative_url }}" class="author__avatar" alt="{{ author.name | escape }}">
+    {% endif %}
   </div>
 
   <div class="author__content">

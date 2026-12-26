@@ -1,51 +1,20 @@
+---
+permalink: /blogs/venusx/
+title: "VenusX: Unlocking Fine-Grained Functional Understanding of Proteins"
+layout: null
+project: venusx
+section: overview
+lang: en
+alt_url: /zh/blogs/venusx/
+keywords: ["VenusX", "protein function prediction", "fine-grained protein understanding", "protein benchmark", "residue-level annotation", "fragment-level classification", "pairwise protein similarity", "protein language model", "ICLR 2026", "InterPro", "BioLiP", "SAbDab"]
+---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>VenusX: Fine-Grained Protein Function Benchmark and ICLR 2026 Leaderboard</title>
-  <meta name="description" content="VenusX is an ICLR 2026 benchmark for fine-grained protein function understanding at residue, fragment, and pair level, with mixed-family and cross-family splits and an interactive leaderboard.">
-  <meta name="keywords" content="VenusX, protein function prediction, fine-grained protein understanding, protein benchmark, residue-level annotation, fragment-level classification, pairwise protein similarity, protein language model, ICLR 2026, InterPro, BioLiP, SAbDab">
   <meta name="author" content="Yang Tan">
-  <meta name="robots" content="index,follow">
-  <link rel="canonical" href="https://tyang816.github.io/blogs/venusx/">
-  <link rel="alternate" hreflang="en" href="https://tyang816.github.io/blogs/venusx/">
-  <link rel="alternate" hreflang="zh-CN" href="https://tyang816.github.io/zh/blogs/venusx/">
-  <link rel="alternate" hreflang="x-default" href="https://tyang816.github.io/blogs/venusx/">
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Yang Tan">
-  <meta property="og:title" content="VenusX: Fine-Grained Protein Function Benchmark and ICLR 2026 Leaderboard">
-  <meta property="og:description" content="VenusX evaluates residue-, fragment-, and pair-level protein functional understanding, with mixed-family and cross-family generalization splits.">
-  <meta property="og:url" content="https://tyang816.github.io/blogs/venusx/">
-  <meta property="og:image" content="https://tyang816.github.io/images/papers/venusx.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="VenusX: Fine-Grained Protein Function Benchmark">
-  <meta name="twitter:description" content="ICLR 2026 VenusX benchmark and leaderboard for residue, fragment, and pair-level protein function.">
-  <meta name="twitter:image" content="https://tyang816.github.io/images/papers/venusx.png">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ScholarlyArticle",
-    "headline": "VenusX: Unlocking Fine-Grained Functional Understanding of Proteins",
-    "name": "VenusX",
-    "description": "VenusX is an ICLR 2026 benchmark for fine-grained protein function understanding at residue, fragment, and pair level.",
-    "url": "https://tyang816.github.io/blogs/venusx/",
-    "image": "https://tyang816.github.io/images/papers/venusx.png",
-    "inLanguage": "en",
-    "datePublished": "2026-01",
-    "author": [
-      {"@type": "Person", "name": "Yang Tan"},
-      {"@type": "Person", "name": "Wenrui Gou"},
-      {"@type": "Person", "name": "Bozitao Zhong"},
-      {"@type": "Person", "name": "Huiqun Yu"},
-      {"@type": "Person", "name": "Liang Hong"},
-      {"@type": "Person", "name": "Bingxin Zhou"}
-    ],
-    "keywords": "VenusX, protein function prediction, fine-grained protein understanding, protein benchmark, ICLR 2026",
-    "about": ["protein function prediction", "protein benchmark", "fine-grained protein understanding"],
-    "sameAs": "https://openreview.net/forum?id=zcmL592XRG"
-  }
-  </script>
+  {% include seo.html %}
   <link rel="apple-touch-icon" sizes="180x180" href="/images/shashengwan.png">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/shashengwan.png">
@@ -58,8 +27,9 @@
 </head>
 <body>
 <a class="skip-link" href="#leaderboard">Skip to leaderboard</a>
+<noscript><link rel="stylesheet" href="/assets/css/benchmark-static.css"></noscript>
 <header class="topbar">
-  <a class="brand" href="index.html" aria-label="VenusX home">
+  <a class="brand" href="/blogs/venusx/" aria-label="VenusX home">
     <span class="brand-copy"><span class="brand-name">Venus</span><span class="brand-tag">X</span></span>
   </a>
   <nav aria-label="Primary navigation">
@@ -164,7 +134,7 @@
         </div>
       </div>
 
-      <p class="result-meta" id="caption">Loading…</p>
+      <p class="result-meta" id="caption">Residue-level · Cross-family · 5 targets · 8 models</p>
 
       <figure class="figure-card" aria-label="Leaderboard chart">
         <h3 id="figureTitle">Primary scores</h3>
@@ -173,10 +143,22 @@
       </figure>
 
       <div class="tablewrap">
+        <!-- Default rows generated by scripts/prerender-boards.cjs -->
         <table id="board">
           <caption class="sr-only">VenusX benchmark results</caption>
-          <thead></thead>
-          <tbody></tbody>
+          <thead>
+            <tr><th class="col-rank" scope="col">#</th><th class="col-model" scope="col">Model</th><th class="col-mean" scope="col" aria-sort="descending">Mean<span class="sort-mark">↓</span></th><th class="col-num" scope="col">Act</th><th class="col-num" scope="col">BindI</th><th class="col-num" scope="col">Evo</th><th class="col-num" scope="col">Motif</th><th class="col-num" scope="col">Dom</th><th class="col-ref" scope="col">Ref</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="col-rank">1</td><td class="col-model model-cell" style="--dot:#9b5d2e"><i></i>SaProt (AF_650M)<small>Sequence–structure</small></td><td class="col-mean best score-cell">0.329</td><td class="col-num best">0.185</td><td class="col-num">0.182</td><td class="col-num">0.274</td><td class="col-num">0.441</td><td class="col-num best">0.564</td><td class="col-ref"><a class="source-link" href="https://huggingface.co/westlake-repl/SaProt_650M_AF2" target="_blank" rel="noopener">↗</a></td></tr>
+            <tr><td class="col-rank">2</td><td class="col-model model-cell" style="--dot:#9b5d2e"><i></i>SaProt (AF_35M)<small>Sequence–structure</small></td><td class="col-mean score-cell">0.310</td><td class="col-num">0.114</td><td class="col-num best">0.230</td><td class="col-num">0.272</td><td class="col-num">0.408</td><td class="col-num">0.525</td><td class="col-ref"><a class="source-link" href="https://huggingface.co/westlake-repl/SaProt_35M_AF2" target="_blank" rel="noopener">↗</a></td></tr>
+            <tr><td class="col-rank">3</td><td class="col-model model-cell" style="--dot:#3d7a78"><i></i>ESM2 (t33)<small>Sequence-only</small></td><td class="col-mean score-cell">0.305</td><td class="col-num">0.143</td><td class="col-num">0.159</td><td class="col-num">0.262</td><td class="col-num best">0.456</td><td class="col-num">0.506</td><td class="col-ref"><a class="source-link" href="https://huggingface.co/facebook/esm2_t33_650M_UR50D" target="_blank" rel="noopener">↗</a></td></tr>
+            <tr><td class="col-rank">4</td><td class="col-model model-cell" style="--dot:#3d7a78"><i></i>Ankh (Base)<small>Sequence-only</small></td><td class="col-mean score-cell">0.286</td><td class="col-num">0.166</td><td class="col-num">0.145</td><td class="col-num best">0.275</td><td class="col-num">0.394</td><td class="col-num">0.449</td><td class="col-ref"><a class="source-link" href="https://huggingface.co/ElnaggarLab/ankh-base" target="_blank" rel="noopener">↗</a></td></tr>
+            <tr><td class="col-rank">5</td><td class="col-model model-cell" style="--dot:#3d7a78"><i></i>ESM2 (t30)<small>Sequence-only</small></td><td class="col-mean score-cell">0.283</td><td class="col-num">0.143</td><td class="col-num">0.133</td><td class="col-num">0.235</td><td class="col-num">0.433</td><td class="col-num">0.470</td><td class="col-ref"><a class="source-link" href="https://huggingface.co/facebook/esm2_t30_150M_UR50D" target="_blank" rel="noopener">↗</a></td></tr>
+            <tr><td class="col-rank">6</td><td class="col-model model-cell" style="--dot:#3d7a78"><i></i>ProtBert<small>Sequence-only</small></td><td class="col-mean score-cell">0.268</td><td class="col-num">0.131</td><td class="col-num">0.112</td><td class="col-num">0.243</td><td class="col-num">0.348</td><td class="col-num">0.508</td><td class="col-ref"><a class="source-link" href="https://huggingface.co/Rostlab/prot_bert" target="_blank" rel="noopener">↗</a></td></tr>
+            <tr><td class="col-rank">7</td><td class="col-model model-cell" style="--dot:#9b5d2e"><i></i>ProtSSN (k20_h512)<small>Sequence–structure</small></td><td class="col-mean score-cell">0.217</td><td class="col-num">0.156</td><td class="col-num">0.095</td><td class="col-num">0.227</td><td class="col-num">0.390</td><td class="col-num">—</td><td class="col-ref"><a class="source-link" href="https://huggingface.co/ai4protein/ProtSSN" target="_blank" rel="noopener">↗</a></td></tr>
+            <tr><td class="col-rank">8</td><td class="col-model model-cell" style="--dot:#9c5b4d"><i></i>GVP-GNN<small>Structure-only</small></td><td class="col-mean score-cell">0.208</td><td class="col-num">0.101</td><td class="col-num">0.040</td><td class="col-num">0.101</td><td class="col-num">0.329</td><td class="col-num">0.468</td><td class="col-ref"><a class="source-link" href="https://github.com/drorlab/gvp-pytorch" target="_blank" rel="noopener">↗</a></td></tr>
+          </tbody>
         </table>
       </div>
     </section>
@@ -190,7 +172,7 @@
           <a href="https://openreview.net/forum?id=zcmL592XRG">https://openreview.net/forum?id=zcmL592XRG</a>
         </p>
         <pre class="bibtex">@inproceedings{tan2026venusx,
-  title     = {{VenusX}: Unlocking Fine-Grained Functional Understanding of Proteins},
+  title     = {&#123;VenusX}: Unlocking Fine-Grained Functional Understanding of Proteins},
   author    = {Yang Tan and Wenrui Gou and Bozitao Zhong and Huiqun Yu and Liang Hong and Bingxin Zhou},
   booktitle = {The Fourteenth International Conference on Learning Representations},
   year      = {2026},
@@ -199,6 +181,7 @@
       </div>
       <footer class="post-footer">
         <p class="post-footer-links">
+          <a href="/blogs/">← All blogs</a><span>·</span>
           <a href="#leaderboard">Leaderboard</a><span>·</span>
           <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/49c1879ae366644ce2c17fb39ddea982-Abstract-Conference.html">Paper</a><span>·</span>
           <a href="https://openreview.net/forum?id=zcmL592XRG">OpenReview</a><span>·</span>

@@ -1,83 +1,102 @@
 {% assign pubs_lang = page.lang | default: site.lang | default: "en" %}
-{% assign proj_base = "/projects" %}
-{% if pubs_lang == "zh-CN" or pubs_lang == "zh" %}{% assign proj_base = "/zh/projects" %}{% endif %}
 {% if pubs_lang == "zh-CN" or pubs_lang == "zh" %}
+{% assign proj_base = "/zh/blogs" %}
+{% assign pub_post = "论文解读" %}
+{% assign pub_rank = "排行榜" %}
+{% assign pub_dataset = "数据集" %}
+{% assign pub_model = "模型" %}
+{% assign pub_site = "在线演示" %}
+{% assign pub_paper = "论文" %}
+{% assign pub_code = "代码" %}
 \* 表示共同一作。
 
 ## ✈️ 会议论文
 {% else %}
+{% assign proj_base = "/blogs" %}
+{% assign pub_post = "project article" %}
+{% assign pub_rank = "leaderboard" %}
+{% assign pub_dataset = "dataset" %}
+{% assign pub_model = "model" %}
+{% assign pub_site = "online demo" %}
+{% assign pub_paper = "paper" %}
+{% assign pub_code = "code" %}
 \* denotes equal contribution.
 
 ## ✈️ Conference
 {% endif %}
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">ICLR 2026</div><img src="{{ '/images/papers/venusx.png' | relative_url }}" alt="VenusX: fine-grained protein functional understanding benchmark" width="100%"></div></div>
+<div class='paper-box'>
+{% include publication-image.html slug="venusx" venue="ICLR 2026" width="2222" height="1532" alt="VenusX: fine-grained protein functional understanding benchmark" alt_zh="VenusX 蛋白质细粒度功能评测" %}
 <div class='paper-box-text' markdown="1">
 
 [VenusX: Unlocking Fine-Grained Functional Understanding of Proteins]({{ proj_base | append: '/venusx/' | relative_url }})
 
 **Yang Tan**, Wenrui Gou, Bozitao Zhong, Huiqun Yu, Liang Hong, Bingxin Zhou
 
-<a href="{{ proj_base | append: '/venusx/' | relative_url }}"><img src="https://img.shields.io/badge/VenusX-📄_Project-blue" style="max-width: 100%;"></a>
-<a href="{{ '/blogs/venusx/' | relative_url }}#leaderboard"><img src="https://img.shields.io/badge/VenusX-📈_Leaderboard-yellow" style="max-width: 100%;"></a>
-<a href="https://huggingface.co/collections/AI4Protein/venusx-dataset"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-red?label=Dataset" style="max-width: 100%;"></a>
-<a href="https://github.com/ai4protein/VenusX"><img src="https://img.shields.io/github/stars/ai4protein/VenusX?style=social&label=Code+Stars" style="max-width: 100%;"></a>
+<a href="{{ proj_base | append: '/venusx/' | relative_url }}"><img src="https://img.shields.io/badge/VenusX-📄_Project-blue" alt="VenusX {{ pub_post }}" width="114" height="20" loading="lazy" decoding="async"></a>
+<a href="{{ proj_base | append: '/venusx/' | relative_url }}#leaderboard"><img src="https://img.shields.io/badge/VenusX-📈_Leaderboard-yellow" alt="VenusX {{ pub_rank }}" width="144" height="20" loading="lazy" decoding="async"></a>
+<a href="https://huggingface.co/collections/AI4Protein/venusx-dataset"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-red?label=Dataset" alt="VenusX Hugging Face {{ pub_dataset }}" width="152" height="20" loading="lazy" decoding="async"></a>
+<a href="https://github.com/ai4protein/VenusX"><img src="https://img.shields.io/github/stars/ai4protein/VenusX?style=social&label=Code+Stars" alt="VenusX GitHub {{ pub_code }}" width="114" height="20" loading="lazy" decoding="async"></a>
 </div>
 </div>
 
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">ACL Demo 2025</div><img src="{{ '/images/papers/venusfactory.png' | relative_url }}" alt="VenusFactory: integrated protein engineering system" width="100%"></div></div>
+<div class='paper-box'>
+{% include publication-image.html slug="venusfactory" venue="ACL Demo 2025" width="2152" height="652" alt="VenusFactory: integrated protein engineering system" alt_zh="VenusFactory 蛋白质工程平台" %}
 <div class='paper-box-text' markdown="1">
 
 [VenusFactory: An Integrated System for Protein Engineering with Data Retrieval and Language Model Fine-Tuning]({{ proj_base | append: '/venusfactory/' | relative_url }})
 
 **Yang Tan**, Chen Liu, Jingyuan Gao, Banghao Wu, Mingchen Li, Ruilin Wang, Lingrong Zhang, Huiqun Yu, Guisheng Fan, Liang Hong, Bingxin Zhou
 
-<a href="{{ proj_base | append: '/venusfactory/' | relative_url }}"><img src="https://img.shields.io/badge/VenusFactory-📄_Project-blue" style="max-width: 100%;"></a>
-<a href="https://venusfactory.bio"><img src="https://img.shields.io/badge/Demo-🌐_Website-blue" style="max-width: 100%;"></a>
-<a href="https://huggingface.co/AI4Protein/datasets"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-red?label=Dataset" style="max-width: 100%;"></a>
-<a href="https://github.com/ai4protein/VenusFactory"><img src="https://img.shields.io/github/stars/ai4protein/VenusFactory?style=social&label=Code+Stars" style="max-width: 100%;"></a>
+<a href="{{ proj_base | append: '/venusfactory/' | relative_url }}"><img src="https://img.shields.io/badge/VenusFactory-📄_Project-blue" alt="VenusFactory {{ pub_post }}" width="148" height="20" loading="lazy" decoding="async"></a>
+<a href="https://venusfactory.bio"><img src="https://img.shields.io/badge/Demo-🌐_Website-blue" alt="VenusFactory {{ pub_site }}" width="112" height="20" loading="lazy" decoding="async"></a>
+<a href="https://huggingface.co/AI4Protein/datasets"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-red?label=Dataset" alt="VenusFactory Hugging Face {{ pub_dataset }}" width="152" height="20" loading="lazy" decoding="async"></a>
+<a href="https://github.com/ai4protein/VenusFactory"><img src="https://img.shields.io/github/stars/ai4protein/VenusFactory?style=social&label=Code+Stars" alt="VenusFactory GitHub {{ pub_code }}" width="120" height="20" loading="lazy" decoding="async"></a>
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">ISMB/ECCB 2025</div><img src="{{ '/images/papers/venusrem.png' | relative_url }}" alt="VenusREM: retrieval-enhanced mutation effect prediction" width="100%"></div></div>
+<div class='paper-box'>
+{% include publication-image.html slug="venusrem" venue="ISMB/ECCB 2025" width="1799" height="1026" alt="VenusREM: retrieval-enhanced mutation effect prediction" alt_zh="VenusREM 结合检索信息预测突变效应" %}
 <div class='paper-box-text' markdown="1">
 
 [From high-throughput evaluation to wet-lab studies: advancing mutation effect prediction with a retrieval-enhanced model]({{ proj_base | append: '/venusrem/' | relative_url }})
 
 **Yang Tan**, Ruilin Wang, Banghao Wu, Liang Hong, Bingxin Zhou
 
-<a href="{{ proj_base | append: '/venusrem/' | relative_url }}"><img src="https://img.shields.io/badge/VenusREM-📄_Project-blue" style="max-width: 100%;"></a>
-<a href="{{ '/blogs/venusrem/leaderboard/' | relative_url }}"><img src="https://img.shields.io/badge/ProteinGym-📈_Leaderboard-yellow" style="max-width: 100%;"></a>
-<a href="https://huggingface.co/datasets/AI4Protein/VenusREM"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-red?label=Dataset" style="max-width: 100%;"></a>
-<a href="https://github.com/ai4protein/VenusREM"><img src="https://img.shields.io/github/stars/ai4protein/VenusREM?style=social&label=Code+Stars" style="max-width: 100%;"></a>
+<a href="{{ proj_base | append: '/venusrem/' | relative_url }}"><img src="https://img.shields.io/badge/VenusREM-📄_Project-blue" alt="VenusREM {{ pub_post }}" width="130" height="20" loading="lazy" decoding="async"></a>
+<a href="{{ '/blogs/venusrem/leaderboard/' | relative_url }}"><img src="https://img.shields.io/badge/ProteinGym-📈_Leaderboard-yellow" alt="VenusREM ProteinGym {{ pub_rank }}" width="168" height="20" loading="lazy" decoding="async"></a>
+<a href="https://huggingface.co/datasets/AI4Protein/VenusREM"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-red?label=Dataset" alt="VenusREM Hugging Face {{ pub_dataset }}" width="152" height="20" loading="lazy" decoding="async"></a>
+<a href="https://github.com/ai4protein/VenusREM"><img src="https://img.shields.io/github/stars/ai4protein/VenusREM?style=social&label=Code+Stars" alt="VenusREM GitHub {{ pub_code }}" width="120" height="20" loading="lazy" decoding="async"></a>
 </div>
 </div>
 
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">ICLR 2025</div><img src="{{ '/images/papers/venusvaccine.png' | relative_url }}" alt="VenusVaccine: immunogenicity prediction for vaccine targets" width="100%"></div></div>
+<div class='paper-box'>
+{% include publication-image.html slug="venusvaccine" venue="ICLR 2025" width="1570" height="715" alt="VenusVaccine: immunogenicity prediction for vaccine targets" alt_zh="VenusVaccine 疫苗靶点免疫原性预测" %}
 <div class='paper-box-text' markdown="1">
 
 [Immunogenicity Prediction with Dual Attention Enables Vaccine Target Selection]({{ proj_base | append: '/venusvaccine/' | relative_url }})
 
 Song Li*, **Yang Tan\***, Song Ke, Liang Hong, Bingxin Zhou
 
-<a href="{{ proj_base | append: '/venusvaccine/' | relative_url }}"><img src="https://img.shields.io/badge/VenusVaccine-📄_Project-blue" style="max-width: 100%;"></a>
-<a href="https://openreview.net/forum?id=hWmwL9gizZ"><img src="https://img.shields.io/badge/OpenReview-Paper-orange" style="max-width: 100%;"></a>
-<a href="https://github.com/ai4protein/VenusVaccine"><img src="https://img.shields.io/github/stars/ai4protein/VenusVaccine?style=social&label=Code+Stars" style="max-width: 100%;"></a>
+<a href="{{ proj_base | append: '/venusvaccine/' | relative_url }}"><img src="https://img.shields.io/badge/VenusVaccine-📄_Project-blue" alt="VenusVaccine {{ pub_post }}" width="148" height="20" loading="lazy" decoding="async"></a>
+<a href="https://openreview.net/forum?id=hWmwL9gizZ"><img src="https://img.shields.io/badge/OpenReview-Paper-orange" alt="VenusVaccine OpenReview {{ pub_paper }}" width="120" height="20" loading="lazy" decoding="async"></a>
+<a href="https://github.com/ai4protein/VenusVaccine"><img src="https://img.shields.io/github/stars/ai4protein/VenusVaccine?style=social&label=Code+Stars" alt="VenusVaccine GitHub {{ pub_code }}" width="114" height="20" loading="lazy" decoding="async"></a>
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">NeurIPS 2024</div><img src="{{ '/images/papers/prosst.png' | relative_url }}" alt="ProSST: protein language modeling with quantized structure" width="100%"></div></div>
+<div class='paper-box'>
+{% include publication-image.html slug="prosst" venue="NeurIPS 2024" width="1835" height="1027" alt="ProSST: protein language modeling with quantized structure" alt_zh="ProSST 结构量化与蛋白质语言建模" %}
 <div class='paper-box-text' markdown="1">
 
 [ProSST: Protein Language Modeling with Quantized Structure and Disentangled Attention]({{ proj_base | append: '/prosst/' | relative_url }})
 
 Mingchen Li*, **Yang Tan\***, Xinzhu Ma, Bozitao Zhong, Huiqun Yu, Ziyi Zhou, Wanli Ouyang, Bingxin Zhou, Pan Tan, Liang Hong
 
-<a href="{{ proj_base | append: '/prosst/' | relative_url }}"><img src="https://img.shields.io/badge/ProSST-📄_Project-blue" style="max-width: 100%;"></a>
-<a href="{{ '/blogs/prosst/leaderboard/' | relative_url }}"><img src="https://img.shields.io/badge/ProteinGym-📈_Leaderboard-yellow" style="max-width: 100%;"></a>
-<a href="https://huggingface.co/AI4Protein/ProSST-2048"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-red?label=Model" style="max-width: 100%;"></a>
-<a href="https://github.com/ai4protein/ProSST"><img src="https://img.shields.io/github/stars/ai4protein/ProSST?style=social&label=Code+Stars" style="max-width: 100%;"></a>
+<a href="{{ proj_base | append: '/prosst/' | relative_url }}"><img src="https://img.shields.io/badge/ProSST-📄_Project-blue" alt="ProSST {{ pub_post }}" width="112" height="20" loading="lazy" decoding="async"></a>
+<a href="{{ '/blogs/prosst/leaderboard/' | relative_url }}"><img src="https://img.shields.io/badge/ProteinGym-📈_Leaderboard-yellow" alt="ProSST ProteinGym {{ pub_rank }}" width="168" height="20" loading="lazy" decoding="async"></a>
+<a href="https://huggingface.co/AI4Protein/ProSST-2048"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-red?label=Model" alt="ProSST Hugging Face {{ pub_model }}" width="142" height="20" loading="lazy" decoding="async"></a>
+<a href="https://github.com/ai4protein/ProSST"><img src="https://img.shields.io/github/stars/ai4protein/ProSST?style=social&label=Code+Stars" alt="ProSST GitHub {{ pub_code }}" width="120" height="20" loading="lazy" decoding="async"></a>
 </div>
 </div>
 
@@ -86,54 +105,58 @@ Mingchen Li*, **Yang Tan\***, Xinzhu Ma, Bozitao Zhong, Huiqun Yu, Ziyi Zhou, Wa
 {% else %}
 ## 📚 Journal
 {% endif %}
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">eLife 2025</div><img src="{{ '/images/papers/protssn.png' | relative_url }}" alt="ProtSSN: semantical and geometrical protein encoding" width="100%"></div></div>
+<div class='paper-box'>
+{% include publication-image.html slug="protssn" venue="eLife 2025" width="1960" height="591" alt="ProtSSN: semantical and geometrical protein encoding" alt_zh="ProtSSN 的蛋白质语义与几何编码" %}
 <div class='paper-box-text' markdown="1">
 
 [Semantical and geometrical protein encoding toward enhanced bioactivity and thermostability]({{ proj_base | append: '/protssn/' | relative_url }})
 
 **Yang Tan**, Bingxin Zhou, Lirong Zheng, Guisheng Fan, Liang Hong
 
-<a href="{{ proj_base | append: '/protssn/' | relative_url }}"><img src="https://img.shields.io/badge/ProtSSN-📄_Project-blue" style="max-width: 100%;"></a>
-<a href="{{ '/blogs/protssn/leaderboard/' | relative_url }}"><img src="https://img.shields.io/badge/ProteinGym-📈_Leaderboard-yellow" style="max-width: 100%;"></a>
-<a href="https://huggingface.co/tyang816/ProtSSN"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-red?label=Model" style="max-width: 100%;"></a>
-<a href="https://github.com/ai4protein/ProtSSN"><img src="https://img.shields.io/github/stars/ai4protein/ProtSSN?style=social&label=Code+Stars" style="max-width: 100%;"></a>
+<a href="{{ proj_base | append: '/protssn/' | relative_url }}"><img src="https://img.shields.io/badge/ProtSSN-📄_Project-blue" alt="ProtSSN {{ pub_post }}" width="118" height="20" loading="lazy" decoding="async"></a>
+<a href="{{ '/blogs/protssn/leaderboard/' | relative_url }}"><img src="https://img.shields.io/badge/ProteinGym-📈_Leaderboard-yellow" alt="ProtSSN ProteinGym {{ pub_rank }}" width="168" height="20" loading="lazy" decoding="async"></a>
+<a href="https://huggingface.co/tyang816/ProtSSN"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-red?label=Model" alt="ProtSSN Hugging Face {{ pub_model }}" width="142" height="20" loading="lazy" decoding="async"></a>
+<a href="https://github.com/ai4protein/ProtSSN"><img src="https://img.shields.io/github/stars/ai4protein/ProtSSN?style=social&label=Code+Stars" alt="ProtSSN GitHub {{ pub_code }}" width="120" height="20" loading="lazy" decoding="async"></a>
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">Comput. Biol. Med. 2024</div><img src="{{ '/images/papers/medchatzh.png' | relative_url }}" alt="MedChatZH: TCM consultation large language model" width="100%"></div></div>
+<div class='paper-box'>
+{% include publication-image.html slug="medchatzh" venue="Comput. Biol. Med. 2024" width="1587" height="809" alt="MedChatZH: TCM consultation large language model" alt_zh="MedChatZH 中医问诊大语言模型" %}
 <div class='paper-box-text' markdown="1">
 
 [MedChatZH: A tuning LLM for traditional Chinese medicine consultations]({{ proj_base | append: '/medchatzh/' | relative_url }})
 
 **Yang Tan**, Zhixing Zhang, Mingchen Li, Fei Pan, Hao Duan, Zijie Huang, Hua Deng, Zhuohang Yu, Chen Yang, Guoyang Shen, Peng Qi, Chengyuan Yue, Yuxian Liu, Liang Hong, Huiqun Yu, Guisheng Fan, Yun Tang
 
-<a href="{{ proj_base | append: '/medchatzh/' | relative_url }}"><img src="https://img.shields.io/badge/MedChatZH-📄_Project-blue" style="max-width: 100%;"></a>
-<a href="https://huggingface.co/datasets/tyang816/MedChatZH"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-red?label=Dataset" style="max-width: 100%;"></a>
-<a href="https://huggingface.co/tyang816/medchatzh"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-red?label=Model" style="max-width: 100%;"></a>
-<a href="https://github.com/tyang816/medchatzh"><img src="https://img.shields.io/github/stars/tyang816/medchatzh?style=social&label=Code+Stars" style="max-width: 100%;"></a>
+<a href="{{ proj_base | append: '/medchatzh/' | relative_url }}"><img src="https://img.shields.io/badge/MedChatZH-📄_Project-blue" alt="MedChatZH {{ pub_post }}" width="138" height="20" loading="lazy" decoding="async"></a>
+<a href="https://huggingface.co/datasets/tyang816/MedChatZH"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-red?label=Dataset" alt="MedChatZH Hugging Face {{ pub_dataset }}" width="152" height="20" loading="lazy" decoding="async"></a>
+<a href="https://huggingface.co/tyang816/medchatzh"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-red?label=Model" alt="MedChatZH Hugging Face {{ pub_model }}" width="142" height="20" loading="lazy" decoding="async"></a>
+<a href="https://github.com/tyang816/medchatzh"><img src="https://img.shields.io/github/stars/tyang816/medchatzh?style=social&label=Code+Stars" alt="MedChatZH GitHub {{ pub_code }}" width="120" height="20" loading="lazy" decoding="async"></a>
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">J. Chem. Inf. Model. 2024</div><img src="{{ '/images/papers/ses-adapter.png' | relative_url }}" alt="SES-Adapter: structure-aware adapters for protein language models" width="100%"></div></div>
+<div class='paper-box'>
+{% include publication-image.html slug="ses-adapter" venue="J. Chem. Inf. Model. 2024" width="1557" height="536" alt="SES-Adapter: structure-aware adapters for protein language models" alt_zh="SES-Adapter 蛋白质语言模型的结构适配器" %}
 <div class='paper-box-text' markdown="1">
 
 [Simple, efficient, and scalable structure-aware adapter boosts protein language models]({{ proj_base | append: '/ses-adapter/' | relative_url }})
 
 **Yang Tan**, Mingchen Li, Bingxin Zhou, Bozitao Zhong, Lirong Zheng, Pan Tan, Ziyi Zhou, Huiqun Yu, Guisheng Fan, Liang Hong
 
-<a href="{{ proj_base | append: '/ses-adapter/' | relative_url }}"><img src="https://img.shields.io/badge/SES--Adapter-📄_Project-blue" style="max-width: 100%;"></a>
-<a href="https://github.com/tyang816/SES-Adapter"><img src="https://img.shields.io/github/stars/tyang816/SES-Adapter?style=social&label=Code+Stars" style="max-width: 100%;"></a>
+<a href="{{ proj_base | append: '/ses-adapter/' | relative_url }}"><img src="https://img.shields.io/badge/SES--Adapter-📄_Project-blue" alt="SES-Adapter {{ pub_post }}" width="144" height="20" loading="lazy" decoding="async"></a>
+<a href="https://github.com/tyang816/SES-Adapter"><img src="https://img.shields.io/github/stars/tyang816/SES-Adapter?style=social&label=Code+Stars" alt="SES-Adapter GitHub {{ pub_code }}" width="114" height="20" loading="lazy" decoding="async"></a>
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">J. Cheminformatics 2024</div><img src="{{ '/images/papers/peta.png' | relative_url }}" alt="PETA: protein transfer learning with sub-word tokenization" width="100%"></div></div>
+<div class='paper-box'>
+{% include publication-image.html slug="peta" venue="J. Cheminformatics 2024" width="1459" height="726" alt="PETA: protein transfer learning with sub-word tokenization" alt_zh="PETA 子词分词对蛋白质迁移学习的影响" %}
 <div class='paper-box-text' markdown="1">
 
 [PETA: evaluating the impact of protein transfer learning with sub-word tokenization on downstream applications]({{ proj_base | append: '/peta/' | relative_url }})
 
 **Yang Tan**, Mingchen Li, Ziyi Zhou, Pan Tan, Huiqun Yu, Guisheng Fan, Liang Hong
 
-<a href="{{ proj_base | append: '/peta/' | relative_url }}"><img src="https://img.shields.io/badge/PETA-📄_Project-blue" style="max-width: 100%;"></a>
-<a href="https://github.com/mingchen-li/ProteinPretraining"><img src="https://img.shields.io/github/stars/mingchen-li/ProteinPretraining?style=social&label=Code+Stars" style="max-width: 100%;"></a>
+<a href="{{ proj_base | append: '/peta/' | relative_url }}"><img src="https://img.shields.io/badge/PETA-📄_Project-blue" alt="PETA {{ pub_post }}" width="100" height="20" loading="lazy" decoding="async"></a>
+<a href="https://github.com/mingchen-li/ProteinPretraining"><img src="https://img.shields.io/github/stars/mingchen-li/ProteinPretraining?style=social&label=Code+Stars" alt="PETA GitHub {{ pub_code }}" width="114" height="20" loading="lazy" decoding="async"></a>
 </div>
 </div>

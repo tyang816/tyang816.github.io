@@ -1,0 +1,26 @@
+{% assign entry = include.item %}
+{% assign loc = entry.url | remove: 'index.html' | absolute_url %}
+{% assign updated = entry.last_modified_at %}
+{% if entry.section == 'overview' and entry.project %}
+  {% assign info = site.data.blog_seo[entry.project] %}
+  {% if entry.lang == 'zh-CN' %}
+    {% assign updated = info.modified_zh | default: info.modified | default: updated %}
+  {% else %}
+    {% assign updated = info.modified | default: updated %}
+  {% endif %}
+{% endif %}
+  <url>
+    <loc>{{ loc | xml_escape }}</loc>
+    {% if updated %}<lastmod>{{ updated | date: "%Y-%m-%d" }}</lastmod>{% endif %}
+    {% if entry.alt_url %}
+      {% assign en = loc %}
+      {% assign zh = entry.alt_url | absolute_url %}
+      {% if entry.lang == 'zh-CN' or entry.lang == 'zh' %}
+        {% assign en = zh %}
+        {% assign zh = loc %}
+      {% endif %}
+    <xhtml:link rel="alternate" hreflang="en" href="{{ en | xml_escape }}"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="{{ zh | xml_escape }}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ en | xml_escape }}"/>
+    {% endif %}
+  </url>

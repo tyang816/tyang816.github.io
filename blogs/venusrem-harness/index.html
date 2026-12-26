@@ -1,54 +1,20 @@
+---
+permalink: /blogs/venusrem-harness/
+title: "A General Harness for Protein Foundation Model Fitness Prediction"
+layout: null
+project: venusrem-harness
+section: overview
+lang: en
+alt_url: /zh/blogs/venusrem-harness/
+keywords: ["VenusREM-Harness", "VenusREM2", "VenusViroHub", "VenusMutHub", "ProteinGym", "protein fitness", "zero-shot fitness", "protein foundation model", "mutation effect prediction", "protein language model", "inverse folding"]
+---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>VenusREM-Harness: Zero-Shot Protein Fitness Prediction with Protein Foundation Models</title>
-  <meta name="description" content="VenusREM-Harness is a training-free harness for zero-shot protein fitness prediction with frozen protein foundation models. VenusREM2 reaches 0.556 Average Spearman on ProteinGym. The page also introduces VenusViroHub.">
-  <meta name="keywords" content="VenusREM-Harness, VenusREM2, VenusViroHub, VenusMutHub, ProteinGym, protein fitness, zero-shot fitness, protein foundation model, mutation effect prediction, protein language model, inverse folding">
   <meta name="author" content="Yang Tan">
-  <meta name="robots" content="index,follow">
-  <link rel="canonical" href="https://tyang816.github.io/blogs/venusrem-harness/">
-  <link rel="alternate" hreflang="en" href="https://tyang816.github.io/blogs/venusrem-harness/">
-  <link rel="alternate" hreflang="zh-CN" href="https://tyang816.github.io/zh/blogs/venusrem-harness/">
-  <link rel="alternate" hreflang="x-default" href="https://tyang816.github.io/blogs/venusrem-harness/">
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Yang Tan">
-  <meta property="og:title" content="VenusREM-Harness: Zero-Shot Protein Fitness Prediction with Protein Foundation Models">
-  <meta property="og:description" content="VenusREM-Harness recalibrates frozen protein foundation models for zero-shot protein fitness prediction. VenusREM2 reaches 0.556 on ProteinGym. Includes VenusViroHub.">
-  <meta property="og:url" content="https://tyang816.github.io/blogs/venusrem-harness/">
-  <meta property="og:image" content="https://tyang816.github.io/images/papers/venusrem-harness.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="VenusREM-Harness: Zero-Shot Protein Fitness Prediction">
-  <meta name="twitter:description" content="A general harness for protein foundation model fitness prediction. VenusREM2, ProteinGym, VenusMutHub, and VenusViroHub.">
-  <meta name="twitter:image" content="https://tyang816.github.io/images/papers/venusrem-harness.png">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ScholarlyArticle",
-    "headline": "A General Harness for Protein Foundation Model Fitness Prediction",
-    "name": "VenusREM-Harness",
-    "description": "VenusREM-Harness is a training-free harness for zero-shot protein fitness prediction with frozen protein foundation models. VenusREM2 reaches 0.556 Average Spearman on ProteinGym.",
-    "url": "https://tyang816.github.io/blogs/venusrem-harness/",
-    "image": "https://tyang816.github.io/images/papers/venusrem-harness.png",
-    "inLanguage": "en",
-    "datePublished": "2026-09",
-    "author": [
-      {"@type": "Person", "name": "Yang Tan"},
-      {"@type": "Person", "name": "Qijia Tian"},
-      {"@type": "Person", "name": "Bingxin Zhou"},
-      {"@type": "Person", "name": "Gangyu Sun"},
-      {"@type": "Person", "name": "Bozitao Zhong"},
-      {"@type": "Person", "name": "Mingchen Li"},
-      {"@type": "Person", "name": "Yuanxi Yu"},
-      {"@type": "Person", "name": "Nanqing Dong"},
-      {"@type": "Person", "name": "Liang Hong"}
-    ],
-    "keywords": "VenusREM-Harness, VenusREM2, VenusViroHub, protein fitness, zero-shot fitness, protein foundation model",
-    "about": ["protein fitness", "zero-shot fitness prediction", "protein foundation model", "VenusViroHub"],
-    "sameAs": "https://arxiv.org/abs/2609.34654"
-  }
-  </script>
+  {% include seo.html %}
   <link rel="apple-touch-icon" sizes="180x180" href="/images/shashengwan.png">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/shashengwan.png">
@@ -61,8 +27,9 @@
 </head>
 <body>
 <a class="skip-link" href="#gains">Skip to harness gains</a>
+<noscript><link rel="stylesheet" href="/assets/css/benchmark-static.css"></noscript>
 <header class="topbar">
-  <a class="brand" href="index.html" aria-label="VenusREM-Harness home">
+  <a class="brand" href="/blogs/venusrem-harness/" aria-label="VenusREM-Harness home">
     <span class="brand-copy"><span class="brand-name">VenusREM</span><span class="brand-tag">Harness</span></span>
   </a>
   <nav aria-label="Primary navigation">
@@ -147,7 +114,7 @@
         </div>
       </div>
 
-      <p class="result-meta" id="caption">Loading…</p>
+      <p class="result-meta" id="caption">ProteinGym · 217 assays · Overall · 71 models</p>
 
       <figure class="figure-card" aria-label="Raw versus harness scatter plot">
         <h3 id="figureTitle">Primary scores</h3>
@@ -169,12 +136,27 @@
           </div>
         </div>
       </div>
-      <p class="result-meta" id="tableCaption">Loading…</p>
+      <noscript><p>The table shows the first page of the ProteinGym leaderboard. Enable JavaScript for other pages and datasets.</p></noscript>
+      <p class="result-meta" id="tableCaption">ProteinGym leaderboard across all categories. VenusREM2 is the new model. 24 models.</p>
       <div class="tablewrap">
+        <!-- Default rows generated by scripts/prerender-boards.cjs -->
         <table id="board">
-          <caption class="sr-only">Full leaderboard across all categories</caption>
-          <thead></thead>
-          <tbody></tbody>
+          <caption class="sr-only">Leaderboard across all categories</caption>
+          <thead>
+            <tr><th class="col-rank" scope="col">#</th><th class="col-model" scope="col">Model</th><th class="col-mean" scope="col">Overall</th><th class="col-num" scope="col">Activity</th><th class="col-num" scope="col">Binding</th><th class="col-num" scope="col">Expression</th><th class="col-num" scope="col">Organismal</th><th class="col-num" scope="col">Stability</th><th class="col-num" scope="col">Human</th><th class="col-num" scope="col">Other euk.</th><th class="col-num" scope="col">Prokaryote</th><th class="col-num" scope="col">Virus</th><th class="col-num" scope="col">Low MSA</th><th class="col-num" scope="col">Med. MSA</th><th class="col-num" scope="col">High MSA</th><th class="col-num" scope="col">Mut. 1</th><th class="col-num" scope="col">Mut. 2</th><th class="col-num" scope="col">Mut. 3</th><th class="col-num" scope="col">Mut. 4</th><th class="col-num" scope="col">Mut. 5+</th></tr>
+          </thead>
+          <tbody>
+            <tr class="is-ours"><td class="col-rank">1</td><td class="col-model model-cell" style="--dot:#2878b5"><i></i>VenusREM2 ★<small>Sequence–structure–evolution</small></td><td class="col-mean best">0.556</td><td class="col-num best">0.541</td><td class="col-num best">0.495</td><td class="col-num best">0.557</td><td class="col-num best">0.494</td><td class="col-num best">0.691</td><td class="col-num best">0.562</td><td class="col-num best">0.615</td><td class="col-num best">0.601</td><td class="col-num best">0.540</td><td class="col-num best">0.553</td><td class="col-num best">0.557</td><td class="col-num best">0.623</td><td class="col-num best">0.576</td><td class="col-num best">0.473</td><td class="col-num best">0.468</td><td class="col-num best">0.424</td><td class="col-num best">0.473</td></tr>
+            <tr><td class="col-rank">2</td><td class="col-model model-cell" style="--dot:#2878b5"><i></i>AIDO Protein-RAG (16B)<small>Structure–evolution</small></td><td class="col-mean">0.518</td><td class="col-num">0.517</td><td class="col-num">0.426</td><td class="col-num">0.522</td><td class="col-num">0.491</td><td class="col-num">0.635</td><td class="col-num">0.531</td><td class="col-num">0.587</td><td class="col-num">0.558</td><td class="col-num">0.522</td><td class="col-num">0.498</td><td class="col-num">0.534</td><td class="col-num">0.585</td><td class="col-num">0.527</td><td class="col-num">0.414</td><td class="col-num">0.419</td><td class="col-num">0.394</td><td class="col-num">0.414</td></tr>
+            <tr><td class="col-rank">3</td><td class="col-model model-cell" style="--dot:#2878b5"><i></i>VenusREM<small>Sequence–structure–evolution</small></td><td class="col-mean">0.518</td><td class="col-num">0.495</td><td class="col-num">0.454</td><td class="col-num">0.533</td><td class="col-num">0.459</td><td class="col-num">0.650</td><td class="col-num">0.529</td><td class="col-num">0.582</td><td class="col-num">0.549</td><td class="col-num">0.492</td><td class="col-num">0.495</td><td class="col-num">0.524</td><td class="col-num">0.577</td><td class="col-num">0.534</td><td class="col-num">0.397</td><td class="col-num">0.355</td><td class="col-num">0.322</td><td class="col-num">0.368</td></tr>
+            <tr><td class="col-rank">4</td><td class="col-model model-cell" style="--dot:#2878b5"><i></i>ProSST (K=2048)<small>Sequence–structure</small></td><td class="col-mean">0.507</td><td class="col-num">0.476</td><td class="col-num">0.445</td><td class="col-num">0.530</td><td class="col-num">0.431</td><td class="col-num">0.653</td><td class="col-num">0.516</td><td class="col-num">0.573</td><td class="col-num">0.549</td><td class="col-num">0.454</td><td class="col-num">0.465</td><td class="col-num">0.507</td><td class="col-num">0.580</td><td class="col-num">0.521</td><td class="col-num">0.394</td><td class="col-num">0.317</td><td class="col-num">0.277</td><td class="col-num">0.332</td></tr>
+            <tr><td class="col-rank">5</td><td class="col-model model-cell" style="--dot:#2878b5"><i></i>S3F-MSA<small>Structure–evolution</small></td><td class="col-mean">0.496</td><td class="col-num">0.502</td><td class="col-num">0.440</td><td class="col-num">0.479</td><td class="col-num">0.477</td><td class="col-num">0.581</td><td class="col-num">0.502</td><td class="col-num">0.558</td><td class="col-num">0.521</td><td class="col-num">0.502</td><td class="col-num">0.469</td><td class="col-num">0.509</td><td class="col-num">0.547</td><td class="col-num">0.499</td><td class="col-num">0.333</td><td class="col-num">0.378</td><td class="col-num">0.346</td><td class="col-num">0.383</td></tr>
+            <tr><td class="col-rank">6</td><td class="col-model model-cell" style="--dot:#4e7492"><i></i>Protriever<small>Evolution</small></td><td class="col-mean">0.479</td><td class="col-num">0.487</td><td class="col-num">0.396</td><td class="col-num">0.496</td><td class="col-num">0.479</td><td class="col-num">0.537</td><td class="col-num">0.480</td><td class="col-num">0.542</td><td class="col-num">0.492</td><td class="col-num">0.516</td><td class="col-num">0.464</td><td class="col-num">0.498</td><td class="col-num">0.512</td><td class="col-num">0.473</td><td class="col-num">0.320</td><td class="col-num">0.427</td><td class="col-num">0.387</td><td class="col-num">0.427</td></tr>
+            <tr><td class="col-rank">7</td><td class="col-model model-cell" style="--dot:#2878b5"><i></i>ESCOTT<small>Structure–evolution</small></td><td class="col-mean">0.476</td><td class="col-num">0.499</td><td class="col-num">0.389</td><td class="col-num">0.468</td><td class="col-num">0.466</td><td class="col-num">0.557</td><td class="col-num">0.486</td><td class="col-num">0.537</td><td class="col-num">0.500</td><td class="col-num">0.502</td><td class="col-num">0.462</td><td class="col-num">0.496</td><td class="col-num">0.524</td><td class="col-num">0.476</td><td class="col-num">0.314</td><td class="col-num">0.377</td><td class="col-num">0.385</td><td class="col-num">0.434</td></tr>
+            <tr><td class="col-rank">8</td><td class="col-model model-cell" style="--dot:#4e7492"><i></i>PoET (200M)<small>Evolution</small></td><td class="col-mean">0.470</td><td class="col-num">0.494</td><td class="col-num">0.396</td><td class="col-num">0.466</td><td class="col-num">0.475</td><td class="col-num">0.519</td><td class="col-num">0.482</td><td class="col-num">0.541</td><td class="col-num">0.464</td><td class="col-num">0.491</td><td class="col-num">0.478</td><td class="col-num">0.478</td><td class="col-num">0.510</td><td class="col-num">0.466</td><td class="col-num">0.299</td><td class="col-num">0.419</td><td class="col-num">0.395</td><td class="col-num">0.418</td></tr>
+            <tr><td class="col-rank">9</td><td class="col-model model-cell" style="--dot:#2878b5"><i></i>ESM3 open (1.4B)<small>Sequence–structure</small></td><td class="col-mean">0.466</td><td class="col-num">0.430</td><td class="col-num">0.400</td><td class="col-num">0.470</td><td class="col-num">0.389</td><td class="col-num">0.641</td><td class="col-num">0.480</td><td class="col-num">0.548</td><td class="col-num">0.530</td><td class="col-num">0.406</td><td class="col-num">0.397</td><td class="col-num">0.466</td><td class="col-num">0.575</td><td class="col-num">0.487</td><td class="col-num">0.337</td><td class="col-num">0.307</td><td class="col-num">0.285</td><td class="col-num">0.363</td></tr>
+            <tr><td class="col-rank">10</td><td class="col-model model-cell" style="--dot:#2878b5"><i></i>RSALOR<small>Structure–evolution</small></td><td class="col-mean">0.465</td><td class="col-num">0.479</td><td class="col-num">0.416</td><td class="col-num">0.427</td><td class="col-num">0.426</td><td class="col-num">0.575</td><td class="col-num">0.473</td><td class="col-num">0.530</td><td class="col-num">0.496</td><td class="col-num">0.477</td><td class="col-num">0.467</td><td class="col-num">0.468</td><td class="col-num">0.529</td><td class="col-num">0.474</td><td class="col-num">0.292</td><td class="col-num">0.369</td><td class="col-num">0.392</td><td class="col-num">0.453</td></tr>
+          </tbody>
         </table>
       </div>
       <nav class="pager" id="pager" aria-label="Leaderboard pages" hidden></nav>
@@ -319,6 +301,7 @@
       </div>
       <footer class="post-footer">
         <p class="post-footer-links">
+          <a href="/blogs/">← All blogs</a><span>·</span>
           <a href="#gains">Harness gains</a><span>·</span>
           <a href="#leaderboard">Leaderboard</a><span>·</span>
           <a href="#virohub">VenusViroHub</a><span>·</span>

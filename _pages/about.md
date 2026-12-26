@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-26
 permalink: /
 title: ""
 lang: en
@@ -107,21 +108,20 @@ I have published over 20 papers in the field of AI4Bio such as [***NeurIPS***](h
 
 ## 📖 Educations
 {:.home-section}
-- *2025.09 - Now*, <a class="exp-org" href="https://en.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/sjtu.png' | relative_url }}" alt="">Shanghai Jiao Tong University</a> & <a class="exp-org" href="https://www.sii.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/sii-mark.png' | relative_url }}" alt="">Shanghai Innovation Institute</a>. Ph.D. in Computer Science & GPA 3.7/4.0.
-- *2022.06 - 2025.06*, <a class="exp-org" href="https://www.ecust.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/ecust.png' | relative_url }}" alt="">East China University of Science and Technology</a>. M.S. in Computer Science & GPA: 3.8 / 4.0 & #1 ranking.
-- *2018.09 - 2022.06*, <a class="exp-org" href="https://www.ecust.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/ecust.png' | relative_url }}" alt="">East China University of Science and Technology</a>. B.S. in Software Engineering & GPA 3.8/4.0 & #1 ranking.
+- *2025.09 - Now*, <a class="exp-org" href="https://en.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/thumbs/sjtu.png' | relative_url }}" width="60" height="60" loading="lazy" decoding="async" alt="">Shanghai Jiao Tong University</a> & <a class="exp-org" href="https://www.sii.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/thumbs/sii-mark.png' | relative_url }}" width="40" height="60" loading="lazy" decoding="async" alt="">Shanghai Innovation Institute</a>. Ph.D. in Computer Science & GPA 3.7/4.0.
+- *2022.06 - 2025.06*, <a class="exp-org" href="https://www.ecust.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/thumbs/ecust.png' | relative_url }}" width="58" height="60" loading="lazy" decoding="async" alt="">East China University of Science and Technology</a>. M.S. in Computer Science & GPA: 3.8 / 4.0 & #1 ranking.
+- *2018.09 - 2022.06*, <a class="exp-org" href="https://www.ecust.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo" src="{{ '/images/logos/thumbs/ecust.png' | relative_url }}" width="58" height="60" loading="lazy" decoding="async" alt="">East China University of Science and Technology</a>. B.S. in Software Engineering & GPA 3.8/4.0 & #1 ranking.
 
 <span class='anchor' id='-experience'></span>
 
 ## 💼 Experience
 {:.home-section}
-- *2025.11 - Now*, <a class="exp-org" href="https://www.matwings.com/" target="_blank" rel="noopener noreferrer"><img class="exp-logo exp-logo--mono" src="{{ '/images/logos/matwings.svg' | relative_url }}" alt="">Shanghai Matwings Technology</a>, Head of Agent Research and Development.
-- *2023.09 - 2025.06*, <a class="exp-org" href="https://www.shlab.org.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo exp-logo--mono" src="{{ '/images/logos/shlab.webp' | relative_url }}" alt="">Shanghai Artificial Intelligence Laboratory</a>. AI4Science Algorithm Intern.
-- *2023.07 - 2023.08*, <a class="exp-org" href="https://www.sciai.com.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo exp-logo--mono" src="{{ '/images/logos/sjtu-cq.svg' | relative_url }}" alt="">Shanghai Jiao Tong University Chongqing Artificial Intelligence Institute</a>. LLM Development Intern.
+- *2025.11 - Now*, <a class="exp-org" href="https://www.matwings.com/" target="_blank" rel="noopener noreferrer"><img class="exp-logo exp-logo--mono" src="{{ '/images/logos/matwings.svg' | relative_url }}" width="135" height="60" loading="lazy" decoding="async" alt="">Shanghai Matwings Technology</a>, Head of Agent Research and Development.
+- *2023.09 - 2025.06*, <a class="exp-org" href="https://www.shlab.org.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo exp-logo--mono" src="{{ '/images/logos/thumbs/shlab.webp' | relative_url }}" width="160" height="19" loading="lazy" decoding="async" alt="">Shanghai Artificial Intelligence Laboratory</a>. AI4Science Algorithm Intern.
+- *2023.07 - 2023.08*, <a class="exp-org" href="https://www.sciai.com.cn/" target="_blank" rel="noopener noreferrer"><img class="exp-logo exp-logo--mono" src="{{ '/images/logos/sjtu-cq.svg' | relative_url }}" width="348" height="51" loading="lazy" decoding="async" alt="">Shanghai Jiao Tong University Chongqing Artificial Intelligence Institute</a>. LLM Development Intern.
 
 <span class='anchor' id='-links'></span>
 
 ## 🔗 Links
 {:.home-section}
 - <a href="https://jiajunyu1999.github.io/" target="_blank" rel="noopener noreferrer">Jiajun Yu</a>
-

@@ -3,6 +3,8 @@ permalink: /zh/blogs/baground/
 title: "用 BaGround 评测大语言模型的抗体结合预测能力"
 layout: baground
 project: baground
+image: /images/social/baground-zh.png
+image_alt: "BaGround 对比了 12 个通用大语言模型在 136 个靶点上的抗体结合预测表现。"
 section: overview
 lang: zh-CN
 alt_url: /blogs/baground/
