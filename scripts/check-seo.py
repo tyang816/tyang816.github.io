@@ -92,6 +92,10 @@ def check(root):
         match = re.fullmatch(r'/(?:zh/)?blogs/([^/]+)/', path)
         if match:
             counts['articles'] += 1
+            ids = xp('//@id')
+            assert len(ids) == len(set(ids)), (loc, "duplicate anchor")
+            for href in xp('//div[@class="jump12"]//a/@href'):
+                assert href.startswith('#') and unquote(href[1:]) in ids, (loc, href)
             assert actual and loc in translated
             blog = [item for item in graph if item.get('@type') == 'BlogPosting']
             assert len(blog) == 1 and blog[0]['url'] == loc, loc
@@ -102,6 +106,10 @@ def check(root):
                     local(root, img)
             if match[1] in ('venusrem-harness', 'venusx'):
                 assert xp('//table[@id="board"]/thead//th') and xp('//table[@id="board"]/tbody/tr'), loc
+                # The fallback CSS hides both plots and controls. It must be inert with JS.
+                fallback = xp('//link[contains(@href, "benchmark-static.css")]')
+                assert len(fallback) == 1 and fallback[0].xpath('ancestor::noscript'), loc
+                assert xp('//*[@id="figureChart"]') and xp('//*[@id="typeFilters"]'), loc
                 counts['static boards'] += 1
         if path in ('/', '/zh/'):
             assert not xp('//img[not(@alt)]'), loc

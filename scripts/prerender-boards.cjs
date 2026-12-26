@@ -13,37 +13,45 @@ const table = /(<table id="board">\s*<caption[^>]*>[^<]*<\/caption>\s*<thead>)[\
 const captions = /<p class="result-meta" id="(caption|tableCaption)">[^<]*<\/p>/g;
 
 async function prerender(browser, slug, zh) {
-  const rel = zh ? `_pages/zh/projects/${slug}.md` : `blogs/${slug}/index.html`;
+  const rel = `_includes/portfolio/posts/${slug}${zh ? ".zh" : ""}.html`;
   const file = path.join(root, rel);
   const src = fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n");
   assert(table.test(src), `Missing leaderboard in ${rel}`);
-  // Start from empty cells, not a previous snapshot. Ignore page front matter
-  // and the actual head so the browser only executes the two local assets.
-  const body = src.slice(src.indexOf('<a class="skip-link"'), src.lastIndexOf("</main>") + 7)
-    .replace(table, "$1$2$3");
+  // Use the real article head, including its stylesheets. A populated but
+  // hidden chart is a failed render, even if the static table still matches.
+  const body = src.replace(/{%[\s\S]*?%}/g, "").replace(table, "$1$2$3");
   const origin = "https://board.invalid";
   const page = await browser.newPage({ serviceWorkers: "block" });
   const errors = [];
   page.on("pageerror", e => errors.push(e.message));
   await page.route("**/*", route => {
-    const url = route.request().url();
-    if (url === origin + "/") {
-      return route.fulfill({
-        contentType: "text/html; charset=utf-8",
-        body: `<!doctype html><html lang="${zh ? "zh-CN" : "en"}"><head>
-          <script src="/data.js"></script><script defer src="/app.js"></script>
-          </head><body>${body}</body></html>`,
-      });
+    const url = new URL(route.request().url());
+    if (url.origin !== origin) return route.abort();
+    if (url.pathname === "/") {
+      return route.fulfill({ contentType: "text/html; charset=utf-8", body });
     }
-    for (const name of ["data.js", "app.js"]) {
-      if (url === origin + "/" + name) {
-        return route.fulfill({ path: path.join(root, "blogs", slug, name) });
-      }
+    if (url.pathname.startsWith("/portfolio/reader/")) {
+      const asset = path.join(root, url.pathname);
+      if (fs.existsSync(asset)) return route.fulfill({ path: asset });
+      errors.push("Missing reader asset " + url.pathname);
     }
     return route.abort();
   });
   await page.goto(origin + "/");
+  await page.evaluate(() => document.fonts.ready);
   assert.deepEqual(errors, [], rel);
+  const scatter = slug === "venusrem-harness";
+  const marks = page.locator(scatter ? "#figureChart .scatter-point .dot" : "#figureChart .figure-bar");
+  const controls = page.locator(scatter ? "#datasetSeg button" : "#taskSeg button");
+  const checkFigure = async () => {
+    assert(await controls.first().isVisible(), "Hidden filters in " + rel);
+    assert(await marks.count() > 0 && await marks.first().isVisible(), "Missing chart in " + rel);
+    assert(await page.locator("#board tbody tr").first().isVisible(), "Missing table in " + rel);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
+      "Page overflow in " + rel);
+  };
+  await checkFigure();
+  if (scatter) assert.equal(await marks.count(), 71, rel);
   const result = await page.evaluate(() => {
     const board = document.getElementById("board");
     const rows = Array.from(board.tBodies[0].rows);
@@ -64,6 +72,18 @@ async function prerender(browser, slug, zh) {
       meta: Object.fromEntries([...document.querySelectorAll(".result-meta")].map(p => [p.id, p.outerHTML])),
     };
   });
+  await page.setViewportSize({ width: 360, height: 800 });
+  await checkFigure();
+  // Switch each dataset or task through the same controls readers use.
+  let previous = await page.locator("#figureTitle").textContent();
+  for (let i = 1; i < await controls.count(); i++) {
+    await controls.nth(i).click();
+    await checkFigure();
+    const current = await page.locator("#figureTitle").textContent();
+    assert.notEqual(current, previous, rel);
+    previous = current;
+  }
+  assert.deepEqual(errors, [], rel);
   await page.close();
   assert(result.headers.length === 1 && result.rows.length > 0, `Empty leaderboard in ${rel}`);
   const block = lines => "\n            " + lines.join("\n            ") + "\n          ";
