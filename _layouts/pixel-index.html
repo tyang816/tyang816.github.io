@@ -17,7 +17,7 @@ layout: null
 </g></symbol></svg><div id="site">{% if page.lang == "zh-CN" %}{% include portfolio/index.zh.html %}{% else %}{% include portfolio/index.html %}{% endif %}</div><template id="cn">{% if page.lang == "zh-CN" %}{% include portfolio/index.html %}{% else %}{% include portfolio/index.zh.html %}{% endif %}</template><dialog id="details" aria-labelledby="detail-name"></dialog><dialog id="studies" aria-labelledby="studiesTitle"></dialog><dialog id="research" aria-labelledby="researchHeading"></dialog><dialog id="large" aria-label="3D viewer"></dialog>
 {% include portfolio/language-meta.html %}
 <script src="/portfolio/links.js?v={{ site.github.build_revision | default: site.time | url_encode }}"></script>
-<script src="/portfolio/index-0.js"></script>
+<script src="/portfolio/index-0.js?v={{ site.github.build_revision | default: site.time | url_encode }}"></script>
 <script src="/portfolio/index-1.js"></script>
 <script src="/portfolio/index-2.js"></script>
 <script src="/portfolio/index-3.js?v={{ site.github.build_revision | default: site.time | url_encode }}"></script>

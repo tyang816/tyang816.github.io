@@ -1687,7 +1687,6 @@ body dialog,body dialog#details,body dialog#research,body dialog#studies,body di
 #home .skillMap [data-skill=benchmark]{--tone:#985102}
 .dark #home .skillMap [data-skill=benchmark]{--tone:#ffcc60}
 #home .skillMap [data-skill=benchmark] .skillTag{padding-inline:4px;font-size:clamp(12px,9.45cqi,22px);gap:0;letter-spacing:0}
-#home .skillMap [data-skill=benchmark] .ic{display:none}
 #home .skillMap .skillTag{min-height:clamp(25px,15cqi,34px)}
 #site .allWork14{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font:600 14px/1.45 var(--ff);white-space:nowrap;padding:4px 0}
 #site .allWork14 .ic{width:15px;height:15px}
