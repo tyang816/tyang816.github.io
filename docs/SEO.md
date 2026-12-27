@@ -48,7 +48,7 @@ node scripts/prerender-boards.cjs --check
 
 Python 检查依赖 lxml。`sitemap.xml` 直接包含所有规范网址。两份子地图用于分组排查。检查脚本比对地图和实际 HTML，核对语言互链、结构化数据、标题、摘要、关键词和 robots，并从双语首页各走一次静态链接，定位孤页和深度超过三次点击的页面。
 
-`Verify live site SEO` 在主分支 Pages 构建部署成功后执行，也可以在 Actions 手动触发。它只有读取权限，不会修改站点。手动复查时，在空目录下载公开 HTML，再运行相同的检查。该模式跳过本地静态资源检查，完整资源校验仍应在构建目录运行。
+`Verify live site SEO` 由 main 分支推送触发。它会等到线上首页的脚本版本与本次提交一致，再开始逐页抓取。也可以在 Actions 手动触发，直接检查当前线上版本。它只有读取权限，不会修改站点。手动复查时，在空目录下载公开 HTML，再运行相同的检查。该模式跳过本地静态资源检查，完整资源校验仍应在构建目录运行。
 
 ```bash
 python3 scripts/crawl-site.py /tmp/tanyang-live

@@ -2,9 +2,7 @@ name: Verify live site SEO
 
 on:
   workflow_dispatch:
-  workflow_run:
-    workflows: ["pages build and deployment"]
-    types: [completed]
+  push:
     branches: [main]
 
 permissions:
@@ -16,13 +14,11 @@ concurrency:
 
 jobs:
   crawl:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: main
           persist-credentials: false
           sparse-checkout: |
             scripts
@@ -31,6 +27,21 @@ jobs:
             _pages
       - name: Install HTML parser
         run: python3 -m pip install 'lxml>=5,<7'
+      - name: Wait for the pushed revision to reach the public homepage
+        if: github.event_name == 'push'
+        run: |
+          set -eu
+          # The homepage already versions links.js with site.github.build_revision.
+          for attempt in $(seq 1 24); do
+            if curl --fail --silent --show-error --max-time 12 \
+              "https://tanyang.me/?build=$GITHUB_SHA&probe=$attempt" -o "$RUNNER_TEMP/home.html" &&
+              grep -Fq "/portfolio/links.js?v=$GITHUB_SHA" "$RUNNER_TEMP/home.html"; then
+              exit 0
+            fi
+            sleep 12
+          done
+          echo "::error::The expected Pages revision did not reach tanyang.me"
+          exit 1
       - name: Verify public HTTP responses, sitemap coverage and HTML links
         run: |
           set -eu
