@@ -1,7 +1,7 @@
 ---
 permalink: /blogs/venusrem/leaderboard/
 title: VenusREM Leaderboard
-layout: default
+layout: pixel-extra
 project: venusrem
 section: leaderboard
 lang: en
@@ -27,7 +27,7 @@ description: VenusREM results on ProteinGym Substitution and related mutation le
 </header>
 
 <section class="project-section">
-  <h2>ProteinGym Substitution</h2>
+  <h2 id="part-1">ProteinGym Substitution</h2>
   <p class="lb-note">
     As of <strong>April 2025</strong>, VenusREM ranked <strong>1st</strong> on the ProteinGym DMS substitution zero-shot leaderboard
     (<a href="https://proteingym.org/benchmarks" target="_blank" rel="noopener noreferrer">proteingym.org/benchmarks</a>).
@@ -42,7 +42,7 @@ description: VenusREM results on ProteinGym Substitution and related mutation le
 </section>
 
 <section class="project-section">
-  <h2>Model family comparison</h2>
+  <h2 id="part-2">Model family comparison</h2>
   <p>
     Conceptual comparison of modalities — not a substitute for ProteinGym’s full baseline table.
   </p>
@@ -85,7 +85,7 @@ description: VenusREM results on ProteinGym Substitution and related mutation le
 </section>
 
 <section class="project-section">
-  <h2>Notable claims (context)</h2>
+  <h2 id="part-3">Notable claims (context)</h2>
   <p class="lb-note">
     Approximate Spearman-scale context reported around MSA-enhanced ProSST / VenusREM family releases (~0.518 on ProteinGym-style aggregates in contemporaneous notes).
     Prefer the paper tables and the live ProteinGym CSV for exact assay-level values.
@@ -121,7 +121,7 @@ description: VenusREM results on ProteinGym Substitution and related mutation le
 </section>
 
 <section class="project-section">
-  <h2>Related resources</h2>
+  <h2 id="part-4">Related resources</h2>
   <ul>
     <li><a href="{{ '/blogs/venusrem/' | relative_url }}">VenusREM overview</a> — method, wet-lab workflow, citation</li>
     <li><a href="https://huggingface.co/datasets/AI4Protein/VenusREM" target="_blank" rel="noopener noreferrer">Dataset</a> — ProteinGym a2m / a3m homology packs</li>

@@ -1,4 +1,5 @@
 ---
+layout: pixel-extra
 permalink: /zh/notes/ml/
 redirect_from:
   - "/zh/ml/"

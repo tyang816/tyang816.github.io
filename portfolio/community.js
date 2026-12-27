@@ -12,6 +12,7 @@ const opened=new Set()
 let scopeOpen=false
 function address(){
  const q=new URLSearchParams()
+ if(document.documentElement.dataset.layout==='pixel')q.set('style','pixel')
  
  if(dark)q.set('theme','dark')
  if(mode!=='all')q.set('lab',mode)

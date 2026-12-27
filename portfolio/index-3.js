@@ -284,6 +284,7 @@ const pixelShow=(()=>{
  let w=0,h=0,paths=[],ticks=0
  const hash=i=>{let n=Math.sin(i*43.821)*38241.29;return n-Math.floor(n)}
  const paint=(time=0,phase=-1)=>{
+  if(document.documentElement.dataset.layout==='minimal')return
   if(!canvas.parentElement.clientWidth)return
   const W=Math.round(canvas.parentElement.clientWidth/2.5),H=Math.round(canvas.parentElement.clientHeight/2.5)
   if(w!==W||h!==H){canvas.width=w=W;canvas.height=h=H}

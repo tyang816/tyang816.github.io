@@ -1,0 +1,87 @@
+---
+layout: null
+---
+{% assign home_url = '/' %}
+{% assign archive_url = '/blogs/' %}
+{% if page.lang == 'zh-CN' %}{% assign home_url = '/zh/' %}{% endif %}
+{% if page.note_cat %}{% assign archive_url = home_url | append: 'notes/' %}{% endif %}
+<!doctype html>
+<html id="top" lang="{{ page.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include seo.html %}
+  <link rel="alternate" type="application/atom+xml" title="Yang Tan" href="{{ '/feed.xml' | relative_url }}">
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/portfolio/reader/reader12.css' | relative_url }}">
+  <script defer src="{{ '/portfolio/reader/reader12.js' | relative_url }}"></script>
+  <script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script>
+  {% include portfolio/style.html reader=true %}
+</head>
+<body class="reading12 prose12 extra19">
+  <a class="skip12" href="#reading">{% if page.lang == 'zh-CN' %}跳到正文{% else %}Skip to content{% endif %}</a>
+  <header class="readerBar topbar">
+    <div class="readerLine">
+      <a class="home12" href="{{ home_url | relative_url }}"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a>
+      <a class="archive12" href="{{ archive_url | relative_url }}">{% if page.lang == 'zh-CN' %}笔记{% elsif page.note_cat %}Notes{% else %}Blogs{% endif %}</a>
+      <span class="spacer"></span>
+      <span class="readPercent" aria-label="{% if page.lang == 'zh-CN' %}阅读进度{% else %}Reading progress{% endif %}">0%</span>
+      {% include portfolio/style-button.html %}
+      {% if page.alt_url %}
+        {% if page.lang == 'zh-CN' %}
+          <a class="language" hreflang="en" href="{{ page.alt_url | relative_url }}">EN</a>
+        {% else %}
+          <a class="language" hreflang="zh-CN" href="{{ page.alt_url | relative_url }}">中文</a>
+        {% endif %}
+      {% endif %}
+      <button type="button" id="night12" aria-label="{% if page.lang == 'zh-CN' %}切换主题{% else %}Toggle theme{% endif %}">☾</button>
+    </div>
+    <div class="progress12"><i></i></div>
+    <div class="jump12">
+      {% if page.note_cat %}
+        <nav aria-label="{% if page.lang == 'zh-CN' %}目录{% else %}Notes by category{% endif %}">
+          {% assign category_order = 'BI|ML|CL|CV|IR|OS|SE' | split: '|' %}
+          {% for code in category_order %}
+            {% assign category = site.data.note_categories | where: 'id', code | first %}
+            {% assign slug = code | downcase %}
+            {% assign label = category.name %}
+            {% if page.lang == 'zh-CN' %}
+              {% assign label = category.name_zh %}
+            {% else %}
+              {% case code %}
+                {% when 'ML' %}{% assign label = 'Machine Learning' %}
+                {% when 'CV' %}{% assign label = 'Computer Vision' %}
+                {% when 'IR' %}{% assign label = 'Information Retrieval' %}
+                {% when 'SE' %}{% assign label = 'Software Engineering' %}
+              {% endcase %}
+            {% endif %}
+            <a href="{{ archive_url | append: slug | append: '/' | relative_url }}"{% if page.note_cat == code %} data-here="true" aria-current="page"{% endif %}>{{ label | escape }}</a>
+          {% endfor %}
+        </nav>
+      {% else %}
+        <nav aria-label="Leaderboard">
+          {% assign headings = content | split: '<h2 id="' %}
+          {% for heading in headings offset:1 %}
+            {% assign anchor = heading | split: '"' | first %}
+            {% assign title = heading | split: '</h2>' | first | split: '">' | last | strip_html %}
+            <a href="#{{ anchor | escape }}">{{ title | escape_once }}</a>
+          {% endfor %}
+        </nav>
+      {% endif %}
+    </div>
+  </header>
+  <main id="reading">
+    <section class="plain extraContent">{{ content }}</section>
+    <footer class="end12">
+      {% if page.note_cat %}
+        <a href="{{ archive_url | relative_url }}">← {% if page.lang == 'zh-CN' %}浏览全部笔记{% else %}Browse all notes{% endif %}</a>
+      {% else %}
+        <a href="{{ archive_url | append: page.project | append: '/' | relative_url }}">← Read the article</a>
+      {% endif %}
+      <a href="#top">{% if page.lang == 'zh-CN' %}返回顶部{% else %}Back to top{% endif %} ↑</a>
+    </footer>
+  </main>
+  <dialog id="zoom12"><button type="button" aria-label="{% if page.lang == 'zh-CN' %}关闭{% else %}Close{% endif %}">×</button><img alt=""></dialog>
+  {% include analytics.html %}
+</body>
+</html>

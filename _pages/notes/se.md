@@ -1,4 +1,5 @@
 ---
+layout: pixel-extra
 permalink: /notes/se/
 redirect_from:
   - "/se/"

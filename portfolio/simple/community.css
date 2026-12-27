@@ -1,0 +1,36 @@
+#site .communityMain17{padding-top:clamp(34px,3.8vw,56px)}
+#site .library17 h1,#site .library17 h1:lang(zh){font:680 clamp(35px,3.4vw,44px)/1.18 var(--ui);letter-spacing:-.02em;color:var(--ink);text-shadow:none}
+#site .library17 h1:before{display:none}
+#site .library17 .heading{align-items:center;gap:14px;margin:0 0 12px;flex-wrap:wrap}
+#site .library17 .lead17{font:420 16px/1.75 var(--ui);letter-spacing:0;color:var(--txt);max-width:76ch}
+#site .labScope{margin:10px 0 18px;font:470 14px/1.6 var(--ui);color:var(--sub)}
+#site .labScope summary{font:inherit;color:var(--accent)}
+#site .labScope>div{font:inherit;border:1px solid var(--line);box-shadow:none;background:var(--tint);border-radius:8px;margin-top:8px;padding:14px 17px}
+#site .tools17{margin:27px 0 0;gap:12px}
+#site .tools17 :is(label,button,select),#site #empty17 button{border:1px solid var(--line);background:var(--page);box-shadow:none;border-radius:7px;font:490 14px/1.5 var(--ui);min-height:43px;color:var(--txt)}
+#site .tools17 :is(button,select):hover,#site #empty17 button:hover{background:var(--tint);color:var(--accent)}
+#site .library17 .labFilters{gap:6px 8px;margin:15px 0 0}
+#site .library17 .labFilters button{box-shadow:none;border:1px solid transparent;border-radius:6px;padding:0 10px;background:var(--tint);color:var(--txt);font:510 13px/1.25 var(--ui);transform:none}
+#site .library17 .labFilters button span{color:var(--sub);font:550 12px/1 var(--ui)}
+#site .library17 .labFilters button:is([aria-pressed=true],:hover){background:var(--soft);color:var(--accent);border-color:var(--edge)}
+#site .library17 .labFilters button[aria-pressed=true] span{color:var(--accent)}
+#site .library17 .labMetric small{letter-spacing:0}
+#site .library17 :is(.labFoot,.labCopy,.labTop,.labEvidence){font-family:var(--ui)}
+#site .labSection .labGrid{gap:18px}
+#site .labSection .labGrid .labCard{min-width:0}
+#site .labSection .labGrid .labCard:hover{border-color:var(--edge);transform:none}
+#site .labSection .labTop .tags17{min-width:0;flex-wrap:wrap}
+#site .library17 .labBlock .validationTitle{margin-bottom:17px}
+#site .labSection .labCopy p{line-height:1.7}
+#site .labSection .labEvidence>div{border:0;border-radius:7px;background:var(--tint);box-shadow:none}
+@media(max-width:720px){
+ #site .communityMain17{padding-top:27px}
+ #site .library17 h1,#site .library17 h1:lang(zh){font-size:31px}
+ #site .library17 .lead17{font-size:14px;line-height:1.7}
+ #site .library17 .heading{align-items:flex-start;flex-direction:column;gap:16px}
+ #site .library17 .tools17{margin-top:18px;gap:8px}
+ #site .library17 .tools17 :is(label,button,select){min-height:39px;font-size:13px}
+ #site .library17 .labFilters{gap:7px}
+ #site .library17 .labFilters button{font-size:12px;height:32px;padding:0 7px}
+ #site .labSection .labGrid{gap:13px}
+}

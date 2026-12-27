@@ -1,7 +1,7 @@
 ---
 permalink: /blogs/protssn/leaderboard/
 title: ProtSSN Leaderboard
-layout: default
+layout: pixel-extra
 project: protssn
 section: leaderboard
 lang: en
@@ -29,7 +29,7 @@ description: ProtSSN model variants, ProteinGym context, and selected downstream
 </header>
 
 <section class="project-section">
-  <h2>Model variants</h2>
+  <h2 id="part-1">Model variants</h2>
   <p class="lb-note">
     Nine EGNN adapters on ESM2 (<code>k</code> = Cα neighbors, <code>h</code> = GNN hidden size).
     Params follow the project README. Recommended single checkpoint: <strong>k20_h512</strong>; ensemble all nine for best reported ProteinGym score.
@@ -100,7 +100,7 @@ description: ProtSSN model variants, ProteinGym context, and selected downstream
 </section>
 
 <section class="project-section">
-  <h2>ProteinGym</h2>
+  <h2 id="part-2">ProteinGym</h2>
   <p class="lb-note">
     Snapshot from the project README (Dec 2023): ensemble ProtSSN Spearman ≈ <strong>0.449</strong> on ProteinGym v1.0.
     Compare current baselines on the live board.
@@ -151,7 +151,7 @@ description: ProtSSN model variants, ProteinGym context, and selected downstream
 </section>
 
 <section class="project-section">
-  <h2>Selected applications</h2>
+  <h2 id="part-3">Selected applications</h2>
   <p class="lb-note">From the ProtSSN README applications table.</p>
   <div class="project-table-wrap">
     <table class="project-table">

@@ -641,7 +641,7 @@
     const target = new URL(language.href);
     const args = new URLSearchParams(location.search);
     target.search = "";
-    for (const key of ["dataset", "board", "metric", "category", "page", "hide", "scope", "compare"]) {
+    for (const key of ["style", "theme", "dataset", "board", "metric", "category", "page", "hide", "scope", "compare"]) {
       if (args.has(key)) target.searchParams.set(key, args.get(key));
     }
     target.hash = location.hash;

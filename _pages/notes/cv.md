@@ -1,4 +1,5 @@
 ---
+layout: pixel-extra
 permalink: /notes/cv/
 redirect_from:
   - "/CV/"

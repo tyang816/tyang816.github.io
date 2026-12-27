@@ -1,4 +1,5 @@
 ---
+layout: pixel-extra
 permalink: /notes/ir/
 redirect_from:
   - "/ir/"

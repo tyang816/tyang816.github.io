@@ -1,0 +1,10 @@
+{% assign layout_rev = site.github.build_revision | default: site.time | url_encode %}
+{% if include.reader %}
+<link rel="stylesheet" data-simple href="/portfolio/simple/reader.css?v={{ layout_rev }}">
+{% else %}
+<link rel="stylesheet" data-simple href="/portfolio/simple/base.css?v={{ layout_rev }}">
+{% if include.archive %}<link rel="stylesheet" data-simple href="/portfolio/simple/archive.css?v={{ layout_rev }}">{% endif %}
+{% if include.community %}<link rel="stylesheet" data-simple href="/portfolio/simple/community.css?v={{ layout_rev }}">{% endif %}
+{% endif %}
+<link rel="stylesheet" href="/portfolio/simple/controls.css?v={{ layout_rev }}">
+<script src="/portfolio/simple/style.js?v={{ layout_rev }}"></script>

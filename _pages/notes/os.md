@@ -1,4 +1,5 @@
 ---
+layout: pixel-extra
 permalink: /notes/os/
 redirect_from:
   - "/os/"

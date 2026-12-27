@@ -46,36 +46,36 @@ SeqGAN主要借鉴了强化学习中的方法。
 
 SeqGAN中生成模型G的目标是最大化期望奖励reward，简单说就是做出可能是奖励最大的选择，其公式如下：
 
-<img src="https://blog-img-1259433191.cos.ap-shanghai.myqcloud.commyqcloud.com/SeqGAN/SeqGAN-img1.png" alt="avatar" style="zoom: 67%;" />
+<img src="https://blog-img-1259433191.cos.ap-shanghai.myqcloud.com/SeqGAN/SeqGAN-img1.png" alt="avatar" style="zoom: 67%;" />
 
 上式中 $J$ 是目标函数，$E[]$ 是期望，$R$ 是序列整体的奖励值，$s$ 是状态，$θ$ 是生成模型的参数，$y$ 是生成的下一个词（动作action），$G$ 是生成模型，$D$ 是判别模型，$Q$ 是动作价值（action-value）。简单地解释公式：希望得到一组生成模型 $G$ 参数 $θ$；能在 $s_0$ 处做出最佳选择，获取最大回报 $R_T$，而如何选择动作又取决于动作的价值 $Q$。
 
 动作价值算法：
 
-<img src="https://blog-img-1259433191.cos.ap-shanghai.myqcloud.commyqcloud.com/SeqGAN/SeqGAN-img2.png" alt="avatar" style="zoom:67%;" />
+<img src="https://blog-img-1259433191.cos.ap-shanghai.myqcloud.com/SeqGAN/SeqGAN-img2.png" alt="avatar" style="zoom:67%;" />
 
 动作价值是由判别函数D判定的，第T个时间步是最后一个时间步，上式中列出的是判别函数对完整系列的打分。若判别该序列为真实文本，则奖励值R最大。
 
 在生成第 $t$ 个词时，如何选择（动作 $a$）涉及前期已生成的 $t-1$个词（状态 $s$），以及后续可能的情况，假设此时用模型 $G_β$ 生成Ｎ个备选词串 $(Y_{t:T})$，再用判别模型D分别对生成的N句 $(Y_{1:T})$ 打分，此时使用了蒙特卡洛方法（MC），如下式所示：
 
-<img src="https://blog-img-1259433191.cos.ap-shanghai.myqcloud.commyqcloud.com/SeqGAN/SeqGAN-img3.png" alt="avatar" style="zoom: 67%;" />
+<img src="https://blog-img-1259433191.cos.ap-shanghai.myqcloud.com/SeqGAN/SeqGAN-img3.png" alt="avatar" style="zoom: 67%;" />
 
 这里的生成模型 $G_β$ 与前面 $G_θ$ 通常使用同样的模型参数，有时为了优化速度也可使用不同模型参数。这里使用的蒙特卡洛算法，像下棋一样，不仅要考虑当前一步的最优解，还需要考虑接下来多步组合后的最优解，用于探索此节点以及此节点后续节点 $(Y_{t:T})$ 的可能性，也叫roll-out展开，是蒙特卡洛搜索树中的核心技巧。
 
 根据不同的时间步，采取不同的动作价值计算方法：
-`<img src="https://blog-img-1259433191.cos.ap-shanghai.myqcloud.commyqcloud.com/SeqGAN/SeqGAN-img4.png" alt="avatar" style="zoom:67%;" />`
+`<img src="https://blog-img-1259433191.cos.ap-shanghai.myqcloud.com/SeqGAN/SeqGAN-img4.png" alt="avatar" style="zoom:67%;" />`
 
 在最后一个时间步 $t=T$ 时，直接使用判别函数 $D$ 计算价值；在其它时间步，使用生成模型 $G_β$ 和蒙特卡洛算法生成Ｎ个后续备选项，用判别函数 $D$ 打分并计算分数的均值。
 
 SeqGAN与GAN模型相同，在训练生成器G的同时，判别器D也迭代地更新其参数。
 
-<img src="https://blog-img-1259433191.cos.ap-shanghai.myqcloud.commyqcloud.com/SeqGAN/SeqGAN-img5.png" alt="avatar" style="zoom:67%;" />
+<img src="https://blog-img-1259433191.cos.ap-shanghai.myqcloud.com/SeqGAN/SeqGAN-img5.png" alt="avatar" style="zoom:67%;" />
 
 此处公式与GAN相同，即优化判别模型D的参数 $φ$ ，使其对真实数据 $P_{data}$ 尽量预测为真，对模型 $G_θ$ 生成的数据尽量预测为假。
 
 ### 4. 主要流程
 
-<img src="https://blog-img-1259433191.cos.ap-shanghai.myqcloud.commyqcloud.com/SeqGAN/SeqGAN-img6.png" alt="avatar" style="zoom: 50%;" />
+<img src="https://blog-img-1259433191.cos.ap-shanghai.myqcloud.com/SeqGAN/SeqGAN-img6.png" alt="avatar" style="zoom: 50%;" />
 
 - 程序定义了基本生成器 $G_θ$，roll-out生成器 $G_β$，判别器 $D$，以及训练集 $S$。
 - 用MLE（最大似然估计）预训练生成器 $G$。（2行）

@@ -45,36 +45,36 @@ Two further concepts are **action-value** and **state-value**. Action-value meas
 
 In SeqGAN, generator \(G\) maximizes expected reward—roughly, choices that yield the highest likely return. The objective is:
 
-<img src="https://blog-img-1259433191.cos.ap-shanghai.myqcloud.commyqcloud.com/SeqGAN/SeqGAN-img1.png" alt="avatar" style="zoom: 67%;" />
+<img src="https://blog-img-1259433191.cos.ap-shanghai.myqcloud.com/SeqGAN/SeqGAN-img1.png" alt="avatar" style="zoom: 67%;" />
 
 Here \(J\) is the objective, \(E[]\) expectation, \(R\) the sequence-level reward, \(s\) state, \(\theta\) generator parameters, \(y\) the next token (action), \(G\) the generator, \(D\) the discriminator, and \(Q\) action-value. In words: learn generator parameters \(\theta\) so that from initial state \(s_0\) the policy achieves maximum return \(R_T\), with actions guided by \(Q\).
 
 Action-value computation:
 
-<img src="https://blog-img-1259433191.cos.ap-shanghai.myqcloud.commyqcloud.com/SeqGAN/SeqGAN-img2.png" alt="avatar" style="zoom:67%;" />
+<img src="https://blog-img-1259433191.cos.ap-shanghai.myqcloud.com/SeqGAN/SeqGAN-img2.png" alt="avatar" style="zoom:67%;" />
 
 Action-value comes from discriminator \(D\). Time step \(T\) is the last step; the expression above is \(D\)’s score on a complete sequence. If \(D\) treats the sequence as real text, reward \(R\) is largest.
 
 When generating the \(t\)-th token, the action \(a\) depends on the \(t-1\) tokens already produced (state \(s\)) and what may happen later. SeqGAN uses a model \(G_β\) to sample \(N\) candidate continuations \((Y_{t:T})\), scores the full sentences \((Y_{1:T})\) with \(D\), and applies Monte Carlo (MC) estimation as below:
 
-<img src="https://blog-img-1259433191.cos.ap-shanghai.myqcloud.commyqcloud.com/SeqGAN/SeqGAN-img3.png" alt="avatar" style="zoom: 67%;" />
+<img src="https://blog-img-1259433191.cos.ap-shanghai.myqcloud.com/SeqGAN/SeqGAN-img3.png" alt="avatar" style="zoom: 67%;" />
 
 \(G_β\) usually shares parameters with \(G_θ\); a separate \(β\) can be used for speed. The MC roll-out resembles search in board games: optimize not only the current step but combinations of many future steps, exploring this node and successors \((Y_{t:T})\)—the core **roll-out** trick in Monte Carlo tree search.
 
 Action-value differs by time step:
-`<img src="https://blog-img-1259433191.cos.ap-shanghai.myqcloud.commyqcloud.com/SeqGAN/SeqGAN-img4.png" alt="avatar" style="zoom:67%;" />`
+`<img src="https://blog-img-1259433191.cos.ap-shanghai.myqcloud.com/SeqGAN/SeqGAN-img4.png" alt="avatar" style="zoom:67%;" />`
 
 At the final step \(t=T\), value comes directly from \(D\). At earlier steps, \(G_β\) plus MC sampling produces \(N\) continuations; \(D\) scores them and their mean is the value estimate.
 
 As in standard GAN training, discriminator \(D\) is updated iteratively while generator \(G\) trains.
 
-<img src="https://blog-img-1259433191.cos.ap-shanghai.myqcloud.commyqcloud.com/SeqGAN/SeqGAN-img5.png" alt="avatar" style="zoom:67%;" />
+<img src="https://blog-img-1259433191.cos.ap-shanghai.myqcloud.com/SeqGAN/SeqGAN-img5.png" alt="avatar" style="zoom:67%;" />
 
 This matches the GAN objective: update discriminator parameters \(\phi\) so real data \(P_{data}\) is classified as real and samples from \(G_θ\) as fake.
 
 ### 4. Main Training Procedure
 
-<img src="https://blog-img-1259433191.cos.ap-shanghai.myqcloud.commyqcloud.com/SeqGAN/SeqGAN-img6.png" alt="avatar" style="zoom: 50%;" />
+<img src="https://blog-img-1259433191.cos.ap-shanghai.myqcloud.com/SeqGAN/SeqGAN-img6.png" alt="avatar" style="zoom: 50%;" />
 
 - The procedure defines base generator \(G_θ\), roll-out generator \(G_β\), discriminator \(D\), and training set \(S\).
 - Pre-train generator \(G\) with MLE (maximum likelihood estimation). (lines 2)

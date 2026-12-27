@@ -1,7 +1,7 @@
 ---
 permalink: /blogs/prosst/leaderboard/
 title: ProSST Leaderboard
-layout: default
+layout: pixel-extra
 project: prosst
 section: leaderboard
 lang: en
@@ -29,7 +29,7 @@ description: ProSST on ProteinGym — model family, structure vocabulary sizes, 
 </header>
 
 <section class="project-section">
-  <h2>Official ProteinGym board</h2>
+  <h2 id="part-1">Official ProteinGym board</h2>
   <p>
     ProSST is evaluated on the ProteinGym substitution (DMS) benchmark for zero-shot fitness prediction.
     Always treat
@@ -46,7 +46,7 @@ description: ProSST on ProteinGym — model family, structure vocabulary sizes, 
 </section>
 
 <section class="project-section">
-  <h2>Structure vocabulary sizes</h2>
+  <h2 id="part-2">Structure vocabulary sizes</h2>
   <p class="lb-note">
     Released Masked LM checkpoints differ only in the structure-token vocabulary size used at quantization and pretraining.
     Larger vocabs give finer geometric codes; <strong>2048</strong> is the recommended default in the project README.
@@ -104,7 +104,7 @@ description: ProSST on ProteinGym — model family, structure vocabulary sizes, 
 </section>
 
 <section class="project-section">
-  <h2>Relation to VenusREM</h2>
+  <h2 id="part-3">Relation to VenusREM</h2>
   <p>
     <a href="{{ '/blogs/venusrem/' | relative_url }}">VenusREM</a> is an MSA-enhanced follow-up that builds on ProSST’s structure-aware modeling.
     On ProteinGym’s Substitution track it has been reported at approximately <strong>0.518</strong> Spearman’s ρ in the

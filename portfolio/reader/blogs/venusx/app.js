@@ -452,7 +452,7 @@
     const target = new URL(language.href);
     const args = new URLSearchParams(location.search);
     target.search = "";
-    for (const key of ["task", "split", "view", "target", "metric", "sort", "dir", "hide"]) {
+    for (const key of ["style", "theme", "task", "split", "view", "target", "metric", "sort", "dir", "hide"]) {
       if (args.has(key)) target.searchParams.set(key, args.get(key));
     }
     target.hash = location.hash;

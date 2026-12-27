@@ -1,4 +1,5 @@
 ---
+layout: pixel-extra
 permalink: /notes/cl/
 redirect_from:
   - "/cl/"

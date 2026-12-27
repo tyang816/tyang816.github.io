@@ -48,11 +48,11 @@ redirect_from:
 
 1. 集成过程：Stacking 和 Bagging
 
-   <img src="https://blog-img-1259433191.cos.ap-shanghai.myqcloud.commyqcloud.com/EnsMdl/EnsMdl-img1.png" alt="avatar" style="zoom:67%;" />
+   <img src="https://blog-img-1259433191.cos.ap-shanghai.myqcloud.com/EnsMdl/EnsMdl-img1.png" alt="avatar" style="zoom:67%;" />
 2. 基线模型：Seq2Seq、Transformer、Seq2Seq-AST-Flat、Seq2Seq-AST-GNN、Seq2Seq-AST-FC、Seq2Seq-AST-Flat-FC
 
 ### Results
 
-<img src="https://blog-img-1259433191.cos.ap-shanghai.myqcloud.commyqcloud.com/EnsMdl/EnsMdl-img2.png" alt="avatar" style="zoom:67%;" />
+<img src="https://blog-img-1259433191.cos.ap-shanghai.myqcloud.com/EnsMdl/EnsMdl-img2.png" alt="avatar" style="zoom:67%;" />
 
 <HR align=left color=#987cb9 SIZE=1>

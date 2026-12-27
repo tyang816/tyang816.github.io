@@ -61,6 +61,13 @@ def check(root):
         assert len(xp('//h1')) == 1, loc
         assert len(xp('//script[@src="/portfolio/visits.js"]')) == 1, loc
         assert len(xp('//*[@id="visit-source"]')) == 1, loc
+        assert len(xp('//header//button[@id="layoutSwitch"]')) == 1, loc
+        sheets = xp('//head/link[@data-simple]/@href')
+        switch = xp('//head/script[starts-with(@src,"/portfolio/simple/style.js")]/@src')
+        assert sheets and len(switch) == 1, loc
+        for asset in sheets + switch + ['/portfolio/simple/controls.css']:
+            local(root, asset)
+        counts['layout switches'] += 1
         if path in ('/timeline/', '/zh/timeline/'):
             events = xp('//*[@id="entries"]/li[@data-i]')
             assert events, loc

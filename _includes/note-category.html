@@ -16,14 +16,10 @@
 {% if is_zh %}
   {% assign nc_name = nc_meta.name_zh | default: nc_meta.name %}
   {% assign nc_blurb = nc_meta.blurb_zh | default: nc_meta.blurb %}
-  {% assign nc_suffix = "论文笔记" %}
-  {% assign nc_all = "浏览全部笔记" %}
   {% assign nc_lang = "zh-CN" %}
 {% else %}
   {% assign nc_name = nc_meta.name %}
   {% assign nc_blurb = nc_meta.blurb %}
-  {% assign nc_suffix = "Paper Notes" %}
-  {% assign nc_all = "Browse all notes" %}
   {% assign nc_lang = "en" %}
 {% endif %}
 
@@ -76,5 +72,3 @@
   </ul>
 {% endif %}
 </div>
-
-<p class="notes-cat-all"><a href="{% if is_zh %}{{ '/zh/notes/' | relative_url }}{% else %}{{ '/notes/' | relative_url }}{% endif %}">&larr; {{ nc_all }}</a></p>

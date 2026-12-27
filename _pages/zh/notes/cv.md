@@ -1,4 +1,5 @@
 ---
+layout: pixel-extra
 permalink: /zh/notes/cv/
 redirect_from:
   - "/zh/cv/"

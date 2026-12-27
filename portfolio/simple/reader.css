@@ -1,0 +1,249 @@
+/* Shared by the simple article and paper-note views. */
+html:root {
+  --sans: Inter, "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  --display: var(--sans);
+  --serif: var(--sans);
+  --width: 790px;
+  --wide: 1072px;
+  --bg: #fff;
+  --surface: #fff;
+  --surface-2: #f6f8fb;
+  --ink: #14233b;
+  --ink-2: #36475e;
+  --muted: #586b83;
+  --faint: #617188;
+  --blue: #2656ac;
+  --accent: var(--blue);
+  --accent-ink: var(--blue);
+  --accent-soft: #edf3fc;
+  --line: #dfe6ee;
+  --line-2: #c7d4e4;
+  --edge: #d4deeb;
+  --mint: #dcebf7;
+  --sun: #e9f2fe;
+  --sand: #f7f3eb;
+  --rim: transparent;
+  --shadow: none;
+  --radius: 10px;
+  --reader-header: #fffffff5;
+}
+html.night {
+  --bg: #101825;
+  --surface: #131e2d;
+  --surface-2: #192638;
+  --ink: #eef4ff;
+  --ink-2: #c2cee2;
+  --muted: #a8bbd2;
+  --faint: #96acc7;
+  --blue: #95befd;
+  --accent-soft: #1d3049;
+  --line: #2a3a52;
+  --line-2: #455a75;
+  --edge: #34445b;
+  --mint: #243e60;
+  --sun: #1c3451;
+  --sand: #2d2c32;
+  --reader-header: #101825f5;
+}
+
+/* The small signature and pixel ribbon stay distinct from the reading type. */
+.readerBar.topbar { background: var(--reader-header); backdrop-filter: blur(12px) }
+.readerBar .readerLine { height: 65px; font: 530 14px/1.4 var(--sans); white-space: nowrap; gap: 18px }
+.readerBar .readerLine .home12 { font: 400 29px/1 Jersey, Fusion, var(--sans); gap: 7px }
+.home12 svg { width: 24px; height: auto }
+.readerBar .readerLine .archive12 { border-left: 1px solid var(--line); color: var(--ink-2) }
+.readerBar .readerLine :is(.archive12:lang(zh), .language) { font-size: 14px }
+.readerBar .readerLine :is(.language, .archive12, .home12):hover { color: var(--blue); text-decoration: none }
+.readerBar .readPercent { font: 500 12px var(--sans); font-variant-numeric: tabular-nums }
+.readerBar .readerLine #night12 { justify-content: center; font-size: 21px }
+.progress12 { background: var(--line) }
+.progress12, .progress12 i { height: 2px }
+.readerBar .jump12 nav a { line-height: 2.4; font-weight: 510 }
+.readerBar nav a[data-here]::before { width: 5px; height: 5px; vertical-align: 2px }
+.tagline12, .tagline12:lang(zh) {
+  padding-top: clamp(24px, 4.5vw, 52px);
+  font: 580 13px/1.55 var(--sans);
+  flex-wrap: wrap;
+  gap: 7px 12px;
+}
+.tagline12 i { height: 1px; background: var(--line) }
+.tagline12 time { font-weight: 500 }
+.bits12 { width: 54px }
+.bits12 path[fill="var(--mint)"] { fill: #56a89b }
+.bits12 path[fill="var(--sun)"] { fill: #89a6d3 }
+
+/* Titles and publication information */
+#reading :is(.post-header, .head15, .project-hero) h1, #reading h1 {
+  margin: 0 0 18px;
+  font: 690 clamp(30px, 3.4vw, 42px)/1.19 var(--sans);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+#reading :is(.post-header, .head15, .project-hero) h1:lang(zh), #reading h1:lang(zh) {
+  font-size: clamp(27px, 3.1vw, 38px);
+  letter-spacing: 0;
+  line-height: 1.34;
+}
+#reading .head15 { padding-top: 0 }
+#reading .meta15 { margin-bottom: 16px; font-size: 13px; color: var(--muted) }
+#reading .meta15 strong {
+  padding: 4px 9px;
+  background: var(--accent-soft);
+  color: var(--blue);
+  font: 640 14px/1.45 var(--sans);
+  border-radius: 5px;
+  border: 0;
+  box-shadow: none;
+}
+#reading :is(.authors15, .more15) strong { color: var(--ink); border-bottom: 0; font-weight: 700 }
+#reading .by15 .git15 { border-radius: 6px }
+#reading .intro15, #reading .plain blockquote, #reading .project-cite {
+  border-left: 3px solid var(--line-2);
+  border-radius: 0 9px 9px 0;
+}
+#reading .intro15 { grid-template-columns: minmax(0, 1fr) 154px }
+#reading .intro15 img { width: 100%; border: 0; border-radius: 6px; box-shadow: none }
+#reading .intro15 p { font-weight: 475; line-height: 1.78 }
+#reading .post-header :is(.post-affiliations, .post-affiliations-note) { font-size: 12px; line-height: 1.6 }
+
+/* Keep charts wide but constrain uninterrupted prose. */
+#reading .post-lede { padding-top: 22px; margin: 24px 0 0; border-top: 1px solid var(--line) }
+#reading .post-section { padding-top: clamp(32px, 4vw, 50px) }
+#reading .post-section > p, #reading .post-lede > :is(p, ul, ol) { max-width: 88ch }
+#reading :is(.plain, .post-lede p, .post-section > p, .contrib-list) {
+  font: 410 17px/1.78 var(--sans);
+  color: var(--ink-2);
+}
+#reading :is(.plain, .post-lede p, .post-section > p, .contrib-list):lang(zh) { line-height: 1.9 }
+#reading .post-lede > p:first-child, #reading .plain .lead20 {
+  font-size: 1.09em;
+  line-height: 1.75;
+  color: var(--ink);
+}
+#reading .plain :is(p, li) > strong { color: var(--ink); font-weight: 640 }
+#reading .plain :is(h2, h3)::before, #reading .post-section h2::before { content: none }
+#reading :is(h2, h3, h4), #reading :is(.plain, .post-section) :is(h2, h3, h4),
+#reading :is(.plain, .post-section) :is(h2, h3, h4):lang(zh) {
+  font: 660 clamp(22px, 2.2vw, 28px)/1.35 var(--sans);
+  letter-spacing: -.025em;
+}
+#reading h3, #reading :is(.plain, .post-section) h3, #reading :is(.plain, .post-section) h3:lang(zh) { font-size: 21px }
+#reading h4, #reading :is(.plain, .post-section) h4, #reading :is(.plain, .post-section) h4:lang(zh) { font-size: 18px }
+#reading :is(.plain, .post-section, .post-related-notes) :is(h2, h3, h4):lang(zh) {
+  letter-spacing: 0;
+  line-height: 1.45;
+}
+#reading .plain h2 { margin: 1.75em 0 .58em }
+#reading :is(.figure-card, .task-flow, .post-citation) h3, #reading :is(.figure-card, .task-flow, .post-citation) h3:lang(zh) { font-size: 18px; line-height: 1.45 }
+#reading .plain pre, #reading .bibtex { border-radius: 8px }
+#reading .plain :not(pre) > code { padding: .12em .3em; border-radius: 4px }
+#reading .plain table { font-variant-numeric: tabular-nums; line-height: 1.55 }
+#reading .plain th { background: var(--surface-2); font-weight: 600; color: var(--ink) }
+#reading hr, #reading .post-related-notes, .end12 { border-top: 1px solid var(--line) }
+#reading .post-related-notes li { border-bottom-style: solid; padding-block: 10px }
+
+/* Figures and controls share the same thin edge. */
+#reading :is(.stat-row, .figure-card, .postPanel, .board-panel, .tablewrap, .paperplot20, .seeOriginal) {
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  box-shadow: none;
+}
+#reading .task-flow { border: 0; background: transparent }
+#reading .task-flow > * { border-radius: 9px }
+#reading .stat-row :is(b, strong), #reading .postMetrics strong {
+  font: 680 clamp(24px, 2.55vw, 32px)/1.18 var(--sans);
+  letter-spacing: -.025em;
+  font-variant-numeric: tabular-nums;
+}
+#reading :is(.project-btn, .post-paper-link, .resource, .project-tabs button, .project-tab, .rail20 button) {
+  color: var(--ink-2);
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow: none;
+}
+#reading .post-section :is(button, select, input, .seg, .badge, .chip) { border-radius: 5px }
+#reading :is(.project-btn--primary, .post-paper-link, .project-tab.is-active, .rail20 button[aria-pressed=true]),
+#reading .post-section button:is([aria-pressed=true], .is-active, .active) {
+  background: var(--accent-soft);
+  color: var(--blue);
+  border-color: var(--line-2);
+  box-shadow: none;
+}
+#reading :is(.project-btn, .post-paper-link, .resource, .project-tab, .rail20 button):hover {
+  color: var(--blue);
+  border-color: var(--blue);
+  text-decoration: none;
+}
+#reading .paperplot20 figcaption { font-size: 19px }
+#reading .bar20 i::after { mask: none }
+#reading .paperOriginal figcaption { color: var(--muted) }
+#zoom12, #zoom12 button { border: 1px solid var(--edge); border-radius: 9px }
+.night .board12 :is(.figure-card, .board-card, .stat-row, .task-flow, .scorecard, .dataset-cards, .tablewrap, .control-bar, .seg, .controls, .chart-tooltip) {
+  --bg: #fff;
+  --surface: #fff;
+  --surface-2: #f6f8fb;
+  --blue: #2656ac;
+  --edge: #d4deeb;
+  --line: #dfe6ee;
+  --mint: #dcebf7;
+  --accent-soft: #edf3fc;
+  background: var(--surface);
+}
+
+.reading12 .siblings12 { gap: 14px; margin-right: 0 }
+.siblings12 a {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 17px 19px;
+  font-weight: 540;
+}
+.siblings12 b, .siblings12 b:lang(zh) { font: 580 13px/1.5 var(--sans); margin-bottom: 5px }
+.end12 { flex-wrap: wrap }
+
+@media (max-width: 720px) {
+  .readerBar .readerLine { height: 55px; gap: 11px }
+  .readerBar .readerLine .home12 { font-size: 25px; gap: 4px }
+  .readerBar .readerLine :is(.archive12, .archive12:lang(zh), .language) { font-size: 13px }
+  .readerBar .readerLine .archive12 { padding-left: 10px }
+  .home12 svg { width: 20px }
+  .tagline12, .tagline12:lang(zh) { font-size: 12px; margin-bottom: 15px; gap: 6px 9px }
+  .bits12 { width: 41px }
+  #reading :is(.post-header, .head15, .project-hero) h1, #reading h1 {
+    font-size: clamp(25px, 6.9vw, 32px);
+    text-wrap: pretty;
+    letter-spacing: -.027em;
+  }
+  #reading :is(.post-header, .head15, .project-hero) h1:lang(zh), #reading h1:lang(zh) {
+    font-size: clamp(24px, 6.25vw, 30px);
+    letter-spacing: 0;
+  }
+  #reading :is(.plain, .post-lede p, .post-section > p, .contrib-list) { font-size: 16px }
+  #reading .plain blockquote { padding: 8px 13px }
+  #reading .paperplot20 figcaption { font-size: 17px }
+  #reading .plain table { font-size: 14px }
+  #reading .post-lede { padding-top: 16px; margin-top: 18px }
+  #reading .stat-row :is(b, strong):lang(zh) { font-size: 24px }
+  .reading12 .siblings12 { margin-top: 32px; gap: 10px }
+}
+@media (max-width: 610px) {
+  #reading .intro15 { grid-template-columns: minmax(0, 1fr) }
+  #reading .intro15 img { max-width: 145px }
+}
+@media (max-width: 470px) {
+  .readerBar .readerLine { width: calc(100% - 24px); gap: 8px }
+  .readerBar .readerLine .archive12 { padding-left: 8px }
+}
+@media (max-width: 360px) {
+  .readerBar .readerLine { gap: 5px }
+  .readerBar .readerLine .home12 { font-size: 22px }
+  .readerBar .readerLine :is(.archive12, .archive12:lang(zh), .language) { font-size: 12px }
+}
+
+@media (max-width: 530px) {
+ #reading .tagline12:has(.readtime20){display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px}
+ #reading .tagline12:has(.readtime20) .bits12{width:44px}
+ #reading .tagline12:has(.readtime20) i{width:100%;min-width:22px}
+ #reading .tagline12:has(.readtime20) time{grid-column:1/3;width:auto;white-space:normal}
+ #reading .tagline12:has(.readtime20) .readtime20{grid-column:3}
+}
