@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusrem-harness/style.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/baground.css"><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=20"><script defer src="/portfolio/reader/reader12.js?v=20"></script><script defer src="/portfolio/reader/assets/js/baground.js"></script></head>
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusrem-harness/style.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/baground.css"><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=23"><script defer src="/portfolio/reader/reader12.js?v=23"></script><script defer src="/portfolio/reader/assets/js/baground.js"></script></head>
 <body class="reading12 board12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/">博客</a>
 <span class="spacer"></span><span class="readPercent" aria-label="阅读进度">0%</span><a class="language" hreflang="en" href="/blogs/baground/">EN</a><button id="night12" type="button" aria-label="切换主题">☾</button></div>
@@ -891,6 +891,7 @@
 <section class="post-section" id="results">
   <h2>专利上的高分为什么没有延续到盲测？</h2>
   <p>Fable 在专利五十选一中排名第一，在 IL-7Rα 盲测中，前十名却平均只有 0.05 个阳性。两次评测里，排在阳性旁边的其他抗体来自不同地方。</p>
+<figure class="paperOriginal" id="paper-figure"><div class="originalGrid"><a href="/portfolio/reader/figures/baground.webp" class="seeOriginal" target="_blank" rel="noopener" aria-label="放大查看 · 图 1 · 沿着同一行看完八项任务。专利筛选的第一名，在盲测中已经落到后排。各列的计分方式不同。"><img src="/portfolio/reader/figures/baground.webp" alt="沿着同一行看完八项任务。专利筛选的第一名，在盲测中已经落到后排。各列的计分方式不同。" width="1818" height="1950" loading="lazy" decoding="async"><span aria-hidden="true">⤢ 放大查看</span></a></div><figcaption><strong>图 1</strong> 沿着同一行看完八项任务。专利筛选的第一名，在盲测中已经落到后排。各列的计分方式不同。<a class="figureCredit" target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.21346v1#page=2">arXiv v1 ↗</a></figcaption></figure>
   <p>盲测把同一批候选逐一送去做了实验。专利通常只报告成功的抗体，很少附上一长串没有结合的序列。为了构造一道选择题，POISK 从健康供者的抗体库里找了一部分干扰项，其余通过计算生成。模型如果能分辨抗体的来源，就有机会选中专利抗体。</p>
   <p>我们试了一条完全不看抗原的规则。抗体成熟时会积累突变，在两个候选中，选重链序列与人胚系 V 基因相似度较低的那个。在 192 组比较里，按靶点等权计算，这条规则选中专利抗体的比例达到 93.6%。这说明数据里确实有很强的来源线索。Fable 用了多少这样的线索，还需要看它对抗原的反应。</p>
   <h3>把抗原换掉</h3>

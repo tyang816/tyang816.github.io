@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=20"><script defer src="/portfolio/reader/reader12.js?v=20"></script><script defer src="/portfolio/reader/assets/js/project-tabs.js"></script></head>
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=23"><script defer src="/portfolio/reader/reader12.js?v=23"></script><script defer src="/portfolio/reader/assets/js/project-tabs.js"></script></head>
 <body class="reading12 prose12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=3">博客</a>
 <span class="spacer"></span><span class="readPercent" aria-label="阅读进度">0%</span><a class="language" hreflang="en" href="/blogs/protsolm/">EN</a><button id="night12" type="button" aria-label="切换主题">☾</button></div>
@@ -71,6 +71,7 @@
 <section class="project-section">
 <h2 id="part-3">换一个指标，领先的方法也跟着换了</h2>
 <p>在外部测试里，SoluProt 的准确率是 0.613，略高于 ProtSolM k20 的 0.607。拆开看，SoluProt 的精确率较低，只有 0.605，召回率却更高，达到 0.669。再看把混淆矩阵四个格子都算进去的马修斯相关系数，两者分别为 0.227 和 0.229。表五给出了各自的点估计，差距只有千分之二，很难据此断定哪一种方法有稳定优势。</p>
+<figure class="paperOriginal" id="paper-figure"><div class="originalGrid"><a href="/portfolio/reader/figures/protsolm.webp" class="seeOriginal" target="_blank" rel="noopener" aria-label="放大查看 · 图 2 · 看右侧外部测试集，NetSolP 漏判了 219 个正例，也把 3,238 个负例判成正例。这两列放在一起，正好解释了高召回率和较低精确率为何会同时出现。"><img src="/portfolio/reader/figures/protsolm.webp" alt="看右侧外部测试集，NetSolP 漏判了 219 个正例，也把 3,238 个负例判成正例。这两列放在一起，正好解释了高召回率和较低精确率为何会同时出现。" width="2020" height="740" loading="lazy" decoding="async"><span aria-hidden="true">⤢ 放大查看</span></a></div><figcaption><strong>图 2</strong> 看右侧外部测试集，NetSolP 漏判了 219 个正例，也把 3,238 个负例判成正例。这两列放在一起，正好解释了高召回率和较低精确率为何会同时出现。<a class="figureCredit" target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2406.19744v1#page=6">arXiv v1 ↗</a></figcaption></figure>
 <p>NetSolP 那一行更能说明问题。它在外部测试上的召回率达到 0.943，精确率却只有 0.527。作为参照，整套外部测试数据里本来就有大约一半是正例。图二可以看出，在论文使用的判断阈值下，这个模型倾向于把很多样本判为可溶，因此漏掉的正例也就比较少。</p>
 <p>再看同一行的 ROC 曲线下面积，NetSolP 达到了 0.695，在这一列很有竞争力。这两件事可以同时发生。假设把每个蛋白的分数从高到低排成一列，在其中画条线，线以上都判为正例。把线往下挪，能捞回更多正例，也会带进来更多负例。整列分数的顺序却没有变化。衡量排序能力的指标和某条分界线上的召回率，回答的本来就是两个问题。</p>
 </section>

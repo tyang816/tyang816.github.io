@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=20"><script defer src="/portfolio/reader/reader12.js?v=20"></script></head>
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=23"><script defer src="/portfolio/reader/reader12.js?v=23"></script></head>
 <body class="reading12 prose12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=4">博客</a>
 <span class="spacer"></span><span class="readPercent" aria-label="阅读进度">0%</span><a class="language" hreflang="en" href="/blogs/protlgn/">EN</a><button id="night12" type="button" aria-label="切换主题">☾</button></div>
@@ -32,6 +32,7 @@
 
 <h2 id="part-4">当纵轴换成相关系数</h2>
 <p>读到后面，图的纵轴从实验读数换成了斯皮尔曼秩相关系数。两套系统可以给出相差很远的分数，只要对每一对样本的先后顺序判断一致，就能有很高的秩相关。这里考察的是一整批实测样本的排序，里面包括许多不会出现在代表性成功案例里的记录。</p>
+<figure class="paperOriginal" id="paper-figure"><div class="originalGrid"><a href="/portfolio/reader/figures/protlgn.webp" class="seeOriginal" target="_blank" rel="noopener" aria-label="放大查看 · 图 4 · 气泡图对照推理效率和模型大小。环形图里，每个实验都把 ProtLGN 在该实验中的相关系数定为 100%。"><img src="/portfolio/reader/figures/protlgn.webp" alt="气泡图对照推理效率和模型大小。环形图里，每个实验都把 ProtLGN 在该实验中的相关系数定为 100%。" width="1750" height="1949" loading="lazy" decoding="async"><span aria-hidden="true">⤢ 放大查看</span></a></div><figcaption><strong>图 4</strong> 气泡图对照推理效率和模型大小。环形图里，每个实验都把 ProtLGN 在该实验中的相关系数定为 100%。<a class="figureCredit" target="_blank" rel="noopener noreferrer" href="https://www.biorxiv.org/content/10.1101/2023.11.05.565665v1">bioRxiv v1 ↗</a></figcaption></figure>
 <p>图四有一组比较把相关系数换算成相对值，以 ProtLGN 为百分之百。这样画很容易看出其他方法落在哪一边，却需要配合原始表格才能读出相关性到底有多强。举个假想的例子，从 0.10 变成 0.12，和从 0.50 变成 0.60，按相对变化画出来会一样高。于是图上那条百分之百的参考线，完全可能和完美预测相距很远。</p>
 <p>论文也考察了多个位置同时发生变化的样本。这里尤其要留意实验前已经掌握过哪些信息。若一组组合来自先前就有过测量记录的集合，那么得到的结果只能回答在这些已知条件下会发生什么。它不能估计任意组合里有多大比例会改善。即使某个组合超过了起点，也还要另算一个各项独立作用时的预期，才能讨论其中多少变化来自彼此之间的相互影响。</p>
 

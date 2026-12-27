@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=20"><script defer src="/portfolio/reader/reader12.js?v=20"></script></head>
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=23"><script defer src="/portfolio/reader/reader12.js?v=23"></script></head>
 <body class="reading12 prose12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=2">博客</a>
 <span class="spacer"></span><span class="readPercent" aria-label="阅读进度">0%</span><a class="language" hreflang="en" href="/blogs/deepseek/">EN</a><button id="night12" type="button" aria-label="切换主题">☾</button></div>
@@ -20,6 +20,7 @@
 
 <h2 id="part-3">记住一段尚未写完的回答，要花多少钱</h2>
 <p>注意力缓存里存着先前位置对应的键和值。写下一个词元时，模型可以直接查阅这些信息，省去把整段前文反复投影的工作。想象一块加速卡同时服务许多场对话。此刻真正新生成的文字可能很少，每一场尚未结束的对话却都在占用显存。</p>
+<figure class="paperOriginal" id="paper-figure"><div class="originalGrid"><a href="/portfolio/reader/figures/deepseek.png" class="seeOriginal" target="_blank" rel="noopener" aria-label="放大查看 · 图 3 · 这幅图来自综述引用的 DeepSeek-V2 技术报告。斜纹标出了推理时要缓存的部分。右图画出了压缩后的键值表示，实际推理还要保留单独的位置键。"><img src="/portfolio/reader/figures/deepseek.png" alt="这幅图来自综述引用的 DeepSeek-V2 技术报告。斜纹标出了推理时要缓存的部分。右图画出了压缩后的键值表示，实际推理还要保留单独的位置键。" width="1955" height="549" loading="lazy" decoding="async"><span aria-hidden="true">⤢ 放大查看</span></a></div><figcaption><strong>图 3</strong> 这幅图来自综述引用的 DeepSeek-V2 技术报告。斜纹标出了推理时要缓存的部分。右图画出了压缩后的键值表示，实际推理还要保留单独的位置键。<a class="figureCredit" target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2405.04434v5#page=7">DeepSeek-V2 · arXiv v5 ↗</a><a class="figureCredit" target="_blank" rel="noopener noreferrer" href="https://synbioj.cip.com.cn/CN/10.12211/2096-8280.2025-041">综述图表 ↗</a></figcaption></figure>
 <p>V2 技术报告里的多头潜在注意力，把相当一部分需要保留的信息压进一份共享的低维表示里，并为位置信息另作安排。这样一来，过去每个位置需要长期保存的记录就能变小。以 DeepSeek 67B 为参照，V2 报告的键值缓存占用下降了百分之九十三点三，同时最大生成吞吐量达到参照的 5.76 倍。</p>
 <p>这两个数各有自己的单位。假如缓存原来占一百份内存，现在只需要六点七份，模型权重、中间计算结果和其他请求依旧要有地方安放。报告里的吞吐量来自一套完整的推理配置。直接把百分之六点七倒过来算，当然能得到一个很漂亮的倍数，却很难拿它解释用户实际多快收到了一份回答。</p>
 

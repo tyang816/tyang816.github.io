@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=20"><script defer src="/portfolio/reader/reader12.js?v=20"></script></head>
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=23"><script defer src="/portfolio/reader/reader12.js?v=23"></script></head>
 <body class="reading12 prose12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=3">博客</a>
 <span class="spacer"></span><span class="readPercent" aria-label="阅读进度">0%</span><a class="language" hreflang="en" href="/blogs/srpm-sol/">EN</a><button id="night12" type="button" aria-label="切换主题">☾</button></div>
@@ -13,6 +13,7 @@
 <p>这篇解读依据<a href="https://pubmed.ncbi.nlm.nih.gov/40811309/">论文公开摘要</a>、作者在仓库发布的<a href="https://github.com/winnebeauty/SRPM-SOL/blob/master/img/model.png">模型图</a>和<a href="https://github.com/winnebeauty/SRPM-SOL/blob/master/img/PaperResults.png">表 II 原图</a>。本文只讨论这些公开材料，未涵盖 IEEE 正文。摘要介绍了按结构置信度分层的实验，公开表格给出了两个数据集的总体成绩。下面会把两类结果分开读，尤其要看清哪些结论可以从表中直接算出来。</p>
 <h2 id="part-2">同一份结构，沿着两条路进了模型</h2>
 <p>预测溶解度的模型在这里做一道二分类题，判断蛋白在数据集里的标签是可溶还是不可溶。有趣的地方在于，它的一项输入本身就是另一个模型给出的预测。于是，一条蛋白被判错了，可能是局部结构预测得不准，分类器又过于相信它。也可能结构预测得相当准，这些结构信息对区分标签却没多少帮助。</p>
+<figure class="paperOriginal" id="paper-figure"><div class="originalGrid"><a href="/portfolio/reader/figures/srpm-sol.png" class="seeOriginal" target="_blank" rel="noopener" aria-label="放大查看 · 模型结构图 · 作者仓库中的结构图。左上角的结构信息分了两路，一路编码为词元，另一路提取二级结构和置信度等特征。"><img src="/portfolio/reader/figures/srpm-sol.png" alt="作者仓库中的结构图。左上角的结构信息分了两路，一路编码为词元，另一路提取二级结构和置信度等特征。" width="2666" height="1370" loading="lazy" decoding="async"><span aria-hidden="true">⤢ 放大查看</span></a></div><figcaption><strong>模型结构图</strong> 作者仓库中的结构图。左上角的结构信息分了两路，一路编码为词元，另一路提取二级结构和置信度等特征。<a class="figureCredit" target="_blank" rel="noopener noreferrer" href="https://github.com/winnebeauty/SRPM-SOL/blob/master/img/model.png">SRPM-Sol · GitHub ↗</a></figcaption></figure>
 <p>顺着模型图里从结构出发的箭头走，会看到两条路。其中一条把局部几何形状压缩成离散编码，交给预训练的 ESM3。另一条带来了二级结构、溶剂可及表面积，以及结构预测的置信度。氨基酸序列有自己的编码，序列长度和平均疏水性也有一条单独的支路。到了分类端，自注意力和动态卷积共同处理这些表示，最后输出二分类结果。</p>
 <p>这张图有个容易忽略的细节。某个残基周围的几何形状，和它有多少表面积暴露在溶剂中，都可能来自同一份坐标。如果某段坐标不够可靠，误差就可能同时出现在两种描述里。即使两路信息给出一致的信号，也很难把它当成两次相互独立的观测。</p>
 <p>图里同时列出了整条蛋白的平均置信度和逐残基置信度。想象两条平均分相同的蛋白，一条只有短短一段预测得很差，其他地方都很可靠，另一条则从头到尾都只有中等把握。取平均会抹去这个区别。保留每个位置的分数，让分类器有机会分别处理这两种情况。至于它训练完以后到底用了多少这类信息，还需要单独的对照才能判断。</p>

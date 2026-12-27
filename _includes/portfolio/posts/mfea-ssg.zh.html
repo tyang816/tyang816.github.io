@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=20"><script defer src="/portfolio/reader/reader12.js?v=20"></script></head>
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=23"><script defer src="/portfolio/reader/reader12.js?v=23"></script></head>
 <body class="reading12 prose12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=2">博客</a>
 <span class="spacer"></span><span class="readPercent" aria-label="阅读进度">0%</span><a class="language" hreflang="en" href="/blogs/mfea-ssg/">EN</a><button id="night12" type="button" aria-label="切换主题">☾</button></div>
@@ -28,6 +28,7 @@
 <p>这三行也能解释为什么我不愿意把原始分数直接平均。一道题的数字还在个位，另一道已经上万。即使我们觉得每道题同样重要，后者也会在平均数里占据压倒性的分量。把比较留在每个任务内部，才有可能分清一种方法究竟在许多题上都有进步，还是只在数字尺度很大的一道题上占了优势。</p>
 <h2 id="part-5">少算十八倍，整个项目能快多少？</h2>
 <p>论文表一用一组代表性配置估算了浮点运算量。教师模型约为十九亿两千万次，学生约为一亿零六百万次，前者大约是后者的十八倍。图五另外给出了用对数坐标绘制的运行时间比较。两项检查指向同一个方向，但前一项数的是运算，后一项看的才是实际经过的时间。</p>
+<figure class="paperOriginal" id="paper-figure"><div class="originalGrid"><a href="/portfolio/reader/figures/mfea-ssg.webp" class="seeOriginal" target="_blank" rel="noopener" aria-label="放大查看 · 图 5 · 每对柱子都在比较教师和学生模型的运行时间。纵轴用了对数刻度，九项任务都只对生成器计时。"><img src="/portfolio/reader/figures/mfea-ssg.webp" alt="每对柱子都在比较教师和学生模型的运行时间。纵轴用了对数刻度，九项任务都只对生成器计时。" width="1940" height="1114" loading="lazy" decoding="async"><span aria-hidden="true">⤢ 放大查看</span></a></div><figcaption><strong>图 5</strong> 每对柱子都在比较教师和学生模型的运行时间。纵轴用了对数刻度，九项任务都只对生成器计时。<a class="figureCredit" target="_blank" rel="noopener noreferrer" href="https://openrepository.aut.ac.nz/items/0679e5f1-60cb-4b88-976c-4649369ed803">IEEE TEVC · 接收稿 ↗</a></figcaption></figure>
 <p>举个假想的例子。一次搜索花了九十分钟等待模拟器，又花了十分钟让生成器提出候选。即使后面这十分钟能免费缩短到原来的十八分之一，整个项目仍然要九十多分钟。要是模拟器很便宜，每次又需要生成很多候选，这笔账就完全不同了。模型自身计算量的下降幅度，不能原封不动地套到整个优化循环上。</p>
 <p>最后一节关于绿色荧光蛋白的应用，也很适合用来练习看数字的单位。研究用到的是一批已有的荧光测量记录。表七和表八同时列出了生成结果与留出记录的重合数量、阳性率和平均实验分数。单点变化的比较中，论文提出的方法报告了八十一个重合项，阳性率为 71.4%。表里并没有记录每种方法都重新做了五千次湿实验。生成了多少条样本，手里又有多少真实观察结果，需要分开理解。</p>
 <p>要是讨论把这项工作放到另一个问题上，我会带上三个数字。昂贵的目标函数总共能调用多少次？搜索进行到什么时候，第一次找到了足够好的答案？在实际经过的时间里，生成器又占了多大比例？论文给了我们几种分开检查这些问题的办法。下一位研究者最在意哪张图，取决于真正让他付出代价的是哪一笔开销。</p>

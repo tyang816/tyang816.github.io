@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=20"><script defer src="/portfolio/reader/reader12.js?v=20"></script></head>
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=23"><script defer src="/portfolio/reader/reader12.js?v=23"></script></head>
 <body class="reading12 prose12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=2">博客</a>
 <span class="spacer"></span><span class="readPercent" aria-label="阅读进度">0%</span><a class="language" hreflang="en" href="/blogs/protattba/">EN</a><button id="night12" type="button" aria-label="切换主题">☾</button></div>
@@ -17,6 +17,7 @@
 <p>于是同一批预测可以从几个不同的角度看。均方根误差对偏得特别远的预测很敏感。秩相关看先后次序，测量值并列时，能恢复的次序本身就有限。皮尔逊相关看线性关系，哪怕模型把变化幅度普遍放大了一倍，也可以得到很高的相关性。论文把这些指标并排列了出来，最有意思的几处比较里，它们给出的排名恰好不同。</p>
 <h2 id="part-3">只看序列，模型究竟知道些什么</h2>
 <p>ProtAttBA 读入相互作用双方的序列，分别考察参照状态和变化后的状态。预训练蛋白质语言模型为每个位置提供带有上下文信息的向量。进入有标签的训练阶段后，这一部分参数就固定下来。接下来的模块负责学习，知道了一个伙伴的信息，应该怎样重新理解另一个伙伴的特征。图 1 里两个方向的交叉注意力就用在这里。</p>
+<figure class="paperOriginal" id="paper-figure"><div class="originalGrid"><a href="/portfolio/reader/figures/protattba.webp" class="seeOriginal" target="_blank" rel="noopener" aria-label="放大查看 · 图 2 · 在同一套数据内比较三根柱子。换上参数量相近的多层感知机，有助于分清注意力机制和参数量各自的影响。"><img src="/portfolio/reader/figures/protattba.webp" alt="在同一套数据内比较三根柱子。换上参数量相近的多层感知机，有助于分清注意力机制和参数量各自的影响。" width="1940" height="1461" loading="lazy" decoding="async"><span aria-hidden="true">⤢ 放大查看</span></a></div><figcaption><strong>图 2</strong> 在同一套数据内比较三根柱子。换上参数量相近的多层感知机，有助于分清注意力机制和参数量各自的影响。<a class="figureCredit" target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12371331/#btaf446-F2">Bioinformatics 2025 ↗</a></figcaption></figure>
 <p>只看序列，准确地说是预测时不用提供眼前这对复合物的三维坐标。语言模型已经从大量蛋白质中学到了规律，后面的预测模块还见过实验测得的变化量。拿它同完全没看过这类实验标签的方法比较，双方能够利用的信息有差别。读榜单之前先把各自能看到什么写下来，后面许多差距就容易理解了。</p>
 <p>图 2 追问的是交叉注意力值不值得留。作者先直接去掉注意力层，又用参数量相近的多层感知机替代它。两种改动都会让论文报告的评测成绩下降。我尤其看重第二个对照，直接拿掉一层网络也会减少容量，换一个大小接近的模块，能排除一部分参数量变化带来的影响。至于模型学到的权重是不是对应真实的空间接触，还要另找证据。</p>
 <h2 id="part-4">只换结构来源，排名就变了</h2>

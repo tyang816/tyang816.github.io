@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=20"><script defer src="/portfolio/reader/reader12.js?v=20"></script></head>
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=23"><script defer src="/portfolio/reader/reader12.js?v=23"></script></head>
 <body class="reading12 prose12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/">博客</a>
 <span class="spacer"></span><span class="readPercent" aria-label="阅读进度">0%</span><a class="language" hreflang="en" href="/blogs/abground/">EN</a><button id="night12" type="button" aria-label="切换主题">☾</button></div>
@@ -13,6 +13,7 @@
 <p>两批样品各自算出一个百分比，很容易让人想比较一下，看看性能下降了几个点。想想一支在原实验里就失败了的抗体，它根本没机会出现在复测名单里。新设计只要通过计算筛选就有可能入选。光是进名单之前已经过了几道关，就足以改变我们对两个数字的预期。</p>
 <h2 id="part-2">124 个设计里，哪些算复现了？</h2>
 <p>读图 1a 时，可以找找那些下面有亲和力数值、上面却带问号的格子。有些文章给了最好的亲和力，找不到一共试过多少个候选。第一次就找到了很好的分子，和试了许多才找到一个，最后写进摘要的那句“最优亲和力达到多少”可以一字不差。</p>
+<figure class="paperOriginal" id="paper-figure"><div class="originalGrid"><a href="/portfolio/reader/figures/abground.webp" class="seeOriginal" target="_blank" rel="noopener" aria-label="放大查看 · 图 1 · 问号标出了没有报告候选总数的研究。图 c 的每一条线都连接同一支抗体在原论文和独立复测中的亲和力，共 46 对。"><img src="/portfolio/reader/figures/abground.webp" alt="问号标出了没有报告候选总数的研究。图 c 的每一条线都连接同一支抗体在原论文和独立复测中的亲和力，共 46 对。" width="1950" height="1596" loading="lazy" decoding="async"><span aria-hidden="true">⤢ 放大查看</span></a></div><figcaption><strong>图 1</strong> 问号标出了没有报告候选总数的研究。图 c 的每一条线都连接同一支抗体在原论文和独立复测中的亲和力，共 46 对。<a class="figureCredit" target="_blank" rel="noopener noreferrer" href="https://www.biorxiv.org/content/10.64898/2026.11.30.770269v1">bioRxiv ↗</a></figcaption></figure>
 <p>这一轮的分母很宽。选出来的 124 个设计里，46 个能拟合出平衡解离常数 KD，比例为 37.1%。通常这个值越小，结合越紧。分母里包含了纯化不成功、试剂受限而无法完成定量评估的样品。假如把另外 78 个直接当作阴性加入训练集，模型就得为一部分其实还没有答案的记录负责。</p>
 <p>再看分子。能拟合出数值的 46 个样品里，有 21 个在初筛中也出现了非特异性信号。有的样品对其他对象的响应甚至超过了对目标的响应。做一道减法，剩下 25 个没有这项警示。它们当中有多少个亲和力和原论文接近？这就得拿着样品编号，把两张表逐行对起来了。</p>
 <p>补充图 1 和图 2 最好连着翻。只看前一页，BHRF1 这组相当亮眼，12 个样品就有 11 个能定量。再翻一页，刚才那 11 个里有 10 个带着非特异性信号。两个图的数字完全一致，读完第二张图，恐怕很少有人还愿意只凭第一页的比例给这组打高分。</p>

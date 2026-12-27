@@ -5,6 +5,11 @@
   const zh = document.documentElement.lang === "zh-CN";
   const labelsZH = {
     "Overall": "总体",
+    "Structure & MSA": "结构与进化",
+    "Single sequence & Structure": "序列与结构",
+    "Single sequence, Structure & Function annotations": "序列、结构与功能标注",
+    "Single sequence": "单序列",
+    "Structure": "结构",
     "Activity": "活性",
     "Binding": "结合",
     "Expression": "表达",
@@ -60,6 +65,8 @@
     metric: "spearman",
     hiddenTypes: new Set(),
     page: 1,
+    extended: false,
+    compare: "",
   };
   const PAGE_SIZE = 10;
 
@@ -72,12 +79,104 @@
       "'": "&#39;",
     }[c]));
 
+  // Table 36 pairs 71 configurations. Tables 17–19 report a model
+  // comparison; only the VenusREM2 ensemble has the paired rows of Table 18.
+  const tr = (en, cn) => zh ? cn : en;
+  const pgGroups = [
+    {id: "function", label: tr("Function", "功能"), keys: ["activity","binding","expression","organismal","stability"]},
+    {id: "taxon", label: tr("Taxon", "物种类群"), keys: ["human","other_eukaryote","prokaryote","virus"]},
+    {id: "msa", label: tr("MSA depth", "MSA 深度"), keys: ["msa_low","msa_medium","msa_high"]},
+    {id: "mutation", label: tr("Mutation depth", "突变深度"), keys: ["depth_1","depth_2","depth_3","depth_4","depth_5"]}
+  ];
+  const pgGroup = () => state.dataset === "proteingym" && state.metric === "spearman"
+    ? pgGroups.find(g => g.keys.includes(state.category)) : null;
+  const stratified = () => Boolean(pgGroup() && pgGroup().id !== "function");
+  const pgModels = () => state.extended ? DATA.officialProteinGym.concat(DATA.pgExtra) : DATA.officialProteinGym;
+  const pgBins = group => group.keys.map(id => {
+    const label = datasetOf().boardCategories.find(c => c.id === id).label;
+    const short = {msa_low:tr("Low","低"),msa_medium:tr("Medium","中"),msa_high:tr("High","高"),
+      depth_1:"1",depth_2:"2",depth_3:"3",depth_4:"4",depth_5:"5+"};
+    return {id, label:short[id] || local(label)};
+  });
+  const pgCategory = id => local(DATA.datasets[0].boardCategories.find(c => c.id === id).label);
+  const pgSort = () => state.boardDataset === "proteingym" && pgGroup() ? state.category : "overall";
+
+  function drawProfile() {
+    const root = document.getElementById("figureChart");
+    const group = pgGroup(), key = state.category, bins = pgBins(group);
+    const entries = pgModels(), main = entries[0];
+    const peers = entries.slice(1).sort((a,b) => b.scores[key] - a.scores[key]);
+    const peer = peers.find(p => p.model === state.compare) || peers[0];
+    const hasRaw = Object.hasOwn(DATA.pgEnsembleRaw, key);
+    const rank = entries.filter(r => r.scores[key] > main.scores[key]).length + 1;
+    const summary = hasRaw ? tr("Raw ","校正前 ")+fmt(DATA.pgEnsembleRaw[key])+
+      " → "+fmt(main.scores[key])+" ("+fmtDelta(main.scores[key] - DATA.pgEnsembleRaw[key])+")"
+      : tr("Spearman ","秩相关 ")+fmt(main.scores[key]);
+    const ref = tr("Compare with", "对照模型");
+    const detail = {
+      taxon:tr("The four groups follow the ProteinGym taxon labels.", "按 ProteinGym 的四类来源生物分组。"),
+      msa:tr("MSA depth is Neff/L. Low < 1, medium 1 to < 100, high ≥ 100.", "MSA 深度用 Neff/L 衡量。低档小于 1，中档从 1 到不足 100，高档为 100 及以上。"),
+      mutation:tr("Depth counts substitutions in each variant. 5+ means at least five. Table 19 reports one score per model and bin.", "突变深度指每个变体的氨基酸替换数，5+ 表示至少五处。表 19 给出各模型在每组的得分。")
+    };
+    const paper = "https://arxiv.org/pdf/2609.34654v2#page=";
+    const source = n => '<a href="'+paper+(n===17?28:29)+'" target="_blank" rel="noopener">'+tr("Table ", "表 ")+n+' ↗</a>';
+    const sources = hasRaw ? source(17)+" · "+source(18) : source(19);
+    const label = group.label + " · " + bins.find(b=>b.id===key).label;
+    document.getElementById("figureTitle").textContent = "Spearman · " + label;
+    const track = (row,cls) => '<span class="p23line '+cls+'"><i style="width:'+Math.max(0,row/.8*100)+'%"></i><b>'+fmt(row)+'</b></span>';
+    const legend = (title,cls) => '<span class="'+cls+'"><i></i>'+esc(title)+'</span>';
+    const rows = bins.map(bin => {
+      const id=bin.id;
+      const values = [bin.label, "VenusREM2 "+fmt(main.scores[id])];
+      if (hasRaw) values.push(tr("Raw ","校正前 ")+fmt(DATA.pgEnsembleRaw[id]));
+      values.push(peer.model+" "+fmt(peer.scores[id]));
+      return '<button class="p23bin" type="button" data-bin="'+id+'" aria-pressed="'+(id===key)+
+        '" aria-label="'+esc(values.join(", "))+'">'+
+        '<strong>'+esc(bin.label)+'</strong><span class="p23tracks">'+
+        track(main.scores[id],"p23venus")+(hasRaw?track(DATA.pgEnsembleRaw[id],"p23raw"):"")+
+        track(peer.scores[id],"p23peer")+'</span></button>';
+    }).join("");
+    root.innerHTML =
+      '<div class="p23summary" aria-live="polite"><strong>VenusREM2 · '+esc(summary)+'</strong><span>'+
+      tr("Rank ","排名 ")+rank+' / '+entries.length+'</span></div>'+
+      '<label class="p23compare">'+ref+'<select id="compareModel" aria-label="'+ref+'">'+
+      '<option value="">'+tr("Best baseline in selected group","所选组的最高分对照")+'</option>'+
+      peers.map(p=>'<option'+(p.model===state.compare?' selected':'')+' value="'+esc(p.model)+'">'+esc(p.model)+'</option>').join("")+
+      '</select><span class="p23difference" aria-live="polite">'+
+      esc(tr("VenusREM2 vs. ","VenusREM2 相比 ")+peer.model)+" · "+fmtDelta(main.scores[key]-peer.scores[key])+
+      '</span></label><div class="p23legend">'+legend("VenusREM2","p23venus")+
+      (hasRaw?legend(tr("Same ensemble · raw","同一集成模型 · 校正前"),"p23raw"):"")+
+      legend(peer.model,"p23peer")+'</div><div class="p23list">'+rows+'</div>';
+    root.querySelector("#compareModel").onchange = e => {
+      state.compare=e.target.value;
+      drawProfile();
+      syncUrl();
+      root.querySelector("#compareModel").focus({preventScroll:true});
+    };
+    root.querySelectorAll("[data-bin]").forEach(button => button.onclick = () => {
+      selectCategory(button.dataset.bin);
+      root.querySelector('[data-bin="'+state.category+'"]').focus({preventScroll:true});
+    });
+    document.getElementById("figureNote").innerHTML = esc(detail[group.id])+" "+
+      tr("Select a row to rank the table below. ","点击任意一行，下方榜单将按该组得分排序。")+
+      sources+' · '+
+      '<a href="'+DATA.pgSource+'" target="_blank" rel="noopener">ProteinGym CSV ↗</a>';
+  }
+
+  function selectCategory(id) {
+    state.category = id;
+    state.metric = "spearman";
+    state.page = 1;
+    if (pgGroup()) state.boardDataset = "proteingym";
+    render();
+  }
+
   const datasetOf = () => DATA.datasets.find((d) => d.id === state.dataset) || DATA.datasets[0];
   const boardDatasetOf = () => DATA.datasets.find((d) => d.id === state.boardDataset) || DATA.datasets[0];
   const boardCategoriesOf = () => boardDatasetOf().boardCategories || boardDatasetOf().categories;
   const metricLabel = () => DATA.metrics.find((m) => m.id === state.metric)?.label || state.metric;
   const categoryLabel = () =>
-    datasetOf().categories.find((c) => c.id === state.category)?.label || state.category;
+    (datasetOf().boardCategories || datasetOf().categories).find((c) => c.id === state.category)?.label || state.category;
 
   const typesFor = () => {
     const seen = new Map();
@@ -106,7 +205,7 @@
     if (!DATA.datasets.some((d) => d.id === state.boardDataset)) state.boardDataset = "proteingym";
     if (!DATA.metrics.some(m => m.id === state.metric)) state.metric = "spearman";
     if (state.metric !== "spearman") state.category = "overall";
-    const cats = datasetOf().categories;
+    const cats = datasetOf().boardCategories || datasetOf().categories;
     if (!cats.some((c) => c.id === state.category)) state.category = "overall";
   };
 
@@ -141,10 +240,10 @@
   };
 
   const tableRows = () => {
-    const rows = state.boardDataset === "proteingym" ? DATA.officialProteinGym : DATA.configs;
+    const rows = state.boardDataset === "proteingym" ? pgModels() : DATA.configs;
     return [...rows].sort((a, b) => {
-      const av = tableScore(a, "overall");
-      const bv = tableScore(b, "overall");
+      const av = tableScore(a, pgSort());
+      const bv = tableScore(b, pgSort());
       return (bv == null ? -Infinity : bv) - (av == null ? -Infinity : av);
     });
   };
@@ -183,7 +282,36 @@
 
     const catWrap = document.getElementById("categoryControl");
     catWrap.hidden = state.metric !== "spearman";
-    renderSeg(document.getElementById("categorySeg"), datasetOf().categories, state.category);
+    const head = document.getElementById("categorySeg");
+    const group = pgGroup();
+    const pg = state.dataset === "proteingym";
+    if (pg) {
+      const options = [{id:"overall",label:"Overall"},...pgGroups.map(g=>({id:g.keys[0],label:g.label}))];
+      renderSeg(head,options,group ? group.keys[0] : "overall");
+    } else {
+      renderSeg(head,datasetOf().categories,state.category);
+    }
+    const bins = document.getElementById("binControl");
+    bins.hidden = !group;
+    renderSeg(document.getElementById("binSeg"),group ? pgBins(group):[],state.category);
+    document.getElementById("binLabel").textContent = group?.label || "";
+    const profile = stratified();
+    document.getElementById("typeFilters").closest(".control").hidden = profile;
+    document.getElementById("scopeControl").hidden = !profile;
+    const scope = [
+      {id:"paper",label:tr("Paper · 24","论文 · 24")},
+      {id:"all",label:tr("All · 98","全部 · 98")}
+    ];
+    for (const id of ["scopeSeg", "scopeBoard"]) renderSeg(document.getElementById(id),scope,state.extended ? "all":"paper");
+    document.getElementById("scopeBoard").parentNode.hidden = state.boardDataset !== "proteingym";
+    const intro = document.querySelector("#gains .board-intro");
+    intro.textContent = profile
+      ? tr("Compare VenusREM2 with a published model across groups. The default comparison uses the strongest baseline in the selected group. Switch to All for 74 more models from ProteinGym.",
+        "默认与所选组里得分最高的对照模型比较。可以固定一个模型跨组查看，也可以选“全部”，再加入 ProteinGym 的 74 个模型。")
+      : intro.dataset.original;
+    document.querySelector("#gains .figure-card").setAttribute("aria-label", profile
+      ? tr("ProteinGym scores by group","ProteinGym 分组得分") : tr("Raw versus harness scatter plot","校正前后得分散点图"));
+
     renderSeg(document.getElementById("metricSeg"), DATA.metrics, state.metric);
 
     document.getElementById("typeFilters").innerHTML = typesFor()
@@ -211,6 +339,7 @@
   };
 
   const renderChart = (rows) => {
+    if (stratified()) return drawProfile();
     const points = rows
       .map((r) => {
         const raw = rawOf(r);
@@ -441,14 +570,16 @@
 
   const renderTable = (rows) => {
     const table = document.getElementById("board");
-    const cats = boardCategoriesOf();
+    const cats = [...boardCategoriesOf()];
+    const sortBy = pgSort();
+    if (sortBy !== "overall") cats.unshift(cats.splice(cats.findIndex(c=>c.id===sortBy),1)[0]);
     const cols = [
       { key: "rank", label: "#", klass: "col-rank" },
       { key: "model", label: "Model", klass: "col-model" },
       ...cats.map((c) => ({
         key: c.id,
         label: c.label,
-        klass: c.id === "overall" ? "col-mean" : "col-num",
+        klass: c.id === sortBy ? "col-mean" : "col-num",
       })),
     ];
     const best = {};
@@ -465,7 +596,7 @@
           .map((c) => {
             const v = tableScore(r, c.id);
             const isBest = v != null && v === best[c.id];
-            const klass = c.id === "overall" ? "col-mean" : "col-num";
+            const klass = c.id === sortBy ? "col-mean" : "col-num";
             return `<td class="${klass}${isBest ? " best" : ""}">${fmt(v)}</td>`;
           })
           .join("");
@@ -483,6 +614,11 @@
     const extra = state.metric === "spearman" ? categoryLabel() : metricLabel();
     document.getElementById("caption").textContent =
       zh ? `${ds.label} · ${ds.assays} 组实验 · ${local(extra)} · ${rows.length} 种模型配置` : `${ds.label} · ${ds.assays} assays · ${extra} · ${rows.length} models`;
+    if (stratified()) {
+      document.getElementById("caption").textContent = "ProteinGym · " + pgModels().length + tr(" models · "," 个模型 · ") +
+        (state.extended ? tr("97 official entries + VenusREM2","官网 97 个模型与 VenusREM2")
+          : tr("23 paper baselines + VenusREM2","论文中的 23 个对照模型与 VenusREM2"));
+    }
     const boardDs = boardDatasetOf();
     const board = tableRows();
     const note =
@@ -491,7 +627,11 @@
         : `${boardDs.label} original scores across all categories, compared with VenusREM2.`;
     document.getElementById("tableCaption").textContent = zh
       ? `${boardDs.label} · ${board.length} 个模型 · ${state.boardDataset === "proteingym" ? "各类别得分，星号标出 VenusREM2" : "比较原始得分与 VenusREM2"}`
-      : `${note} ${board.length} models.`;
+      : note + " " + board.length + " models.";
+    if (pgSort() !== "overall" || (state.extended && state.boardDataset==="proteingym")) {
+      const text = tr(" models · ranked by "," 个模型 · 排序依据 ")+pgCategory(pgSort());
+      document.getElementById("tableCaption").textContent = "ProteinGym · " + board.length + text;
+    }
   };
 
   // Only carry chart state across languages, never unrelated query parameters.
@@ -501,7 +641,7 @@
     const target = new URL(language.href);
     const args = new URLSearchParams(location.search);
     target.search = "";
-    for (const key of ["dataset", "board", "metric", "category", "page", "hide"]) {
+    for (const key of ["dataset", "board", "metric", "category", "page", "hide", "scope", "compare"]) {
       if (args.has(key)) target.searchParams.set(key, args.get(key));
     }
     target.hash = location.hash;
@@ -516,11 +656,15 @@
     url.searchParams.set("metric", state.metric);
     url.searchParams.set("category", state.category);
     url.searchParams.delete("view");
+    if (state.extended) url.searchParams.set("scope","all");
+    else url.searchParams.delete("scope");
+    if (stratified() && state.compare) url.searchParams.set("compare",state.compare);
+    else url.searchParams.delete("compare");
     if (state.page > 1) url.searchParams.set("page", String(state.page));
     else url.searchParams.delete("page");
     if (state.hiddenTypes.size) url.searchParams.set("hide", [...state.hiddenTypes].join(","));
     else url.searchParams.delete("hide");
-    history.replaceState(null, "", url);
+    try { history.replaceState(null, "", url); } catch { /* Some file previews disallow history changes. */ }
     syncLanguage();
   };
 
@@ -547,7 +691,7 @@
   const render = () => {
     ensureState();
     renderControls();
-    const rows = sortRows(currentRows());
+    const rows = stratified() ? [] : sortRows(currentRows());
     const board = tableRows();
     if (state.page > pageCount(board)) state.page = pageCount(board);
     if (state.page < 1) state.page = 1;
@@ -561,6 +705,8 @@
   const readUrl = () => {
     const q = new URLSearchParams(location.search);
     state.hiddenTypes = new Set((q.get("hide") || "").split(",").filter(id => TYPE_ORDER.includes(id)));
+    state.extended = q.get("scope")==="all";
+    state.compare = pgModels().slice(1).find(r=>r.model===q.get("compare"))?.model || "";
     if (q.get("dataset")) state.dataset = q.get("dataset");
     if (q.get("board")) state.boardDataset = q.get("board");
     else if (q.get("dataset")) state.boardDataset = q.get("dataset");
@@ -577,11 +723,14 @@
   };
 
   document.addEventListener("DOMContentLoaded", () => {
+    const intro = document.querySelector("#gains .board-intro");
+    intro.dataset.original = intro.textContent;
     readUrl();
     ensureState();
 
     bindSeg(document.getElementById("datasetSeg"), (btn) => {
       state.dataset = btn.dataset.id;
+      state.page = 1;
       state.hiddenTypes.clear();
       state.category = "overall";
       state.metric = "spearman";
@@ -592,13 +741,20 @@
       state.page = 1;
       render();
     });
-    bindSeg(document.getElementById("categorySeg"), (btn) => {
-      state.category = btn.dataset.id;
-      state.metric = "spearman";
-      render();
-    });
+    for (const id of ["categorySeg","binSeg"]) {
+      bindSeg(document.getElementById(id), btn => selectCategory(btn.dataset.id));
+    }
+    for (const id of ["scopeSeg","scopeBoard"]) {
+      bindSeg(document.getElementById(id), btn => {
+        state.extended = btn.dataset.id === "all";
+        state.page = 1;
+        if (!pgModels().some(row=>row.model===state.compare)) state.compare = "";
+        render();
+      });
+    }
     bindSeg(document.getElementById("metricSeg"), (btn) => {
       state.metric = btn.dataset.id;
+      state.page = 1;
       if (state.metric !== "spearman") state.category = "overall";
       render();
     });
@@ -622,7 +778,7 @@
       new ResizeObserver(() => {
         if (box.clientWidth !== lastWidth) {
           lastWidth = box.clientWidth;
-          renderChart(sortRows(currentRows()));
+          renderChart(stratified() ? [] : sortRows(currentRows()));
         }
       }).observe(box);
     }

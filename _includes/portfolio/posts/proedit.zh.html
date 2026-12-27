@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=20"><script defer src="/portfolio/reader/reader12.js?v=20"></script></head>
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=23"><script defer src="/portfolio/reader/reader12.js?v=23"></script></head>
 <body class="reading12 prose12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=4">博客</a>
 <span class="spacer"></span><span class="readPercent" aria-label="阅读进度">0%</span><a class="language" hreflang="en" href="/blogs/proedit/">EN</a><button id="night12" type="button" aria-label="切换主题">☾</button></div>
@@ -26,6 +26,7 @@
 <p>表 2 还列了两项有监督评测。以非病毒蛋白的 GB1 任务为例，大模型的成绩从 0.17 变成 0.24，小模型却从 0.15 变成 0.13。即使只看这一道题，选哪一对模型来比较，也会改变结论的方向。多一种评测方式有助于检验结论的适用范围，可每侧各一道题，仍然很难判断换到其他有监督任务时会有多大波动。</p>
 <h2 id="part-5">一张图能证明模型忘了吗？</h2>
 <p>图 4 把两千个样本的内部表示投影到二维平面上。编辑之后，两组点看起来混得更开了。把高维信息放进一张平面图，必然要舍弃不少细节。纸面上几乎重叠的两个点，放回原来的空间，依然可能很容易区分。图能帮助我们观察表示发生了变化，至于受测行为具体改变了多少，还是得看任务本身的成绩。</p>
+<figure class="paperOriginal" id="paper-figure"><div class="originalGrid"><a href="/portfolio/reader/figures/proedit.webp" class="seeOriginal" target="_blank" rel="noopener" aria-label="放大查看 · 图 4b · 两幅 UMAP 图把同一批样本在两个模型里的表示投影到平面上。两组点的重叠程度变了，仅凭这张投影还不能断定模型已经遗忘。"><img src="/portfolio/reader/figures/proedit.webp" alt="两幅 UMAP 图把同一批样本在两个模型里的表示投影到平面上。两组点的重叠程度变了，仅凭这张投影还不能断定模型已经遗忘。" width="1940" height="708" loading="lazy" decoding="async"><span aria-hidden="true">⤢ 放大查看</span></a></div><figcaption><strong>图 4b</strong> 两幅 UMAP 图把同一批样本在两个模型里的表示投影到平面上。两组点的重叠程度变了，仅凭这张投影还不能断定模型已经遗忘。<a class="figureCredit" target="_blank" rel="noopener noreferrer" href="https://www.biorxiv.org/content/10.1101/2024.10.02.616274v1">bioRxiv v1 ↗</a></figcaption></figure>
 <p>图 6 和附录 A.3 量的是模型参数改动的大小。一个参数变化很大，对某些预测的影响可能很有限。另一个参数只动了一点，却可能给其他预测带来明显变化。参数改动的距离和模型还保留多少知识之间，没有一条现成的换算关系。所以我会把这些观察和模型版本、评测日期以及具体考题一起记录下来。</p>
 <p>评测的独立性也值得追问。论文第 3.2 节把 ProteinGym 上的相关系数列在决定何时停止训练的参考信号里。做安全评估时，我还希望能明确看到，哪些观测参与了这些决定，哪些评测从头到尾都留在模型选择过程之外。分清这两部分，才容易判断一个在熟悉的测量上成立的结果，换成新数据后能否站住。</p>
 <p>我对这组证据的理解是，大模型在论文指定的测试上表现出有选择的排序能力下降，在对照组中付出的平均代价较小。小模型两边的得失就没那么理想。这对判断两个具体模型的行为很有价值。涉及实际部署时，还要独立审查预期用途、残余风险和出错后果。表里的相关系数都没有直接测量这些后果。</p>

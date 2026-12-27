@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=20"><script defer src="/portfolio/reader/reader12.js?v=20"></script><script defer src="/portfolio/reader/assets/js/project-tabs.js"></script></head>
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=23"><script defer src="/portfolio/reader/reader12.js?v=23"></script><script defer src="/portfolio/reader/assets/js/project-tabs.js"></script></head>
 <body class="reading12 prose12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=4">博客</a>
 <span class="spacer"></span><span class="readPercent" aria-label="阅读进度">0%</span><a class="language" hreflang="en" href="/blogs/medchatzh/">EN</a><button id="night12" type="button" aria-label="切换主题">☾</button></div>
@@ -71,6 +71,7 @@
 
 <h2 id="part-4">谁来决定什么算一条好回答</h2>
 <p>医疗部分最初有七百多万条候选指令。我们剔除含电话号码等个人信息的记录，统一列表的编号格式，又用三千条人工排序的偏好数据调整奖励模型，丢掉分数低于 0.5 的样本。这些处理常被合写成“数据清洗”。把一个带括号的数字改成统一的序号，改动的是几个字符。把整条回答筛掉，改变的却是今后模型还有没有机会见到这类表达。</p>
+<figure class="paperOriginal" id="paper-figure"><div class="originalGrid"><a href="/portfolio/reader/figures/medchatzh.png" class="seeOriginal" target="_blank" rel="noopener" aria-label="放大查看 · 图 2 · 每条辐射线代表 webMedQA 中的一类问题。沿线向外读，距离圆心越远，说明奖励模型给这类回答的分数越高。"><img src="/portfolio/reader/figures/medchatzh.png" alt="每条辐射线代表 webMedQA 中的一类问题。沿线向外读，距离圆心越远，说明奖励模型给这类回答的分数越高。" width="1904" height="1523" loading="lazy" decoding="async"><span aria-hidden="true">⤢ 放大查看</span></a></div><figcaption><strong>图 2</strong> 每条辐射线代表 webMedQA 中的一类问题。沿线向外读，距离圆心越远，说明奖励模型给这类回答的分数越高。<a class="figureCredit" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/j.compbiomed.2024.108290">MedChatZH · 作者稿 ↗</a></figcaption></figure>
 <p>论文还用奖励模型给最终生成的回答打分。复读同一句话、写到一半突然停住，或者没有回应提问，这些现象用词语重合度很难描述，换个评判者确实有用。这里也藏着一个值得留心的联系。训练材料经过什么样的偏好筛选，评测时又拿什么样的偏好打分，两者有相通之处。如果都喜欢同一种讲解风格，分数提高便说明模型很会学习这种风格。要独立判断医学内容，则需要另一套标准和评审者。</p>
 <p>我更看重修订稿图三里那个范围很小的对照。底座已经具备一般对话能力，再加入筛过的医疗指令，自动指标有所提高。这为保留医疗对话提供了证据。读中医古籍单独贡献了多少，按奖励分挑样本比随机抽取同样多的样本好多少，换一个底座还会不会有类似变化，这一次对照都没能拆开回答。</p>
 

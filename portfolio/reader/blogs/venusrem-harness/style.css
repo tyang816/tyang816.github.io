@@ -726,3 +726,47 @@ td.best { font-weight: 700; }
   .brand-name { font-size: 14px; }
   .brand-tag { font-size: 11px; }
 }
+
+/* ProteinGym strata use published scores, separate from the paired trials. */
+#gains .controls,#leaderboard .controls{min-width:0}
+#gains .control,#leaderboard .control{min-width:0;max-width:100%}
+#gains .seg,#leaderboard .seg{max-width:100%;flex-wrap:wrap}
+#gains .seg button,#leaderboard .seg button{flex:1 0 auto}
+#gains #binSeg button{min-width:38px}
+#gains .p23summary,#gains .p23legend,#gains .p23compare{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;font:500 14px/1.5 var(--sans);color:var(--ink)}
+#gains .p23summary{justify-content:space-between;padding:11px 14px;background:var(--surface-2);border-left:4px solid #2878b5}
+#gains .p23summary strong{font-weight:650;font-variant-numeric:tabular-nums}
+#gains .p23compare{margin:16px 0 12px}
+#gains #compareModel{font:500 14px var(--sans);border:1px solid var(--line-2);border-radius:0;max-width:100%}
+#gains .p23legend{margin:14px 0;color:var(--ink);font-size:13px}
+#gains .p23legend span{display:inline-flex;align-items:center;gap:6px}
+#gains .p23legend i{height:10px;width:10px;background:var(--tone)}
+#gains .p23venus{--tone:#225aab}
+#gains .p23peer{--tone:#118575}
+#gains .p23raw{--tone:#94acc9}
+#gains .p23list{display:grid;gap:4px;margin:8px 0 16px}
+#gains .p23bin{cursor:pointer;text-align:left;background:transparent;font:500 14px/1.35 var(--sans);color:var(--ink);border:1px solid transparent;width:100%;display:grid;grid-template-columns:minmax(96px,16%) minmax(0,1fr);align-items:center;gap:10px;padding:10px 12px}
+#gains .p23bin:hover{background:var(--surface-2)}
+#gains .p23bin[aria-pressed=true]{background:var(--surface-2);border-color:var(--line-2)}
+#gains .p23tracks{display:grid;gap:4px}
+#gains .p23line{display:grid;grid-template-columns:1fr 56px;align-items:center;gap:10px}
+#gains .p23line i{height:11px;background:var(--tone)}
+#gains .p23line b{font:600 14px/1 var(--mono);text-align:right}
+#gains :is(button,select):focus-visible{outline:2px solid #2878b5;outline-offset:-2px}
+@media(max-width:650px){
+  #gains .control-row,#leaderboard .control-row{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  #gains .seg button,#leaderboard .seg button{padding:6px 7px;font-size:12px;min-height:33px;outline:1px solid var(--line)}
+  #gains .p23summary,#gains .p23legend,#gains .p23compare{font-size:12px;gap:6px 12px}
+  #gains .p23bin{font-size:12px;grid-template-columns:69px minmax(0,1fr);gap:4px;padding:10px 5px}
+  #gains .p23line{grid-template-columns:1fr 39px;gap:3px}
+  #gains .p23line b{font-size:12px}
+}
+
+#gains .p23difference{font-size:13px;font-weight:600;color:var(--ink-2);overflow-wrap:anywhere}
+#gains .p23compare{row-gap:9px}
+#gains .p23legend{overflow-wrap:anywhere}
+#gains .p23legend i{flex-shrink:0}
+@media(max-width:650px){
+  #gains #figureTitle{font-size:21px;line-height:1.23}
+  #gains .p23difference{font-size:12px}
+}

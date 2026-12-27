@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=20"><script defer src="/portfolio/reader/reader12.js?v=20"></script></head>
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=23"><script defer src="/portfolio/reader/reader12.js?v=23"></script></head>
 <body class="reading12 prose12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/">博客</a>
 <span class="spacer"></span><span class="readPercent" aria-label="阅读进度">0%</span><a class="language" hreflang="en" href="/blogs/virobench/">EN</a><button id="night12" type="button" aria-label="切换主题">☾</button></div>
@@ -18,6 +18,7 @@
 <p>模型自己也有一张时间表。把下游分类器的训练和测试样本按日期分开，可以明确这个阶段的时间边界。至于底下的基础模型，预训练时读过哪些资料、资料截至哪一天，各家情况都有差异。要说某条测试记录从来没被整个系统见过，还得把这段经历单独查清楚。</p>
 <h2 id="part-3">一次八百条的人工核对</h2>
 <p>两项分类问题里，有一项要判断数据库里记录的宿主大类。原始资料里的说法多达 8170 种，有常用名、学名，也有描述样本来源的短语。作者借助语言模型把这些文字整理成八类。平时大家习惯看模型拿到多少分，这次值得先看看给考卷写参考答案的模型，有多少次和人判断得一样。</p>
+<figure class="paperOriginal" id="paper-figure"><div class="originalGrid"><a href="/portfolio/reader/figures/virobench.webp" class="seeOriginal" target="_blank" rel="noopener" aria-label="放大查看 · 图 3 · 柱子统计了自动标注模型给出的置信度。标签到底分得对不对，还要看另一项人工核对。"><img src="/portfolio/reader/figures/virobench.webp" alt="柱子统计了自动标注模型给出的置信度。标签到底分得对不对，还要看另一项人工核对。" width="1940" height="685" loading="lazy" decoding="async"><span aria-hidden="true">⤢ 放大查看</span></a></div><figcaption><strong>图 3</strong> 柱子统计了自动标注模型给出的置信度。标签到底分得对不对，还要看另一项人工核对。<a class="figureCredit" target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2605.25388v1#page=12">arXiv v1 ↗</a></figcaption></figure>
 <p>表 8 给了很具体的回答。团队从最后的八个类别中各随机抽出一百条，人工核对原始描述，再和自动标注结果比较。最初使用的标注模型在这八百条上的一致率为 96.25%，换算下来是 770 条。专门收纳其他或不确定描述的那一类，一致率为 85%。总共三十条没对上，光这一类就贡献了十五条。</p>
 <p>再看百分比旁边的样本量。全库里最小的类只有 820 条，最大的类有 19426 条，到了人工核对环节，两边都占一百个名额。这么抽，数量少的类也能有充分的检查机会。要从全库随手抽一条，落到各类的概率却很不一样。把 96.25% 直接说成全库任意一条记录准确的概率，就跳过了这层差别。</p>
 <p>还有一个更基础的问题。人工核对能判断一段来源描述照着分类规则该放在哪一格。哪怕两个人对这段文字的理解完全一致，原始记录本身交代了多少事实，依然取决于当初留下了什么信息。后来分类器和标签对得有多准，也要放在这层限制下理解。</p>

@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=20"><script defer src="/portfolio/reader/reader12.js?v=20"></script><script defer src="/portfolio/reader/assets/js/project-tabs.js"></script></head>
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=23"><script defer src="/portfolio/reader/reader12.js?v=23"></script><script defer src="/portfolio/reader/assets/js/project-tabs.js"></script></head>
 <body class="reading12 prose12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=3">博客</a>
 <span class="spacer"></span><span class="readPercent" aria-label="阅读进度">0%</span><a class="language" hreflang="en" href="/blogs/venusvaccine/">EN</a><button id="night12" type="button" aria-label="切换主题">☾</button></div>
@@ -75,6 +75,7 @@
 
 <h2 id="part-5">六个跨来源的比较</h2>
 <p>用三组数据中的一组训练，再分别到另外两组上测试，一共有六个带方向的组合。图三按测试的数据来源安排各个小图。先在同一幅图里比较不同颜色，可以固定测试对象，只改变模型先前见过的数据。跨过小图去比，连测试对象也跟着变了。</p>
+<figure class="paperOriginal" id="paper-figure"><div class="originalGrid"><a href="/portfolio/reader/figures/venusvaccine.webp" class="seeOriginal" target="_blank" rel="noopener" aria-label="放大查看 · 图 3 · 每一列固定一组测试数据。柱子的颜色标明训练数据来自哪一组，上排看 AUC，下排看召回率。"><img src="/portfolio/reader/figures/venusvaccine.webp" alt="每一列固定一组测试数据。柱子的颜色标明训练数据来自哪一组，上排看 AUC，下排看召回率。" width="2019" height="596" loading="lazy" decoding="async"><span aria-hidden="true">⤢ 放大查看</span></a></div><figcaption><strong>图 3</strong> 每一列固定一组测试数据。柱子的颜色标明训练数据来自哪一组，上排看 AUC，下排看召回率。<a class="figureCredit" target="_blank" rel="noopener noreferrer" href="https://proceedings.iclr.cc/paper_files/paper/2025/file/a9e8e05221b60d4161a26a00a8fd6c78-Paper-Conference.pdf#page=6">ICLR 2025 ↗</a></figcaption></figure>
 <p>论文观察到，来源规模较大的那组训练出来的模型总体上迁移得更好，肿瘤组相对困难。一个很诱人的解释是样本量。可样本的组成、阴性标签的来历也一起发生了变化。要把这几种解释拆开，可以问一句，在训练条数相同的情况下，原来的顺序还能保留多少？另外，四个只有在线服务的工具无法在同样的划分下重新训练，因此没参加这轮比较。图三比表一少了几个名字，是有意为之。</p>
 
 <h2 id="part-6">今天我会怎么给图写说明</h2>

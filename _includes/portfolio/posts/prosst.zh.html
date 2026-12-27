@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusrem-harness/style.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/venus-study.css"><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=20"><script defer src="/portfolio/reader/reader12.js?v=20"></script><script defer src="/portfolio/reader/assets/js/venus-study.js"></script></head>
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusrem-harness/style.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/venus-study.css"><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=23"><script defer src="/portfolio/reader/reader12.js?v=23"></script><script defer src="/portfolio/reader/assets/js/venus-study.js"></script></head>
 <body class="reading12 board12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=3">博客</a>
 <span class="spacer"></span><span class="readPercent" aria-label="阅读进度">0%</span><a class="language" hreflang="en" href="/blogs/prosst/">EN</a><button id="night12" type="button" aria-label="切换主题">☾</button></div>
@@ -74,6 +74,7 @@
 <section class="post-section" id="attention">
   <h2>有了两串词，模型该怎么读？</h2>
   <p>在 ProSST 里，一个位置既有氨基酸身份，也有结构词。想象在读一句话，我们有时想知道这个词和前面哪个词有关，有时想知道它处在什么位置。把所有信息先加起来再算一个分数，读者就很难知道哪种联系起了作用。</p>
+<figure class="paperOriginal" id="paper-figure"><div class="originalGrid"><a href="/portfolio/reader/figures/prosst.webp" class="seeOriginal" target="_blank" rel="noopener" aria-label="放大查看 · 图 3 · 验证集困惑度随训练步数的变化。左图比较不同大小的结构词表，右图比较移除不同注意力项的结果。"><img src="/portfolio/reader/figures/prosst.webp" alt="验证集困惑度随训练步数的变化。左图比较不同大小的结构词表，右图比较移除不同注意力项的结果。" width="1950" height="840" loading="lazy" decoding="async"><span aria-hidden="true">⤢ 放大查看</span></a></div><figcaption><strong>图 3</strong> 验证集困惑度随训练步数的变化。左图比较不同大小的结构词表，右图比较移除不同注意力项的结果。<a class="figureCredit" target="_blank" rel="noopener noreferrer" href="https://proceedings.neurips.cc/paper_files/paper/2024/file/3ed57b293db0aab7cc30c44f45262348-Paper-Conference.pdf#page=9">NeurIPS 2024 ↗</a></figcaption></figure>
   <p>我们把残基、结构和相对位置之间的几类联系拆开计算。这就是标题里的解耦注意力。表 4 每次拿掉其中一部分，再看哪些任务受影响。</p>
   
 

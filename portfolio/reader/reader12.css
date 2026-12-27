@@ -201,3 +201,26 @@ button,select{cursor:pointer}button{font:inherit}a:focus-visible,button:focus-vi
  #reading .tagline12 time{font-size:12px}
  #reading .tagline12 .readtime20{margin-left:auto}
 }
+
+/* Source illustrations sit beside the existing interactive results. */
+#reading figure.paperOriginal{display:block;max-width:100%;margin:1.8em auto;padding:0;scroll-margin-top:122px}
+#reading .originalGrid{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
+#reading .seeOriginal{display:flex;align-items:center;position:relative;min-width:0;cursor:zoom-in;border:1px solid var(--line);background:white;padding:10px;text-decoration:none}
+#reading .seeOriginal img{display:block;width:100%;max-width:100%;height:auto;max-height:min(580px,68vh);margin:auto;object-fit:contain;box-shadow:none;border:none;background:#fff}
+#reading .seeOriginal span{position:absolute;right:6px;bottom:6px;background:var(--bg);border:1px solid var(--line);padding:4px 8px;font:500 12px/1.4 var(--sans);color:var(--blue);opacity:0}
+#reading .seeOriginal:is(:hover,:focus-visible) span{opacity:1}
+#reading .seeOriginal:is(:hover,:focus-visible){border-color:var(--blue)}
+#reading .paperOriginal figcaption{display:block;margin:10px 0 0;font:400 14px/1.65 var(--sans);text-align:left;color:var(--ink-2)}
+#reading .paperOriginal figcaption strong{color:var(--ink);margin-right:6px;font-weight:700}
+#reading .figureCredit{display:inline-block;max-width:100%;margin-inline-start:8px;font-size:13px;color:var(--blue);overflow-wrap:anywhere}
+#zoom12.originalZoom img{cursor:zoom-in}
+#zoom12.originalZoom.fullSize img{max-width:none;max-height:none;cursor:zoom-out}
+#zoom12.originalZoom{overscroll-behavior:contain}
+#zoom12.originalZoom button{z-index:1;cursor:pointer}
+#zoom12 .zoomToggle{top:auto;bottom:2vh;width:auto;padding:0 12px;font:600 14px/1 var(--sans)}
+#zoom12 .zoomToggle[hidden]{display:none}
+@media(max-width:580px){
+ #reading .originalGrid{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}
+ #reading .seeOriginal{padding:5px}
+ #reading .paperOriginal figcaption{font-size:13px}
+}

@@ -74,6 +74,37 @@ async function prerender(browser, slug, zh) {
   });
   await page.setViewportSize({ width: 360, height: 800 });
   await checkFigure();
+  if (scatter) {
+    const select = (seg, id) => page.locator("#" + seg + " [data-id='" + id + "']").click();
+    const chosen = page.locator(".p23bin[aria-pressed=true]");
+    await select("categorySeg", "msa_low");
+    assert.equal(await page.locator("#compareModel option:not([value=''])").count(), 23, rel);
+    assert.equal(await chosen.locator(".p23raw b").textContent(), "0.498", rel);
+    assert.equal(await chosen.locator(".p23venus b").textContent(), "0.553", rel);
+    await select("binSeg", "msa_high");
+    assert.equal(await chosen.locator(".p23raw b").textContent(), "0.612", rel);
+    await select("categorySeg", "human");
+    assert.equal(await page.locator(".p23bin").count(), 4, rel);
+    await page.locator(".p23bin[data-bin=virus]").click();
+    assert.equal(await chosen.locator(".p23venus b").textContent(), "0.540", rel);
+    await select("categorySeg", "depth_1");
+    assert.equal(await page.locator(".p23bin").count(), 5, rel);
+    assert.equal(await page.locator(".p23bin .p23raw").count(), 0, rel);
+    await select("binSeg", "depth_2");
+    assert.match(await page.locator(".p23difference").textContent(), /\+0\.059$/, rel);
+    await select("scopeSeg", "all");
+    assert.equal(await page.locator("#compareModel option:not([value=''])").count(), 97, rel);
+    assert.match(await page.locator(".p23difference").textContent(), /\+0\.039$/, rel);
+    await select("binSeg", "depth_5");
+    assert.equal(await page.locator("#board tbody tr").first().locator("td").nth(2).textContent(), "0.473", rel);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), rel);
+    await select("scopeSeg", "paper");
+    await select("categorySeg", "activity");
+    await checkFigure();
+    await select("categorySeg", "overall");
+    await checkFigure();
+    assert.equal(await marks.count(), 71, rel);
+  }
   // Switch each dataset or task through the same controls readers use.
   let previous = await page.locator("#figureTitle").textContent();
   for (let i = 1; i < await controls.count(); i++) {

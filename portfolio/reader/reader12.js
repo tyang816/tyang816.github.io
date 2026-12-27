@@ -42,7 +42,43 @@ const tick=()=>{
 addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(tick)}},{passive:true})
 addEventListener('resize',tick);addEventListener('load',tick);tick()
 const z=q('#zoom12')
-z.onclick=()=>z.close()
+const zoomToggle=document.createElement('button')
+zoomToggle.type='button'
+zoomToggle.className='zoomToggle'
+zoomToggle.hidden=true
+z.append(zoomToggle)
+function sizeLabel(){
+ const large=z.classList.contains('fullSize')
+ zoomToggle.textContent=large?(cn?'适应屏幕':'Fit image'):(cn?'原始大小':'Actual size')
+ zoomToggle.setAttribute('aria-pressed',String(large))
+}
+z.onclick=e=>{
+ if(z.classList.contains('originalZoom')&&(e.target===zoomToggle||e.target.tagName==='IMG')){
+  const img=z.querySelector('img'),box=img.getBoundingClientRect()
+  const x=e.target===img?(e.clientX-box.left)/box.width:.5
+  const y=e.target===img?(e.clientY-box.top)/box.height:.5
+  if(z.classList.toggle('fullSize')){
+   z.scrollLeft=x*img.clientWidth-z.clientWidth/2
+   z.scrollTop=y*img.clientHeight-z.clientHeight/2
+  }
+  sizeLabel()
+ }else z.close()
+}
+z.addEventListener('close',()=>{
+ z.classList.remove('originalZoom','fullSize')
+ zoomToggle.hidden=true
+})
+all('a.seeOriginal').forEach(link=>link.addEventListener('click',e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||typeof z.showModal!=='function')return
+ e.preventDefault()
+ const img=z.querySelector('img')
+ img.src=link.querySelector('img').src
+ img.alt=link.querySelector('img').alt
+ z.classList.add('originalZoom')
+ zoomToggle.hidden=false
+ sizeLabel()
+ z.showModal()
+}))
 all('.plain img').forEach((img,i)=>{
  if(img.closest('a'))return
  const address=img.src

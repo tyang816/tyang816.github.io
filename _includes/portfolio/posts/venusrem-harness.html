@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusrem-harness/style.css"><noscript><link rel="stylesheet" href="/portfolio/reader/assets/css/benchmark-static.css"></noscript><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=20"><script defer src="/portfolio/reader/reader12.js?v=20"></script><script defer src="/portfolio/reader/blogs/venusrem-harness/data.js"></script><script defer src="/portfolio/reader/blogs/venusrem-harness/app.js"></script></head>
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusrem-harness/style.css?v=23"><noscript><link rel="stylesheet" href="/portfolio/reader/assets/css/benchmark-static.css"></noscript><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=23"><script defer src="/portfolio/reader/reader12.js?v=23"></script><script defer src="/portfolio/reader/blogs/venusrem-harness/data.js?v=23"></script><script defer src="/portfolio/reader/blogs/venusrem-harness/app.js?v=23"></script></head>
 <body class="reading12 board12"><a class="skip12" href="#reading">Skip to article</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/blogs/">Blogs</a>
 <span class="spacer"></span><span class="readPercent" aria-label="Reading progress">0%</span><a class="language" hreflang="zh" href="/zh/blogs/venusrem-harness/">中文</a><button id="night12" type="button" aria-label="Toggle theme">☾</button></div>
@@ -66,6 +66,14 @@
           </div>
         </div>
         <div class="control-row">
+          <div class="control" id="binControl" hidden>
+            <label id="binLabel"></label>
+            <div class="seg" id="binSeg"></div>
+          </div>
+          <div class="control" id="scopeControl" hidden>
+            <label>Compare</label>
+            <div class="seg" id="scopeSeg"></div>
+          </div>
           <div class="control">
             <label>Modality</label>
             <div class="type-filters" id="typeFilters"></div>
@@ -96,6 +104,10 @@
           <div class="control">
             <label>Dataset</label>
             <div class="seg" id="datasetSegBoard"></div>
+          </div>
+          <div class="control" id="boardCompare">
+            <label>Compare</label>
+            <div class="seg" id="scopeBoard"></div>
           </div>
         </div>
       </div>
@@ -128,6 +140,8 @@
       <section class="post-section" id="results">
         <h2>What the three boards show</h2>
         <p>Among the official <a href="https://proteingym.org/" target="_blank" rel="noopener">ProteinGym</a> baselines in Figure 3, VenusREM2 is first in all five functional categories and in every taxon, MSA-depth, and mutation-depth split. The uncalibrated six-member ProSST ensemble scores 0.524. The harness raises that score to 0.556.</p>
+<figure class="paperOriginal" id="paper-figure"><div class="originalGrid"><a href="/portfolio/reader/figures/venusrem-harness.webp" class="seeOriginal" target="_blank" rel="noopener" aria-label="Enlarge · Figure 3 · Hatched segments show how much VenusREM2 gained over the strongest official baseline in each category. Read the last two groups separately for MSA depth and the number of substitutions per variant."><img src="/portfolio/reader/figures/venusrem-harness.webp" alt="Hatched segments show how much VenusREM2 gained over the strongest official baseline in each category. Read the last two groups separately for MSA depth and the number of substitutions per variant." width="1949" height="943" loading="lazy" decoding="async"><span aria-hidden="true">⤢ Enlarge</span></a></div><figcaption><strong>Figure 3</strong> Hatched segments show how much VenusREM2 gained over the strongest official baseline in each category. Read the last two groups separately for MSA depth and the number of substitutions per variant.<a class="figureCredit" target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2609.34654v2#page=5">arXiv v2 ↗</a></figcaption></figure>
+<p>Why does Figure 3 show a gain of 0.059 for double substitutions? Table 19 keeps one entry per model series. VenusREM2 scores 0.473 and the runner-up, AIDO Protein-RAG, scores 0.414. Switch from Paper to All above and ProSST (K=1024) enters the comparison at 0.434. The lead narrows to 0.039 because the comparison set changed. The predictions stayed the same.</p>
         <p><a href="https://doi.org/10.1016/j.apsb.2025.03.028" target="_blank" rel="noopener">VenusMutHub</a> gives us a different ranking. Inverse-folding models lead after calibration, with ProteinMPNN v_48_020 at 0.271 assay-macro Spearman. <a href="#virohub">VenusViroHub</a> uses a hierarchical average across a separate collection of assays. Its highest reported score is 0.320. Immune-escape assays stay near zero for every model.</p>
         <p>I would read the small distance between two pairs of numbers before reading the rank. In Figure 3, the best official baseline in the comparison scored 0.518. Our 0.556 is 0.038 higher. Now keep the same six checkpoints on both sides of the comparison. The gap narrows to 0.032, from 0.524 to 0.556. The first difference measures progress against a published result. The second one is closer to the question we set out to answer about what changed around a frozen model.</p>
   <p>That distinction matters for the scatter plot as well. Each dot represents a checkpoint paired with a scoring method. The same model family can contribute several dots. A dot above the diagonal means that its <em>aggregate</em> Spearman correlation went up on that board. Even if every dot clears the line, there can still be individual assays where the ordering got worse. Counting the dots tells us how widely the improvement travels across the configurations we tried. It gives no estimate of the probability of success on a new protein.</p>

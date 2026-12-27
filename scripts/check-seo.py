@@ -104,6 +104,15 @@ def check(root):
             for img in xp('//meta[@property="og:image"]/@content'):
                 if urlsplit(img).netloc == urlsplit(loc).netloc:
                     local(root, img)
+            for figure in xp('//figure[@id="paper-figure"]'):
+                images = figure.xpath('.//img')
+                assert images and figure.xpath('./figcaption/a[starts-with(@href,"https://")]'), loc
+                for image in images:
+                    src = image.get('src', '')
+                    assert src.startswith('/portfolio/reader/figures/'), (loc, src)
+                    assert image.get('alt') and image.getparent().get('href') == src, (loc, src)
+                    assert local(root, src).stat().st_size > 0, (loc, src)
+                    counts['article images'] += 1
             if match[1] in ('venusrem-harness', 'venusx'):
                 assert xp('//table[@id="board"]/thead//th') and xp('//table[@id="board"]/tbody/tr'), loc
                 # The fallback CSS hides both plots and controls. It must be inert with JS.
