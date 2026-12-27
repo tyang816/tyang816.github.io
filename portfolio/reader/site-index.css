@@ -1,0 +1,42 @@
+#reading .siteIndex .indexShortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.3rem;
+  font: 600 .96rem/1.65 var(--sans);
+}
+
+#reading .siteIndex .indexList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  column-gap: 2rem;
+  padding: 0;
+  margin: .75rem 0 2.25rem;
+  list-style: none;
+}
+
+#reading .siteIndex .indexList li {
+  display: flex;
+  align-items: baseline;
+  gap: .65rem;
+  margin: 0;
+  padding: .65rem 0;
+  border-bottom: 1px solid var(--line);
+  font: 400 .95rem/1.55 var(--sans);
+}
+
+#reading .siteIndex .indexList a {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+#reading .siteIndex .indexList a:is(:focus-visible, :hover) {
+  color: var(--blue);
+  text-decoration: underline;
+}
+
+#reading .siteIndex time {
+  font: 400 .82rem/1.4 var(--mono);
+  color: var(--muted);
+}
+
+#reading .siteIndex h3[id] { scroll-margin-top: 8rem; }

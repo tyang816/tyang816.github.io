@@ -1,0 +1,8 @@
+{% comment %} Use actual pages. Embedded boards and legacy redirects have no separate entry. {% endcomment %}
+{% assign pages_by_url = site.pages | sort: 'url' %}
+{% for target in pages_by_url %}
+  {% if target.sitemap == false or target.redirect_to or target.robots contains "noindex" %}{% continue %}{% endif %}
+  {% if target.alt_url or target.section == 'leaderboard' or target.layout contains 'pixel-' %}
+    {% include sitemap-entry.xml item=target %}
+  {% endif %}
+{% endfor %}

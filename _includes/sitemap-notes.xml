@@ -1,0 +1,4 @@
+{% for note in site.posts %}
+  {% if note.sitemap == false or note.redirect_to or note.robots contains "noindex" %}{% continue %}{% endif %}
+  {% include sitemap-entry.xml item=note %}
+{% endfor %}

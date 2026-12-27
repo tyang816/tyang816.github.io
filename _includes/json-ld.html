@@ -137,7 +137,7 @@
       "alternateName": {{ site.author.name_zh | default: "谭扬" | jsonify }},
       "url": "{{ seo_url }}/",
       "image": {{ site.author.avatar | absolute_url | jsonify }},
-      "jobTitle": "PhD Student",
+      "jobTitle": "PhD Candidate",
       "email": {{ site.author.email | jsonify }},
       "affiliation": [
         {
@@ -153,7 +153,8 @@
       "knowsAbout": {{ site.keywords | jsonify }}
     },
     {
-      "@type": {% if page.note_cat %}["WebPage", "CollectionPage"]{% elsif page.project == "tcm" and page.tcm_item_id == nil %}["WebPage", "CollectionPage"]{% else %}"WebPage"{% endif %},
+      "@type": {% if page.layout == "pixel-index" %}"ProfilePage"{% elsif page.note_cat or page.site_index or page.layout == "pixel-blogs" or page.layout == "pixel-notes" or page.layout == "pixel-community" or page.layout == "pixel-timeline" %}"CollectionPage"{% else %}"WebPage"{% endif %},
+      "keywords": {{ seo_keywords_text | jsonify }},
       "@id": "{{ canonical_url }}#webpage",
       "url": {{ canonical_url | jsonify }},
       "name": {{ ld_name | jsonify }},
@@ -161,10 +162,13 @@
       "isPartOf": { "@id": "{{ seo_url }}/#website" },
       {% if ld_blog and seo_project.paper %}
       "about": { "@id": {{ seo_project.paper | jsonify }} },
-      {% elsif is_post == false and seo_project == false %}
-      "about": { "@id": "{{ seo_url }}/#person" },
+      {% elsif page.layout == "pixel-index" %}
+      "mainEntity": { "@id": "{{ seo_url }}/#person" },
       {% endif %}
       "inLanguage": {{ page_lang | jsonify }}
+      {% unless ld_blog or is_post or page.layout == "pixel-index" or page.project == "tcm" %}
+      ,"breadcrumb": { "@id": "{{ canonical_url }}#breadcrumb" }
+      {% endunless %}
       {% if page.project == "tcm" %}
       ,"relatedLink": "https://github.com/tyang816/Awesome-TCM-LLM"
       {% endif %}
@@ -262,6 +266,7 @@
     }{% endif %}{% if ld_blog %},
     {
       "@type": "BlogPosting",
+      "keywords": {{ seo_keywords_text | jsonify }},
       "@id": "{{ canonical_url }}#blogposting",
       "url": {{ canonical_url | jsonify }},
       "mainEntityOfPage": { "@id": "{{ canonical_url }}#webpage" },
@@ -298,11 +303,13 @@
     }{% endif %}{% if is_post %},
     {
       "@type": "BlogPosting",
+      "keywords": {{ seo_keywords_text | jsonify }},
       "@id": "{{ canonical_url }}#blogposting",
       "mainEntityOfPage": { "@id": "{{ canonical_url }}#webpage" },
       "headline": {{ raw_title | jsonify }},
       "description": {{ ld_description | jsonify }},
       "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+      {% if page.last_modified_at %}"dateModified": {{ page.last_modified_at | date_to_xmlschema | jsonify }},{% endif %}
       "inLanguage": {{ page_lang | jsonify }},
       {% assign ld_sec = "" %}
       {% for c in page.categories %}
@@ -320,7 +327,6 @@
         {% endif %}
       {% endfor %}
       {% if ld_sec != "" %}"articleSection": {{ ld_sec | jsonify }},{% endif %}
-      {% if page.tags.size > 0 %}"keywords": {{ page.tags | join: ", " | jsonify }},{% endif %}
       "author": { "@id": "{{ seo_url }}/#person" },
       "publisher": { "@id": "{{ seo_url }}/#person" },
       "isPartOf": { "@id": "{{ seo_url }}/#website" },
@@ -352,7 +358,24 @@
         { "@type": "ListItem", "position": 4, "name": {{ raw_title | jsonify }} }{% else %},
         { "@type": "ListItem", "position": 3, "name": {{ raw_title | jsonify }} }{% endif %}
       ]
-    }{% endif %}
+    }{% endif %}{% unless ld_blog or is_post or page.layout == "pixel-index" or page.project == "tcm" %},
+    {
+      "@type": "BreadcrumbList",
+      "@id": "{{ canonical_url }}#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": {% if is_zh_ld %}"首页"{% else %}"Home"{% endif %}, "item": "{{ seo_url }}/{% if is_zh_ld %}zh/{% endif %}" },
+        {% assign crumb_position = 2 %}
+        {% if page.note_cat %}
+        { "@type": "ListItem", "position": 2, "name": {% if is_zh_ld %}"论文笔记"{% else %}"Paper Notes"{% endif %}, "item": "{{ seo_url }}/{% if is_zh_ld %}zh/{% endif %}notes/" },
+        {% assign crumb_position = 3 %}
+        {% elsif page.section == "leaderboard" %}
+        { "@type": "ListItem", "position": 2, "name": "Blogs", "item": "{{ seo_url }}/blogs/" },
+        { "@type": "ListItem", "position": 3, "name": {{ seo_project.name | jsonify }}, "item": "{{ seo_url }}/blogs/{{ page.project }}/" },
+        {% assign crumb_position = 4 %}
+        {% endif %}
+        { "@type": "ListItem", "position": {{ crumb_position }}, "name": {{ raw_title | jsonify }}, "item": {{ canonical_url | jsonify }} }
+      ]
+    }{% endunless %}
   ]
 }
 </script>

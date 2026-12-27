@@ -1,0 +1,45 @@
+name: Verify live site SEO
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-live-pages
+  cancel-in-progress: true
+
+jobs:
+  crawl:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            _posts
+            blogs
+            _pages
+      - name: Install HTML parser
+        run: python3 -m pip install 'lxml>=5,<7'
+      - name: Verify public HTTP responses, sitemap coverage and HTML links
+        run: |
+          set -eu
+          # Retry a fresh download once while the Pages cache rolls over.
+          for attempt in 1 2; do
+            mirror="$RUNNER_TEMP/site-$attempt"
+            if python3 scripts/crawl-site.py "$mirror" && python3 scripts/check-seo.py --source . --html-only "$mirror"; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 1 ]; then sleep 75; fi
+          done
+          exit 1

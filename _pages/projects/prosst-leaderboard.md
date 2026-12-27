@@ -10,13 +10,15 @@ redirect_from:
 - /projects/prosst/leaderboard/
 - /pub/prosst/leaderboard/
 - /project/prosst/leaderboard/
-description: ProSST on ProteinGym — model family, structure vocabulary sizes, and
-  relation to VenusREM.
+seo_title: "ProSST on ProteinGym | Substitution Leaderboard | Yang Tan"
+description: "Compare ProSST checkpoints by structure vocabulary size, see how they relate to VenusREM and follow the official ProteinGym substitution leaderboard."
+keywords: ["ProSST", "ProteinGym", "mutation effect prediction", "structure tokenization", "structure vocabulary"]
+last_modified_at: 2026-12-28
 ---
 
 <header class="project-hero">
   <p class="project-kicker">ProteinGym · Substitution</p>
-  <h1>Leaderboard context</h1>
+  <h1>ProSST on ProteinGym</h1>
   <p class="project-lede">
     Official rankings live on the ProteinGym site. This page summarizes which ProSST checkpoints to use and how they relate to the MSA-enhanced follow-up VenusREM.
   </p>

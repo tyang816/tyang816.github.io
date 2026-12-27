@@ -1,0 +1,64 @@
+{% assign index_root = '/' %}
+{% assign index_lang = 'en' %}
+{% if page.lang == 'zh-CN' %}
+  {% assign index_root = '/zh/' %}
+  {% assign index_lang = 'zh' %}
+{% endif %}
+{% assign index_pages = site.pages | where: 'lang', page.lang %}
+{% assign index_blogs = index_pages | where: 'section', 'overview' | sort: 'project' %}
+{% assign index_boards = site.pages | where: 'section', 'leaderboard' | sort: 'title' %}
+{% assign index_notes = site.posts | where: 'lang', page.lang | sort: 'date' | reverse %}
+{% assign index_categories = site.data.note_categories | map: 'id' %}
+<div class="siteIndex">
+  <h1>{{ page.title | escape }}</h1>
+  <nav class="indexShortcuts" aria-label="{% if index_lang == 'zh' %}主要栏目{% else %}Main sections{% endif %}">
+    <a href="{{ index_root | relative_url }}">{% if index_lang == 'zh' %}首页{% else %}Homepage{% endif %}</a>
+    <a href="{{ index_root | append: 'blogs/' | relative_url }}">{% if index_lang == 'zh' %}博客{% else %}Blogs{% endif %}</a>
+    <a href="{{ index_root | append: 'community/' | relative_url }}">{% if index_lang == 'zh' %}社区验证{% else %}Community{% endif %}</a>
+    <a href="{{ index_root | append: 'notes/' | relative_url }}">{% if index_lang == 'zh' %}论文笔记{% else %}Paper notes{% endif %}</a>
+    <a href="{{ index_root | append: 'timeline/' | relative_url }}">{% if index_lang == 'zh' %}人生时间线{% else %}Timeline{% endif %}</a>
+  </nav>
+
+  <h2 id="blogs">{% if index_lang == 'zh' %}研究博客{% else %}Research blogs{% endif %}</h2>
+  <ul class="indexList">
+    {% for article in index_blogs %}
+      {% if article.sitemap == false or article.redirect_to or article.robots contains "noindex" %}{% continue %}{% endif %}
+      {% assign article_meta = site.data.blog_seo[article.project] %}
+      {% assign title_key = 'title_' | append: index_lang %}
+      {% assign article_title = article_meta[title_key] | default: article.title | split: ' | ' | first %}
+      <li><a href="{{ article.url | relative_url | escape }}">{{ article_title | escape }}</a></li>
+    {% endfor %}
+  </ul>
+
+  <h2 id="leaderboards">{% if index_lang == 'zh' %}模型排行榜（英文）{% else %}Model leaderboards{% endif %}</h2>
+  <div class="indexShortcuts">
+    {% for board in index_boards %}
+      {% if board.sitemap == false or board.redirect_to or board.robots contains "noindex" %}{% continue %}{% endif %}
+      <a lang="en" hreflang="en" href="{{ board.url | relative_url | escape }}">{{ board.title | escape }}</a>
+    {% endfor %}
+  </div>
+
+  <h2 id="notes">{% if index_lang == 'zh' %}论文笔记{% else %}Paper notes{% endif %}</h2>
+  <nav class="indexShortcuts" aria-label="{% if index_lang == 'zh' %}跳到笔记分类{% else %}Jump to a note topic{% endif %}">
+    {% for code in index_categories %}
+      {% assign topic = site.data.note_categories | where: 'id', code | first %}
+      <a href="#notes-{{ code | downcase }}">{% if index_lang == 'zh' %}{{ topic.name_zh | escape }}{% else %}{{ topic.name | escape }}{% endif %}</a>
+    {% endfor %}
+  </nav>
+  {% for code in index_categories %}
+    {% assign topic = site.data.note_categories | where: 'id', code | first %}
+    {% assign slug = code | downcase %}
+    {% assign topic_notes = index_notes | where: 'categories', code %}
+    <h3 id="notes-{{ slug }}"><a href="{{ index_root | append: 'notes/' | append: slug | append: '/' | relative_url }}">{% if index_lang == 'zh' %}{{ topic.name_zh | escape }}{% else %}{{ topic.name | escape }}{% endif %}</a></h3>
+    <ul class="indexList">
+      {% for post in topic_notes %}
+        {% if post.sitemap == false or post.redirect_to or post.robots contains "noindex" %}{% continue %}{% endif %}
+        {% assign note_title = site.data.note_seo[post.permalink].title | default: post.title %}
+        <li>
+          <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y' }}</time>
+          <a href="{{ post.url | relative_url | escape }}">{{ note_title | strip_html | escape }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endfor %}
+</div>

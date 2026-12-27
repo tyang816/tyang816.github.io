@@ -138,10 +138,11 @@ function clearAll(){
 }
 function bind(){
  document.documentElement.lang=lang?'zh-CN':'en'
- document.title=one('.arcBanner h1').textContent+t(' · Yang Tan',' · 谭扬')
  theme()
  $('theme').onclick=()=>{dark=!dark;theme();if(isBlog)filter(true)}
- $('language').onclick=()=>{
+ $('language').onclick=event=>{
+  if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return
+  event.preventDefault()
   const anchor=items.find(r=>!r.hidden&&r.getBoundingClientRect().bottom>125&&r.getBoundingClientRect().top<135)
   const offset=anchor?.getBoundingClientRect().top
   lang=1-lang;pixelLanguage(lang);$('site').innerHTML=content[lang]

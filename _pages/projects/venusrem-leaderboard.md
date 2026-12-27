@@ -10,12 +10,15 @@ redirect_from:
 - /projects/venusrem/leaderboard/
 - /pub/venusrem/leaderboard/
 - /project/venusrem/leaderboard/
-description: VenusREM results on ProteinGym Substitution and related mutation leaderboards.
+seo_title: "VenusREM on ProteinGym | Substitution Leaderboard | Yang Tan"
+description: "Read a snapshot of VenusREM on the ProteinGym substitution benchmark and compare its approach to mutation effect prediction with ProSST and ProtSSN."
+keywords: ["VenusREM", "ProteinGym", "mutation effect prediction", "zero-shot prediction", "protein fitness"]
+last_modified_at: 2026-12-28
 ---
 
 <header class="project-hero">
   <p class="project-kicker">Leaderboard · Mutation effect prediction</p>
-  <h1>VenusREM Leaderboard</h1>
+  <h1>VenusREM on ProteinGym</h1>
   <p class="project-lede">
     Snapshot of VenusREM’s standing on ProteinGym Substitution and how it relates to ProtSSN and ProSST within the same model family.
   </p>

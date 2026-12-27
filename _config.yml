@@ -191,22 +191,19 @@ defaults:
     values:
       sitemap: false
   # Posts: English at _posts/{CAT}/ (default URLs); Chinese at _posts/zh/{CAT}/.
-  # Keep individual notes out of sitemap.xml so crawl budget favors hubs/projects;
-  # notes remain linked from /notes/ and are still crawlable.
+  # Both languages are included in the main XML sitemap and the notes subset.
   - scope:
       path: ""
       type: posts
     values:
       lang: en
       author_profile: true
-      sitemap: false
   - scope:
       path: "_posts/zh"
       type: posts
     values:
       lang: zh-CN
       author_profile: true
-      sitemap: false
 
 
 # Sass/SCSS

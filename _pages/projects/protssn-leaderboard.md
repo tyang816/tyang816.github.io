@@ -10,12 +10,15 @@ redirect_from:
 - /projects/protssn/leaderboard/
 - /pub/protssn/leaderboard/
 - /project/protssn/leaderboard/
-description: ProtSSN model variants, ProteinGym context, and selected downstream applications.
+seo_title: "ProtSSN on ProteinGym | Substitution Leaderboard | Yang Tan"
+description: "Explore ProtSSN model variants, the ensemble result on ProteinGym and examples of downstream use in protein engineering."
+keywords: ["ProtSSN", "ProteinGym", "mutation effect prediction", "graph neural networks", "ensemble models"]
+last_modified_at: 2026-12-28
 ---
 
 <header class="project-hero">
   <p class="project-kicker">ProtSSN · Models &amp; benchmarks</p>
-  <h1>Leaderboard</h1>
+  <h1>ProtSSN on ProteinGym</h1>
   <p class="project-lede">
     Checkpoint catalog, ProteinGym context for the ensemble result, and selected downstream adoptions.
     Live Substitution rankings evolve—always check ProteinGym for the current board.

@@ -1,0 +1,10 @@
+<div class="wrap subject-links">
+  <strong>{% if include.lang == "zh-CN" %}专题目录{% else %}Topic indexes{% endif %}</strong>
+  {% for category in site.data.note_categories %}
+    {% if include.lang == "zh-CN" %}
+      <a href="/zh/notes/{{ category.id | downcase }}/">{{ category.name_zh | escape }}</a>
+    {% else %}
+      <a href="/notes/{{ category.id | downcase }}/">{{ category.name | escape }}</a>
+    {% endif %}
+  {% endfor %}
+</div>

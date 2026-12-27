@@ -1,7 +1,6 @@
 ---
 permalink: /blogs/
 title: Blogs
-seo_title: "Research blogs and evaluations | Yang Tan"
 layout: pixel-blogs
 lang: en
 alt_url: /zh/blogs/
@@ -15,17 +14,8 @@ redirect_from:
 - /project/
 - /blog/
 - /blog
-description: Blogs by Yang Tan — write-ups of first-author projects on protein language
-  models, agents, fitness prediction, benchmarks, and platforms.
-seo_description: Blogs by Yang Tan on protein language models, fitness prediction,
-  agentic protein design, benchmarks (VenusX), and TCM LLMs.
-keywords:
-- Yang Tan
-- Blogs
-- protein language model
-- VenusX
-- VenusREM
-- TCM LLM
-- AI for Biology
-last_modified_at: 2026-12-27
+seo_title: "Research Blogs | Protein Design, Benchmarks & AI Agents | Yang Tan"
+description: "Explore Yang Tan’s papers on protein engineering, AI agents and model evaluation, with figures and interactive results from BaGround, VenusREM and VenusX."
+keywords: ["research blogs", "protein design", "AI agents", "BaGround", "VenusREM", "VenusX", "protein benchmarks"]
+last_modified_at: 2026-12-28
 ---

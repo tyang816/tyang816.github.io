@@ -4,7 +4,7 @@ const content=pixelZh?[$('cn').innerHTML,$('site').innerHTML]:[$('site').innerHT
 $('cn').remove()
 const params=new URLSearchParams(location.search)
 let lang=Number(pixelZh),dark=params.get('theme')==='dark',frames=0
-if(lang){$('site').innerHTML=content[1];document.documentElement.lang='zh-CN';document.title='谭扬 · AI for Biology'}
+if(lang){$('site').innerHTML=content[1];document.documentElement.lang='zh-CN'}
 function routeLinks(){
  document.querySelectorAll('a[data-route]').forEach(link=>{
   const search=new URLSearchParams()
@@ -238,13 +238,14 @@ function bind(){
  }
  $('moreBtn').onclick=()=>{clearTimeout(leaveTimer);drop($('drop').hidden)}
  $('quick').onfocusout=e=>{if(e.relatedTarget&&!$('quick').contains(e.relatedTarget)&&!$('drop').hidden)drop(false)}
- $('language').onclick=()=>{
+ $('language').onclick=event=>{
+  if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return
+  event.preventDefault()
   const id=current(),offset=$(id).getBoundingClientRect().top,stage=$('sceneAnchor')
   const near=Array.from(document.querySelectorAll('.paper-box:not([hidden])')).find(b=>b.getBoundingClientRect().bottom>135&&b.getBoundingClientRect().top<160)
   const paperY=near?.getBoundingClientRect().top
   lang=1-lang;pixelLanguage(lang)
   document.documentElement.lang=lang?'zh-CN':'en'
-  document.title=t('Yang Tan · AI for Biology','谭扬 · AI for Biology')
   $('site').innerHTML=content[lang]
   $('sceneAnchor').replaceWith(stage)
 

@@ -6,12 +6,5 @@ sitemap: false
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
-{% comment %} Use actual pages. Embedded boards and legacy redirects have no separate entry. {% endcomment %}
-{% assign pages_by_url = site.pages | sort: 'url' %}
-{% for target in pages_by_url %}
-  {% if target.sitemap == false or target.redirect_to %}{% continue %}{% endif %}
-  {% if target.alt_url or target.section == 'leaderboard' %}
-    {% include sitemap-entry.xml item=target %}
-  {% endif %}
-{% endfor %}
+{% include sitemap-pages.xml %}
 </urlset>

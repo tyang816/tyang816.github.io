@@ -1,0 +1,1673 @@
+# Keyed by the source permalink so punctuation and language stay aligned with each note.
+"/notes/bi/A-joint-embedding-of-protein-sequence-and-structure-enables-robust-variant-effec/":
+  title: "SSEmb · Joint sequence and structure embeddings"
+  description: "SSEmb brings alignment and structural information together. The notes review its evaluation on variant effect data."
+  keywords: "SSEmb, Joint sequence and structure embeddings, fitness prediction, PLM"
+"/notes/bi/Accurate-and-efﬁcient-protein-sequence-design-through-learning-concise-local-env/":
+  title: "ProDESIGN-LE · Local residue environments"
+  description: "What can a compact description of a residue’s neighborhood capture? A look at ProDESIGN-LE and its evaluation."
+  keywords: "ProDESIGN-LE, Local residue environments, protein design, GNN, PLM"
+"/notes/bi/Ankh：Optimized-Protein-Language-Model-Unlocks-General-Purpose-Modelling/":
+  title: "Ankh · Protein language model pretraining"
+  description: "Which choices in masking, training data and architecture matter for Ankh? The notes review the ablations."
+  keywords: "Ankh, Protein language model pretraining, PLM, language model"
+"/notes/bi/Antigen-Specific-Antibody-Design-and-Optimization-with-Diffusion-Based-Generative/":
+  title: "DiffAb · Antibody structure generation"
+  description: "How the paper represents antibody sequences and structures in a diffusion model and evaluates the resulting predictions."
+  keywords: "DiffAb, Antibody structure generation, antibody, diffusion, GNN"
+"/notes/bi/AutoProteinEngine：A-Large-Language-Model-Driven-Agent-Framework-for-Multimodal-AutoML-in-Protein-Engineering/":
+  title: "AutoProteinEngine · Multimodal AutoML agents"
+  description: "How AutoProteinEngine connects language model agents to multimodal AutoML and evaluates protein prediction tasks."
+  keywords: "AutoProteinEngine, Multimodal AutoML agents, Agent"
+"/notes/bi/BioPlanner：Automatic-Evaluation-of-LLMs-on-Protocol-Planning-in-Biology/":
+  title: "BioPlanner · Evaluating LLM planning in biology"
+  description: "What does BioPlanner measure when evaluating language models on scientific planning? A look at the BIOPROT benchmark."
+  keywords: "BioPlanner, Evaluating LLM planning in biology, Agent, LLM"
+"/notes/bi/Biological-structure-and-function-emerge-from-scaling-unsupervised-learning-to-2/":
+  title: "ESM-1b · Learning from 250 million protein sequences"
+  description: "What does a language model learn from 250 million unlabeled protein sequences? The study probes structural and functional signals."
+  keywords: "ESM-1b, Learning from 250 million protein sequences, PLM"
+"/notes/bi/BiomniBench-Process-level-Evaluation-of-LLM-Agents-for-Real-world-Biomedical-Research/":
+  title: "BiomniBench · Evaluating biomedical research agents"
+  description: "BiomniBench examines the steps an agent takes on real research tasks. How does process evaluation differ from checking the final answer?"
+  keywords: "BiomniBench, Evaluating biomedical research agents, agent"
+"/notes/bi/Boltzmann-Aligned-Inverse-Folding-Model-as-a-Predictor-of-Mutational-Effects-on-Protein-Protein-Interactions/":
+  title: "BA-DDG · Predicting changes in protein interactions"
+  description: "How a Boltzmann-aligned inverse folding model is evaluated on changes in protein binding free energy."
+  keywords: "BA-DDG, Predicting changes in protein interactions, fitness prediction, PPI"
+"/notes/bi/Conditional-Antibody-Design-as-3D-Equivariant-Graph-Translation/":
+  title: "MEAN · Equivariant antibody graph models"
+  description: "MEAN casts conditional antibody modeling as graph translation. A look at equivariance and sequence and structure metrics."
+  keywords: "MEAN, Equivariant antibody graph models, antibody, GNN"
+"/notes/bi/Convolutions-are-competitive-with-transformers-for-protein-sequence-pretraining/":
+  title: "CARP · Convolutions for protein pretraining"
+  description: "How competitive are convolutions with Transformers on protein sequences? The CARP paper compares architectures and transfer."
+  keywords: "CARP, Convolutions for protein pretraining, PLM, CNN, transformer"
+"/notes/bi/DNABERT：pre-trained-Bidirectional-Encoder-Representations-from-Transformers-mode/":
+  title: "DNABERT · Learning the language of DNA"
+  description: "DNABERT treats short DNA segments as tokens. The notes examine pretraining, sequence context and tasks in regulatory genomics."
+  keywords: "DNABERT, Learning the language of DNA, DNA, genomics, PLM"
+"/notes/bi/DeepLoc-2.0：multi-label-subcellular-localization-prediction-using-protein-langua/":
+  title: "DeepLoc 2.0 · Multi-label protein localization"
+  description: "DeepLoc 2.0 allows one protein to have several cellular locations. The notes examine its sequence embeddings and localization signals."
+  keywords: "DeepLoc 2.0, Multi-label protein localization, localization, PLM"
+"/notes/bi/DeepLoc：prediction-of-protein-subcellular-localization-using-deep-learning/":
+  title: "DeepLoc · Protein localization"
+  description: "How does DeepLoc infer a protein’s location in the cell from sequence alone? These notes cover the dataset, recurrent layers and attention."
+  keywords: "DeepLoc, Protein localization, deep learning"
+"/notes/bi/DeepTP：A-Deep-Learning-Model-for-Thermophilic-Protein-Prediction/":
+  title: "DeepTP · Thermophilic protein prediction"
+  description: "DeepTP uses sequence features to classify thermophilic proteins. The notes cover feature selection and cross-validation."
+  keywords: "DeepTP, Thermophilic protein prediction, protein"
+"/notes/bi/Democratizing-protein-language-model-training,-sharing-and-collaboration/":
+  title: "ColabSaprot · Sharing protein language models"
+  description: "How ColabSaprot and SaprotHub support collaborative model training and sharing for protein research."
+  keywords: "ColabSaprot, Sharing protein language models, protein"
+"/notes/bi/E(n)-Equivariant-Graph-Neural-Networks/":
+  title: "EGNN · E(n)-equivariant graph neural networks"
+  description: "How can a graph network update node coordinates while respecting rotations, translations and reflections? A walkthrough of EGNN."
+  keywords: "EGNN, E(n)-equivariant graph neural networks, GNN"
+"/notes/bi/Embedding-based-alignment：combining-protein-language-models-with-dynamic-program/":
+  title: "EBA · Embedding-based protein alignment"
+  description: "EBA combines residue embeddings with dynamic programming to detect structural similarity when sequences have diverged."
+  keywords: "EBA, Embedding-based protein alignment, PLM, alignment"
+"/notes/bi/Embeddings-from-protein-language-models-predict-conservation-and-variant-effects/":
+  title: "VESPA · Conservation and variant effect prediction"
+  description: "How much information about conservation and variant effects can be recovered from protein language model embeddings? A look at VESPA."
+  keywords: "VESPA, Conservation and variant effect prediction, PLM, fitness prediction"
+"/notes/bi/End-to-End-Full-Atom-Antibody-Design/":
+  title: "dyMEAN · Full-atom antibody modeling"
+  description: "What does full-atom modeling add to antibody representation? The notes review the architecture and evaluation of dyMEAN."
+  keywords: "dyMEAN, Full-atom antibody modeling, antibody, GNN"
+"/notes/bi/Enhancing-Protein-Language-Models-with-Structure-based-Encoder-and-Pre-training/":
+  title: "ESM-GearNet · Structure-aware protein pretraining"
+  description: "ESM-GearNet connects language model features and a structure encoder. The notes compare their roles in protein function prediction."
+  keywords: "ESM-GearNet, Structure-aware protein pretraining, PLM, GNN"
+"/notes/bi/Evaluating-Protein-Transfer-Learning-with-TAPE/":
+  title: "TAPE · Protein transfer learning"
+  description: "TAPE compares protein representations across five tasks, from structure prediction to remote homology and fitness."
+  keywords: "TAPE, Protein transfer learning, PLM, benchmark"
+"/notes/bi/Evaluating-the-representational-power-of-pre-trained-DNA-language-models-for-reg/":
+  title: "DNA language models · Regulatory genomics benchmarks"
+  description: "What can pretrained DNA representations tell us about gene regulation? The notes examine the benchmarking tasks and readouts."
+  keywords: "DNA language models, Regulatory genomics benchmarks, DNA, genomics, PLM"
+"/notes/bi/Expert-guided-protein-language-models-enable-accurate-and-blazingly-fast-fitness/":
+  title: "VespaG · Expert-guided protein fitness prediction"
+  description: "VespaG learns from an expert predictor and protein language model embeddings. The study compares accuracy and runtime."
+  keywords: "VespaG, Expert-guided protein fitness prediction, fitness prediction, PLM"
+"/notes/bi/FLIP：Benchmark-tasks-in-fitness-landscape-inference-for-proteins/":
+  title: "FLIP · Protein fitness landscape benchmarks"
+  description: "FLIP uses different train and test splits to measure how well fitness models generalize to proteins beyond the training distribution."
+  keywords: "FLIP, Protein fitness landscape benchmarks, benchmark"
+"/notes/bi/Fast-and-accurate-protein-structure-search-with-Foldseek/":
+  title: "Foldseek · Fast protein structure search"
+  description: "Foldseek converts local structural relationships into a searchable alphabet. The notes compare search speed and sensitivity."
+  keywords: "Foldseek, Fast protein structure search, alignment"
+"/notes/bi/Fast-protein-structure-searching-using-structure-graph-embeddings/":
+  title: "Progres · Protein structure search"
+  description: "Can graph embeddings speed up protein structure search? A comparison of retrieval accuracy and computational cost."
+  keywords: "Progres, Protein structure search, protein"
+"/notes/bi/Feature-Reuse-and-Scaling：Understanding-Transfer-Learning-with-Protein-Language-/":
+  title: "Feature reuse · Transfer in protein language models"
+  description: "Does scaling a protein language model always improve transfer? The study compares learned features across downstream tasks."
+  keywords: "Feature reuse, Transfer in protein language models, PLM, transfer learning"
+"/notes/bi/Highly-accurate-protein-structure-prediction-with-AlphaFold/":
+  title: "AlphaFold2 · Protein structure prediction"
+  description: "How AlphaFold2 turns evolutionary and geometric information into a three-dimensional protein structure, from the Evoformer to the structure module."
+  keywords: "AlphaFold2, Protein structure prediction, PLM, structure prediction"
+"/notes/bi/IgDesign：In-vitro-validated-antibody-design-against-multiple-therapeutic-antigen-(1)/":
+  title: "IgDesign · Assessing inverse folding for antibodies"
+  description: "How the IgDesign paper compares inverse folding predictions with in vitro measurements across therapeutic antigens."
+  keywords: "IgDesign, Assessing inverse folding for antibodies, antibody, inverse folding, protein design"
+"/notes/bi/Improving-the-prediction-of-protein-stability--changes-upon-mutations-by-geometric--learning-and-a-pre-training-strategy/":
+  title: "GeoFitness · Geometric learning for stability changes"
+  description: "How do geometric pretraining and protein structure inform predictions of mutation-induced stability changes?"
+  keywords: "GeoFitness, Geometric learning for stability changes, GNN, fitness prediction"
+"/notes/bi/Iterative-Refinement-Graph-Neural-Network-for-Antibody-Sequence-Structure-Co-des/":
+  title: "RefineGNN · Antibody sequence and structure modeling"
+  description: "RefineGNN iteratively updates antibody sequence and geometry. The notes examine how the paper evaluates the two outputs."
+  keywords: "RefineGNN, Antibody sequence and structure modeling, antibody, GNN"
+"/notes/bi/Language-models-enable-zero-shot-prediction-of-the-effects-of-mutations-on-prote/":
+  title: "ESM-1v · Zero-shot prediction of mutation effects"
+  description: "Can a protein language model rank variants without task-specific labels? The notes cover ESM-1v scores and experimental benchmarks."
+  keywords: "ESM-1v, Zero-shot prediction of mutation effects, PLM, fitness prediction"
+"/notes/bi/Language-models-of-protein-sequences-at-the-scale-of-evolution-enable-accurate-s/":
+  title: "ESMFold · Scaling protein structure prediction"
+  description: "How ESMFold translates ESM-2 representations into three-dimensional structures and compares with alignment-based predictors."
+  keywords: "ESMFold, Scaling protein structure prediction, PLM, structure prediction"
+"/notes/bi/Large-scale-paired-antibody-language-models/":
+  title: "IgBert and IgT5 · Paired antibody language models"
+  description: "What do models learn from paired heavy and light chains? A comparison of pretraining and evaluation for IgBert and IgT5."
+  keywords: "IgBert and IgT5, Paired antibody language models, antibody, PLM"
+"/notes/bi/Learning-from-Protein-Structure-with-Geometric-Vector-Perceptrons/":
+  title: "GVP · Geometric vector perceptrons for proteins"
+  description: "Geometric vector perceptrons carry scalar and vector features through protein graphs. The paper tests design and model quality assessment."
+  keywords: "GVP, Geometric vector perceptrons for proteins, GNN, inverse folding"
+"/notes/bi/Learning-functional-properties-of-proteins-with-language-models/":
+  title: "Protein function · Language models for GO annotation"
+  description: "How well do protein embeddings predict molecular function, biological process and cellular component annotations? A look at GO evaluation."
+  keywords: "Protein function, Language models for GO annotation, PLM, functional prediction"
+"/notes/bi/Learning-inverse-folding-from-millions-of-predicted-structures/":
+  title: "ESM-IF · Learning inverse folding from predicted structures"
+  description: "Can predicted protein structures supplement experimental training data? The notes compare inverse folding models built on geometric encoders."
+  keywords: "ESM-IF, Learning inverse folding from predicted structures, inverse folding, PLM, GNN"
+"/notes/bi/Learning-protein-fitness-models-from-evolutionary-and-assay-labeled-data/":
+  title: "CEALD · Combining evolution and assay data"
+  description: "The study compares fitness predictions from evolutionary sequences with models that also learn from measured assay labels."
+  keywords: "CEALD, Combining evolution and assay data, PLM, fitness prediction"
+"/notes/bi/Learning-sequence,-structure,-and-function-representations-of-proteins-with-lang/":
+  title: "Protein-Vec · Sequence, structure and function"
+  description: "Protein-Vec combines task-specific embeddings. The notes examine how structural and functional similarity affect retrieval."
+  keywords: "Protein-Vec, Sequence, structure and function, PLM, function, MOE"
+"/notes/bi/Light-attention-predicts-protein-location-from-the-language-of-life/":
+  title: "Light Attention · Protein localization from embeddings"
+  description: "Light Attention pools residue embeddings from protein language models into a sequence-level representation for localization prediction."
+  keywords: "Light Attention, Protein localization from embeddings, localization, PLM"
+"/notes/bi/MSA-Transformer/":
+  title: "MSA Transformer · Attention across protein alignments"
+  description: "MSA Transformer alternates attention across rows and columns of a sequence alignment to capture residue relationships and evolutionary context."
+  keywords: "MSA Transformer, Attention across protein alignments, PLM"
+"/notes/bi/Machine-Learning-Applied-to-Predicting-Microorganism-Growth-Temperatures-and-Enz/":
+  title: "BRENDA · Growth and enzyme temperature prediction"
+  description: "How closely does a microbe’s growth temperature track an enzyme’s catalytic optimum? A look at the data and regression models."
+  keywords: "BRENDA, Growth and enzyme temperature prediction, protein"
+"/notes/bi/Masked-inverse-folding-with-sequence-transfer-for-protein-representation-learnin/":
+  title: "MIF-ST · Masked inverse folding"
+  description: "The MIF and MIF-ST comparison isolates the contribution of sequence pretraining to structure-based protein representations."
+  keywords: "MIF-ST, Masked inverse folding, PLM"
+"/notes/bi/Mixture-of-Experts-Enable-Efficient-and-Effective-Protein-Understanding-and-Design/":
+  title: "AIDO.Protein · Mixture of experts for protein models"
+  description: "How mixture-of-experts protein models balance total parameters and active computation across different tasks."
+  keywords: "AIDO.Protein, Mixture of experts for protein models, protein"
+"/notes/bi/Modeling-Protein-Using-Large-scale-Pretrain-Language-Model/":
+  title: "ProteinLM · Large-scale protein pretraining"
+  description: "ProteinLM applies large-scale language modeling to amino acid sequences. A look at training data, model capacity and TAPE evaluation."
+  keywords: "ProteinLM, Large-scale protein pretraining, PLM"
+"/notes/bi/Multi-Scale-Representation-Learning-for-Protein-Fitness-Prediction/":
+  title: "S3F · Multiscale protein fitness prediction"
+  description: "S3F combines several scales of protein representation. The notes examine how the paper compares fitness predictions."
+  keywords: "S3F, Multiscale protein fitness prediction, GNN, fitness prediction"
+"/notes/bi/Multistate-and-functional-protein-design-using-RoseTTAFold-sequence-space-diffus/":
+  title: "ProteinGenerator · RoseTTAFold sequence diffusion"
+  description: "How the ProteinGenerator paper represents multiple protein states and evaluates sequence-space diffusion."
+  keywords: "ProteinGenerator, RoseTTAFold sequence diffusion, diffusion, protein design"
+"/notes/bi/OntoProtein：Protein-Pretraining-With-Gene-Ontology-Embedding/":
+  title: "OntoProtein · Gene Ontology in protein pretraining"
+  description: "OntoProtein links protein sequences with Gene Ontology concepts. The notes trace how knowledge graph embeddings enter pretraining."
+  keywords: "OntoProtein, Gene Ontology in protein pretraining, protein"
+"/notes/bi/PEER：A-Comprehensive-and-Multi-Task-Benchmark-for-Protein-Sequence-Understanding/":
+  title: "PEER · Benchmarking protein sequence understanding"
+  description: "PEER tests protein sequence models on multiple tasks, including function, structure, localization and interactions."
+  keywords: "PEER, Benchmarking protein sequence understanding, benchmark, PLM"
+"/notes/bi/PLMSearch：Protein-language-model-powers-accurate-and-fast-sequence-search-for-re/":
+  title: "PLMSearch · Searching for distant protein relatives"
+  description: "PLMSearch uses protein language models to find distant homologs. The notes examine how retrieval and alignment fit together."
+  keywords: "PLMSearch, Searching for distant protein relatives, PLM, alignment"
+"/notes/bi/PoET：A-generative-model-of-protein-families-as-sequences-of-sequences/":
+  title: "PoET · Protein families as sequences of sequences"
+  description: "PoET represents a protein family as a sequence of sequences. The notes examine family context in fitness prediction."
+  keywords: "PoET, Protein families as sequences of sequences, PLM, fitness prediction"
+"/notes/bi/Pre-training-Antibody-Language-Models-for-Antigen-Specific-Computational-Antibody-Design/":
+  title: "AbBERT and ABGNN · Antibody language model pretraining"
+  description: "How AbBERT uses antibody sequence data and how the study evaluates the transfer of pretrained representations."
+  keywords: "AbBERT and ABGNN, Antibody language model pretraining, antibody, GNN, PLM"
+"/notes/bi/Predicting-a-Protein’s-Stability-under-a-Million-Mutations/":
+  title: "Mutate Everything · Evaluating a million mutations"
+  description: "How a large collection of stability measurements changes the evaluation of protein mutation effect predictors."
+  keywords: "Mutate Everything, Evaluating a million mutations, protein"
+"/notes/bi/Prot42：a-Novel-Family-of-Protein-Language-Models-for-Target-aware-Protein-Binder-Generation/":
+  title: "Prot42 · Target-aware protein language models"
+  description: "How the Prot42 paper represents target context in a protein language model and evaluates its predictions."
+  keywords: "Prot42, Target-aware protein language models, protein"
+"/notes/bi/ProtTrans：Towards-Cracking-the-Language-of-Life’s-Code-Through-Self-Supervised-L/":
+  title: "ProtTrans · Self-supervised protein language models"
+  description: "ProtTrans adapts several Transformer architectures to protein sequences. The notes compare their representations on downstream tasks."
+  keywords: "ProtTrans, Self-supervised protein language models, PLM, transformer, self supervised"
+"/notes/bi/Protein-generation-with-evolutionary-diffusion：sequence-is-all-you-need/":
+  title: "EvoDiff · Diffusion in protein sequence space"
+  description: "EvoDiff models amino acid sequences with discrete diffusion. The notes compare sequence and alignment representations."
+  keywords: "EvoDiff, Diffusion in protein sequence space, PLM, protein design"
+"/notes/bi/Protein-remote-homology-detection-and-structural-alignment-using-deep-learning/":
+  title: "TM-Vec and DeepBLAST · Remote protein homology"
+  description: "How TM-Vec searches for structural similarity and DeepBLAST aligns proteins with low sequence identity."
+  keywords: "TM-Vec and DeepBLAST, Remote protein homology, homology"
+"/notes/bi/ProteinCrow：A-Language-Model-Agent-That-Can-Design-Proteins/":
+  title: "ProteinCrow · Language agents for protein research"
+  description: "How the ProteinCrow paper evaluates tool use and the role of language model agents in protein research."
+  keywords: "ProteinCrow, Language agents for protein research, Agent"
+"/notes/bi/ProteinGym：Large-Scale-Benchmarks-for-Protein-Design-and-Fitness-Prediction/":
+  title: "ProteinGym · Evaluating protein fitness models"
+  description: "ProteinGym compares variant effect predictors on deep mutational scans. The notes explain its tasks and ranking metrics."
+  keywords: "ProteinGym, Evaluating protein fitness models, PLM, benchmark"
+"/notes/bi/Retrieval-Augmented-Diffusion-Model-for-Structure-informed-Antibody-Design-and-Optimization/":
+  title: "RADAb · Retrieval in antibody diffusion models"
+  description: "What does retrieved structural context add to an antibody diffusion model? These notes review the RADAb evaluation."
+  keywords: "RADAb, Retrieval in antibody diffusion models, GNN, antibody"
+"/notes/bi/SaProt：Protein-Language-Modeling-with-Structure-aware-Vocabulary/":
+  title: "SaProt · A structure-aware protein vocabulary"
+  description: "How SaProt combines amino acid identities with local structure tokens and tests the vocabulary on downstream tasks."
+  keywords: "SaProt, A structure-aware protein vocabulary, PLM"
+"/notes/bi/Scaling-unlocks-broader-generation-and-deeper-functional-understanding-of-proteins/":
+  title: "ProGen3 · Scaling generative protein models"
+  description: "How does model scale affect protein generation and functional understanding? A look at the ProGen3 experiments."
+  keywords: "ProGen3, Scaling generative protein models, protein"
+"/notes/bi/SciToolAgent：A-Knowledge-Graph-Driven-Scientific-Agent-for-Multi-Tool-Integration/":
+  title: "SciToolAgent · A knowledge graph for scientific tools"
+  description: "How SciToolAgent uses links between tools in SciToolKG to select and combine tools for scientific questions."
+  keywords: "SciToolAgent, A knowledge graph for scientific tools, Agent, LLM"
+"/notes/bi/Sensitive-remote-homology-search-by-local-alignment-of-small-positional-embeddin/":
+  title: "ESM-3B-3Di · Aligning small protein embeddings"
+  description: "Can compact position embeddings retain enough information for local alignment and sensitive protein homology search?"
+  keywords: "ESM-3B-3Di, Aligning small protein embeddings, homology, PLM"
+"/notes/bi/Simulating-500-million-years-of-evolution-with-a-language-model/":
+  title: "ESM3 · Modeling protein evolution"
+  description: "What does the ESM3 study mean by 500 million years of evolution? The notes examine how sequence, structure and function interact."
+  keywords: "ESM3, Modeling protein evolution, evolution, PLM, generative"
+"/notes/bi/Single-sequence-protein-structure-prediction-using-a-language-model-and-deep-lea/":
+  title: "RGN2 · Single-sequence structure prediction"
+  description: "How RGN2 combines AminoBERT representations with a geometric model to predict protein structure from one sequence."
+  keywords: "RGN2, Single-sequence structure prediction, PLM, structure prediction"
+"/notes/bi/Structure-inducing-pre-training/":
+  title: "SIPT · Structure-inducing pretraining"
+  description: "How structure-inducing pretraining shapes relationships in embedding space and changes transfer to downstream tasks."
+  keywords: "SIPT, Structure-inducing pretraining, pre training, PLM"
+"/notes/bi/Structure-informed-Language-Models-Are-Protein-Designers/":
+  title: "LM-DESIGN · Structure-informed language modeling"
+  description: "How LM-DESIGN brings structural context to a pretrained language model and evaluates sequence recovery."
+  keywords: "LM-DESIGN, Structure-informed language modeling, PLM, protein design"
+"/notes/bi/TM-search：An-Efficient-and-Effective-Tool-for-Protein-Structure-Database-Search/":
+  title: "TM-search · Protein structure database search"
+  description: "A look at how TM-search ranks structural matches and how the study measures retrieval quality and speed."
+  keywords: "TM-search, Protein structure database search, protein"
+"/notes/bi/Toward-More-General-Embeddings-for-Protein-Design：Harnessing-Joint-Representatio/":
+  title: "Joint embeddings · Protein sequence and structure"
+  description: "What can structural features add to sequence embeddings? The paper evaluates joint representations for predicting protein fitness."
+  keywords: "Joint embeddings, Protein sequence and structure, PLM, fitness prediction"
+"/notes/bi/Tranception：protein-fitness-prediction-with-autoregressive-transformers-and-infe/":
+  title: "Tranception · Retrieval for protein fitness prediction"
+  description: "Tranception combines an autoregressive model with information retrieved at inference time. The notes examine the ProteinGym comparisons."
+  keywords: "Tranception, Retrieval for protein fitness prediction, PLM, fitness prediction"
+"/notes/bi/When-Geometric-Deep-Learning-Meets-Pretrained-Protein-Language-Models/":
+  title: "PLM-GNN · Geometric learning meets protein language models"
+  description: "The paper compares combinations of sequence embeddings and geometric graph networks across protein prediction tasks."
+  keywords: "PLM-GNN, Geometric learning meets protein language models, PLM, GNN"
+"/notes/bi/evedesign-accessible-biosequence-design-with-a-unified-framework/":
+  title: "evedesign · A framework for biological sequence models"
+  description: "A look at how evedesign brings different sequence models into a common framework and compares their predictions."
+  keywords: "evedesign, A framework for biological sequence models, protein"
+"/notes/bi/iThermo：A-Sequence-Based-Model-for-Identifying-Thermophilic-Proteins-Using-a-Mul/":
+  title: "iThermo · Thermophilic protein classification"
+  description: "Which sequence features help distinguish thermophilic proteins? These notes compare feature sets and the combined iThermo classifier."
+  keywords: "iThermo, Thermophilic protein classification, protein"
+"/notes/cl/ACEBench：Who-Wins-the-Match-Point-in-Tool-Usage/":
+  title: "ACEBench · Evaluating tool use in language models"
+  description: "ACEBench tests how models select APIs, supply arguments and handle interactions across different tool-use scenarios."
+  keywords: "ACEBench, Evaluating tool use in language models, Agent, LLM"
+"/notes/cl/AI-Researcher：Autonomous-Scientific-Innovation/":
+  title: "AI-Researcher · Assessing autonomous research agents"
+  description: "How AI-Researcher turns research questions into experiments and how Scientist-Bench evaluates the resulting work."
+  keywords: "AI-Researcher, Assessing autonomous research agents, Agent, LLM"
+"/notes/cl/Chain-of-Thought-Prompting-Elicits-Reasoning-in-Large-Language-Models/":
+  title: "Chain-of-thought · Reasoning with language model prompts"
+  description: "How worked examples with intermediate steps change language model performance on reasoning benchmarks."
+  keywords: "Chain-of-thought, Reasoning with language model prompts, LLM"
+"/notes/cl/Evaluating-Large-Language-Models-in-Scientific-Discovery/":
+  title: "SDE-harness · Evaluating scientific discovery across fields"
+  description: "A comparison of language models on scientific questions across eight fields, including the harder SDE subset."
+  keywords: "SDE-harness, Evaluating scientific discovery across fields, Agent, LLM"
+"/notes/cl/From-Automation-to-Autonomy：A-Survey-on-Large-Language-Models-in-Scientific-Discovery/":
+  title: "Scientific discovery · A survey of LLM agents"
+  description: "The survey maps language model agents across scientific research tasks and asks how much autonomy each task requires."
+  keywords: "Scientific discovery, A survey of LLM agents, Agent, LLM"
+"/notes/cl/Generative-Adversarial-Network-for-Abstractive-Text-Summarization/":
+  title: "Text GANs · Abstractive summarization"
+  description: "How an adversarial objective changes the way a sequence model learns to summarize text."
+  keywords: "Text GANs, Abstractive summarization, NLP"
+"/notes/cl/Graph2Seq：Graph-to-Sequence-Learning-with-Attention-based-Neural-Networks/":
+  title: "Graph2Seq · Attention for graph-to-text generation"
+  description: "Graph2Seq aggregates information along incoming and outgoing edges before decoding a sequence with attention."
+  keywords: "Graph2Seq, Attention for graph-to-text generation, NLP, GNN"
+"/notes/cl/Holistic-Evaluation-of-Language-Models/":
+  title: "HELM · Holistic language model evaluation"
+  description: "Why compare language models on several metrics for each scenario? HELM examines accuracy, robustness, fairness and cost."
+  keywords: "HELM, Holistic language model evaluation, LLM"
+"/notes/cl/Improving-Abstraction-in-Text-Summarization/":
+  title: "Abstractive summaries · Separating decoder roles"
+  description: "Can a decoder rely less on copying the source? The paper separates contextual information from language generation."
+  keywords: "Abstractive summaries, Separating decoder roles, NLP"
+"/notes/cl/Improving-Language-Understanding-by-Generative-Pre-Training/":
+  title: "GPT · Generative pretraining for language understanding"
+  description: "The original GPT study connects unsupervised text pretraining with supervised fine-tuning on language understanding tasks."
+  keywords: "GPT, Generative pretraining for language understanding, LLM, NLP"
+"/notes/cl/Improving-Robustness-of-Neural-Machine-Translation-with-Multi-task-Learning/":
+  title: "Multi-task translation · Robustness to noisy input"
+  description: "How shared translation tasks help a Transformer handle both clean sentences and noisy, informal input."
+  keywords: "Multi-task translation, neural machine translation, Transformer, noisy input"
+"/notes/cl/Language-Models-are-Few-Shot-Learners/":
+  title: "GPT-3 · Few-shot learning in language models"
+  description: "GPT-3 compares zero-shot, one-shot and few-shot prompts to study what larger models learn from examples in context."
+  keywords: "GPT-3, Few-shot learning in language models, LLM, NLP"
+"/notes/cl/Language-Models-are-Unsupervised-Multitask-Learners/":
+  title: "GPT-2 · Unsupervised multitask learning"
+  description: "How the GPT-2 paper evaluates language modeling as a common objective for tasks such as translation and question answering."
+  keywords: "GPT-2, Unsupervised multitask learning, LLM, NLP"
+"/notes/cl/LlamaFactory：Unified-Efficient-Fine-Tuning-of-100+-Language-Models/":
+  title: "LlamaFactory · Efficient language model fine-tuning"
+  description: "A look at the LlamaFactory framework, the differences between LoRA and QLoRA and the role of its training interface."
+  keywords: "LlamaFactory, Efficient language model fine-tuning, LLM"
+"/notes/cl/LoRA：Low-Rank-Adaptation-of-Large-Language-Models/":
+  title: "LoRA · Low-rank adaptation of language models"
+  description: "LoRA trains low-rank updates while keeping pretrained weights fixed. The notes examine parameter counts and task performance."
+  keywords: "LoRA, Low-rank adaptation of language models, LLM"
+"/notes/cl/MoEBERT：from-BERT-to-Mixture-of-Experts-via-Importance-Guided-Adaptation/":
+  title: "MoEBERT · From BERT to a mixture of experts"
+  description: "MoEBERT uses neuron importance and distillation to adapt BERT to a mixture-of-experts architecture."
+  keywords: "MoEBERT, From BERT to a mixture of experts, LLM"
+"/notes/cl/Parameter-Efficient-Transfer-Learning-for-NLP/":
+  title: "BERT adapters · Parameter-efficient transfer learning"
+  description: "How small adapter modules let BERT specialize in several tasks while sharing most of its pretrained parameters."
+  keywords: "BERT adapters, Parameter-efficient transfer learning, LLM, NLP"
+"/notes/cl/Rethinking-Data-Augmentation-for-Low-Resource-Neural-Machine-Translation：A-Multi/":
+  title: "Low-resource translation · Multi-task data augmentation"
+  description: "The study treats augmented translation data as an auxiliary task and examines its effect on low-resource language pairs."
+  keywords: "Low-resource translation, data augmentation, multi-task learning, neural machine translation"
+"/notes/cl/RoBERTa：A-Robustly-Optimized-BERT-Pretraining-Approach/":
+  title: "RoBERTa · Revisiting BERT pretraining"
+  description: "What changes when BERT trains longer, uses dynamic masking and drops next-sentence prediction? A look at RoBERTa."
+  keywords: "RoBERTa, Revisiting BERT pretraining, LLM, NLP"
+"/notes/cl/SeqGAN：Sequence-Generative-Adversarial-Nets-with-Policy-Gradient/":
+  title: "SeqGAN · Policy gradients for sequence generation"
+  description: "How SeqGAN trains a generator on discrete tokens using policy gradients and rewards from a discriminator."
+  keywords: "SeqGAN, Policy gradients for sequence generation, LLM, NLP"
+"/notes/cl/Supervised-Contrastive-Learning-for-Pre-trained-Language-Model-Fine-tuning/":
+  title: "SCL · Supervised contrastive fine-tuning"
+  description: "How adding a supervised contrastive loss to cross-entropy affects the representations learned during language model fine-tuning."
+  keywords: "SCL, Supervised contrastive fine-tuning, LLM, NLP"
+"/notes/cl/Switch-Transformers：Scaling-to-Trillion-Parameter-Models-with-Simple-and-Efficie/":
+  title: "Switch Transformer · Sparse expert routing"
+  description: "Switch Transformer routes each token to one expert. The notes examine how this choice affects capacity and computation."
+  keywords: "Switch Transformer, Sparse expert routing, LLM, NLP, transformer"
+"/notes/cl/The-AI-Scientist-v2：Workshop-Level-Automated-Scientific-Discovery-via-Agentic-Tree-Search/":
+  title: "AI Scientist-v2 · Tree search for automated research"
+  description: "How AI Scientist-v2 organizes experiments with tree search and evaluates the papers produced by its research agents."
+  keywords: "AI Scientist-v2, Tree search for automated research, Agent, LLM"
+"/notes/cl/ToolACE：Winning-the-Points-of-LLM-Function-Calling/":
+  title: "ToolACE · Data for LLM function calling"
+  description: "How ToolACE constructs and checks tool-use conversations to train language models for function calling."
+  keywords: "ToolACE, Data for LLM function calling, LLM, Agent"
+"/notes/cl/Training-a-Helpful-and-Harmless-Assistant-with-Reinforcement-Learning-from-Human/":
+  title: "HH-RLHF · Helpful and harmless assistants"
+  description: "How human preference models guide assistant training and how the paper evaluates helpfulness alongside harmlessness."
+  keywords: "HH-RLHF, Helpful and harmless assistants, LLM, transformer"
+"/notes/cl/Training-language-models-to-follow-instructions-with-human-feedback/":
+  title: "InstructGPT · Instruction following with human feedback"
+  description: "How supervised demonstrations, preference rankings and reinforcement learning contribute to instruction following in InstructGPT."
+  keywords: "InstructGPT, Instruction following with human feedback, LLM, transformer"
+"/notes/cl/Unified-Language-Model-Pre-training-for-Natural-Language-Understanding-and-Gener/":
+  title: "UniLM · Unified language model pretraining"
+  description: "UniLM switches attention masks to learn unidirectional, bidirectional and sequence-to-sequence tasks in one model."
+  keywords: "UniLM, Unified language model pretraining, LLM, NLP, transformer"
+"/notes/cv/A-Closer-Look-at-Spatiotemporal-Convolutions-for-Action-Recognition/":
+  title: "R(2+1)D · Factorizing spatiotemporal convolutions"
+  description: "What changes when a 3D convolution is split into spatial and temporal operations? A look at the video experiments."
+  keywords: "R(2+1)D, Factorizing spatiotemporal convolutions, video, action recognition"
+"/notes/cv/A-Simple-Framework-for-Contrastive-Learning-of-Visual-Representations/":
+  title: "SimCLR · Contrastive visual representation learning"
+  description: "Which augmentations and projection heads matter in SimCLR? A look at the experiments behind the framework."
+  keywords: "SimCLR, Contrastive visual representation learning, contrastive learning"
+"/notes/cv/AIM：Adapting-Image-Models-for-Efficient-Video-Action-Recognition/":
+  title: "AIM · Adapting image models to video"
+  description: "AIM adds adapters to a frozen image model to capture temporal information for video action recognition."
+  keywords: "AIM, Adapting image models to video, video, action recognition, vision language"
+"/notes/cv/ActionCLIP：A-New-Paradigm-for-Video-Action-Recognition/":
+  title: "ActionCLIP · Video action recognition with text prompts"
+  description: "How ActionCLIP uses text descriptions of actions to adapt an image-language model to video classification."
+  keywords: "ActionCLIP, Video action recognition with text prompts, video, action recognition, contrastive learning"
+"/notes/cv/Align-before-Fuse：Vision-and-Language-Representation-Learning-with-Momentum-Dist/":
+  title: "ALBEF · Alignment before multimodal fusion"
+  description: "How ALBEF combines contrastive alignment, multimodal fusion and momentum distillation for image-text learning."
+  keywords: "ALBEF, Alignment before multimodal fusion, vision language"
+"/notes/cv/An-Empirical-Study-of-Training-Self-Supervised-Vision-Transformers/":
+  title: "MoCo v3 · Self-supervised Vision Transformers"
+  description: "What makes self-supervised ViT training unstable? The MoCo v3 study examines the role of patch projection."
+  keywords: "MoCo v3, Self-supervised Vision Transformers, ICCV"
+"/notes/cv/An-Image-is-Worth-16x16-Words：Transformers-for-Image-Recognition-at-Scale/":
+  title: "ViT · Vision Transformers for image recognition"
+  description: "How the Vision Transformer represents images as patch sequences and how pretraining scale affects recognition."
+  keywords: "ViT, Vision Transformers for image recognition, transformer"
+"/notes/cv/AudioCLIP：Extending-CLIP-to-Image,-Text-and-Audio/":
+  title: "AudioCLIP · Aligning audio, text and images"
+  description: "AudioCLIP adds an audio encoder to CLIP. How well do the shared representations transfer across three modalities?"
+  keywords: "AudioCLIP, Aligning audio, text and images, transformer, contrastive learning, vision language"
+"/notes/cv/BLIP：Bootstrapping-Language-Image-Pre-training-for-Unified-Vision-Language-Under/":
+  title: "BLIP · Bootstrapping image-text pretraining"
+  description: "BLIP pairs a caption generator with a filter to improve noisy web data for visual understanding and generation."
+  keywords: "BLIP, Bootstrapping image-text pretraining, transformer, contrastive learning, vision language"
+"/notes/cv/BYOL-works-even-without-batch-statistics/":
+  title: "BYOL · Self-supervision without batch statistics"
+  description: "Does BYOL depend on batch normalization? The study tests other normalization choices in self-supervised learning."
+  keywords: "BYOL, Self-supervision without batch statistics, self supervised learning, batch normalization"
+"/notes/cv/Beyond-Short-Snippets：Deep-Networks-for-Video-Classification/":
+  title: "Video classification · Pooling and recurrent networks"
+  description: "Can a model recognize events beyond a short clip? A comparison of temporal pooling and LSTM networks."
+  keywords: "Video classification, Pooling and recurrent networks, video"
+"/notes/cv/Big-Self-Supervised-Models-are-Strong-Semi-Supervised-Learners/":
+  title: "SimCLR v2 · Scaling semi-supervised image learning"
+  description: "How larger self-supervised models transfer to image classification when only a small fraction of labels is available."
+  keywords: "SimCLR v2, Scaling semi-supervised image learning, semi supervised learning"
+"/notes/cv/Bootstrap-your-own-latent：A-new-approach-to-self-supervised-Learning/":
+  title: "BYOL · Learning image features without negatives"
+  description: "How BYOL uses an online network to predict a target network’s representation of another view of the same image."
+  keywords: "BYOL, Learning image features without negatives, self supervised learning"
+"/notes/cv/CLIP4Clip：An-Empirical-Study-of-CLIP-for-End-to-End-Video-Clip-Retrieval/":
+  title: "CLIP4Clip · Video retrieval with CLIP"
+  description: "How should frame features be combined for text-to-video retrieval? CLIP4Clip compares temporal aggregation methods."
+  keywords: "CLIP4Clip, Video retrieval with CLIP, Video, Contrastive Learning, vision language"
+"/notes/cv/CLIPasso：Semantically-Aware-Object-Sketching/":
+  title: "CLIPasso · Semantic object sketching"
+  description: "CLIPasso uses CLIP features to compare sketches with photographs. What makes an object recognizable with few strokes?"
+  keywords: "CLIPasso, Semantic object sketching, contrastive learning, vision language"
+"/notes/cv/Can-Language-Understand-Depth？/":
+  title: "DepthCLIP · Depth estimation through language"
+  description: "How DepthCLIP turns depth estimation into a comparison between visual features and text descriptions of distance."
+  keywords: "DepthCLIP, Depth estimation through language, contrastive learning, vision language"
+"/notes/cv/CoCa：Contrastive-Captioners-are-Image-Text-Foundation-Models/":
+  title: "CoCa · Contrastive learning and image captioning"
+  description: "CoCa combines image-text alignment and caption generation in one model. The notes examine how its decoder serves both tasks."
+  keywords: "CoCa, Contrastive learning and image captioning, contrastive learning, vision language"
+"/notes/cv/Contrastive-Deep-Supervision/":
+  title: "CDS · Contrastive deep supervision"
+  description: "How intermediate contrastive losses affect the features learned at different depths of a neural network."
+  keywords: "CDS, Contrastive deep supervision, contrastive learning"
+"/notes/cv/Contrastive-Multiview-Coding/":
+  title: "CMC · Contrastive multiview coding"
+  description: "How contrastive multiview coding learns features shared across views by comparing matched and unmatched examples."
+  keywords: "CMC, Contrastive multiview coding, contrastive learning"
+"/notes/cv/Convolutional-Two-Stream-Network-Fusion-for-Video-Action-Recognition/":
+  title: "Two-stream fusion · Combining motion and appearance"
+  description: "At which layer should motion and appearance meet? A comparison of fusion strategies for action recognition."
+  keywords: "Two-stream fusion, Combining motion and appearance, video, action recognition"
+"/notes/cv/DivideMix：Learning-with-Noisy-Labels-as-Semi-supervised-Learning/":
+  title: "DivideMix · Semi-supervised learning with noisy labels"
+  description: "DivideMix models the distribution of training losses to separate likely clean examples from noisy labels."
+  keywords: "DivideMix, Semi-supervised learning with noisy labels, noisy label, semi supervised, GMM"
+"/notes/cv/End-to-End-Object-Detection-with-Transformers/":
+  title: "DETR · Transformers for object detection"
+  description: "DETR treats detection as set prediction. The notes explain object queries, matching and end-to-end training."
+  keywords: "DETR, Transformers for object detection, transformer, object detection"
+"/notes/cv/GLIPv2：Unifying-Localization-and-Vision-Language-Understanding/":
+  title: "GLIPv2 · Grounding and vision-language understanding"
+  description: "What changes when GLIP extends beyond object localization? These notes cover pretraining tasks and evaluation."
+  keywords: "GLIPv2, Grounding and vision-language understanding, contrastive learning, object detection, vision language"
+"/notes/cv/Grounded-Language-Image-Pre-training/":
+  title: "GLIP · Grounded language-image pretraining"
+  description: "GLIP connects object detection and phrase grounding by matching descriptions to regions in images."
+  keywords: "GLIP, Grounded language-image pretraining, LLM, NLP, vision language"
+"/notes/cv/GroupViT：Semantic-Segmentation-Emerges-from-Text-Supervision/":
+  title: "GroupViT · Semantic segmentation from text supervision"
+  description: "How GroupViT groups image tokens into regions and learns to connect them to text without pixel annotations."
+  keywords: "GroupViT, Semantic segmentation from text supervision, video, vision language"
+"/notes/cv/Hierarchical-Text-Conditional-Image-Generation-with-CLIP-Latents/":
+  title: "DALL·E 2 · Text-to-image generation with CLIP"
+  description: "How DALL·E 2 predicts a CLIP image representation from text and decodes it into an image using diffusion."
+  keywords: "DALL·E 2, Text-to-image generation with CLIP, contrastive learning, vision language"
+"/notes/cv/How-Much-Can-CLIP-Benefit-Vision-and-Language-Tasks？/":
+  title: "CLIP-ViL · Transferring CLIP to vision-language tasks"
+  description: "How much do vision-language models gain from a CLIP image encoder? The notes review the empirical comparisons."
+  keywords: "CLIP-ViL, Transferring CLIP to vision-language tasks, contrastive learning, vision language"
+"/notes/cv/Image-as-a-Foreign-Language：BEiT-Pretraining-for-All-Vision-and-Vision-Language-/":
+  title: "BEiT-3 · Masked modeling across image and text"
+  description: "How BEiT-3 uses a common masked prediction objective for images, text and image-text pairs."
+  keywords: "BEiT-3, Masked modeling across image and text, vision language"
+"/notes/cv/Improved-Baselines-with-Momentum-Contrastive-Learning/":
+  title: "MoCo v2 · Improving the momentum contrast baseline"
+  description: "Which parts of SimCLR transfer to MoCo? The study examines a nonlinear projection head and stronger augmentations."
+  keywords: "MoCo v2, Improving the momentum contrast baseline, CVPR"
+"/notes/cv/Intriguing-Properties-of-Vision-Transformers/":
+  title: "ViT analysis · Properties of Vision Transformers"
+  description: "A closer look at how Vision Transformers organize visual representations and how their behavior differs from CNNs."
+  keywords: "ViT analysis, Properties of Vision Transformers, transformer"
+"/notes/cv/Is-Space-Time-Attention-All-You-Need-for-Video-Understanding/":
+  title: "TimeSformer · Space-time attention for video"
+  description: "The study compares attention schemes for video recognition, including separate spatial and temporal attention."
+  keywords: "TimeSformer, Space-time attention for video, video, transformer"
+"/notes/cv/Language-driven-Semantic-Segmentation/":
+  title: "LSeg · Language-driven semantic segmentation"
+  description: "How LSeg compares dense visual features with text embeddings to label image regions using class names."
+  keywords: "LSeg, Language-driven semantic segmentation, LLM, NLP, vision language"
+"/notes/cv/Large-scale-Video-Classification-with-Convolutional-Neural-Networks/":
+  title: "DeepVideo · Large-scale video classification"
+  description: "How early convolutional models combined information across frames for video classification at scale."
+  keywords: "DeepVideo, Large-scale video classification, video"
+"/notes/cv/Learning-Spatiotemporal-Features-with-3D-Convolutional-Networks/":
+  title: "C3D · Spatiotemporal features with 3D convolutions"
+  description: "C3D learns appearance and motion jointly. The notes examine transfer of its video features across tasks."
+  keywords: "C3D, Spatiotemporal features with 3D convolutions, video"
+"/notes/cv/Learning-Transferable-Visual-Models-From-Natural-Language-Supervision/":
+  title: "CLIP · Visual learning from language supervision"
+  description: "How CLIP aligns images and captions with contrastive learning and transfers to image classification through prompts."
+  keywords: "CLIP, Visual learning from language supervision, contrastive learning, vision language"
+"/notes/cv/Masked-Autoencoders-Are-Scalable-Vision-Learners/":
+  title: "MAE · Masked autoencoders for vision"
+  description: "Why hide most image patches during pretraining? The MAE study examines reconstruction and encoder efficiency."
+  keywords: "MAE, Masked autoencoders for vision, Transformer"
+"/notes/cv/MixGen：A-New-Multi-Modal-Data-Augmentation/":
+  title: "MixGen · Multimodal data augmentation"
+  description: "MixGen combines images and their paired text. The study examines how this changes vision-language training."
+  keywords: "MixGen, Multimodal data augmentation, data augmentation, vision language"
+"/notes/cv/Momentum-Contrast-for-Unsupervised-Visual-Representation-Learning/":
+  title: "MoCo v1 · Momentum contrast for visual learning"
+  description: "MoCo builds a feature dictionary with a queue and a momentum encoder. How does this affect contrastive training?"
+  keywords: "MoCo v1, Momentum contrast for visual learning, contrastive learning"
+"/notes/cv/Movie-Gen：A-Cast-of-Media-Foundation-Models/":
+  title: "Movie Gen · Foundation models for media generation"
+  description: "A look at Movie Gen’s models for video generation, editing and audio and how the paper evaluates media quality."
+  keywords: "Movie Gen, Foundation models for media generation, video generation"
+"/notes/cv/Non-local-Neural-Networks/":
+  title: "Non-local networks · Long-range visual dependencies"
+  description: "How a non-local block aggregates features from distant positions in an image or video using learned similarities."
+  keywords: "Non-local networks, Long-range visual dependencies, convolutional neural network"
+"/notes/cv/Open-vocabulary-Object-Detection-via-Vision-and-Language-Knowledge-Distillation/":
+  title: "ViLD · Open-vocabulary object detection"
+  description: "How ViLD distills knowledge from a pretrained vision-language model for detecting categories beyond the training vocabulary."
+  keywords: "ViLD, Open-vocabulary object detection, contrastive learning, object detection, vision language"
+"/notes/cv/Perceiver-IO：A-General-Architecture-for-Structured-Inputs-and-Outputs/":
+  title: "Perceiver IO · Structured inputs and outputs"
+  description: "Perceiver IO uses output queries to decode latent representations into predictions with different structures."
+  keywords: "Perceiver IO, Structured inputs and outputs, ICLR"
+"/notes/cv/Perceiver：General-Perception-with-Iterative-Attention/":
+  title: "Perceiver · Iterative attention for perception"
+  description: "Perceiver maps large inputs into a smaller latent array with cross-attention to process different modalities."
+  keywords: "Perceiver, Iterative attention for perception, ICML"
+"/notes/cv/PointCLIP：Point-Cloud-Understanding-by-CLIP/":
+  title: "PointCLIP · Using CLIP for 3D point clouds"
+  description: "PointCLIP projects point clouds into several views and uses CLIP to connect those views with text labels."
+  keywords: "PointCLIP, Using CLIP for 3D point clouds, contrastive learning, vision language"
+"/notes/cv/Quo-Vadis,-Action-Recognition-A-New-Model-and-the-Kinetics-Dataset/":
+  title: "I3D and Kinetics · Inflating image networks for video"
+  description: "How I3D extends image filters to video and how the Kinetics dataset changes action recognition evaluation."
+  keywords: "I3D and Kinetics, Inflating image networks for video, video, action recognition"
+"/notes/cv/Representation-Learning-with-Contrastive-Predictive-Coding/":
+  title: "CPC · Contrastive predictive coding"
+  description: "How contrastive predictive coding learns representations by distinguishing future observations from distractors."
+  keywords: "CPC, Contrastive predictive coding, contrastive learning"
+"/notes/cv/SlowFast-Networks-for-Video-Recognition/":
+  title: "SlowFast · Video recognition at two frame rates"
+  description: "SlowFast processes video at different frame rates to capture both spatial detail and rapid motion."
+  keywords: "SlowFast, Video recognition at two frame rates, video, action recognition"
+"/notes/cv/Swin-Transformer：Hierarchical-Vision-Transformer-using-Shifted-Windows/":
+  title: "Swin Transformer · Shifted windows for visual attention"
+  description: "Swin Transformer shifts local windows between layers to exchange information across neighboring image regions."
+  keywords: "Swin Transformer, Shifted windows for visual attention, transformer"
+"/notes/cv/T2I-Adapter：Learning-Adapters-to-Dig-out-More-Controllable-Ability-for-Text-to-I/":
+  title: "T2I-Adapter · Controlling text-to-image diffusion"
+  description: "How lightweight adapters add spatial guidance to a pretrained text-to-image model while keeping its core weights fixed."
+  keywords: "T2I-Adapter, Controlling text-to-image diffusion, diffusion"
+"/notes/cv/Temporal-Segment-Networks：Towards-Good-Practices-for-Deep-Action-Recognition/":
+  title: "TSN · Temporal segment networks for actions"
+  description: "How temporal segment networks sample clips across a video and aggregate their predictions for action recognition."
+  keywords: "TSN, Temporal segment networks for actions, video, action recognition"
+"/notes/cv/Two-Stream-Convolutional-Networks-for-Action-Recognition-in-Videos/":
+  title: "Two-stream CNNs · Recognizing actions from motion"
+  description: "Two-stream networks combine spatial appearance with optical flow to recognize actions in video."
+  keywords: "Two-stream CNNs, Recognizing actions from motion, video, action recognition"
+"/notes/cv/Unsupervised-Embedding-Learning-via-Invariant-and-Spreading-Instance-Feature/":
+  title: "InvaSpread · Learning invariant visual embeddings"
+  description: "How invariance across views and separation between image instances shape an unsupervised embedding space."
+  keywords: "InvaSpread, Learning invariant visual embeddings, unsupervised learning"
+"/notes/cv/Unsupervised-Feature-Learning-via-Non-Parametric-Instance-level-Discrimination/":
+  title: "InstDisc · Unsupervised instance discrimination"
+  description: "InstDisc treats each image as a distinct class. The notes explain its memory bank and noise contrastive estimation."
+  keywords: "InstDisc, Unsupervised instance discrimination, unsupervised learning, contrastive learning"
+"/notes/cv/Unsupervised-Learning-of-Visual-Features-by-Contrasting-Cluster-Assignments/":
+  title: "SwAV · Contrastive learning through clustering"
+  description: "SwAV trains one image view to predict the cluster assignment of another. The notes examine prototypes and training."
+  keywords: "SwAV, Contrastive learning through clustering, unsupervised learning, contrastive learning"
+"/notes/cv/VLMo：Unified-Vision-Language-Pre-Training-with-Mixture-of-Modality-Experts/":
+  title: "VLMo · Mixture of modality experts"
+  description: "VLMo combines shared attention with modality-specific experts for image, text and joint representation learning."
+  keywords: "VLMo, Mixture of modality experts, contrastive learning, transformer, vision language"
+"/notes/cv/ViLT：Vision-and-Language-Transformer-Without-Convolution-or-Region-Supervision/":
+  title: "ViLT · Vision and language with image patches"
+  description: "ViLT processes image patches and text tokens in one Transformer, simplifying the visual input pipeline."
+  keywords: "ViLT, Vision and language with image patches, contrastive learning, transformer, vision language"
+"/notes/ir/A-Neural-Corpus-Indexer-for-Document-Retrieval/":
+  title: "NCI · Neural corpus indexing"
+  description: "How a neural corpus indexer learns to generate hierarchical document identifiers from natural language queries."
+  keywords: "NCI, Neural corpus indexing, document retrieval"
+"/notes/ir/Deep-Meta-learning-in-Recommendation-Systems：A-Survey/":
+  title: "Meta-learning · A survey of recommendation systems"
+  description: "How recommender systems apply meta-learning to cold starts, changing preferences and transfer across domains."
+  keywords: "Meta-learning, A survey of recommendation systems, meta learning, recommendation system"
+"/notes/ir/How-to-Retrain-Recommender-System？A-Sequential-Meta-Learning-Method/":
+  title: "SML · Sequential retraining for recommendation"
+  description: "How sequential meta-learning transfers information from earlier recommendation models as new interaction data arrives."
+  keywords: "SML, Sequential retraining for recommendation, meta learning, recommendation system"
+"/notes/ir/MeLU：Meta-Learned-User-Preference-Estimator-for-Cold-Start-Recommendation/":
+  title: "MeLU · Meta-learning for cold-start recommendation"
+  description: "How MeLU estimates preferences for new users from a few ratings and selects informative items for cold-start recommendation."
+  keywords: "MeLU, Meta-learning for cold-start recommendation, meta learning, recommendation system"
+"/notes/ir/Transformer-Memory-as-a-Differentiable-Search-Index/":
+  title: "DSI · Differentiable search indexes"
+  description: "Can a Transformer store a document index in its parameters? The DSI paper compares identifier schemes for retrieval."
+  keywords: "DSI, Differentiable search indexes, transformer"
+"/notes/ml/A-Comprehensive-Survey-on-Graph-Neural-Networks/":
+  title: "Graph neural networks · A survey of GNN architectures"
+  description: "A comparative guide to recurrent and convolutional graph networks, graph autoencoders and spatial-temporal models."
+  keywords: "Graph neural networks, GNN, graph convolution, graph autoencoders, spatial-temporal models"
+"/notes/ml/AI-Index-Report/":
+  title: "Stanford AI Index · The 2022 report"
+  description: "Reading notes on the 2022 AI Index, including publication and conference trends and changes in technical benchmarks."
+  keywords: "Stanford AI Index, The 2022 report, Stanford, AI Index"
+"/notes/ml/Contrastive-Multi-View-Representation-Learning-on-Graphs/":
+  title: "Graph contrastive learning · Multiple structural views"
+  description: "How local neighborhoods and diffusion-based views of the same graph provide complementary signals for contrastive learning."
+  keywords: "Graph contrastive learning, Multiple structural views, contrastive learning, GNN"
+"/notes/ml/Deep-Graph-Contrastive-Representation-Learning/":
+  title: "GRACE · Node-level graph contrastive learning"
+  description: "GRACE creates two views of a graph by changing edges and node features, then contrasts node representations across views."
+  keywords: "GRACE, Node-level graph contrastive learning, contrastive learning, GNN"
+"/notes/ml/GCC：Graph-Contrastive-Coding-for-Graph-Neural-Network-Pre-Training/":
+  title: "GCC · Graph contrastive coding"
+  description: "How GCC turns subgraph instance discrimination into a pretraining task for transfer across graph datasets."
+  keywords: "GCC, Graph contrastive coding, contrastive learning, GNN"
+"/notes/ml/Graph-Contrastive-Learning-with-Augmentations/":
+  title: "GraphCL · Graph augmentation for contrastive learning"
+  description: "Which graph augmentations preserve useful information? GraphCL compares combinations of transformations across tasks."
+  keywords: "GraphCL, Graph augmentation for contrastive learning, contrastive learning, GNN"
+"/notes/ml/Model-Agnostic-Meta-Learning-for-Fast-Adaptation-of-Deep-Networks/":
+  title: "MAML · Model-agnostic meta-learning"
+  description: "How MAML learns an initialization that adapts to a new task in a few gradient steps through inner and outer optimization."
+  keywords: "MAML, Model-agnostic meta-learning, meta learning"
+"/notes/ml/Neural-Subgraph-Matching/":
+  title: "NeuroMatch · Neural subgraph matching"
+  description: "How NeuroMatch decomposes graphs into neighborhoods and learns embeddings for identifying matching subgraphs."
+  keywords: "NeuroMatch, Neural subgraph matching, GNN"
+"/notes/ml/Robust-Speech-Recognition-via-Large-Scale-Weak-Supervision/":
+  title: "Whisper · Large-scale weak supervision for speech"
+  description: "How Whisper uses multilingual audio and transcripts to study speech recognition robustness across languages and datasets."
+  keywords: "Whisper, Large-scale weak supervision for speech, speech recognition, transformer"
+"/notes/os/GPipe：Efficient-Training-of-Giant-Neural-Networks-using-Pipeline-Parallelism/":
+  title: "GPipe · Pipeline parallelism for neural networks"
+  description: "GPipe partitions layers across devices and divides batches into microbatches. How do these choices affect utilization?"
+  keywords: "GPipe, Pipeline parallelism for neural networks, pipeline parallelism"
+"/notes/os/Megatron-LM：Training-Multi-Billion-Parameter-Language-Models-Using-Model-Paralle/":
+  title: "Megatron-LM · Tensor parallelism for Transformers"
+  description: "How Megatron-LM partitions attention and feed-forward layers across GPUs and where communication is required."
+  keywords: "Megatron-LM, Tensor parallelism for Transformers, model parallelism"
+"/notes/os/Pathways：Asynchronous-Distributed-Dataflow-for-ML/":
+  title: "Pathways · Asynchronous dataflow for machine learning"
+  description: "How Pathways schedules computation across TPU pods and uses asynchronous dataflow to coordinate distributed training."
+  keywords: "Pathways, Asynchronous dataflow for machine learning, distributed dataflow"
+"/notes/os/Scaling-Distributed-Machine-Learning-with-the-Parameter-Server/":
+  title: "Parameter servers · Distributed machine learning"
+  description: "How parameter servers coordinate model updates across workers and balance communication costs with consistency."
+  keywords: "Parameter servers, Distributed machine learning, distributed dataflow"
+"/notes/os/ZeRO：Memory-Optimizations-Toward-Training-Trillion-Parameter-Models/":
+  title: "ZeRO · Memory-efficient distributed training"
+  description: "How ZeRO partitions optimizer states, gradients and model parameters to reduce redundant memory use across GPUs."
+  keywords: "ZeRO, Memory-efficient distributed training, distributed dataflow"
+"/notes/se/A-Convolutional-Attention-Network--for-Extreme-Summarization-of-Source-Code/":
+  title: "Extreme code summaries · Convolutional attention"
+  description: "How convolutional attention extracts source features for producing very short descriptions of program behavior."
+  keywords: "Extreme code summaries, Convolutional attention, convolutional neural network, code summarization"
+"/notes/se/A-Multi-Modal-Transformer-based-Code-Summarization-Approach-for-Smart-Contracts/":
+  title: "MMTrans · Multimodal smart contract summaries"
+  description: "How MMTrans combines sequence and graph representations to summarize smart contract code in natural language."
+  keywords: "MMTrans, Multimodal smart contract summaries, transformer, code summarization"
+"/notes/se/A-Neural-Model-for-Generating-Natural-Language-Summaries-of-Program-Subroutines/":
+  title: "AST-attentionGRU · Neural summaries of subroutines"
+  description: "How a neural summarizer combines source tokens and syntax tree information to describe a program subroutine."
+  keywords: "AST-attentionGRU, Neural summaries of subroutines, code summarization"
+"/notes/se/A-Novel-Neural-Source-Code-Representation-Based-on-Abstract-Syntax-Tree/":
+  title: "ASTNN · Statement-level source code representations"
+  description: "ASTNN splits a large abstract syntax tree into statement trees and models the resulting sequence of embeddings."
+  keywords: "ASTNN, Statement-level source code representations, GNN, code summarization"
+"/notes/se/A-Survey-of-Deep-Learning-Models-for-Structural-Code-Understanding/":
+  title: "Code understanding · A survey of structural models"
+  description: "A comparison of syntax trees, data-flow graphs and other structural representations used in neural models of code."
+  keywords: "Code understanding, structural models, syntax trees, data-flow graphs"
+"/notes/se/A-Transformer-based-Approach-for-Source-Code-Summarization/":
+  title: "NeuralCodeSum · Transformer-based code summarization"
+  description: "How a Transformer models source code tokens and generates a natural language summary of a function."
+  keywords: "NeuralCodeSum, Transformer-based code summarization, code summarization, transformer"
+"/notes/se/A-parallel-corpus-of-Python-functions-and-documentation-strings-for-automated-co/":
+  title: "Python docstrings · A parallel code and documentation corpus"
+  description: "How paired Python functions and docstrings support both automated documentation and generation of code from text."
+  keywords: "Python docstrings, A parallel code and documentation corpus, code generation, code documentation"
+"/notes/se/AST-trans：code-summarization-with-efficient-tree-structured-attention/":
+  title: "AST-Trans · Efficient tree attention for code"
+  description: "AST-Trans models parent-child and sibling relations in syntax trees. The notes examine its attention mechanism and efficiency."
+  keywords: "AST-Trans, Efficient tree attention for code, code summarization"
+"/notes/se/Automatic-source-code-summarization-with-graph-attention-networks/":
+  title: "GSCS · Graph attention for code summaries"
+  description: "How GSCS combines semantic and structural encoders to summarize source code using graph attention."
+  keywords: "GSCS, Graph attention for code summaries, code summarization, GNN"
+"/notes/se/Automating-just-in-time-comment-updating/":
+  title: "CUP · Updating comments when code changes"
+  description: "How CUP encodes a code change and an existing comment to predict when and how the documentation should change."
+  keywords: "CUP, Updating comments when code changes, code summarization"
+"/notes/se/CODE-MVP：Learning-to-Represent-Source-Code-from-Multiple-Views-with-Contrastive-/":
+  title: "CODE-MVP · Multi-view code pretraining"
+  description: "How CODE-MVP aligns different views of the same program through contrastive pretraining for source code tasks."
+  keywords: "CODE-MVP, Multi-view code pretraining, code summarization, transformer, contrastive learning"
+"/notes/se/Code-Summarization-with-Structure-induced-Transformer/":
+  title: "SiT · Structure-induced Transformers for code"
+  description: "How SiT incorporates structural views of source code into self-attention for natural language summarization."
+  keywords: "SiT, Structure-induced Transformers for code, code summarization, transformer"
+"/notes/se/CodeBERT：A-Pre-Trained-Model-for-Programming-and-Natural-Languages/":
+  title: "CodeBERT · Pretraining on code and natural language"
+  description: "How CodeBERT learns from paired code and text and transfers those representations to code search and documentation."
+  keywords: "CodeBERT, Pretraining on code and natural language, code understanding, transformer"
+"/notes/se/CodeT5：Identifier-aware-Unified-Pre-trained-Encoder-Decoder-Models-for-Code-Unde/":
+  title: "CodeT5 · Identifier-aware code pretraining"
+  description: "How CodeT5 uses identifiers and paired natural language to pretrain an encoder-decoder for code understanding and generation."
+  keywords: "CodeT5, Identifier-aware code pretraining, code understanding, transformer"
+"/notes/se/Commit-Message-Generation-for-Source-Code-Changes/":
+  title: "CoDiSum · Generating commit messages from code changes"
+  description: "How CoDiSum represents the structure and semantics of a code change when generating a commit message."
+  keywords: "CoDiSum, Generating commit messages from code changes, code understanding"
+"/notes/se/Competition-Level-Code-Generation-with-AlphaCode/":
+  title: "AlphaCode · Evaluating competitive programming models"
+  description: "How AlphaCode samples and ranks candidate programs and how the study compares its results with programming contest entries."
+  keywords: "AlphaCode, Evaluating competitive programming models, code generation"
+"/notes/se/Contrastive-Code-Representation-Learning/":
+  title: "ContraCode · Contrastive learning for source code"
+  description: "ContraCode treats equivalent program variants as positive pairs. The notes examine which code properties transfer."
+  keywords: "ContraCode, Contrastive learning for source code, code understanding, contrastive learning"
+"/notes/se/Cross-Domain-Deep-Code-Search-with-Few-Shot-Meta-Learning/":
+  title: "CDCS · Few-shot cross-domain code search"
+  description: "How CDCS uses meta-learning to adapt code search to a new domain with only a few labeled examples."
+  keywords: "CDCS, Few-shot cross-domain code search, code search, meta learning"
+"/notes/se/Deep-code-comment-generation/":
+  title: "DeepCom · Generating code comments from syntax trees"
+  description: "How DeepCom linearizes abstract syntax trees for a translation model that generates natural language code comments."
+  keywords: "DeepCom, Generating code comments from syntax trees, code comment"
+"/notes/se/Deep-code-search/":
+  title: "DeepCS · Searching code with joint embeddings"
+  description: "How DeepCS uses CODEnn to map code snippets and natural language queries into a common retrieval space."
+  keywords: "DeepCS, Searching code with joint embeddings, code search"
+"/notes/se/Ensemble-Models-for-Neural-Source-Code-Summarization-of-Subroutines/":
+  title: "EnsMdl · Ensembles for source code summaries"
+  description: "Which neural summarizers complement each other? The study combines different encoders to describe program subroutines."
+  keywords: "EnsMdl, Ensembles for source code summaries, code summarization"
+"/notes/se/Evaluating-Large-Language-Models-Trained-on-Code/":
+  title: "Codex · Evaluating code generation with HumanEval"
+  description: "How HumanEval uses programming problems and tests to measure functional correctness in the original Codex study."
+  keywords: "Codex, Evaluating code generation with HumanEval, LLM, code generation"
+"/notes/se/Graph-Augmented-Code-Summarization-in-Computational-Notebooks/":
+  title: "Themisto · Documenting computational notebooks"
+  description: "How Themisto uses graph-based code summaries to support documentation within computational notebooks."
+  keywords: "Themisto, Documenting computational notebooks, code summarization, GNN"
+"/notes/se/Graph-based,-Self-Supervised-Program-Repair-from-Diagnostic-Feedback/":
+  title: "DrRepair · Compiler feedback for program repair"
+  description: "How DrRepair links code to compiler diagnostics in a graph and uses self-supervision to learn program repair."
+  keywords: "DrRepair, Compiler feedback for program repair, program repair, GNN"
+"/notes/se/GraphCodeBERT：Pre-training-Code-Representations-with-Data-Flow/":
+  title: "GraphCodeBERT · Data flow in code representations"
+  description: "How GraphCodeBERT uses dependencies between variables to give a pretrained Transformer information about data flow."
+  keywords: "GraphCodeBERT, Data flow in code representations, code understanding, transformer, GNN"
+"/notes/se/HAConvGNN：Hierarchical-Attention-Based-Convolutional-Graph-Neural-Network-for-Co/":
+  title: "HAConvGNN · Generating Jupyter notebook documentation"
+  description: "How HAConvGNN combines graph convolutions and hierarchical attention to describe code cells in Jupyter notebooks."
+  keywords: "HAConvGNN, Generating Jupyter notebook documentation, code documentation, GNN"
+"/notes/se/HELoC：Hierarchical-Contrastive-Learning-of-Source-Code-Representation/":
+  title: "HELoC · Hierarchical contrastive code representations"
+  description: "How HELoC uses hierarchical contrastive learning to capture relationships between parts of a program’s syntax tree."
+  keywords: "HELoC, Hierarchical contrastive code representations, contrastive learning, GNN"
+"/notes/se/Hierarchical-Heterogeneous-Graph-Attention-Network-for-Syntax-Aware-Summarizatio/":
+  title: "SynapSum · Syntax-aware graph attention"
+  description: "How SynapSum uses hierarchical attention over a heterogeneous syntax graph to generate source code summaries."
+  keywords: "SynapSum, Syntax-aware graph attention, code summarization, GNN"
+"/notes/se/Impact-of-Evaluation-Methodologies-on-Code-Summarization/":
+  title: "Code summarization · How evaluation splits affect scores"
+  description: "What happens to code summarization scores when datasets are split by time? These notes compare evaluation designs."
+  keywords: "Code summarization, temporal splits, dataset evaluation"
+"/notes/se/Improved-Automatic-Summarization-of-Subroutines-via-Attention-to-File-Context/":
+  title: "File context · Attention for subroutine summaries"
+  description: "How much does the rest of a source file tell us about one function? A look at context attention for code summaries."
+  keywords: "File context, Attention for subroutine summaries, code summarization"
+"/notes/se/Learning-Sequential-and-Structural-Information-for-Source-Code-Summarization/":
+  title: "GCN and Transformer · Combining syntax and token order"
+  description: "How a graph convolutional network captures syntax while a Transformer models source token order for code summaries."
+  keywords: "GCN and Transformer, Combining syntax and token order, Transformer, GNN"
+"/notes/se/Learning-code-summarization-from-a-small-and-local-dataset/":
+  title: "GCB-hybrid · Learning from small code datasets"
+  description: "Can pretrained code models help when a project has few summaries? The study examines transfer and augmentation."
+  keywords: "GCB-hybrid, Learning from small code datasets, Transformer, GNN"
+"/zh/notes/bi/A-joint-embedding-of-protein-sequence-and-structure-enables-robust-variant-effec/":
+  title: "SSEmb · 蛋白质序列与结构的联合嵌入"
+  description: "SSEmb 将多序列比对与结构信息融入同一表示。笔记梳理变异效应数据上的评测表现。"
+  keywords: "SSEmb, 蛋白质序列与结构的联合嵌入, 适应度预测, 蛋白质语言模型"
+"/zh/notes/bi/Accurate-and-efﬁcient-protein-sequence-design-through-learning-concise-local-env/":
+  title: "ProDESIGN-LE · 残基局部环境表示"
+  description: "用紧凑的表示能保留多少残基邻域信息？笔记梳理 ProDESIGN-LE 的建模思路与评估结果。"
+  keywords: "ProDESIGN-LE, 残基局部环境表示, 蛋白质设计, 图神经网络, 蛋白质语言模型"
+"/zh/notes/bi/Ankh：Optimized-Protein-Language-Model-Unlocks-General-Purpose-Modelling/":
+  title: "Ankh · 蛋白质语言模型预训练"
+  description: "掩码方式、训练数据和模型架构如何影响 Ankh？笔记对照论文中的预训练消融实验。"
+  keywords: "Ankh, 蛋白质语言模型预训练, 蛋白质语言模型, 语言模型"
+"/zh/notes/bi/Antigen-Specific-Antibody-Design-and-Optimization-with-Diffusion-Based-Generative/":
+  title: "DiffAb · 抗体结构生成"
+  description: "笔记梳理论文如何用扩散模型表示抗体序列与结构，以及评估模型输出时采用的指标。"
+  keywords: "DiffAb, 抗体结构生成, 抗体, 扩散模型, 图神经网络"
+"/zh/notes/bi/AutoProteinEngine：A-Large-Language-Model-Driven-Agent-Framework-for-Multimodal-AutoML-in-Protein-Engineering/":
+  title: "AutoProteinEngine · 多模态自动机器学习智能体"
+  description: "AutoProteinEngine 如何连接语言模型智能体与多模态 AutoML？笔记梳理蛋白质任务的评测。"
+  keywords: "AutoProteinEngine, 多模态自动机器学习智能体, 智能体"
+"/zh/notes/bi/BioPlanner：Automatic-Evaluation-of-LLMs-on-Protocol-Planning-in-Biology/":
+  title: "BioPlanner · 生物学任务中的大模型规划评测"
+  description: "如何衡量语言模型在生物学任务中的规划能力？笔记梳理 BioPlanner 与 BIOPROT 的评测设计。"
+  keywords: "BioPlanner, 生物学任务中的大模型规划评测, 智能体, 大语言模型"
+"/zh/notes/bi/Biological-structure-and-function-emerge-from-scaling-unsupervised-learning-to-2/":
+  title: "ESM-1b · 从 2.5 亿条序列学习蛋白质表示"
+  description: "只用 2.5 亿条未标注蛋白质序列训练的语言模型学到了什么？笔记梳理对结构和功能信号的分析。"
+  keywords: "ESM-1b, 从 2.5 亿条序列学习蛋白质表示, 蛋白质语言模型"
+"/zh/notes/bi/BiomniBench-Process-level-Evaluation-of-LLM-Agents-for-Real-world-Biomedical-Research/":
+  title: "BiomniBench · 生物医学智能体的过程评测"
+  description: "BiomniBench 关注智能体完成科研任务的过程。逐步评估与只检查最终答案有何不同？"
+  keywords: "BiomniBench, 生物医学智能体的过程评测, 智能体"
+"/zh/notes/bi/Boltzmann-Aligned-Inverse-Folding-Model-as-a-Predictor-of-Mutational-Effects-on-Protein-Protein-Interactions/":
+  title: "BA-DDG · 蛋白质相互作用变化预测"
+  description: "玻尔兹曼对齐的逆折叠模型能否预测结合自由能变化？笔记梳理 BA-DDG 与实验读数的对照。"
+  keywords: "BA-DDG, 蛋白质相互作用变化预测, 适应度预测, 蛋白质相互作用"
+"/zh/notes/bi/Conditional-Antibody-Design-as-3D-Equivariant-Graph-Translation/":
+  title: "MEAN · 抗体建模中的三维等变图网络"
+  description: "MEAN 将条件抗体建模表述为图翻译问题。笔记梳理等变性以及序列与结构评估指标。"
+  keywords: "MEAN, 抗体建模中的三维等变图网络, 抗体, 图神经网络"
+"/zh/notes/bi/Convolutions-are-competitive-with-transformers-for-protein-sequence-pretraining/":
+  title: "CARP · 蛋白质序列预训练中的卷积网络"
+  description: "卷积网络在蛋白质预训练上能否与 Transformer 竞争？笔记对比 CARP 的架构和迁移表现。"
+  keywords: "CARP, 蛋白质序列预训练中的卷积网络, 蛋白质语言模型, 卷积神经网络, Transformer"
+"/zh/notes/bi/DNABERT：pre-trained-Bidirectional-Encoder-Representations-from-Transformers-mode/":
+  title: "DNABERT · 基因组序列的预训练表示"
+  description: "DNABERT 把短 DNA 片段当作词元，学习序列上下文。笔记梳理其预训练任务及在调控基因组学中的应用。"
+  keywords: "DNABERT, 基因组序列的预训练表示, DNA, 基因组学, 蛋白质语言模型"
+"/zh/notes/bi/DeepLoc-2.0：multi-label-subcellular-localization-prediction-using-protein-langua/":
+  title: "DeepLoc 2.0 · 多标签蛋白质定位"
+  description: "同一蛋白质可能出现在多个细胞区室。DeepLoc 2.0 怎样利用序列嵌入识别不同定位信号并给出多个标签？"
+  keywords: "DeepLoc 2.0, 多标签蛋白质定位, 蛋白质定位, 蛋白质语言模型"
+"/zh/notes/bi/DeepLoc：prediction-of-protein-subcellular-localization-using-deep-learning/":
+  title: "DeepLoc · 蛋白质亚细胞定位"
+  description: "DeepLoc 怎样只凭氨基酸序列判断蛋白质在细胞中的位置？笔记梳理定位数据集、循环网络和注意力机制。"
+  keywords: "DeepLoc, 蛋白质亚细胞定位, 深度学习"
+"/zh/notes/bi/DeepTP：A-Deep-Learning-Model-for-Thermophilic-Protein-Prediction/":
+  title: "DeepTP · 嗜热蛋白预测"
+  description: "DeepTP 根据序列特征识别嗜热蛋白。笔记梳理特征筛选和交叉验证的评测结果。"
+  keywords: "DeepTP, 嗜热蛋白预测, 蛋白质"
+"/zh/notes/bi/Democratizing-protein-language-model-training,-sharing-and-collaboration/":
+  title: "ColabSaprot · 蛋白质语言模型的训练与共享"
+  description: "ColabSaprot 与 SaprotHub 如何分工？笔记介绍蛋白质语言模型的协作训练、共享和复用。"
+  keywords: "ColabSaprot, 蛋白质语言模型的训练与共享, 蛋白质"
+"/zh/notes/bi/E(n)-Equivariant-Graph-Neural-Networks/":
+  title: "EGNN · E(n) 等变图神经网络"
+  description: "图网络更新节点坐标时，如何保持旋转、平移和反射等变性？笔记梳理 EGNN 的消息传递和坐标更新。"
+  keywords: "EGNN, E(n) 等变图神经网络, 图神经网络"
+"/zh/notes/bi/Embedding-based-alignment：combining-protein-language-models-with-dynamic-program/":
+  title: "EBA · 基于嵌入的蛋白质比对"
+  description: "当蛋白质序列差异较大时，EBA 如何结合残基嵌入与动态规划识别结构相似性？"
+  keywords: "EBA, 基于嵌入的蛋白质比对, 蛋白质语言模型, 序列比对"
+"/zh/notes/bi/Embeddings-from-protein-language-models-predict-conservation-and-variant-effects/":
+  title: "VESPA · 保守性与变异效应预测"
+  description: "蛋白质语言模型的嵌入能反映多少保守性和变异效应信息？笔记梳理 VESPA 的预测任务与评测。"
+  keywords: "VESPA, 保守性与变异效应预测, 蛋白质语言模型, 适应度预测"
+"/zh/notes/bi/End-to-End-Full-Atom-Antibody-Design/":
+  title: "dyMEAN · 全原子抗体建模"
+  description: "全原子表示为抗体建模增加了哪些信息？笔记梳理 dyMEAN 的架构和序列、结构评测。"
+  keywords: "dyMEAN, 全原子抗体建模, 抗体, 图神经网络"
+"/zh/notes/bi/Enhancing-Protein-Language-Models-with-Structure-based-Encoder-and-Pre-training/":
+  title: "ESM-GearNet · 结构感知的蛋白质预训练"
+  description: "ESM-GearNet 将语言模型特征与结构编码器结合。笔记比较两者在蛋白质功能预测中的作用。"
+  keywords: "ESM-GearNet, 结构感知的蛋白质预训练, 蛋白质语言模型, 图神经网络"
+"/zh/notes/bi/Evaluating-Protein-Transfer-Learning-with-TAPE/":
+  title: "TAPE · 蛋白质迁移学习评测"
+  description: "TAPE 用五项任务比较蛋白质表示，涵盖结构预测、远程同源识别和适应度预测。"
+  keywords: "TAPE, 蛋白质迁移学习评测, 蛋白质语言模型, 模型评测"
+"/zh/notes/bi/Evaluating-the-representational-power-of-pre-trained-DNA-language-models-for-reg/":
+  title: "调控基因组学中的 DNA 语言模型评测"
+  description: "预训练 DNA 表示能反映多少基因调控信息？笔记梳理调控基因组学中的基准任务与评价指标。"
+  keywords: "DNA 语言模型, 调控基因组学中的 DNA 模型评测, DNA, 基因组学, 蛋白质语言模型"
+"/zh/notes/bi/Expert-guided-protein-language-models-enable-accurate-and-blazingly-fast-fitness/":
+  title: "VespaG · 专家引导的适应度预测"
+  description: "VespaG 如何结合专家预测与蛋白质语言模型嵌入？笔记对照预测准确性和运行时间。"
+  keywords: "VespaG, 专家引导的适应度预测, 适应度预测, 蛋白质语言模型"
+"/zh/notes/bi/FLIP：Benchmark-tasks-in-fitness-landscape-inference-for-proteins/":
+  title: "FLIP · 蛋白质适应度景观基准"
+  description: "FLIP 通过多种训练集和测试集划分，检验适应度模型能否将已学到的规律推广到训练分布之外。"
+  keywords: "FLIP, 蛋白质适应度景观基准, 模型评测"
+"/zh/notes/bi/Fast-and-accurate-protein-structure-search-with-Foldseek/":
+  title: "Foldseek · 快速蛋白质结构检索"
+  description: "Foldseek 将局部几何关系编码为可检索的结构字母表。笔记对照不同搜索方法的速度与灵敏度。"
+  keywords: "Foldseek, 快速蛋白质结构检索, 序列比对"
+"/zh/notes/bi/Fast-protein-structure-searching-using-structure-graph-embeddings/":
+  title: "Progres · 蛋白质结构图检索"
+  description: "将蛋白质结构编码成图向量能否加快检索？笔记比较搜索准确性与计算开销。"
+  keywords: "Progres, 蛋白质结构图检索, 蛋白质"
+"/zh/notes/bi/Feature-Reuse-and-Scaling：Understanding-Transfer-Learning-with-Protein-Language-/":
+  title: "蛋白质语言模型中的特征复用与迁移"
+  description: "更大的蛋白质语言模型能否带来更好的迁移效果？笔记比较不同下游任务对预训练特征的复用。"
+  keywords: "特征复用, 蛋白质语言模型中的特征复用, 蛋白质语言模型, 迁移学习"
+"/zh/notes/bi/Highly-accurate-protein-structure-prediction-with-AlphaFold/":
+  title: "AlphaFold2 · 蛋白质结构预测"
+  description: "从 Evoformer 到结构模块，笔记梳理 AlphaFold2 如何结合进化信息与几何关系，预测蛋白质三维结构。"
+  keywords: "AlphaFold2, 蛋白质结构预测, 蛋白质语言模型, 结构预测"
+"/zh/notes/bi/IgDesign：In-vitro-validated-antibody-design-against-multiple-therapeutic-antigen-(1)/":
+  title: "IgDesign · 抗体逆折叠的实验评估"
+  description: "IgDesign 论文如何对照多个治疗靶点上的逆折叠预测与体外测量结果？笔记梳理评估依据。"
+  keywords: "IgDesign, 抗体逆折叠的实验评估, 抗体, 逆折叠, 蛋白质设计"
+"/zh/notes/bi/Improving-the-prediction-of-protein-stability--changes-upon-mutations-by-geometric--learning-and-a-pre-training-strategy/":
+  title: "GeoFitness · 用几何学习预测稳定性变化"
+  description: "几何预训练与蛋白质结构信息对突变稳定性预测有何帮助？笔记对照 GeoFitness 的评测结果。"
+  keywords: "GeoFitness, 用几何学习预测稳定性变化, 图神经网络, 适应度预测"
+"/zh/notes/bi/Iterative-Refinement-Graph-Neural-Network-for-Antibody-Sequence-Structure-Co-des/":
+  title: "RefineGNN · 抗体序列与结构联合建模"
+  description: "RefineGNN 交替更新抗体序列与几何表示。笔记梳理联合建模的思路，以及论文如何分别评估两类输出。"
+  keywords: "RefineGNN, 抗体序列与结构联合建模, 抗体, 图神经网络"
+"/zh/notes/bi/Language-models-enable-zero-shot-prediction-of-the-effects-of-mutations-on-prote/":
+  title: "ESM-1v · 突变效应的零样本预测"
+  description: "没有任务专属标签时，蛋白质语言模型能否给变体排序？笔记梳理 ESM-1v 的评分与实验数据评测。"
+  keywords: "ESM-1v, 突变效应的零样本预测, 蛋白质语言模型, 适应度预测"
+"/zh/notes/bi/Language-models-of-protein-sequences-at-the-scale-of-evolution-enable-accurate-s/":
+  title: "ESMFold · 大规模蛋白质结构预测"
+  description: "ESMFold 如何将 ESM-2 表征转化为三维结构？笔记对照依赖多序列比对的结构预测方法。"
+  keywords: "ESMFold, 大规模蛋白质结构预测, 蛋白质语言模型, 结构预测"
+"/zh/notes/bi/Large-scale-paired-antibody-language-models/":
+  title: "IgBert and IgT5 · 配对抗体语言模型"
+  description: "配对重链与轻链为语言模型提供了哪些信息？笔记比较 IgBert 与 IgT5 的预训练目标和评测。"
+  keywords: "IgBert and IgT5, 配对抗体语言模型, 抗体, 蛋白质语言模型"
+"/zh/notes/bi/Learning-from-Protein-Structure-with-Geometric-Vector-Perceptrons/":
+  title: "GVP · 几何向量感知机与蛋白质结构"
+  description: "几何向量感知机同时传递标量和向量特征。笔记比较这种表示在蛋白质结构评估与序列设计中的作用。"
+  keywords: "GVP, 几何向量感知机与蛋白质结构, 图神经网络, 逆折叠"
+"/zh/notes/bi/Learning-functional-properties-of-proteins-with-language-models/":
+  title: "蛋白质功能预测与基因本体注释"
+  description: "蛋白质嵌入对分子功能、生物过程和细胞组分三类注释的预测能力有何不同？笔记梳理 GO 评测。"
+  keywords: "Protein function, 用语言模型预测基因本体注释, 蛋白质语言模型, 功能预测"
+"/zh/notes/bi/Learning-inverse-folding-from-millions-of-predicted-structures/":
+  title: "ESM-IF · 从预测结构学习逆折叠"
+  description: "逆折叠能否受益于大规模预测结构？笔记梳理预测数据的作用，以及几何编码器如何表示蛋白质骨架。"
+  keywords: "ESM-IF, 从预测结构学习逆折叠, 逆折叠, 蛋白质语言模型, 图神经网络"
+"/zh/notes/bi/Learning-protein-fitness-models-from-evolutionary-and-assay-labeled-data/":
+  title: "CEALD · 进化信息与实验标注的结合"
+  description: "进化序列和实验读数各能提供什么信息？笔记比较仅利用进化信息和结合实验标签的适应度预测结果。"
+  keywords: "CEALD, 进化信息与实验标注的结合, 蛋白质语言模型, 适应度预测"
+"/zh/notes/bi/Learning-sequence,-structure,-and-function-representations-of-proteins-with-lang/":
+  title: "Protein-Vec · 蛋白质序列、结构与功能的统一表示"
+  description: "Protein-Vec 融合面向不同任务的嵌入，笔记分析结构相似性与功能相似性对检索结果的影响。"
+  keywords: "Protein-Vec, 蛋白质序列、结构与功能的统一表示, 蛋白质语言模型, 蛋白质功能, 混合专家"
+"/zh/notes/bi/Light-attention-predicts-protein-location-from-the-language-of-life/":
+  title: "Light Attention · 用语言模型嵌入预测蛋白质定位"
+  description: "Light Attention 通过注意力汇聚残基级嵌入，得到整条序列的表示。笔记梳理其在蛋白质定位预测中的应用。"
+  keywords: "Light Attention, 用语言模型嵌入预测蛋白质定位, 蛋白质定位, 蛋白质语言模型"
+"/zh/notes/bi/MSA-Transformer/":
+  title: "MSA Transformer · 蛋白质多序列比对与轴向注意力"
+  description: "MSA Transformer 沿多序列比对的行和列交替计算注意力，把残基关系和跨序列的进化信息联系起来。"
+  keywords: "MSA Transformer, 蛋白质多序列比对与轴向注意力, 蛋白质语言模型"
+"/zh/notes/bi/Machine-Learning-Applied-to-Predicting-Microorganism-Growth-Temperatures-and-Enz/":
+  title: "BRENDA · 生长温度与酶最适温度预测"
+  description: "微生物生长温度能否反映酶的最适催化温度？笔记对照 BRENDA 数据与回归模型的预测。"
+  keywords: "BRENDA, 生长温度与酶最适温度预测, 蛋白质"
+"/zh/notes/bi/Masked-inverse-folding-with-sequence-transfer-for-protein-representation-learnin/":
+  title: "MIF-ST · 掩码逆折叠与序列迁移"
+  description: "比较 MIF 和 MIF-ST，理解序列预训练为基于结构的蛋白质表示带来了什么。"
+  keywords: "MIF-ST, 掩码逆折叠与序列迁移, 蛋白质语言模型"
+"/zh/notes/bi/Mixture-of-Experts-Enable-Efficient-and-Effective-Protein-Understanding-and-Design/":
+  title: "AIDO.Protein · 蛋白质模型中的混合专家架构"
+  description: "混合专家蛋白质模型如何平衡总参数量和实际计算量？笔记梳理 AIDO 在不同任务中的表现。"
+  keywords: "AIDO.Protein, 蛋白质模型中的混合专家架构, 蛋白质"
+"/zh/notes/bi/Modeling-Protein-Using-Large-scale-Pretrain-Language-Model/":
+  title: "ProteinLM · 大规模蛋白质语言模型预训练"
+  description: "ProteinLM 把大规模语言建模用于氨基酸序列。笔记梳理预训练数据、模型规模与 TAPE 上的下游评测。"
+  keywords: "ProteinLM, 大规模蛋白质语言模型预训练, 蛋白质语言模型"
+"/zh/notes/bi/Multi-Scale-Representation-Learning-for-Protein-Fitness-Prediction/":
+  title: "S3F · 多尺度蛋白质适应度预测"
+  description: "S3F 将多种尺度的蛋白质表示结合起来。笔记梳理不同信息来源在适应度预测中的表现。"
+  keywords: "S3F, 多尺度蛋白质适应度预测, 图神经网络, 适应度预测"
+"/zh/notes/bi/Multistate-and-functional-protein-design-using-RoseTTAFold-sequence-space-diffus/":
+  title: "ProteinGenerator · RoseTTAFold 序列空间扩散"
+  description: "ProteinGenerator 如何表示蛋白质的多个状态？笔记介绍基于 RoseTTAFold 的序列空间扩散及其评测。"
+  keywords: "ProteinGenerator, RoseTTAFold 序列空间扩散, 扩散模型, 蛋白质设计"
+"/zh/notes/bi/OntoProtein：Protein-Pretraining-With-Gene-Ontology-Embedding/":
+  title: "OntoProtein · 把基因本体知识引入蛋白质预训练"
+  description: "OntoProtein 将蛋白质序列与基因本体概念关联起来。笔记梳理知识图谱嵌入在预训练中的作用。"
+  keywords: "OntoProtein, 把基因本体知识引入蛋白质预训练, 蛋白质"
+"/zh/notes/bi/PEER：A-Comprehensive-and-Multi-Task-Benchmark-for-Protein-Sequence-Understanding/":
+  title: "PEER · 蛋白质序列理解多任务评测"
+  description: "PEER 从功能、结构、定位与相互作用等角度评估蛋白质序列模型的迁移能力。"
+  keywords: "PEER, 蛋白质序列理解多任务评测, 模型评测, 蛋白质语言模型"
+"/zh/notes/bi/PLMSearch：Protein-language-model-powers-accurate-and-fast-sequence-search-for-re/":
+  title: "PLMSearch · 远程同源蛋白检索"
+  description: "PLMSearch 通过蛋白质语言模型寻找远程同源序列。笔记梳理候选检索与序列比对的分工。"
+  keywords: "PLMSearch, 远程同源蛋白检索, 蛋白质语言模型, 序列比对"
+"/zh/notes/bi/PoET：A-generative-model-of-protein-families-as-sequences-of-sequences/":
+  title: "PoET · 以序列集合建模蛋白质家族"
+  description: "PoET 将蛋白质家族表示为序列构成的序列。笔记分析家族上下文在适应度预测中的作用。"
+  keywords: "PoET, 以序列集合建模蛋白质家族, 蛋白质语言模型, 适应度预测"
+"/zh/notes/bi/Pre-training-Antibody-Language-Models-for-Antigen-Specific-Computational-Antibody-Design/":
+  title: "AbBERT and ABGNN · 抗体语言模型预训练"
+  description: "AbBERT 怎样从抗体序列中学习表示？笔记梳理预训练目标及其在下游任务上的迁移评测。"
+  keywords: "AbBERT and ABGNN, 抗体语言模型预训练, 抗体, 图神经网络, 蛋白质语言模型"
+"/zh/notes/bi/Predicting-a-Protein’s-Stability-under-a-Million-Mutations/":
+  title: "Mutate Everything · 百万级突变的蛋白质稳定性评测"
+  description: "当稳定性测量数据扩展到百万级，模型评估会发生什么变化？笔记梳理数据来源与评测指标。"
+  keywords: "Mutate Everything, 百万级突变的稳定性评测, 蛋白质"
+"/zh/notes/bi/Prot42：a-Novel-Family-of-Protein-Language-Models-for-Target-aware-Protein-Binder-Generation/":
+  title: "Prot42 · 靶点感知的蛋白质语言模型"
+  description: "Prot42 怎样在蛋白质语言模型中表示靶点上下文？笔记梳理不同模型及其预测评估方式。"
+  keywords: "Prot42, 靶点感知的蛋白质语言模型, 蛋白质"
+"/zh/notes/bi/ProtTrans：Towards-Cracking-the-Language-of-Life’s-Code-Through-Self-Supervised-L/":
+  title: "ProtTrans · 蛋白质语言模型的自监督学习"
+  description: "ProtTrans 把多种 Transformer 架构用于蛋白质序列。笔记对比不同预训练模型在下游任务中的表现。"
+  keywords: "ProtTrans, 蛋白质语言模型的自监督学习, 蛋白质语言模型, Transformer, 自监督学习"
+"/zh/notes/bi/Protein-generation-with-evolutionary-diffusion：sequence-is-all-you-need/":
+  title: "EvoDiff · 蛋白质序列空间中的扩散模型"
+  description: "EvoDiff 用离散扩散表示氨基酸序列。笔记比较单序列和多序列比对两种输入方式。"
+  keywords: "EvoDiff, 蛋白质序列空间中的扩散模型, 蛋白质语言模型, 蛋白质设计"
+"/zh/notes/bi/Protein-remote-homology-detection-and-structural-alignment-using-deep-learning/":
+  title: "TM-Vec and DeepBLAST · 远程同源检测与结构比对"
+  description: "TM-Vec 怎样检索结构相似的蛋白质？笔记同时介绍 DeepBLAST 如何处理低序列一致性的蛋白质比对。"
+  keywords: "TM-Vec and DeepBLAST, 远程同源检测与结构比对, 同源性"
+"/zh/notes/bi/ProteinCrow：A-Language-Model-Agent-That-Can-Design-Proteins/":
+  title: "ProteinCrow · 蛋白质研究中的语言智能体"
+  description: "ProteinCrow 论文如何评价语言模型在蛋白质研究中的工具调用与任务表现？笔记梳理相关评测。"
+  keywords: "ProteinCrow, 蛋白质研究中的语言智能体, 智能体"
+"/zh/notes/bi/ProteinGym：Large-Scale-Benchmarks-for-Protein-Design-and-Fitness-Prediction/":
+  title: "ProteinGym · 蛋白质适应度模型评测"
+  description: "ProteinGym 用深度突变扫描数据比较变异效应预测模型。笔记梳理不同任务和排序指标的含义。"
+  keywords: "ProteinGym, 蛋白质适应度模型评测, 蛋白质语言模型, 模型评测"
+"/zh/notes/bi/Retrieval-Augmented-Diffusion-Model-for-Structure-informed-Antibody-Design-and-Optimization/":
+  title: "RADAb · 抗体扩散模型中的检索增强"
+  description: "检索到的结构上下文对抗体扩散模型有什么帮助？笔记梳理 RADAb 的模型比较与评估指标。"
+  keywords: "RADAb, 抗体扩散模型中的检索增强, 图神经网络, 抗体"
+"/zh/notes/bi/SaProt：Protein-Language-Modeling-with-Structure-aware-Vocabulary/":
+  title: "SaProt · 结构感知的蛋白质词表"
+  description: "SaProt 如何将氨基酸身份和局部结构编码加入同一词表？笔记梳理下游任务评测。"
+  keywords: "SaProt, 结构感知的蛋白质词表, 蛋白质语言模型"
+"/zh/notes/bi/Scaling-unlocks-broader-generation-and-deeper-functional-understanding-of-proteins/":
+  title: "ProGen3 · 生成式蛋白质模型的规模效应"
+  description: "模型规模如何影响蛋白质生成与功能理解？笔记梳理 ProGen3 系列模型的对比实验。"
+  keywords: "ProGen3, 生成式蛋白质模型的规模效应, 蛋白质"
+"/zh/notes/bi/SciToolAgent：A-Knowledge-Graph-Driven-Scientific-Agent-for-Multi-Tool-Integration/":
+  title: "SciToolAgent · 用知识图谱组织科研工具"
+  description: "SciToolAgent 如何根据 SciToolKG 中的工具关系，为科研问题选择和组合多种工具？"
+  keywords: "SciToolAgent, 用知识图谱组织科研工具, 智能体, 大语言模型"
+"/zh/notes/bi/Sensitive-remote-homology-search-by-local-alignment-of-small-positional-embeddin/":
+  title: "ESM-3B-3Di · 小型位置嵌入与远程同源检索"
+  description: "压缩蛋白质语言模型的位置嵌入后，局部比对还能识别远程同源关系吗？笔记梳理灵敏度评测。"
+  keywords: "ESM-3B-3Di, 小型位置嵌入与远程同源检索, 同源性, 蛋白质语言模型"
+"/zh/notes/bi/Simulating-500-million-years-of-evolution-with-a-language-model/":
+  title: "ESM3 · 蛋白质进化的多模态建模"
+  description: "ESM3 论文中“五亿年进化”指的是什么？笔记解读序列、结构与功能在多模态模型中的联系。"
+  keywords: "ESM3, 蛋白质进化的多模态建模, 进化, 蛋白质语言模型, 生成模型"
+"/zh/notes/bi/Single-sequence-protein-structure-prediction-using-a-language-model-and-deep-lea/":
+  title: "RGN2 · 单序列结构预测"
+  description: "RGN2 如何把 AminoBERT 表征与几何模型结合起来，从单条序列预测蛋白质结构？"
+  keywords: "RGN2, 单序列结构预测, 蛋白质语言模型, 结构预测"
+"/zh/notes/bi/Structure-inducing-pre-training/":
+  title: "SIPT · 结构诱导预训练"
+  description: "结构诱导预训练如何改变嵌入空间中样本的关系？笔记梳理下游任务上的迁移表现。"
+  keywords: "SIPT, 结构诱导预训练, 预训练, 蛋白质语言模型"
+"/zh/notes/bi/Structure-informed-Language-Models-Are-Protein-Designers/":
+  title: "LM-DESIGN · 结构信息与蛋白质语言建模"
+  description: "LM-DESIGN 如何给预训练语言模型引入结构上下文？笔记解读论文中的序列恢复率评测。"
+  keywords: "LM-DESIGN, 结构信息与蛋白质语言建模, 蛋白质语言模型, 蛋白质设计"
+"/zh/notes/bi/TM-search：An-Efficient-and-Effective-Tool-for-Protein-Structure-Database-Search/":
+  title: "TM-search · 蛋白质结构数据库搜索"
+  description: "TM-search 如何给结构匹配结果排序？笔记梳理论文对检索质量与速度的评估。"
+  keywords: "TM-search, 蛋白质结构数据库搜索, 蛋白质"
+"/zh/notes/bi/Toward-More-General-Embeddings-for-Protein-Design：Harnessing-Joint-Representatio/":
+  title: "蛋白质序列与结构联合表示"
+  description: "在序列嵌入之外加入结构信息有什么价值？笔记梳理蛋白质联合表示与适应度预测的评测。"
+  keywords: "联合嵌入, 蛋白质序列与结构联合表示, 蛋白质语言模型, 适应度预测"
+"/zh/notes/bi/Tranception：protein-fitness-prediction-with-autoregressive-transformers-and-infe/":
+  title: "Tranception · 检索增强的蛋白质适应度预测"
+  description: "Tranception 在推理时把检索信息加入自回归模型。笔记梳理这一做法与 ProteinGym 上的适应度评测。"
+  keywords: "Tranception, 检索增强的蛋白质适应度预测, 蛋白质语言模型, 适应度预测"
+"/zh/notes/bi/When-Geometric-Deep-Learning-Meets-Pretrained-Protein-Language-Models/":
+  title: "蛋白质语言模型与几何深度学习"
+  description: "笔记比较序列嵌入与几何图网络的多种组合，分析两类信息对不同蛋白质预测任务的贡献。"
+  keywords: "语言模型与图网络, 蛋白质语言模型与几何深度学习, 蛋白质语言模型, 图神经网络"
+"/zh/notes/bi/evedesign-accessible-biosequence-design-with-a-unified-framework/":
+  title: "evedesign · 生物序列模型的统一框架"
+  description: "evedesign 如何将不同生物序列模型纳入同一框架？笔记梳理模型分工和预测结果的比较。"
+  keywords: "evedesign, 生物序列模型的统一框架, 蛋白质"
+"/zh/notes/bi/iThermo：A-Sequence-Based-Model-for-Identifying-Thermophilic-Proteins-Using-a-Mul/":
+  title: "iThermo · 嗜热蛋白分类"
+  description: "哪些序列特征有助于识别嗜热蛋白？笔记比较单类特征与 iThermo 多特征融合分类器的表现。"
+  keywords: "iThermo, 嗜热蛋白分类, 蛋白质"
+"/zh/notes/cl/ACEBench：Who-Wins-the-Match-Point-in-Tool-Usage/":
+  title: "ACEBench · 大模型工具调用评测"
+  description: "ACEBench 怎样检查 API 选择、参数填写和多轮交互？笔记梳理不同工具使用场景的评测。"
+  keywords: "ACEBench, 大模型工具调用评测, 智能体, 大语言模型"
+"/zh/notes/cl/AI-Researcher：Autonomous-Scientific-Innovation/":
+  title: "AI-Researcher · 自主科研智能体评估"
+  description: "AI-Researcher 如何把研究问题转化为实验？笔记梳理 Scientist-Bench 对研究产出的评估。"
+  keywords: "AI-Researcher, 自主科研智能体评估, 智能体, 大语言模型"
+"/zh/notes/cl/Chain-of-Thought-Prompting-Elicits-Reasoning-in-Large-Language-Models/":
+  title: "思维链提示与大模型推理"
+  description: "提示中给出包含中间步骤的示例后，语言模型在算术和常识推理任务上有何变化？"
+  keywords: "思维链提示, 思维链提示与大模型推理, 大语言模型"
+"/zh/notes/cl/Evaluating-Large-Language-Models-in-Scientific-Discovery/":
+  title: "SDE-harness · 跨学科科学发现能力评测"
+  description: "八个学科的科研问题能检验大模型的哪些能力？笔记比较 SDE 整体评测与高难度子集上的表现。"
+  keywords: "SDE-harness, 跨学科科学发现能力评测, 智能体, 大语言模型"
+"/zh/notes/cl/From-Automation-to-Autonomy：A-Survey-on-Large-Language-Models-in-Scientific-Discovery/":
+  title: "科学发现中的大模型智能体综述"
+  description: "综述按照科研任务梳理大模型智能体的用途，并讨论不同任务需要多大程度的自主性。"
+  keywords: "科学发现, 科学发现中的大模型智能体综述, 智能体, 大语言模型"
+"/zh/notes/cl/Generative-Adversarial-Network-for-Abstractive-Text-Summarization/":
+  title: "生成对抗网络与文本摘要"
+  description: "生成式文本摘要中引入对抗目标后，序列模型如何学习撰写摘要？"
+  keywords: "生成对抗网络, 生成式文本摘要, 自然语言处理"
+"/zh/notes/cl/Graph2Seq：Graph-to-Sequence-Learning-with-Attention-based-Neural-Networks/":
+  title: "Graph2Seq · 图到文本的注意力机制"
+  description: "Graph2Seq 沿入边和出边聚合节点信息，再借助注意力机制生成文本序列。"
+  keywords: "Graph2Seq, 图到文本的注意力机制, 自然语言处理, 图神经网络"
+"/zh/notes/cl/Holistic-Evaluation-of-Language-Models/":
+  title: "HELM · 语言模型综合评测"
+  description: "同一场景为什么要看多个指标？HELM 从准确性、鲁棒性、公平性和成本等角度比较语言模型。"
+  keywords: "HELM, 语言模型综合评测, 大语言模型"
+"/zh/notes/cl/Improving-Abstraction-in-Text-Summarization/":
+  title: "生成式摘要模型的解码器分工"
+  description: "如何减少摘要对原文的直接复制？笔记梳理解码器中上下文建模与语言生成的分工。"
+  keywords: "生成式摘要, 摘要模型的解码器分工, 自然语言处理"
+"/zh/notes/cl/Improving-Language-Understanding-by-Generative-Pre-Training/":
+  title: "GPT · 生成式预训练与语言理解"
+  description: "初代 GPT 将无监督文本预训练与有监督微调结合，笔记梳理它对语言理解任务的影响。"
+  keywords: "GPT, 生成式预训练与语言理解, 大语言模型, 自然语言处理"
+"/zh/notes/cl/Improving-Robustness-of-Neural-Machine-Translation-with-Multi-task-Learning/":
+  title: "多任务学习与噪声下的神经机器翻译"
+  description: "多任务训练如何帮助 Transformer 同时处理规范文本与含噪声的口语化翻译输入？"
+  keywords: "多任务翻译, 神经机器翻译, Transformer, 噪声鲁棒性"
+"/zh/notes/cl/Language-Models-are-Few-Shot-Learners/":
+  title: "GPT-3 · 语言模型的少样本学习"
+  description: "GPT-3 对比零样本、单样本和少样本提示，考察模型能从上下文示例中学到什么。"
+  keywords: "GPT-3, 语言模型的少样本学习, 大语言模型, 自然语言处理"
+"/zh/notes/cl/Language-Models-are-Unsupervised-Multitask-Learners/":
+  title: "GPT-2 · 无监督多任务学习"
+  description: "GPT-2 能否仅靠语言建模学习多种任务？笔记梳理翻译、问答等任务的评估方式。"
+  keywords: "GPT-2, 无监督多任务学习, 大语言模型, 自然语言处理"
+"/zh/notes/cl/LlamaFactory：Unified-Efficient-Fine-Tuning-of-100+-Language-Models/":
+  title: "LlamaFactory · 大语言模型的高效微调"
+  description: "笔记梳理 LlamaFactory 的微调框架，对比 LoRA、QLoRA 等方法以及训练界面的作用。"
+  keywords: "LlamaFactory, 大语言模型的高效微调, 大语言模型"
+"/zh/notes/cl/LoRA：Low-Rank-Adaptation-of-Large-Language-Models/":
+  title: "LoRA · 大语言模型的低秩适配"
+  description: "LoRA 固定预训练权重，只学习低秩增量。笔记对照可训练参数量与下游任务表现。"
+  keywords: "LoRA, 大语言模型的低秩适配, 大语言模型"
+"/zh/notes/cl/MoEBERT：from-BERT-to-Mixture-of-Experts-via-Importance-Guided-Adaptation/":
+  title: "MoEBERT · 从 BERT 到混合专家模型"
+  description: "MoEBERT 如何借助神经元重要性和知识蒸馏，将 BERT 转换为混合专家架构？"
+  keywords: "MoEBERT, 从 BERT 到混合专家模型, 大语言模型"
+"/zh/notes/cl/Parameter-Efficient-Transfer-Learning-for-NLP/":
+  title: "BERT adapters · 参数高效迁移学习"
+  description: "BERT 如何通过小型适配器学习不同任务，同时共享大部分预训练参数？"
+  keywords: "BERT adapters, 参数高效迁移学习, 大语言模型, 自然语言处理"
+"/zh/notes/cl/Rethinking-Data-Augmentation-for-Low-Resource-Neural-Machine-Translation：A-Multi/":
+  title: "低资源翻译中的多任务数据增强"
+  description: "把增强数据视为辅助任务，能否改善低资源语言对的翻译？笔记比较不同训练方案。"
+  keywords: "低资源翻译, 数据增强, 多任务学习, 神经机器翻译"
+"/zh/notes/cl/RoBERTa：A-Robustly-Optimized-BERT-Pretraining-Approach/":
+  title: "RoBERTa · 重新审视 BERT 预训练"
+  description: "延长训练、使用动态掩码、去掉下一句预测后，BERT 表现如何？笔记解读 RoBERTa 消融实验。"
+  keywords: "RoBERTa, 重新审视 BERT 预训练, 大语言模型, 自然语言处理"
+"/zh/notes/cl/SeqGAN：Sequence-Generative-Adversarial-Nets-with-Policy-Gradient/":
+  title: "SeqGAN · 用策略梯度生成序列"
+  description: "SeqGAN 如何用判别器反馈和策略梯度训练离散词元序列的生成模型？"
+  keywords: "SeqGAN, 用策略梯度生成序列, 大语言模型, 自然语言处理"
+"/zh/notes/cl/Supervised-Contrastive-Learning-for-Pre-trained-Language-Model-Fine-tuning/":
+  title: "SCL · 有监督对比微调"
+  description: "语言模型微调时，交叉熵结合有监督对比损失会怎样影响类别表示？"
+  keywords: "SCL, 有监督对比微调, 大语言模型, 自然语言处理"
+"/zh/notes/cl/Switch-Transformers：Scaling-to-Trillion-Parameter-Models-with-Simple-and-Efficie/":
+  title: "Switch Transformer · 稀疏专家路由"
+  description: "Switch Transformer 为每个词元选择一位专家。笔记梳理稀疏路由对模型容量和计算量的影响。"
+  keywords: "Switch Transformer, 稀疏专家路由, 大语言模型, 自然语言处理, Transformer"
+"/zh/notes/cl/The-AI-Scientist-v2：Workshop-Level-Automated-Scientific-Discovery-via-Agentic-Tree-Search/":
+  title: "AI Scientist-v2 · 用树搜索管理科研实验"
+  description: "AI Scientist-v2 如何用树搜索组织实验？笔记梳理研究智能体生成论文的过程与评估方式。"
+  keywords: "AI Scientist-v2, 用树搜索管理科研实验, 智能体, 大语言模型"
+"/zh/notes/cl/ToolACE：Winning-the-Points-of-LLM-Function-Calling/":
+  title: "ToolACE · 大模型函数调用数据"
+  description: "ToolACE 怎样构造并验证工具调用对话？笔记梳理训练数据与函数调用评测的联系。"
+  keywords: "ToolACE, 大模型函数调用数据, 大语言模型, 智能体"
+"/zh/notes/cl/Training-a-Helpful-and-Harmless-Assistant-with-Reinforcement-Learning-from-Human/":
+  title: "HH-RLHF · 助手的有用性与无害性"
+  description: "人类偏好模型如何引导助手训练？笔记梳理论文对有用性与无害性的双重评估。"
+  keywords: "HH-RLHF, 助手的有用性与无害性, 大语言模型, Transformer"
+"/zh/notes/cl/Training-language-models-to-follow-instructions-with-human-feedback/":
+  title: "InstructGPT · 人类反馈与指令遵循"
+  description: "从人工示范、偏好排序到强化学习，笔记梳理 InstructGPT 如何学习遵循指令。"
+  keywords: "InstructGPT, 人类反馈与指令遵循, 大语言模型, Transformer"
+"/zh/notes/cl/Unified-Language-Model-Pre-training-for-Natural-Language-Understanding-and-Gener/":
+  title: "UniLM · 统一语言模型预训练"
+  description: "UniLM 通过切换注意力掩码，在同一个模型中学习单向、双向和序列到序列任务。"
+  keywords: "UniLM, 统一语言模型预训练, 大语言模型, 自然语言处理, Transformer"
+"/zh/notes/cv/A-Closer-Look-at-Spatiotemporal-Convolutions-for-Action-Recognition/":
+  title: "R(2+1)D · 分解时空卷积"
+  description: "将三维卷积拆分为空间和时间操作后，视频模型的训练与动作识别表现有何变化？"
+  keywords: "R(2+1)D, 分解时空卷积, 视频理解, 动作识别"
+"/zh/notes/cv/A-Simple-Framework-for-Contrastive-Learning-of-Visual-Representations/":
+  title: "SimCLR · 视觉表示的对比学习"
+  description: "数据增强和投影头各自对 SimCLR 有多大影响？笔记梳理视觉对比学习的消融实验。"
+  keywords: "SimCLR, 视觉表示的对比学习, 对比学习"
+"/zh/notes/cv/AIM：Adapting-Image-Models-for-Efficient-Video-Action-Recognition/":
+  title: "AIM · 把图像模型适配到视频识别"
+  description: "AIM 冻结预训练图像模型，用适配器学习时间信息。笔记梳理其在视频动作识别中的表现。"
+  keywords: "AIM, 把图像模型适配到视频识别, 视频理解, 动作识别, 视觉语言模型"
+"/zh/notes/cv/ActionCLIP：A-New-Paradigm-for-Video-Action-Recognition/":
+  title: "ActionCLIP · 文本提示驱动的视频动作识别"
+  description: "ActionCLIP 如何用动作的文字描述，把图像语言模型迁移到视频动作识别任务？"
+  keywords: "ActionCLIP, 文本提示驱动的视频动作识别, 视频理解, 动作识别, 对比学习"
+"/zh/notes/cv/Align-before-Fuse：Vision-and-Language-Representation-Learning-with-Momentum-Dist/":
+  title: "ALBEF · 融合前的图文对齐"
+  description: "ALBEF 如何先对齐图像和文本，再融合跨模态信息？笔记梳理对比学习和动量蒸馏的作用。"
+  keywords: "ALBEF, 融合前的图文对齐, 视觉语言模型"
+"/zh/notes/cv/An-Empirical-Study-of-Training-Self-Supervised-Vision-Transformers/":
+  title: "MoCo v3 · 视觉 Transformer 自监督训练"
+  description: "视觉 Transformer 的自监督训练为何不稳定？笔记梳理 MoCo v3 对图像块投影层的实验。"
+  keywords: "MoCo v3, 视觉 Transformer 自监督训练, ICCV"
+"/zh/notes/cv/An-Image-is-Worth-16x16-Words：Transformers-for-Image-Recognition-at-Scale/":
+  title: "ViT · 图像识别中的视觉 Transformer"
+  description: "视觉 Transformer 怎样把图像切成序列？笔记分析图像块表示和预训练规模对识别的影响。"
+  keywords: "ViT, 图像识别中的视觉 Transformer, Transformer"
+"/zh/notes/cv/AudioCLIP：Extending-CLIP-to-Image,-Text-and-Audio/":
+  title: "AudioCLIP · 音频、文本和图像的三模态对齐"
+  description: "AudioCLIP 在 CLIP 上加入音频编码器，三种模态的共享表示在跨模态检索中表现如何？"
+  keywords: "AudioCLIP, 音频、文本和图像的三模态对齐, Transformer, 对比学习, 视觉语言模型"
+"/zh/notes/cv/BLIP：Bootstrapping-Language-Image-Pre-training-for-Unified-Vision-Language-Under/":
+  title: "BLIP · 图文预训练中的数据自举"
+  description: "BLIP 如何用描述生成器与过滤器处理带噪图文数据，同时支持视觉理解和文本生成？"
+  keywords: "BLIP, 图文预训练中的数据自举, Transformer, 对比学习, 视觉语言模型"
+"/zh/notes/cv/BYOL-works-even-without-batch-statistics/":
+  title: "BYOL · 不依赖批统计的自监督学习"
+  description: "BYOL 必须依靠批归一化吗？笔记梳理替代归一化方案对自监督表征学习的影响。"
+  keywords: "BYOL, 不依赖批统计的自监督学习, 自监督学习, batch normalization"
+"/zh/notes/cv/Beyond-Short-Snippets：Deep-Networks-for-Video-Classification/":
+  title: "长视频分类中的池化与循环网络"
+  description: "如何识别跨越多个片段的视频事件？笔记对比时间池化与 LSTM 的长程建模能力。"
+  keywords: "视频分类, 长视频中的池化与循环网络, 视频理解"
+"/zh/notes/cv/Big-Self-Supervised-Models-are-Strong-Semi-Supervised-Learners/":
+  title: "SimCLR v2 · 大规模自监督预训练与半监督学习"
+  description: "当图像标签很少时，扩大自监督预训练模型会怎样影响微调和知识蒸馏的效果？"
+  keywords: "SimCLR v2, 大规模自监督预训练与半监督学习, 半监督学习"
+"/zh/notes/cv/Bootstrap-your-own-latent：A-new-approach-to-self-supervised-Learning/":
+  title: "BYOL · 无需负样本的视觉表征学习"
+  description: "BYOL 如何用在线网络预测同一图像另一视图的目标表示，在没有负样本时学习视觉特征？"
+  keywords: "BYOL, 无需负样本的视觉表征学习, 自监督学习"
+"/zh/notes/cv/CLIP4Clip：An-Empirical-Study-of-CLIP-for-End-to-End-Video-Clip-Retrieval/":
+  title: "CLIP4Clip · 基于 CLIP 的视频片段检索"
+  description: "文本检索视频时如何融合多帧特征？CLIP4Clip 比较了多种时序汇聚方法。"
+  keywords: "CLIP4Clip, 基于 CLIP 的视频片段检索, 视频理解, Contrastive Learning, 视觉语言模型"
+"/zh/notes/cv/CLIPasso：Semantically-Aware-Object-Sketching/":
+  title: "CLIPasso · 语义感知的物体素描"
+  description: "CLIPasso 用 CLIP 特征比较素描和原图。只保留少量笔画时，哪些形状信息仍能传达物体语义？"
+  keywords: "CLIPasso, 语义感知的物体素描, 对比学习, 视觉语言模型"
+"/zh/notes/cv/Can-Language-Understand-Depth？/":
+  title: "DepthCLIP · 语言与单目深度估计"
+  description: "DepthCLIP 如何把深度估计转化为图像特征与距离描述的匹配问题？"
+  keywords: "DepthCLIP, 语言与单目深度估计, 对比学习, 视觉语言模型"
+"/zh/notes/cv/CoCa：Contrastive-Captioners-are-Image-Text-Foundation-Models/":
+  title: "CoCa · 对比学习与图像描述生成"
+  description: "CoCa 将图文对齐与图像描述生成放在同一模型中，笔记梳理解码器如何兼顾两类任务。"
+  keywords: "CoCa, 对比学习与图像描述生成, 对比学习, 视觉语言模型"
+"/zh/notes/cv/Contrastive-Deep-Supervision/":
+  title: "CDS · 对比深度监督"
+  description: "在网络中间层加入对比损失后，不同深度的视觉特征如何变化？笔记解读 CDS 的监督方式。"
+  keywords: "CDS, 对比深度监督, 对比学习"
+"/zh/notes/cv/Contrastive-Multiview-Coding/":
+  title: "CMC · 对比多视图编码"
+  description: "对比多视图编码如何利用配对与非配对样本，提取不同视图中的共同信息？"
+  keywords: "CMC, 对比多视图编码, 对比学习"
+"/zh/notes/cv/Convolutional-Two-Stream-Network-Fusion-for-Video-Action-Recognition/":
+  title: "双流网络中的特征融合"
+  description: "动作识别中，空间流与时间流在哪一层融合更合适？笔记对照不同融合方案。"
+  keywords: "双流融合, 双流网络中的特征融合, 视频理解, 动作识别"
+"/zh/notes/cv/DivideMix：Learning-with-Noisy-Labels-as-Semi-supervised-Learning/":
+  title: "DivideMix · 噪声标签下的半监督学习"
+  description: "DivideMix 如何根据训练损失的分布识别可能的噪声标签，并将问题转化为半监督学习？"
+  keywords: "DivideMix, 噪声标签下的半监督学习, 噪声标签, 半监督学习, 高斯混合模型"
+"/zh/notes/cv/End-to-End-Object-Detection-with-Transformers/":
+  title: "DETR · 基于 Transformer 的目标检测"
+  description: "DETR 将目标检测视为集合预测。笔记梳理目标查询、二分图匹配与端到端训练的关系。"
+  keywords: "DETR, 基于 Transformer 的目标检测, Transformer, 目标检测"
+"/zh/notes/cv/GLIPv2：Unifying-Localization-and-Vision-Language-Understanding/":
+  title: "GLIPv2 · 统一定位与视觉语言理解"
+  description: "GLIPv2 如何将定位任务扩展到更多视觉语言理解场景？笔记梳理预训练目标与评测。"
+  keywords: "GLIPv2, 统一定位与视觉语言理解, 对比学习, 目标检测, 视觉语言模型"
+"/zh/notes/cv/Grounded-Language-Image-Pre-training/":
+  title: "GLIP · 目标检测与短语定位"
+  description: "GLIP 将文字描述与图像区域匹配，笔记梳理目标检测与短语定位如何共用预训练目标。"
+  keywords: "GLIP, 目标检测与短语定位, 大语言模型, 自然语言处理, 视觉语言模型"
+"/zh/notes/cv/GroupViT：Semantic-Segmentation-Emerges-from-Text-Supervision/":
+  title: "GroupViT · 文本监督下的语义分割"
+  description: "GroupViT 怎样将图像词元逐步聚成区域，在缺少像素标注时学习文本与区域的对应关系？"
+  keywords: "GroupViT, 文本监督下的语义分割, 视频理解, 视觉语言模型"
+"/zh/notes/cv/Hierarchical-Text-Conditional-Image-Generation-with-CLIP-Latents/":
+  title: "DALL·E 2 · 基于 CLIP 表示的文本生成图像"
+  description: "DALL·E 2 如何先从文本预测 CLIP 图像表示，再用扩散解码器将其转换为图像？"
+  keywords: "DALL·E 2, 基于 CLIP 表示的文本生成图像, 对比学习, 视觉语言模型"
+"/zh/notes/cv/How-Much-Can-CLIP-Benefit-Vision-and-Language-Tasks？/":
+  title: "CLIP-ViL · CLIP 在视觉语言任务上的迁移"
+  description: "换用 CLIP 图像编码器能为视觉语言任务带来多少提升？笔记梳理 CLIP-ViL 的实验对照。"
+  keywords: "CLIP-ViL, CLIP 在视觉语言任务上的迁移, 对比学习, 视觉语言模型"
+"/zh/notes/cv/Image-as-a-Foreign-Language：BEiT-Pretraining-for-All-Vision-and-Vision-Language-/":
+  title: "BEiT-3 · 图像与文本的统一掩码建模"
+  description: "BEiT-3 怎样用同一掩码预测目标处理图像、文本和图文对？笔记梳理统一预训练的设计。"
+  keywords: "BEiT-3, 图像与文本的统一掩码建模, 视觉语言模型"
+"/zh/notes/cv/Improved-Baselines-with-Momentum-Contrastive-Learning/":
+  title: "MoCo v2 · 改进动量对比学习基线"
+  description: "SimCLR 的哪些经验适用于 MoCo？笔记比较非线性投影头与更强数据增强对基线的影响。"
+  keywords: "MoCo v2, 改进动量对比学习基线, CVPR"
+"/zh/notes/cv/Intriguing-Properties-of-Vision-Transformers/":
+  title: "ViT · 视觉 Transformer 的表示特性"
+  description: "视觉 Transformer 如何组织图像特征？笔记比较 ViT 与卷积网络的表示特性。"
+  keywords: "ViT, 视觉 Transformer 的表示特性, Transformer"
+"/zh/notes/cv/Is-Space-Time-Attention-All-You-Need-for-Video-Understanding/":
+  title: "TimeSformer · 视频理解中的时空注意力"
+  description: "TimeSformer 如何将注意力机制用于视频识别？笔记比较联合与分离的时空注意力。"
+  keywords: "TimeSformer, 视频理解中的时空注意力, 视频理解, Transformer"
+"/zh/notes/cv/Language-driven-Semantic-Segmentation/":
+  title: "LSeg · 语言驱动的语义分割"
+  description: "LSeg 如何比较像素级视觉特征和类别名称的文本嵌入，判断图像中不同区域的语义？"
+  keywords: "LSeg, 语言驱动的语义分割, 大语言模型, 自然语言处理, 视觉语言模型"
+"/zh/notes/cv/Large-scale-Video-Classification-with-Convolutional-Neural-Networks/":
+  title: "DeepVideo · 大规模视频分类"
+  description: "早期卷积网络如何融合多帧信息？笔记梳理大规模视频分类的模型与评测。"
+  keywords: "DeepVideo, 大规模视频分类, 视频理解"
+"/zh/notes/cv/Learning-Spatiotemporal-Features-with-3D-Convolutional-Networks/":
+  title: "C3D · 三维卷积与时空特征"
+  description: "C3D 用三维卷积共同表示外观和运动，笔记梳理视频特征在不同任务间的迁移。"
+  keywords: "C3D, 三维卷积与时空特征, 视频理解"
+"/zh/notes/cv/Learning-Transferable-Visual-Models-From-Natural-Language-Supervision/":
+  title: "CLIP · 从自然语言监督中学习视觉表示"
+  description: "CLIP 如何用对比学习对齐图像和文字，再通过提示词完成零样本图像分类？"
+  keywords: "CLIP, 从自然语言监督中学习视觉表示, 对比学习, 视觉语言模型"
+"/zh/notes/cv/Masked-Autoencoders-Are-Scalable-Vision-Learners/":
+  title: "MAE · 视觉掩码自编码器"
+  description: "为什么预训练时要遮住大部分图像块？笔记梳理 MAE 的图像重建任务与编码效率。"
+  keywords: "MAE, 视觉掩码自编码器, Transformer"
+"/zh/notes/cv/MixGen：A-New-Multi-Modal-Data-Augmentation/":
+  title: "MixGen · 多模态数据增强"
+  description: "MixGen 如何同时混合图像及其配对文本？笔记梳理这种数据增强对视觉语言训练的影响。"
+  keywords: "MixGen, 多模态数据增强, 数据增强, 视觉语言模型"
+"/zh/notes/cv/Momentum-Contrast-for-Unsupervised-Visual-Representation-Learning/":
+  title: "MoCo v1 · 视觉表示的动量对比学习"
+  description: "MoCo 如何用队列和动量编码器维护特征字典？笔记梳理负样本规模和表示一致性的关系。"
+  keywords: "MoCo v1, 视觉表示的动量对比学习, 对比学习"
+"/zh/notes/cv/Movie-Gen：A-Cast-of-Media-Foundation-Models/":
+  title: "Movie Gen · 媒体生成基础模型"
+  description: "Movie Gen 如何处理视频生成、编辑与音频任务？笔记梳理论文对媒体生成质量的评估。"
+  keywords: "Movie Gen, 媒体生成基础模型, 视频生成"
+"/zh/notes/cv/Non-local-Neural-Networks/":
+  title: "非局部网络与视觉特征的长程依赖"
+  description: "非局部模块如何根据特征相似性，汇聚图像或视频中相距较远的位置所提供的信息？"
+  keywords: "非局部网络, 视觉特征中的长程依赖, 卷积神经网络"
+"/zh/notes/cv/Open-vocabulary-Object-Detection-via-Vision-and-Language-Knowledge-Distillation/":
+  title: "ViLD · 开放词汇目标检测"
+  description: "ViLD 如何蒸馏预训练视觉语言模型的知识，使检测器能够识别训练词表之外的类别？"
+  keywords: "ViLD, 开放词汇目标检测, 对比学习, 目标检测, 视觉语言模型"
+"/zh/notes/cv/Perceiver-IO：A-General-Architecture-for-Structured-Inputs-and-Outputs/":
+  title: "Perceiver IO · 结构化输入与输出"
+  description: "Perceiver IO 通过输出查询读取潜在表示，如何让同一架构支持不同结构的预测结果？"
+  keywords: "Perceiver IO, 结构化输入与输出, ICLR"
+"/zh/notes/cv/Perceiver：General-Perception-with-Iterative-Attention/":
+  title: "Perceiver · 通用感知中的迭代注意力"
+  description: "Perceiver 如何用交叉注意力把高维输入映射到较小的潜在表示中，并处理不同模态？"
+  keywords: "Perceiver, 通用感知中的迭代注意力, ICML"
+"/zh/notes/cv/PointCLIP：Point-Cloud-Understanding-by-CLIP/":
+  title: "PointCLIP · 用 CLIP 理解三维点云"
+  description: "PointCLIP 将三维点云投影成多个视图，再借助 CLIP 将不同视角的图像与文本类别对应。"
+  keywords: "PointCLIP, 用 CLIP 理解三维点云, 对比学习, 视觉语言模型"
+"/zh/notes/cv/Quo-Vadis,-Action-Recognition-A-New-Model-and-the-Kinetics-Dataset/":
+  title: "I3D and Kinetics · 视频动作识别中的模型与数据"
+  description: "I3D 如何把图像卷积核扩展到视频？笔记同时介绍 Kinetics 数据集对动作评测的影响。"
+  keywords: "I3D and Kinetics, 视频动作识别中的模型与数据, 视频理解, 动作识别"
+"/zh/notes/cv/Representation-Learning-with-Contrastive-Predictive-Coding/":
+  title: "CPC · 对比预测编码"
+  description: "对比预测编码如何通过区分未来观测与干扰样本，从序列上下文学习表示？"
+  keywords: "CPC, 对比预测编码, 对比学习"
+"/zh/notes/cv/SlowFast-Networks-for-Video-Recognition/":
+  title: "SlowFast · 双帧率视频识别网络"
+  description: "SlowFast 用两种帧率处理同一段视频，笔记梳理两个分支如何分别表示空间细节与快速运动。"
+  keywords: "SlowFast, 双帧率视频识别网络, 视频理解, 动作识别"
+"/zh/notes/cv/Swin-Transformer：Hierarchical-Vision-Transformer-using-Shifted-Windows/":
+  title: "Swin Transformer · 移位窗口与层次化视觉表示"
+  description: "Swin Transformer 在相邻层移动注意力窗口，让不同图像区域交换信息并形成层次化表示。"
+  keywords: "Swin Transformer, 移位窗口与层次化视觉表示, Transformer"
+"/zh/notes/cv/T2I-Adapter：Learning-Adapters-to-Dig-out-More-Controllable-Ability-for-Text-to-I/":
+  title: "T2I-Adapter · 文生图扩散模型的条件控制"
+  description: "T2I-Adapter 如何在保留预训练权重的同时，为文本生成图像模型加入空间条件？"
+  keywords: "T2I-Adapter, 文生图扩散模型的条件控制, 扩散模型"
+"/zh/notes/cv/Temporal-Segment-Networks：Towards-Good-Practices-for-Deep-Action-Recognition/":
+  title: "TSN · 动作识别中的时序段网络"
+  description: "时序段网络如何从视频各段抽取片段，再汇总预测结果判断整段视频中的动作？"
+  keywords: "TSN, 动作识别中的时序段网络, 视频理解, 动作识别"
+"/zh/notes/cv/Two-Stream-Convolutional-Networks-for-Action-Recognition-in-Videos/":
+  title: "Two-stream CNNs · 双流卷积与动作识别"
+  description: "双流网络将画面外观与光流运动信息结合起来，笔记分析两个分支在动作识别中的作用。"
+  keywords: "Two-stream CNNs, 双流卷积与动作识别, 视频理解, 动作识别"
+"/zh/notes/cv/Unsupervised-Embedding-Learning-via-Invariant-and-Spreading-Instance-Feature/":
+  title: "InvaSpread · 实例特征的不变性与分散性"
+  description: "让同一图像的不同视图靠近，同时拉开不同实例，怎样影响无监督视觉表示？"
+  keywords: "InvaSpread, 实例特征的不变性与分散性, 无监督学习"
+"/zh/notes/cv/Unsupervised-Feature-Learning-via-Non-Parametric-Instance-level-Discrimination/":
+  title: "InstDisc · 无监督实例判别"
+  description: "InstDisc 将每张图像视作独立类别。笔记梳理记忆库与噪声对比估计的作用。"
+  keywords: "InstDisc, 无监督实例判别, 无监督学习, 对比学习"
+"/zh/notes/cv/Unsupervised-Learning-of-Visual-Features-by-Contrasting-Cluster-Assignments/":
+  title: "SwAV · 交换聚类分配的对比学习"
+  description: "SwAV 用图像的一个视图预测另一个视图的聚类分配，笔记梳理原型向量和训练目标。"
+  keywords: "SwAV, 交换聚类分配的对比学习, 无监督学习, 对比学习"
+"/zh/notes/cv/VLMo：Unified-Vision-Language-Pre-Training-with-Mixture-of-Modality-Experts/":
+  title: "VLMo · 视觉语言预训练中的模态专家"
+  description: "VLMo 如何结合共享注意力与不同模态的专家网络，同时学习图像、文本和联合表示？"
+  keywords: "VLMo, 视觉语言预训练中的模态专家, 对比学习, Transformer, 视觉语言模型"
+"/zh/notes/cv/ViLT：Vision-and-Language-Transformer-Without-Convolution-or-Region-Supervision/":
+  title: "ViLT · 图像块与文本的联合建模"
+  description: "ViLT 将图像块和文本词元交给同一 Transformer 处理，笔记梳理这种设计如何简化视觉输入。"
+  keywords: "ViLT, 图像块与文本的联合建模, 对比学习, Transformer, 视觉语言模型"
+"/zh/notes/ir/A-Neural-Corpus-Indexer-for-Document-Retrieval/":
+  title: "NCI · 神经语料索引与文档检索"
+  description: "神经语料索引器如何从自然语言查询生成层次化文档标识符，并据此完成文档检索？"
+  keywords: "NCI, 神经语料索引与文档检索, 文档检索"
+"/zh/notes/ir/Deep-Meta-learning-in-Recommendation-Systems：A-Survey/":
+  title: "推荐系统元学习综述"
+  description: "推荐系统怎样用元学习应对冷启动、偏好变化与跨领域迁移？笔记梳理相关研究方向。"
+  keywords: "元学习, 推荐系统元学习综述, 推荐系统"
+"/zh/notes/ir/How-to-Retrain-Recommender-System？A-Sequential-Meta-Learning-Method/":
+  title: "SML · 推荐系统的序列重训练"
+  description: "新交互数据不断到来时，推荐系统如何通过序列元学习复用此前模型中的信息？"
+  keywords: "SML, 推荐系统的序列重训练, 元学习, 推荐系统"
+"/zh/notes/ir/MeLU：Meta-Learned-User-Preference-Estimator-for-Cold-Start-Recommendation/":
+  title: "MeLU · 冷启动推荐中的元学习"
+  description: "面对只有少量评分的新用户，MeLU 如何估计偏好并选择有助于冷启动推荐的物品？"
+  keywords: "MeLU, 冷启动推荐中的元学习, 元学习, 推荐系统"
+"/zh/notes/ir/Transformer-Memory-as-a-Differentiable-Search-Index/":
+  title: "DSI · 可微搜索索引"
+  description: "Transformer 能否把文档索引存进模型参数？笔记对比 DSI 的文档标识方式与检索表现。"
+  keywords: "DSI, 可微搜索索引, Transformer"
+"/zh/notes/ml/A-Comprehensive-Survey-on-Graph-Neural-Networks/":
+  title: "图神经网络架构综述"
+  description: "图神经网络有哪些主要架构？笔记比较循环图网络、图卷积、图自编码器与时空图模型。"
+  keywords: "图神经网络, 图卷积, 图自编码器, 时空图模型"
+"/zh/notes/ml/AI-Index-Report/":
+  title: "斯坦福 2022 年人工智能指数报告"
+  description: "斯坦福 2022 年人工智能指数报告阅读笔记，梳理论文发表、学术会议和技术基准的变化趋势。"
+  keywords: "Stanford AI Index, 2022 年人工智能指数报告, Stanford, AI Index"
+"/zh/notes/ml/Contrastive-Multi-View-Representation-Learning-on-Graphs/":
+  title: "图结构的多视图对比学习"
+  description: "同一张图的局部邻域和扩散视图能为对比学习提供哪些互补信息？笔记梳理多视图表示。"
+  keywords: "图对比学习, 图结构的多视图对比学习, 对比学习, 图神经网络"
+"/zh/notes/ml/Deep-Graph-Contrastive-Representation-Learning/":
+  title: "GRACE · 节点级图对比学习"
+  description: "GRACE 通过改变边和节点特征生成两个图视图，再对比同一节点在不同视图中的表示。"
+  keywords: "GRACE, 节点级图对比学习, 对比学习, 图神经网络"
+"/zh/notes/ml/GCC：Graph-Contrastive-Coding-for-Graph-Neural-Network-Pre-Training/":
+  title: "GCC · 图神经网络的对比预训练"
+  description: "GCC 怎样把子图实例判别转化为预训练任务？笔记梳理图神经网络在不同数据集之间的迁移。"
+  keywords: "GCC, 图神经网络的对比预训练, 对比学习, 图神经网络"
+"/zh/notes/ml/Graph-Contrastive-Learning-with-Augmentations/":
+  title: "GraphCL · 图数据增强与对比学习"
+  description: "哪些图增强方式能够保留有用信息？GraphCL 比较不同图变换组合在下游任务中的效果。"
+  keywords: "GraphCL, 图数据增强与对比学习, 对比学习, 图神经网络"
+"/zh/notes/ml/Model-Agnostic-Meta-Learning-for-Fast-Adaptation-of-Deep-Networks/":
+  title: "MAML · 模型无关元学习"
+  description: "MAML 如何通过内外两层优化学习参数初值，使模型只需几步梯度更新就能适应新任务？"
+  keywords: "MAML, 模型无关元学习, 元学习"
+"/zh/notes/ml/Neural-Subgraph-Matching/":
+  title: "NeuroMatch · 神经子图匹配"
+  description: "NeuroMatch 怎样将图分解为节点邻域，再借助学习到的嵌入判断子图匹配关系？"
+  keywords: "NeuroMatch, 神经子图匹配, 图神经网络"
+"/zh/notes/ml/Robust-Speech-Recognition-via-Large-Scale-Weak-Supervision/":
+  title: "Whisper · 大规模弱监督语音识别"
+  description: "Whisper 如何用多语言音频与转录文本训练语音模型？笔记梳理跨语言、跨数据集的鲁棒性评测。"
+  keywords: "Whisper, 大规模弱监督语音识别, 语音识别, Transformer"
+"/zh/notes/os/GPipe：Efficient-Training-of-Giant-Neural-Networks-using-Pipeline-Parallelism/":
+  title: "GPipe · 神经网络流水线并行"
+  description: "GPipe 将网络分层部署在不同设备上，再把批次划成微批次。这两种划分如何影响设备利用率？"
+  keywords: "GPipe, 神经网络流水线并行, 流水线并行"
+"/zh/notes/os/Megatron-LM：Training-Multi-Billion-Parameter-Language-Models-Using-Model-Paralle/":
+  title: "Megatron-LM · Transformer 张量并行训练"
+  description: "Megatron-LM 如何在多张 GPU 之间划分注意力层与前馈层的计算？哪些环节需要设备间通信？"
+  keywords: "Megatron-LM, Transformer 张量并行训练, 模型并行"
+"/zh/notes/os/Pathways：Asynchronous-Distributed-Dataflow-for-ML/":
+  title: "Pathways · 机器学习中的异步分布式数据流"
+  description: "Pathways 如何跨多个 TPU 集群调度计算？笔记梳理异步数据流在分布式训练中的作用。"
+  keywords: "Pathways, 机器学习中的异步分布式数据流, 分布式数据流"
+"/zh/notes/os/Scaling-Distributed-Machine-Learning-with-the-Parameter-Server/":
+  title: "参数服务器与分布式机器学习"
+  description: "参数服务器怎样协调多台机器上的模型更新？笔记梳理通信开销和参数一致性之间的关系。"
+  keywords: "参数服务器, 参数服务器与分布式机器学习, 分布式数据流"
+"/zh/notes/os/ZeRO：Memory-Optimizations-Toward-Training-Trillion-Parameter-Models/":
+  title: "ZeRO · 分布式训练中的显存优化"
+  description: "ZeRO 怎样分片存储优化器状态、梯度和模型参数，减少多卡训练时的重复显存占用？"
+  keywords: "ZeRO, 分布式训练中的显存优化, 分布式数据流"
+"/zh/notes/se/A-Convolutional-Attention-Network--for-Extreme-Summarization-of-Source-Code/":
+  title: "卷积注意力与极短代码摘要"
+  description: "怎样用很短的文本概括程序行为？笔记梳理卷积注意力对源代码特征的提取与汇聚。"
+  keywords: "极短代码摘要, 卷积注意力与极短代码摘要, 卷积神经网络, 代码摘要"
+"/zh/notes/se/A-Multi-Modal-Transformer-based-Code-Summarization-Approach-for-Smart-Contracts/":
+  title: "MMTrans · 智能合约代码的多模态摘要"
+  description: "MMTrans 如何融合序列表示与图结构信息，用自然语言概括智能合约代码？"
+  keywords: "MMTrans, 智能合约代码的多模态摘要, Transformer, 代码摘要"
+"/zh/notes/se/A-Neural-Model-for-Generating-Natural-Language-Summaries-of-Program-Subroutines/":
+  title: "AST-attentionGRU · 程序子例程的神经摘要"
+  description: "代码摘要模型如何结合源代码词元和语法树结构，用自然语言描述程序子例程的功能？"
+  keywords: "AST-attentionGRU, 程序子例程的神经摘要, 代码摘要"
+"/zh/notes/se/A-Novel-Neural-Source-Code-Representation-Based-on-Abstract-Syntax-Tree/":
+  title: "ASTNN · 语句级源代码表示"
+  description: "ASTNN 怎样将大型抽象语法树拆分成语句树，再把各棵树的嵌入组成代码序列表示？"
+  keywords: "ASTNN, 语句级源代码表示, 图神经网络, 代码摘要"
+"/zh/notes/se/A-Survey-of-Deep-Learning-Models-for-Structural-Code-Understanding/":
+  title: "结构化代码理解模型综述"
+  description: "语法树、数据流图和其他结构化代码表示各自保留哪些信息？笔记梳理相关深度学习模型。"
+  keywords: "代码理解, 结构化代码表示, 语法树, 数据流图"
+"/zh/notes/se/A-Transformer-based-Approach-for-Source-Code-Summarization/":
+  title: "NeuralCodeSum · 基于 Transformer 的代码摘要"
+  description: "Transformer 如何表示源代码中的词元关系，再生成概括函数功能的自然语言摘要？"
+  keywords: "NeuralCodeSum, 基于 Transformer 的代码摘要, 代码摘要, Transformer"
+"/zh/notes/se/A-parallel-corpus-of-Python-functions-and-documentation-strings-for-automated-co/":
+  title: "Python 函数与文档字符串平行语料"
+  description: "配对的 Python 函数与文档字符串如何支持自动文档生成和从自然语言生成代码两类任务？"
+  keywords: "Python 文档字符串, 函数与文档字符串平行语料, 代码生成, 代码文档"
+"/zh/notes/se/AST-trans：code-summarization-with-efficient-tree-structured-attention/":
+  title: "AST-Trans · 代码摘要中的树结构注意力"
+  description: "AST-Trans 如何表示语法树中的父子与兄弟关系？笔记梳理树结构注意力及其计算效率。"
+  keywords: "AST-Trans, 代码摘要中的树结构注意力, 代码摘要"
+"/zh/notes/se/Automatic-source-code-summarization-with-graph-attention-networks/":
+  title: "GSCS · 图注意力与代码摘要"
+  description: "GSCS 如何通过图注意力融合语义编码与结构编码，为源代码生成自然语言摘要？"
+  keywords: "GSCS, 图注意力与代码摘要, 代码摘要, 图神经网络"
+"/zh/notes/se/Automating-just-in-time-comment-updating/":
+  title: "CUP · 随代码变化更新注释"
+  description: "CUP 如何编码代码变更和原有注释，判断文档是否需要更新以及如何修改？"
+  keywords: "CUP, 随代码变化更新注释, 代码摘要"
+"/zh/notes/se/CODE-MVP：Learning-to-Represent-Source-Code-from-Multiple-Views-with-Contrastive-/":
+  title: "CODE-MVP · 多视图代码对比预训练"
+  description: "CODE-MVP 怎样用对比预训练对齐同一程序的不同视图？笔记梳理这种表示在代码任务上的应用。"
+  keywords: "CODE-MVP, 多视图代码对比预训练, 代码摘要, Transformer, 对比学习"
+"/zh/notes/se/Code-Summarization-with-Structure-induced-Transformer/":
+  title: "SiT · 结构诱导的代码摘要模型"
+  description: "SiT 怎样将源代码的多种结构信息引入自注意力，为自然语言摘要提供上下文？"
+  keywords: "SiT, 结构诱导的代码摘要模型, 代码摘要, Transformer"
+"/zh/notes/se/CodeBERT：A-Pre-Trained-Model-for-Programming-and-Natural-Languages/":
+  title: "CodeBERT · 编程语言与自然语言联合预训练"
+  description: "CodeBERT 如何利用配对代码与文本学习联合表示，再将其迁移到代码搜索和文档生成任务？"
+  keywords: "CodeBERT, 编程语言与自然语言联合预训练, 代码理解, Transformer"
+"/zh/notes/se/CodeT5：Identifier-aware-Unified-Pre-trained-Encoder-Decoder-Models-for-Code-Unde/":
+  title: "CodeT5 · 标识符感知的代码预训练"
+  description: "CodeT5 如何利用标识符与配对文本预训练编码器和解码器，同时支持代码理解与生成？"
+  keywords: "CodeT5, 标识符感知的代码预训练, 代码理解, Transformer"
+"/zh/notes/se/Commit-Message-Generation-for-Source-Code-Changes/":
+  title: "CoDiSum · 从代码变更生成提交信息"
+  description: "CoDiSum 如何分别表示代码变更的结构和语义，并将这些信息用于生成提交说明？"
+  keywords: "CoDiSum, 从代码变更生成提交信息, 代码理解"
+"/zh/notes/se/Competition-Level-Code-Generation-with-AlphaCode/":
+  title: "AlphaCode · 竞赛编程模型评测"
+  description: "AlphaCode 如何生成并筛选候选程序？笔记梳理论文将模型表现与编程竞赛成绩对照的方法。"
+  keywords: "AlphaCode, 竞赛编程模型评测, 代码生成"
+"/zh/notes/se/Contrastive-Code-Representation-Learning/":
+  title: "ContraCode · 源代码的对比表示学习"
+  description: "ContraCode 将语义等价的程序变体作为正样本对，笔记分析模型学到的代码表示如何迁移。"
+  keywords: "ContraCode, 源代码的对比表示学习, 代码理解, 对比学习"
+"/zh/notes/se/Cross-Domain-Deep-Code-Search-with-Few-Shot-Meta-Learning/":
+  title: "CDCS · 少样本跨领域代码搜索"
+  description: "进入只有少量标注样本的新领域时，CDCS 如何利用元学习适配代码搜索模型？"
+  keywords: "CDCS, 少样本跨领域代码搜索, 代码搜索, 元学习"
+"/zh/notes/se/Deep-code-comment-generation/":
+  title: "DeepCom · 从语法树生成代码注释"
+  description: "DeepCom 如何将抽象语法树转为序列，再借助翻译模型为源代码生成自然语言注释？"
+  keywords: "DeepCom, 从语法树生成代码注释, 代码注释"
+"/zh/notes/se/Deep-code-search/":
+  title: "DeepCS · 联合嵌入与深度代码搜索"
+  description: "DeepCS 如何使用 CODEnn 将代码片段和自然语言查询映射到同一空间，再检索相关代码？"
+  keywords: "DeepCS, 联合嵌入与深度代码搜索, 代码搜索"
+"/zh/notes/se/Ensemble-Models-for-Neural-Source-Code-Summarization-of-Subroutines/":
+  title: "EnsMdl · 子例程摘要的集成模型"
+  description: "不同神经摘要模型的预测能否互补？笔记梳理多种编码器在程序子例程摘要中的集成方式。"
+  keywords: "EnsMdl, 子例程摘要的集成模型, 代码摘要"
+"/zh/notes/se/Evaluating-Large-Language-Models-Trained-on-Code/":
+  title: "Codex · 用 HumanEval 评测代码生成"
+  description: "Codex 论文如何用 HumanEval 的编程问题和测试用例评估生成代码的功能正确性？"
+  keywords: "Codex, 用 HumanEval 评测代码生成, 大语言模型, 代码生成"
+"/zh/notes/se/Graph-Augmented-Code-Summarization-in-Computational-Notebooks/":
+  title: "Themisto · 计算笔记本中的代码文档生成"
+  description: "Themisto 如何借助图结构增强代码摘要，在计算笔记本中为代码单元生成说明文档？"
+  keywords: "Themisto, 计算笔记本中的代码文档生成, 代码摘要, 图神经网络"
+"/zh/notes/se/Graph-based,-Self-Supervised-Program-Repair-from-Diagnostic-Feedback/":
+  title: "DrRepair · 利用编译器反馈修复程序"
+  description: "DrRepair 如何用图连接代码与编译器诊断信息，再利用自监督学习理解程序修复任务？"
+  keywords: "DrRepair, 利用编译器反馈修复程序, 程序修复, 图神经网络"
+"/zh/notes/se/GraphCodeBERT：Pre-training-Code-Representations-with-Data-Flow/":
+  title: "GraphCodeBERT · 数据流与预训练代码表示"
+  description: "GraphCodeBERT 怎样把变量之间的依赖引入 Transformer，使预训练表示包含代码的数据流信息？"
+  keywords: "GraphCodeBERT, 数据流与预训练代码表示, 代码理解, Transformer, 图神经网络"
+"/zh/notes/se/HAConvGNN：Hierarchical-Attention-Based-Convolutional-Graph-Neural-Network-for-Co/":
+  title: "HAConvGNN · Jupyter 笔记本的代码文档生成"
+  description: "HAConvGNN 如何融合图卷积和层次化注意力，为 Jupyter 笔记本中的代码单元生成文档？"
+  keywords: "HAConvGNN, Jupyter 笔记本的代码文档生成, 代码文档, 图神经网络"
+"/zh/notes/se/HELoC：Hierarchical-Contrastive-Learning-of-Source-Code-Representation/":
+  title: "HELoC · 源代码的层次化对比表示"
+  description: "HELoC 怎样通过层次化对比学习表示抽象语法树中不同部分的联系？"
+  keywords: "HELoC, 源代码的层次化对比表示, 对比学习, 图神经网络"
+"/zh/notes/se/Hierarchical-Heterogeneous-Graph-Attention-Network-for-Syntax-Aware-Summarizatio/":
+  title: "SynapSum · 语法感知的层次图注意力"
+  description: "SynapSum 如何在异构语法图上计算层次化注意力，并将不同层次的信息用于代码摘要？"
+  keywords: "SynapSum, 语法感知的层次图注意力, 代码摘要, 图神经网络"
+"/zh/notes/se/Impact-of-Evaluation-Methodologies-on-Code-Summarization/":
+  title: "评测划分对代码摘要的影响"
+  description: "按时间划分训练集和测试集后，代码摘要模型的成绩会怎样变化？笔记比较不同评测设计。"
+  keywords: "代码摘要, 时间划分, 数据集评测"
+"/zh/notes/se/Improved-Automatic-Summarization-of-Subroutines-via-Attention-to-File-Context/":
+  title: "利用文件上下文生成子例程摘要"
+  description: "同一文件里的其他代码能为函数摘要提供哪些信息？笔记梳理文件上下文注意力机制。"
+  keywords: "文件上下文, 利用文件上下文生成子例程摘要, 代码摘要"
+"/zh/notes/se/Learning-Sequential-and-Structural-Information-for-Source-Code-Summarization/":
+  title: "图卷积与 Transformer 如何融合语法与词序"
+  description: "图卷积网络负责语法结构，Transformer 处理代码词序，两类信息如何共同用于摘要生成？"
+  keywords: "图卷积与 Transformer, 融合语法与词序的代码摘要, Transformer, 图神经网络"
+"/zh/notes/se/Learning-code-summarization-from-a-small-and-local-dataset/":
+  title: "GCB-hybrid · 小型本地数据集上的代码摘要"
+  description: "项目内可用的摘要样本很少时，预训练代码模型能提供哪些帮助？笔记分析迁移与数据增强。"
+  keywords: "GCB-hybrid, 小型本地数据集上的代码摘要, Transformer, 图神经网络"

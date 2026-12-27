@@ -44,7 +44,6 @@ for(const doc of [root,byId('cn').content]){
 }
 function init(){
  document.documentElement.lang=zh?'zh-CN':'en'
- document.title=t('Community · Yang Tan','社区应用 · 谭扬')
  root.innerHTML=templates[+zh]
  const all=sel=>Array.from(root.querySelectorAll(sel))
  const rows=all('[data-case]'),modes=all('[data-evidence-filter]'),keys=all('[data-use-filter]'),blocks=all('[data-lab-group]')
@@ -96,7 +95,9 @@ function init(){
  menu.onchange=()=>{kind=menu.value;filter()}
  search.oninput=()=>{terms=search.value;filter()}
  byId('theme').onclick=()=>{dark=!dark;theme();address()}
- byId('language').onclick=()=>{
+ byId('language').onclick=event=>{
+  if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return
+  event.preventDefault()
   const current=rows.find(el=>!el.hidden&&el.getBoundingClientRect().bottom>135)
   const offset=current?.getBoundingClientRect().top
   zh=!zh;pixelLanguage(zh);init()

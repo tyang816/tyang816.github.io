@@ -4,6 +4,7 @@ layout: null
 {% assign home_url = '/' %}
 {% assign archive_url = '/blogs/' %}
 {% if page.lang == 'zh-CN' %}{% assign home_url = '/zh/' %}{% endif %}
+{% if page.site_index %}{% assign archive_url = home_url | append: 'blogs/' %}{% endif %}
 {% if page.note_cat %}{% assign archive_url = home_url | append: 'notes/' %}{% endif %}
 <!doctype html>
 <html id="top" lang="{{ page.lang | default: 'en' }}">
@@ -17,13 +18,14 @@ layout: null
   <script defer src="{{ '/portfolio/reader/reader12.js' | relative_url }}"></script>
   <script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script>
   {% include portfolio/style.html reader=true %}
+  {% if page.site_index %}<link rel="stylesheet" href="{{ '/portfolio/reader/site-index.css' | relative_url }}?v={{ layout_rev }}">{% endif %}
 </head>
 <body class="reading12 prose12 extra19">
   <a class="skip12" href="#reading">{% if page.lang == 'zh-CN' %}跳到正文{% else %}Skip to content{% endif %}</a>
   <header class="readerBar topbar">
     <div class="readerLine">
       <a class="home12" href="{{ home_url | relative_url }}"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a>
-      <a class="archive12" href="{{ archive_url | relative_url }}">{% if page.lang == 'zh-CN' %}笔记{% elsif page.note_cat %}Notes{% else %}Blogs{% endif %}</a>
+      <a class="archive12" href="{{ archive_url | relative_url }}">{% if page.note_cat %}{% if page.lang == 'zh-CN' %}笔记{% else %}Notes{% endif %}{% elsif page.lang == 'zh-CN' %}博客{% else %}Blogs{% endif %}</a>
       <span class="spacer"></span>
       <span class="readPercent" aria-label="{% if page.lang == 'zh-CN' %}阅读进度{% else %}Reading progress{% endif %}">0%</span>
       {% include portfolio/style-button.html %}
@@ -59,7 +61,7 @@ layout: null
           {% endfor %}
         </nav>
       {% else %}
-        <nav aria-label="Leaderboard">
+        <nav aria-label="{% if page.site_index %}{% if page.lang == 'zh-CN' %}站点目录分区{% else %}Site index sections{% endif %}{% else %}Leaderboard{% endif %}">
           {% assign headings = content | split: '<h2 id="' %}
           {% for heading in headings offset:1 %}
             {% assign anchor = heading | split: '"' | first %}
@@ -73,7 +75,9 @@ layout: null
   <main id="reading">
     <section class="plain extraContent">{{ content }}</section>
     <footer class="end12">
-      {% if page.note_cat %}
+      {% if page.site_index %}
+        <a href="{{ home_url | relative_url }}">← {% if page.lang == 'zh-CN' %}返回首页{% else %}Homepage{% endif %}</a>
+      {% elsif page.note_cat %}
         <a href="{{ archive_url | relative_url }}">← {% if page.lang == 'zh-CN' %}浏览全部笔记{% else %}Browse all notes{% endif %}</a>
       {% else %}
         <a href="{{ archive_url | append: page.project | append: '/' | relative_url }}">← Read the article</a>

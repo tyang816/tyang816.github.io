@@ -2,6 +2,8 @@
 # projects: slugs from _data/projects.yml shown as related projects on the
 # category landing page (internal linking notes → projects).
 - id: BI
+  keywords: "bioinformatics, protein language models, molecular design, biomedical AI, paper notes"
+  keywords_zh: "生物信息, 蛋白质语言模型, 分子设计, 生物医学 AI, 论文笔记"
   name: Biology
   name_zh: 生物信息
   blurb: Protein models, molecular design, and biomedical AI
@@ -9,6 +11,8 @@
   projects: [venusrem-harness, prosst, protssn, venusx, venusrem, venusfactory, venusfactory2, protloca, protsolm, venusvaccine, ses-adapter, peta]
 
 - id: CL
+  keywords: "natural language processing, scientific agents, large language models, NLP, paper notes"
+  keywords_zh: "自然语言处理, 科学智能体, 大语言模型, NLP, 论文笔记"
   name: NLP / Agents
   name_zh: 语言与智能体
   blurb: LLMs, scientific agents, and language-model tooling
@@ -16,31 +20,41 @@
   projects: [tcm, medchatzh, venusrar]
 
 - id: CV
-  name: Vision
+  keywords: "computer vision, video understanding, multimodal learning, vision-language models, paper notes"
+  keywords_zh: "计算机视觉, 视频理解, 多模态学习, 视觉语言模型, 论文笔记"
+  name: Computer Vision
   name_zh: 计算机视觉
   blurb: Video understanding, multimodal vision-language models
   blurb_zh: 视频理解与多模态视觉语言模型
 
 - id: ML
-  name: ML
+  keywords: "machine learning, representation learning, graph learning, paper notes"
+  keywords_zh: "机器学习, 表征学习, 图学习, 论文笔记"
+  name: Machine Learning
   name_zh: 机器学习
   blurb: Representation learning, graphs, and general ML methods
   blurb_zh: 表征学习、图学习与通用机器学习
 
 - id: SE
-  name: Software
+  keywords: "software engineering, code models, program analysis, code summarization, paper notes"
+  keywords_zh: "软件工程, 代码模型, 程序分析, 代码摘要, 论文笔记"
+  name: Software Engineering
   name_zh: 软件工程
   blurb: Code models, summarization, and program analysis
   blurb_zh: 代码模型、摘要与程序分析
 
 - id: IR
-  name: Retrieval
+  keywords: "information retrieval, neural indexing, search, recommender systems, paper notes"
+  keywords_zh: "信息检索, 神经索引, 搜索引擎, 推荐系统, 论文笔记"
+  name: Information Retrieval
   name_zh: 信息检索
   blurb: Search, recommendation, and neural indexing
   blurb_zh: 搜索、推荐与神经索引
 
 - id: OS
-  name: Systems
+  keywords: "computer systems, distributed systems, machine learning systems, paper notes"
+  keywords_zh: "计算机系统, 分布式系统, 机器学习系统, 论文笔记"
+  name: Computer Systems
   name_zh: 系统
   blurb: Distributed systems and systems for ML
   blurb_zh: 分布式系统与机器学习系统

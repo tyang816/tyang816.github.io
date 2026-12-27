@@ -1,16 +1,12 @@
 ---
 permalink: /zh/timeline/
 title: "人生时间线"
-seo_title: "人生时间线 | 谭扬"
 lang: zh-CN
 alt_url: /timeline/
 layout: pixel-timeline
 author_profile: true
-description: "谭扬的人生时间线，按时间记下旅行、科研节点和影像，从华东理工大学求学到上海交通大学与上海创智学院的研究工作。"
-seo_description: "谭扬的人生时间线，按时间记下旅行、科研节点和影像，从华东理工大学求学到上海交通大学与上海创智学院的研究工作。"
-keywords:
-  - 谭扬
-  - 人生时间线
-  - 旅行
-last_modified_at: 2026-12-27
+seo_title: "时间线 | 科研经历、旅行与摄影 | 谭扬"
+description: "按年份和主题回看谭扬的科研进展与生活记录，在每个时间节点查看照片、旅途见闻和事件详情。"
+keywords: ["谭扬时间线", "科研经历", "旅行摄影", "学术生活"]
+last_modified_at: 2026-12-28
 ---

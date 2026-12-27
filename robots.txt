@@ -3,23 +3,7 @@ User-agent: *
 Allow: /
 Disallow: /404.html
 
-# Primary index targets (also listed in sitemaps):
-#   /  /zh/  /blogs/  /zh/blogs/  /notes/  /zh/notes/
-#   /projects/ and /blog/ redirect to /blogs/
-#   /community/  /zh/community/  /timeline/  /zh/timeline/  /blogs/*/  /zh/blogs/*/
-
-# AI / answer-engine crawlers (same allow as * ; listed for clarity)
-User-agent: GPTBot
-Allow: /
-User-agent: Google-Extended
-Allow: /
-User-agent: ClaudeBot
-Allow: /
-User-agent: PerplexityBot
-Allow: /
-User-agent: Applebot-Extended
-Allow: /
-
+# All canonical pages, including both language editions of the notes.
 Sitemap: https://tanyang.me/sitemap.xml
 Sitemap: https://tanyang.me/sitemap_i18n.xml
 Sitemap: https://tanyang.me/sitemap_notes.xml

@@ -1,0 +1,12 @@
+{% comment %}The archive language toggle swaps its HTML in place. Keep the head in sync too.{% endcomment %}
+{% assign sibling = site.pages | where: "url", page.alt_url | first %}
+{% if sibling %}
+<script id="sibling-search" type="application/json">
+{
+  "title": {{ sibling.seo_title | jsonify }},
+  "description": {{ sibling.description | jsonify }},
+  "keywords": {{ sibling.keywords | join: ", " | jsonify }},
+  "label": {{ sibling.title | jsonify }}
+}
+</script>
+{% endif %}

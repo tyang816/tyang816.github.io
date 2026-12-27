@@ -29,7 +29,7 @@
 
 <div class="blog-index">
   <header class="blog-index-header">
-    <h1>{{ nc_name }}</h1>
+    <h1>{{ nc_name }}{% if is_zh %}论文笔记{% else %} Paper Notes{% endif %}</h1>
     {% if nc_blurb %}<p>{{ nc_blurb }}</p>{% endif %}
   </header>
 

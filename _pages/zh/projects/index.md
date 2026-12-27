@@ -1,23 +1,12 @@
 ---
 permalink: /zh/blogs/
 title: 博客
-seo_title: "谭扬的研究博客 | 论文与评测"
 layout: pixel-blogs
 lang: zh-CN
 alt_url: /blogs/
 author_profile: true
 sidebar_sticky: false
 sidebar_collapsed: true
-description: 谭扬的博客：一作和共一项目文章，涵盖大语言模型、蛋白质语言模型、智能体、适应度预测、基准评测与平台工具。
-seo_description: 谭扬的博客：蛋白质语言模型、适应度预测、智能体蛋白设计、VenusX 基准与中医大模型。
-keywords:
-- 谭扬
-- 博客
-- 蛋白质语言模型
-- VenusX
-- VenusREM
-- 中医大模型
-- AI for Biology
 redirect_from:
 - /zh/projects/
 - /zh/projects
@@ -25,5 +14,8 @@ redirect_from:
 - /zh/project/
 - /zh/blog/
 - /zh/blog
-last_modified_at: 2026-12-27
+seo_title: "研究博客 | 蛋白质设计、模型评测与智能体 | 谭扬"
+description: "结合论文原图和交互图表，读懂 BaGround 抗体结合预测评测、VenusREM 蛋白质适应度预测、VenusX 功能评测等研究的方法、结果与局限。"
+keywords: ["研究博客", "蛋白质工程", "智能体", "抗体结合预测", "BaGround", "VenusREM", "VenusX"]
+last_modified_at: 2026-12-28
 ---
