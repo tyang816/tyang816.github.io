@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-28",
+  "asOf": "2026-12-29",
   "metric": "downloadsAllTime",
   "scope": "Cumulative Hub downloads. Sum per distinct repository, not distinct people.",
   "reference": "https://huggingface.co/docs/huggingface_hub/package_reference/hf_api",
@@ -11,7 +11,7 @@
     "scope": "Public Hub repositories authored by tyang816, plus the explicit GitHub profile lists. De-duplicated by Hub type and ID.",
     "models": {
       "count": 31,
-      "downloadsAllTime": 401717,
+      "downloadsAllTime": 401822,
       "extraSource": "https://github.com/tyang816/tyang816/blob/main/extra_hf_models.txt",
       "ownedCount": 5,
       "extraCount": 26,
@@ -20,9 +20,9 @@
         {
           "id": "tyang816/MedChatZH",
           "kind": "model",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/models?author=tyang816&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 2289,
+          "downloadsAllTime": 2290,
           "url": "https://huggingface.co/tyang816/MedChatZH",
           "source": "https://huggingface.co/api/models/tyang816/MedChatZH?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 9
@@ -30,7 +30,7 @@
         {
           "id": "tyang816/ProtSSN",
           "kind": "model",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/models?author=tyang816&expand=downloadsAllTime&expand=downloads&expand=likes",
           "downloadsAllTime": 0,
           "url": "https://huggingface.co/tyang816/ProtSSN",
@@ -40,7 +40,7 @@
         {
           "id": "tyang816/CPDiffusion",
           "kind": "model",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/models?author=tyang816&expand=downloadsAllTime&expand=downloads&expand=likes",
           "downloadsAllTime": 0,
           "url": "https://huggingface.co/tyang816/CPDiffusion",
@@ -50,7 +50,7 @@
         {
           "id": "tyang816/Foldseek_bin",
           "kind": "model",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/models?author=tyang816&expand=downloadsAllTime&expand=downloads&expand=likes",
           "downloadsAllTime": 0,
           "url": "https://huggingface.co/tyang816/Foldseek_bin",
@@ -60,7 +60,7 @@
         {
           "id": "tyang816/ProSST",
           "kind": "model",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/models?author=tyang816&expand=downloadsAllTime&expand=downloads&expand=likes",
           "downloadsAllTime": 0,
           "url": "https://huggingface.co/tyang816/ProSST",
@@ -70,9 +70,9 @@
         {
           "id": "AI4Protein/ProSST-20",
           "kind": "model",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 1268,
+          "downloadsAllTime": 1271,
           "url": "https://huggingface.co/AI4Protein/ProSST-20",
           "source": "https://huggingface.co/api/models/AI4Protein/ProSST-20?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -80,9 +80,9 @@
         {
           "id": "AI4Protein/ProSST-128",
           "kind": "model",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 1106,
+          "downloadsAllTime": 1116,
           "url": "https://huggingface.co/AI4Protein/ProSST-128",
           "source": "https://huggingface.co/api/models/AI4Protein/ProSST-128?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -90,9 +90,9 @@
         {
           "id": "AI4Protein/ProSST-512",
           "kind": "model",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 2698,
+          "downloadsAllTime": 2707,
           "url": "https://huggingface.co/AI4Protein/ProSST-512",
           "source": "https://huggingface.co/api/models/AI4Protein/ProSST-512?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -100,9 +100,9 @@
         {
           "id": "AI4Protein/ProSST-1024",
           "kind": "model",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 10546,
+          "downloadsAllTime": 10556,
           "url": "https://huggingface.co/AI4Protein/ProSST-1024",
           "source": "https://huggingface.co/api/models/AI4Protein/ProSST-1024?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 1
@@ -110,9 +110,9 @@
         {
           "id": "AI4Protein/ProSST-2048",
           "kind": "model",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 244758,
+          "downloadsAllTime": 244791,
           "url": "https://huggingface.co/AI4Protein/ProSST-2048",
           "source": "https://huggingface.co/api/models/AI4Protein/ProSST-2048?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 1
@@ -120,9 +120,9 @@
         {
           "id": "AI4Protein/ProSST-4096",
           "kind": "model",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 14787,
+          "downloadsAllTime": 14801,
           "url": "https://huggingface.co/AI4Protein/ProSST-4096",
           "source": "https://huggingface.co/api/models/AI4Protein/ProSST-4096?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -130,9 +130,9 @@
         {
           "id": "AI4Protein/ProSST-Foldseek",
           "kind": "model",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 252,
+          "downloadsAllTime": 255,
           "url": "https://huggingface.co/AI4Protein/ProSST-Foldseek",
           "source": "https://huggingface.co/api/models/AI4Protein/ProSST-Foldseek?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -140,9 +140,9 @@
         {
           "id": "AI4Protein/ProSST-DSSP",
           "kind": "model",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 379,
+          "downloadsAllTime": 380,
           "url": "https://huggingface.co/AI4Protein/ProSST-DSSP",
           "source": "https://huggingface.co/api/models/AI4Protein/ProSST-DSSP?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -150,9 +150,9 @@
         {
           "id": "AI4Protein/deep_unigram_50",
           "kind": "model",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 740,
+          "downloadsAllTime": 741,
           "url": "https://huggingface.co/AI4Protein/deep_unigram_50",
           "source": "https://huggingface.co/api/models/AI4Protein/deep_unigram_50?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -160,9 +160,9 @@
         {
           "id": "AI4Protein/deep_unigram_100",
           "kind": "model",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 649,
+          "downloadsAllTime": 650,
           "url": "https://huggingface.co/AI4Protein/deep_unigram_100",
           "source": "https://huggingface.co/api/models/AI4Protein/deep_unigram_100?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -170,9 +170,9 @@
         {
           "id": "AI4Protein/deep_unigram_200",
           "kind": "model",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 654,
+          "downloadsAllTime": 655,
           "url": "https://huggingface.co/AI4Protein/deep_unigram_200",
           "source": "https://huggingface.co/api/models/AI4Protein/deep_unigram_200?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -180,9 +180,9 @@
         {
           "id": "AI4Protein/deep_unigram_400",
           "kind": "model",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 764,
+          "downloadsAllTime": 765,
           "url": "https://huggingface.co/AI4Protein/deep_unigram_400",
           "source": "https://huggingface.co/api/models/AI4Protein/deep_unigram_400?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -190,9 +190,9 @@
         {
           "id": "AI4Protein/deep_unigram_800",
           "kind": "model",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 626,
+          "downloadsAllTime": 627,
           "url": "https://huggingface.co/AI4Protein/deep_unigram_800",
           "source": "https://huggingface.co/api/models/AI4Protein/deep_unigram_800?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -200,9 +200,9 @@
         {
           "id": "AI4Protein/deep_unigram_1600",
           "kind": "model",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 643,
+          "downloadsAllTime": 644,
           "url": "https://huggingface.co/AI4Protein/deep_unigram_1600",
           "source": "https://huggingface.co/api/models/AI4Protein/deep_unigram_1600?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -210,9 +210,9 @@
         {
           "id": "AI4Protein/deep_unigram_3200",
           "kind": "model",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 3278,
+          "downloadsAllTime": 3280,
           "url": "https://huggingface.co/AI4Protein/deep_unigram_3200",
           "source": "https://huggingface.co/api/models/AI4Protein/deep_unigram_3200?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -220,9 +220,9 @@
         {
           "id": "AI4Protein/deep_bpe_50",
           "kind": "model",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 826,
+          "downloadsAllTime": 827,
           "url": "https://huggingface.co/AI4Protein/deep_bpe_50",
           "source": "https://huggingface.co/api/models/AI4Protein/deep_bpe_50?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -230,7 +230,7 @@
         {
           "id": "AI4Protein/deep_bpe_100",
           "kind": "model",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
           "downloadsAllTime": 562,
           "url": "https://huggingface.co/AI4Protein/deep_bpe_100",
@@ -240,9 +240,9 @@
         {
           "id": "AI4Protein/deep_bpe_200",
           "kind": "model",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 685,
+          "downloadsAllTime": 688,
           "url": "https://huggingface.co/AI4Protein/deep_bpe_200",
           "source": "https://huggingface.co/api/models/AI4Protein/deep_bpe_200?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -250,9 +250,9 @@
         {
           "id": "AI4Protein/deep_bpe_400",
           "kind": "model",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 879,
+          "downloadsAllTime": 882,
           "url": "https://huggingface.co/AI4Protein/deep_bpe_400",
           "source": "https://huggingface.co/api/models/AI4Protein/deep_bpe_400?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -260,7 +260,7 @@
         {
           "id": "AI4Protein/deep_bpe_800",
           "kind": "model",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
           "downloadsAllTime": 666,
           "url": "https://huggingface.co/AI4Protein/deep_bpe_800",
@@ -270,9 +270,9 @@
         {
           "id": "AI4Protein/deep_bpe_1600",
           "kind": "model",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 1153,
+          "downloadsAllTime": 1155,
           "url": "https://huggingface.co/AI4Protein/deep_bpe_1600",
           "source": "https://huggingface.co/api/models/AI4Protein/deep_bpe_1600?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 1
@@ -280,7 +280,7 @@
         {
           "id": "AI4Protein/deep_bpe_3200",
           "kind": "model",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
           "downloadsAllTime": 612,
           "url": "https://huggingface.co/AI4Protein/deep_bpe_3200",
@@ -290,9 +290,9 @@
         {
           "id": "AI4Protein/deep_base",
           "kind": "model",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 2204,
+          "downloadsAllTime": 2206,
           "url": "https://huggingface.co/AI4Protein/deep_base",
           "source": "https://huggingface.co/api/models/AI4Protein/deep_base?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -300,7 +300,7 @@
         {
           "id": "AI4Protein/ProPrime_650M",
           "kind": "model",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
           "downloadsAllTime": 721,
           "url": "https://huggingface.co/AI4Protein/ProPrime_650M",
@@ -310,9 +310,9 @@
         {
           "id": "AI4Protein/Prime_690M",
           "kind": "model",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 106543,
+          "downloadsAllTime": 106544,
           "url": "https://huggingface.co/AI4Protein/Prime_690M",
           "source": "https://huggingface.co/api/models/AI4Protein/Prime_690M?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 6
@@ -320,9 +320,9 @@
         {
           "id": "AI4Protein/ProPrime_650M_OGT_Prediction",
           "kind": "model",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 1429,
+          "downloadsAllTime": 1430,
           "url": "https://huggingface.co/AI4Protein/ProPrime_650M_OGT_Prediction",
           "source": "https://huggingface.co/api/models/AI4Protein/ProPrime_650M_OGT_Prediction?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -331,7 +331,7 @@
     },
     "datasets": {
       "count": 95,
-      "downloadsAllTime": 152112,
+      "downloadsAllTime": 152674,
       "extraSource": "https://github.com/tyang816/tyang816/blob/main/extra_hf_datasets.txt",
       "ownedCount": 10,
       "extraCount": 85,
@@ -340,9 +340,9 @@
         {
           "id": "tyang816/MedChatZH",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=tyang816&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 4135,
+          "downloadsAllTime": 4146,
           "url": "https://huggingface.co/datasets/tyang816/MedChatZH",
           "source": "https://huggingface.co/api/datasets/tyang816/MedChatZH?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 38
@@ -350,9 +350,9 @@
         {
           "id": "tyang816/cath",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=tyang816&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 1388,
+          "downloadsAllTime": 1409,
           "url": "https://huggingface.co/datasets/tyang816/cath",
           "source": "https://huggingface.co/api/datasets/tyang816/cath?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 1
@@ -360,9 +360,9 @@
         {
           "id": "tyang816/ProteinGym_v1",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=tyang816&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 1125,
+          "downloadsAllTime": 1150,
           "url": "https://huggingface.co/datasets/tyang816/ProteinGym_v1",
           "source": "https://huggingface.co/api/datasets/tyang816/ProteinGym_v1?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -370,9 +370,9 @@
         {
           "id": "tyang816/ClinVar_PDB",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=tyang816&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 467,
+          "downloadsAllTime": 468,
           "url": "https://huggingface.co/datasets/tyang816/ClinVar_PDB",
           "source": "https://huggingface.co/api/datasets/tyang816/ClinVar_PDB?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -380,7 +380,7 @@
         {
           "id": "tyang816/Ago_database_PDB",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=tyang816&expand=downloadsAllTime&expand=downloads&expand=likes",
           "downloadsAllTime": 682,
           "url": "https://huggingface.co/datasets/tyang816/Ago_database_PDB",
@@ -390,9 +390,9 @@
         {
           "id": "tyang816/VenusX_Res_BindI_X",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=tyang816&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 305,
+          "downloadsAllTime": 306,
           "url": "https://huggingface.co/datasets/tyang816/VenusX_Res_BindI_X",
           "source": "https://huggingface.co/api/datasets/tyang816/VenusX_Res_BindI_X?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -400,9 +400,9 @@
         {
           "id": "tyang816/UniProt_Human90",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=tyang816&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 590,
+          "downloadsAllTime": 596,
           "url": "https://huggingface.co/datasets/tyang816/UniProt_Human90",
           "source": "https://huggingface.co/api/datasets/tyang816/UniProt_Human90?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -410,9 +410,9 @@
         {
           "id": "tyang816/UniProt_Virus90",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=tyang816&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 478,
+          "downloadsAllTime": 485,
           "url": "https://huggingface.co/datasets/tyang816/UniProt_Virus90",
           "source": "https://huggingface.co/api/datasets/tyang816/UniProt_Virus90?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -420,7 +420,7 @@
         {
           "id": "tyang816/VenusX_Res_Epi_MP_Merged",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=tyang816&expand=downloadsAllTime&expand=downloads&expand=likes",
           "downloadsAllTime": 318,
           "url": "https://huggingface.co/datasets/tyang816/VenusX_Res_Epi_MP_Merged",
@@ -430,7 +430,7 @@
         {
           "id": "tyang816/VenusX_Res_Epi_MP_Merged_Subseq",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=tyang816&expand=downloadsAllTime&expand=downloads&expand=likes",
           "downloadsAllTime": 204,
           "url": "https://huggingface.co/datasets/tyang816/VenusX_Res_Epi_MP_Merged_Subseq",
@@ -440,9 +440,9 @@
         {
           "id": "AI4Protein/PETA_CHS_Sol",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 2764,
+          "downloadsAllTime": 2772,
           "url": "https://huggingface.co/datasets/AI4Protein/PETA_CHS_Sol",
           "source": "https://huggingface.co/api/datasets/AI4Protein/PETA_CHS_Sol?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -450,9 +450,9 @@
         {
           "id": "AI4Protein/PETA_TEM_Sol",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 3029,
+          "downloadsAllTime": 3040,
           "url": "https://huggingface.co/datasets/AI4Protein/PETA_TEM_Sol",
           "source": "https://huggingface.co/api/datasets/AI4Protein/PETA_TEM_Sol?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -460,9 +460,9 @@
         {
           "id": "AI4Protein/PETA_LGK_Sol",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 2839,
+          "downloadsAllTime": 2848,
           "url": "https://huggingface.co/datasets/AI4Protein/PETA_LGK_Sol",
           "source": "https://huggingface.co/api/datasets/AI4Protein/PETA_LGK_Sol?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -470,9 +470,9 @@
         {
           "id": "AI4Protein/Demo_Solubility",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 2053,
+          "downloadsAllTime": 2065,
           "url": "https://huggingface.co/datasets/AI4Protein/Demo_Solubility",
           "source": "https://huggingface.co/api/datasets/AI4Protein/Demo_Solubility?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 1
@@ -480,9 +480,9 @@
         {
           "id": "AI4Protein/DeepSol",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 2753,
+          "downloadsAllTime": 2764,
           "url": "https://huggingface.co/datasets/AI4Protein/DeepSol",
           "source": "https://huggingface.co/api/datasets/AI4Protein/DeepSol?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 1
@@ -490,9 +490,9 @@
         {
           "id": "AI4Protein/DeepSol_ESMFold",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 3613,
+          "downloadsAllTime": 3623,
           "url": "https://huggingface.co/datasets/AI4Protein/DeepSol_ESMFold",
           "source": "https://huggingface.co/api/datasets/AI4Protein/DeepSol_ESMFold?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 1
@@ -500,7 +500,7 @@
         {
           "id": "AI4Protein/DeepSol_ESMFold_PDB",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
           "downloadsAllTime": 668,
           "url": "https://huggingface.co/datasets/AI4Protein/DeepSol_ESMFold_PDB",
@@ -510,9 +510,9 @@
         {
           "id": "AI4Protein/DeepSoluE",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 924,
+          "downloadsAllTime": 931,
           "url": "https://huggingface.co/datasets/AI4Protein/DeepSoluE",
           "source": "https://huggingface.co/api/datasets/AI4Protein/DeepSoluE?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -520,9 +520,9 @@
         {
           "id": "AI4Protein/DeepSoluE_ESMFold",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 3879,
+          "downloadsAllTime": 3892,
           "url": "https://huggingface.co/datasets/AI4Protein/DeepSoluE_ESMFold",
           "source": "https://huggingface.co/api/datasets/AI4Protein/DeepSoluE_ESMFold?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -530,7 +530,7 @@
         {
           "id": "AI4Protein/DeepSoluE_ESMFold_PDB",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
           "downloadsAllTime": 586,
           "url": "https://huggingface.co/datasets/AI4Protein/DeepSoluE_ESMFold_PDB",
@@ -540,9 +540,9 @@
         {
           "id": "AI4Protein/Thermostability",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 2334,
+          "downloadsAllTime": 2337,
           "url": "https://huggingface.co/datasets/AI4Protein/Thermostability",
           "source": "https://huggingface.co/api/datasets/AI4Protein/Thermostability?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 1
@@ -550,9 +550,9 @@
         {
           "id": "AI4Protein/Thermostability_AlphaFold2",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 2844,
+          "downloadsAllTime": 2847,
           "url": "https://huggingface.co/datasets/AI4Protein/Thermostability_AlphaFold2",
           "source": "https://huggingface.co/api/datasets/AI4Protein/Thermostability_AlphaFold2?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -560,9 +560,9 @@
         {
           "id": "AI4Protein/Thermostability_ESMFold",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 3071,
+          "downloadsAllTime": 3072,
           "url": "https://huggingface.co/datasets/AI4Protein/Thermostability_ESMFold",
           "source": "https://huggingface.co/api/datasets/AI4Protein/Thermostability_ESMFold?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -570,7 +570,7 @@
         {
           "id": "AI4Protein/Thermostability_AlphaFold2_PDB",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
           "downloadsAllTime": 449,
           "url": "https://huggingface.co/datasets/AI4Protein/Thermostability_AlphaFold2_PDB",
@@ -580,7 +580,7 @@
         {
           "id": "AI4Protein/Thermostability_ESMFold_PDB",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
           "downloadsAllTime": 368,
           "url": "https://huggingface.co/datasets/AI4Protein/Thermostability_ESMFold_PDB",
@@ -590,9 +590,9 @@
         {
           "id": "AI4Protein/Thermostability_PDB",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 632,
+          "downloadsAllTime": 633,
           "url": "https://huggingface.co/datasets/AI4Protein/Thermostability_PDB",
           "source": "https://huggingface.co/api/datasets/AI4Protein/Thermostability_PDB?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -600,9 +600,9 @@
         {
           "id": "AI4Protein/ProtSolM",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 1788,
+          "downloadsAllTime": 1796,
           "url": "https://huggingface.co/datasets/AI4Protein/ProtSolM",
           "source": "https://huggingface.co/api/datasets/AI4Protein/ProtSolM?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -610,9 +610,9 @@
         {
           "id": "AI4Protein/ProtSolM_ESMFold",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 2365,
+          "downloadsAllTime": 2376,
           "url": "https://huggingface.co/datasets/AI4Protein/ProtSolM_ESMFold",
           "source": "https://huggingface.co/api/datasets/AI4Protein/ProtSolM_ESMFold?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -620,9 +620,9 @@
         {
           "id": "AI4Protein/ProtSolM_ESMFold_PDB",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 4467,
+          "downloadsAllTime": 4468,
           "url": "https://huggingface.co/datasets/AI4Protein/ProtSolM_ESMFold_PDB",
           "source": "https://huggingface.co/api/datasets/AI4Protein/ProtSolM_ESMFold_PDB?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 1
@@ -630,9 +630,9 @@
         {
           "id": "AI4Protein/DeepLocBinary",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 1105,
+          "downloadsAllTime": 1113,
           "url": "https://huggingface.co/datasets/AI4Protein/DeepLocBinary",
           "source": "https://huggingface.co/api/datasets/AI4Protein/DeepLocBinary?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -640,9 +640,9 @@
         {
           "id": "AI4Protein/DeepLocBinary_AlphaFold2",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 3779,
+          "downloadsAllTime": 3789,
           "url": "https://huggingface.co/datasets/AI4Protein/DeepLocBinary_AlphaFold2",
           "source": "https://huggingface.co/api/datasets/AI4Protein/DeepLocBinary_AlphaFold2?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -650,9 +650,9 @@
         {
           "id": "AI4Protein/DeepLocBinary_ESMFold",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 3166,
+          "downloadsAllTime": 3173,
           "url": "https://huggingface.co/datasets/AI4Protein/DeepLocBinary_ESMFold",
           "source": "https://huggingface.co/api/datasets/AI4Protein/DeepLocBinary_ESMFold?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -660,7 +660,7 @@
         {
           "id": "AI4Protein/DeepLocBinary_AlphaFold2_PDB",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
           "downloadsAllTime": 374,
           "url": "https://huggingface.co/datasets/AI4Protein/DeepLocBinary_AlphaFold2_PDB",
@@ -670,7 +670,7 @@
         {
           "id": "AI4Protein/DeepLocBinary_ESMFold_PDB",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
           "downloadsAllTime": 430,
           "url": "https://huggingface.co/datasets/AI4Protein/DeepLocBinary_ESMFold_PDB",
@@ -680,9 +680,9 @@
         {
           "id": "AI4Protein/DeepLocMulti",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 1333,
+          "downloadsAllTime": 1341,
           "url": "https://huggingface.co/datasets/AI4Protein/DeepLocMulti",
           "source": "https://huggingface.co/api/datasets/AI4Protein/DeepLocMulti?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -690,9 +690,9 @@
         {
           "id": "AI4Protein/DeepLocMulti_AlphaFold2",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 2523,
+          "downloadsAllTime": 2530,
           "url": "https://huggingface.co/datasets/AI4Protein/DeepLocMulti_AlphaFold2",
           "source": "https://huggingface.co/api/datasets/AI4Protein/DeepLocMulti_AlphaFold2?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -700,9 +700,9 @@
         {
           "id": "AI4Protein/DeepLocMulti_ESMFold",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 3398,
+          "downloadsAllTime": 3406,
           "url": "https://huggingface.co/datasets/AI4Protein/DeepLocMulti_ESMFold",
           "source": "https://huggingface.co/api/datasets/AI4Protein/DeepLocMulti_ESMFold?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -710,7 +710,7 @@
         {
           "id": "AI4Protein/DeepLocMulti_AlphaFold2_PDB",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
           "downloadsAllTime": 442,
           "url": "https://huggingface.co/datasets/AI4Protein/DeepLocMulti_AlphaFold2_PDB",
@@ -720,7 +720,7 @@
         {
           "id": "AI4Protein/DeepLocMulti_ESMFold_PDB",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
           "downloadsAllTime": 407,
           "url": "https://huggingface.co/datasets/AI4Protein/DeepLocMulti_ESMFold_PDB",
@@ -730,7 +730,7 @@
         {
           "id": "AI4Protein/DeepLocMulti_PDB",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
           "downloadsAllTime": 716,
           "url": "https://huggingface.co/datasets/AI4Protein/DeepLocMulti_PDB",
@@ -740,7 +740,7 @@
         {
           "id": "AI4Protein/DeepLoc2Multi_AlphaFold2_PDB",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
           "downloadsAllTime": 265,
           "url": "https://huggingface.co/datasets/AI4Protein/DeepLoc2Multi_AlphaFold2_PDB",
@@ -750,9 +750,9 @@
         {
           "id": "AI4Protein/DeepLoc2Multi_AlphaFold2",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 916,
+          "downloadsAllTime": 926,
           "url": "https://huggingface.co/datasets/AI4Protein/DeepLoc2Multi_AlphaFold2",
           "source": "https://huggingface.co/api/datasets/AI4Protein/DeepLoc2Multi_AlphaFold2?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -760,9 +760,9 @@
         {
           "id": "AI4Protein/DeepLoc2Multi",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 1194,
+          "downloadsAllTime": 1201,
           "url": "https://huggingface.co/datasets/AI4Protein/DeepLoc2Multi",
           "source": "https://huggingface.co/api/datasets/AI4Protein/DeepLoc2Multi?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -770,9 +770,9 @@
         {
           "id": "AI4Protein/SortingSignal",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 1203,
+          "downloadsAllTime": 1210,
           "url": "https://huggingface.co/datasets/AI4Protein/SortingSignal",
           "source": "https://huggingface.co/api/datasets/AI4Protein/SortingSignal?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -780,7 +780,7 @@
         {
           "id": "AI4Protein/SortingSignal_AlphaFold2_PDB",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
           "downloadsAllTime": 244,
           "url": "https://huggingface.co/datasets/AI4Protein/SortingSignal_AlphaFold2_PDB",
@@ -790,9 +790,9 @@
         {
           "id": "AI4Protein/SortingSignal_AlphaFold2",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 719,
+          "downloadsAllTime": 727,
           "url": "https://huggingface.co/datasets/AI4Protein/SortingSignal_AlphaFold2",
           "source": "https://huggingface.co/api/datasets/AI4Protein/SortingSignal_AlphaFold2?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -800,9 +800,9 @@
         {
           "id": "AI4Protein/GO_MF",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 2137,
+          "downloadsAllTime": 2144,
           "url": "https://huggingface.co/datasets/AI4Protein/GO_MF",
           "source": "https://huggingface.co/api/datasets/AI4Protein/GO_MF?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 1
@@ -810,9 +810,9 @@
         {
           "id": "AI4Protein/GO_MF_AlphaFold2",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 3193,
+          "downloadsAllTime": 3201,
           "url": "https://huggingface.co/datasets/AI4Protein/GO_MF_AlphaFold2",
           "source": "https://huggingface.co/api/datasets/AI4Protein/GO_MF_AlphaFold2?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -820,9 +820,9 @@
         {
           "id": "AI4Protein/GO_MF_ESMFold",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 3954,
+          "downloadsAllTime": 3963,
           "url": "https://huggingface.co/datasets/AI4Protein/GO_MF_ESMFold",
           "source": "https://huggingface.co/api/datasets/AI4Protein/GO_MF_ESMFold?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -830,9 +830,9 @@
         {
           "id": "AI4Protein/GO_CC",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 867,
+          "downloadsAllTime": 874,
           "url": "https://huggingface.co/datasets/AI4Protein/GO_CC",
           "source": "https://huggingface.co/api/datasets/AI4Protein/GO_CC?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -840,9 +840,9 @@
         {
           "id": "AI4Protein/GO_CC_AlphaFold2",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 2839,
+          "downloadsAllTime": 2847,
           "url": "https://huggingface.co/datasets/AI4Protein/GO_CC_AlphaFold2",
           "source": "https://huggingface.co/api/datasets/AI4Protein/GO_CC_AlphaFold2?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -850,9 +850,9 @@
         {
           "id": "AI4Protein/GO_CC_ESMFold",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 3029,
+          "downloadsAllTime": 3043,
           "url": "https://huggingface.co/datasets/AI4Protein/GO_CC_ESMFold",
           "source": "https://huggingface.co/api/datasets/AI4Protein/GO_CC_ESMFold?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -860,9 +860,9 @@
         {
           "id": "AI4Protein/GO_BP",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 934,
+          "downloadsAllTime": 941,
           "url": "https://huggingface.co/datasets/AI4Protein/GO_BP",
           "source": "https://huggingface.co/api/datasets/AI4Protein/GO_BP?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -870,9 +870,9 @@
         {
           "id": "AI4Protein/GO_BP_AlphaFold2",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 2742,
+          "downloadsAllTime": 2749,
           "url": "https://huggingface.co/datasets/AI4Protein/GO_BP_AlphaFold2",
           "source": "https://huggingface.co/api/datasets/AI4Protein/GO_BP_AlphaFold2?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -880,9 +880,9 @@
         {
           "id": "AI4Protein/GO_BP_ESMFold",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 2953,
+          "downloadsAllTime": 2961,
           "url": "https://huggingface.co/datasets/AI4Protein/GO_BP_ESMFold",
           "source": "https://huggingface.co/api/datasets/AI4Protein/GO_BP_ESMFold?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -890,7 +890,7 @@
         {
           "id": "AI4Protein/GO_PDB",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
           "downloadsAllTime": 738,
           "url": "https://huggingface.co/datasets/AI4Protein/GO_PDB",
@@ -900,7 +900,7 @@
         {
           "id": "AI4Protein/GO_AlphaFold2_PDB",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
           "downloadsAllTime": 416,
           "url": "https://huggingface.co/datasets/AI4Protein/GO_AlphaFold2_PDB",
@@ -910,7 +910,7 @@
         {
           "id": "AI4Protein/GO_ESMFold_PDB",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
           "downloadsAllTime": 423,
           "url": "https://huggingface.co/datasets/AI4Protein/GO_ESMFold_PDB",
@@ -920,9 +920,9 @@
         {
           "id": "AI4Protein/MetalIonBinding",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 780,
+          "downloadsAllTime": 788,
           "url": "https://huggingface.co/datasets/AI4Protein/MetalIonBinding",
           "source": "https://huggingface.co/api/datasets/AI4Protein/MetalIonBinding?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -930,9 +930,9 @@
         {
           "id": "AI4Protein/MetalIonBinding_AlphaFold2",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 2760,
+          "downloadsAllTime": 2768,
           "url": "https://huggingface.co/datasets/AI4Protein/MetalIonBinding_AlphaFold2",
           "source": "https://huggingface.co/api/datasets/AI4Protein/MetalIonBinding_AlphaFold2?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -940,9 +940,9 @@
         {
           "id": "AI4Protein/MetalIonBinding_ESMFold",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 3080,
+          "downloadsAllTime": 3089,
           "url": "https://huggingface.co/datasets/AI4Protein/MetalIonBinding_ESMFold",
           "source": "https://huggingface.co/api/datasets/AI4Protein/MetalIonBinding_ESMFold?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -950,7 +950,7 @@
         {
           "id": "AI4Protein/MetalIonBinding_AlphaFold2_PDB",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
           "downloadsAllTime": 359,
           "url": "https://huggingface.co/datasets/AI4Protein/MetalIonBinding_AlphaFold2_PDB",
@@ -960,7 +960,7 @@
         {
           "id": "AI4Protein/MetalIonBinding_ESMFold_PDB",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
           "downloadsAllTime": 386,
           "url": "https://huggingface.co/datasets/AI4Protein/MetalIonBinding_ESMFold_PDB",
@@ -970,7 +970,7 @@
         {
           "id": "AI4Protein/MetalIonBinding_PDB",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
           "downloadsAllTime": 591,
           "url": "https://huggingface.co/datasets/AI4Protein/MetalIonBinding_PDB",
@@ -980,9 +980,9 @@
         {
           "id": "AI4Protein/eSOL",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 2294,
+          "downloadsAllTime": 2341,
           "url": "https://huggingface.co/datasets/AI4Protein/eSOL",
           "source": "https://huggingface.co/api/datasets/AI4Protein/eSOL?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -990,9 +990,9 @@
         {
           "id": "AI4Protein/eSOL_AlphaFold2",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 716,
+          "downloadsAllTime": 725,
           "url": "https://huggingface.co/datasets/AI4Protein/eSOL_AlphaFold2",
           "source": "https://huggingface.co/api/datasets/AI4Protein/eSOL_AlphaFold2?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -1000,9 +1000,9 @@
         {
           "id": "AI4Protein/eSOL_ESMFold",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 653,
+          "downloadsAllTime": 662,
           "url": "https://huggingface.co/datasets/AI4Protein/eSOL_ESMFold",
           "source": "https://huggingface.co/api/datasets/AI4Protein/eSOL_ESMFold?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -1010,7 +1010,7 @@
         {
           "id": "AI4Protein/eSOL_AlphaFold2_PDB",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
           "downloadsAllTime": 213,
           "url": "https://huggingface.co/datasets/AI4Protein/eSOL_AlphaFold2_PDB",
@@ -1020,9 +1020,9 @@
         {
           "id": "AI4Protein/eSOL_ESMFold_PDB",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 223,
+          "downloadsAllTime": 224,
           "url": "https://huggingface.co/datasets/AI4Protein/eSOL_ESMFold_PDB",
           "source": "https://huggingface.co/api/datasets/AI4Protein/eSOL_ESMFold_PDB?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -1030,9 +1030,9 @@
         {
           "id": "AI4Protein/EC",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 2966,
+          "downloadsAllTime": 2973,
           "url": "https://huggingface.co/datasets/AI4Protein/EC",
           "source": "https://huggingface.co/api/datasets/AI4Protein/EC?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 1
@@ -1040,9 +1040,9 @@
         {
           "id": "AI4Protein/EC_AlphaFold2",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 3034,
+          "downloadsAllTime": 3043,
           "url": "https://huggingface.co/datasets/AI4Protein/EC_AlphaFold2",
           "source": "https://huggingface.co/api/datasets/AI4Protein/EC_AlphaFold2?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 2
@@ -1050,9 +1050,9 @@
         {
           "id": "AI4Protein/EC_ESMFold",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 2448,
+          "downloadsAllTime": 2457,
           "url": "https://huggingface.co/datasets/AI4Protein/EC_ESMFold",
           "source": "https://huggingface.co/api/datasets/AI4Protein/EC_ESMFold?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -1060,9 +1060,9 @@
         {
           "id": "AI4Protein/EC_AlphaFold2_PDB",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 352,
+          "downloadsAllTime": 354,
           "url": "https://huggingface.co/datasets/AI4Protein/EC_AlphaFold2_PDB",
           "source": "https://huggingface.co/api/datasets/AI4Protein/EC_AlphaFold2_PDB?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -1070,7 +1070,7 @@
         {
           "id": "AI4Protein/EC_ESMFold_PDB",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
           "downloadsAllTime": 338,
           "url": "https://huggingface.co/datasets/AI4Protein/EC_ESMFold_PDB",
@@ -1080,7 +1080,7 @@
         {
           "id": "AI4Protein/EC_PDB",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
           "downloadsAllTime": 692,
           "url": "https://huggingface.co/datasets/AI4Protein/EC_PDB",
@@ -1090,9 +1090,9 @@
         {
           "id": "AI4Protein/DeepET_Topt",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 2834,
+          "downloadsAllTime": 2835,
           "url": "https://huggingface.co/datasets/AI4Protein/DeepET_Topt",
           "source": "https://huggingface.co/api/datasets/AI4Protein/DeepET_Topt?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -1100,9 +1100,9 @@
         {
           "id": "AI4Protein/DeepET_Topt_AlphaFold2",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 811,
+          "downloadsAllTime": 818,
           "url": "https://huggingface.co/datasets/AI4Protein/DeepET_Topt_AlphaFold2",
           "source": "https://huggingface.co/api/datasets/AI4Protein/DeepET_Topt_AlphaFold2?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -1110,9 +1110,9 @@
         {
           "id": "AI4Protein/DeepET_Topt_ESMFold",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 748,
+          "downloadsAllTime": 755,
           "url": "https://huggingface.co/datasets/AI4Protein/DeepET_Topt_ESMFold",
           "source": "https://huggingface.co/api/datasets/AI4Protein/DeepET_Topt_ESMFold?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -1120,7 +1120,7 @@
         {
           "id": "AI4Protein/DeepET_Topt_AlphaFold2_PDB",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
           "downloadsAllTime": 222,
           "url": "https://huggingface.co/datasets/AI4Protein/DeepET_Topt_AlphaFold2_PDB",
@@ -1130,7 +1130,7 @@
         {
           "id": "AI4Protein/DeepET_Topt_ESMFold_PDB",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
           "downloadsAllTime": 228,
           "url": "https://huggingface.co/datasets/AI4Protein/DeepET_Topt_ESMFold_PDB",
@@ -1140,9 +1140,9 @@
         {
           "id": "AI4Protein/FLIP_GB1_sampled",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 3420,
+          "downloadsAllTime": 3432,
           "url": "https://huggingface.co/datasets/AI4Protein/FLIP_GB1_sampled",
           "source": "https://huggingface.co/api/datasets/AI4Protein/FLIP_GB1_sampled?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -1150,9 +1150,9 @@
         {
           "id": "AI4Protein/FLIP_GB1_three-vs-rest",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 1147,
+          "downloadsAllTime": 1158,
           "url": "https://huggingface.co/datasets/AI4Protein/FLIP_GB1_three-vs-rest",
           "source": "https://huggingface.co/api/datasets/AI4Protein/FLIP_GB1_three-vs-rest?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -1160,9 +1160,9 @@
         {
           "id": "AI4Protein/FLIP_GB1_two-vs-rest",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 1390,
+          "downloadsAllTime": 1402,
           "url": "https://huggingface.co/datasets/AI4Protein/FLIP_GB1_two-vs-rest",
           "source": "https://huggingface.co/api/datasets/AI4Protein/FLIP_GB1_two-vs-rest?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -1170,9 +1170,9 @@
         {
           "id": "AI4Protein/FLIP_GB1_one-vs-rest",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 1183,
+          "downloadsAllTime": 1192,
           "url": "https://huggingface.co/datasets/AI4Protein/FLIP_GB1_one-vs-rest",
           "source": "https://huggingface.co/api/datasets/AI4Protein/FLIP_GB1_one-vs-rest?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -1180,9 +1180,9 @@
         {
           "id": "AI4Protein/FLIP_GB1_low-vs-high",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 1868,
+          "downloadsAllTime": 1892,
           "url": "https://huggingface.co/datasets/AI4Protein/FLIP_GB1_low-vs-high",
           "source": "https://huggingface.co/api/datasets/AI4Protein/FLIP_GB1_low-vs-high?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -1190,9 +1190,9 @@
         {
           "id": "AI4Protein/FLIP_AAV_sampled",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 1677,
+          "downloadsAllTime": 1680,
           "url": "https://huggingface.co/datasets/AI4Protein/FLIP_AAV_sampled",
           "source": "https://huggingface.co/api/datasets/AI4Protein/FLIP_AAV_sampled?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -1200,7 +1200,7 @@
         {
           "id": "AI4Protein/FLIP_AAV_one-vs-rest",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
           "downloadsAllTime": 960,
           "url": "https://huggingface.co/datasets/AI4Protein/FLIP_AAV_one-vs-rest",
@@ -1210,9 +1210,9 @@
         {
           "id": "AI4Protein/FLIP_AAV_low-vs-high",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 777,
+          "downloadsAllTime": 780,
           "url": "https://huggingface.co/datasets/AI4Protein/FLIP_AAV_low-vs-high",
           "source": "https://huggingface.co/api/datasets/AI4Protein/FLIP_AAV_low-vs-high?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -1220,9 +1220,9 @@
         {
           "id": "AI4Protein/FLIP_AAV_seven-vs-rest",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 670,
+          "downloadsAllTime": 673,
           "url": "https://huggingface.co/datasets/AI4Protein/FLIP_AAV_seven-vs-rest",
           "source": "https://huggingface.co/api/datasets/AI4Protein/FLIP_AAV_seven-vs-rest?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -1230,9 +1230,9 @@
         {
           "id": "AI4Protein/FLIP_AAV_des-mut",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 765,
+          "downloadsAllTime": 766,
           "url": "https://huggingface.co/datasets/AI4Protein/FLIP_AAV_des-mut",
           "source": "https://huggingface.co/api/datasets/AI4Protein/FLIP_AAV_des-mut?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -1240,9 +1240,9 @@
         {
           "id": "AI4Protein/FLIP_AAV_mut-des",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 803,
+          "downloadsAllTime": 805,
           "url": "https://huggingface.co/datasets/AI4Protein/FLIP_AAV_mut-des",
           "source": "https://huggingface.co/api/datasets/AI4Protein/FLIP_AAV_mut-des?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -1250,9 +1250,9 @@
         {
           "id": "AI4Protein/FLIP_AAV_two-vs-rest",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 686,
+          "downloadsAllTime": 688,
           "url": "https://huggingface.co/datasets/AI4Protein/FLIP_AAV_two-vs-rest",
           "source": "https://huggingface.co/api/datasets/AI4Protein/FLIP_AAV_two-vs-rest?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
@@ -1260,7 +1260,7 @@
         {
           "id": "AI4Protein/VenusREM",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
           "downloadsAllTime": 2742,
           "url": "https://huggingface.co/datasets/AI4Protein/VenusREM",
@@ -1270,9 +1270,9 @@
         {
           "id": "AI4Protein/VenusMutHub",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 9452,
+          "downloadsAllTime": 9463,
           "url": "https://huggingface.co/datasets/AI4Protein/VenusMutHub",
           "source": "https://huggingface.co/api/datasets/AI4Protein/VenusMutHub?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 4
@@ -1280,7 +1280,7 @@
         {
           "id": "AI4Protein/VenusREM-Harness",
           "kind": "dataset",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
           "downloadsAllTime": 287,
           "url": "https://huggingface.co/datasets/AI4Protein/VenusREM-Harness",
@@ -1295,7 +1295,7 @@
       {
         "id": "AI4Protein/VenusREM-Harness",
         "kind": "dataset",
-        "asOf": "2026-12-28",
+        "asOf": "2026-12-29",
         "url": "https://huggingface.co/datasets/AI4Protein/VenusREM-Harness",
         "source": "https://huggingface.co/api/datasets/AI4Protein/VenusREM-Harness?expand=downloadsAllTime&expand=downloads&expand=likes",
         "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
@@ -1307,7 +1307,7 @@
       {
         "id": "AI4Protein/VenusFactory2-ckpts",
         "kind": "model",
-        "asOf": "2026-12-28",
+        "asOf": "2026-12-29",
         "url": "https://huggingface.co/AI4Protein/VenusFactory2-ckpts",
         "source": "https://huggingface.co/api/models/AI4Protein/VenusFactory2-ckpts?expand=downloadsAllTime&expand=downloads&expand=likes",
         "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
@@ -1319,9 +1319,9 @@
       {
         "url": "https://huggingface.co/collections/AI4Protein/venusx-dataset",
         "kind": "collection",
-        "asOf": "2026-12-28",
+        "asOf": "2026-12-29",
         "source": "https://huggingface.co/api/collections/AI4Protein/venusx-dataset",
-        "downloadsAllTime": 23553,
+        "downloadsAllTime": 23583,
         "likes": null,
         "upvotes": 4,
         "itemCount": 61,
@@ -1329,9 +1329,9 @@
           {
             "id": "AI4Protein/VenusX_Frag_Dom_MF90",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-            "downloadsAllTime": 359,
+            "downloadsAllTime": 360,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_Dom_MF90",
             "source": "https://huggingface.co/api/datasets/AI4Protein/VenusX_Frag_Dom_MF90?expand=downloadsAllTime&expand=downloads&expand=likes",
             "likes": 0
@@ -1339,9 +1339,9 @@
           {
             "id": "AI4Protein/VenusX_Frag_Dom_MF70",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-            "downloadsAllTime": 397,
+            "downloadsAllTime": 399,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_Dom_MF70",
             "source": "https://huggingface.co/api/datasets/AI4Protein/VenusX_Frag_Dom_MF70?expand=downloadsAllTime&expand=downloads&expand=likes",
             "likes": 0
@@ -1349,7 +1349,7 @@
           {
             "id": "AI4Protein/VenusX_Frag_Dom_MF50",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 487,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_Dom_MF50",
@@ -1359,7 +1359,7 @@
           {
             "id": "AI4Protein/VenusX_Frag_Motif_MF90",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 350,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_Motif_MF90",
@@ -1369,9 +1369,9 @@
           {
             "id": "AI4Protein/VenusX_Frag_Motif_MF70",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-            "downloadsAllTime": 317,
+            "downloadsAllTime": 318,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_Motif_MF70",
             "source": "https://huggingface.co/api/datasets/AI4Protein/VenusX_Frag_Motif_MF70?expand=downloadsAllTime&expand=downloads&expand=likes",
             "likes": 0
@@ -1379,7 +1379,7 @@
           {
             "id": "AI4Protein/VenusX_Frag_Motif_MF50",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 356,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_Motif_MF50",
@@ -1389,9 +1389,9 @@
           {
             "id": "AI4Protein/VenusX_Frag_Evo_MF90",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-            "downloadsAllTime": 340,
+            "downloadsAllTime": 342,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_Evo_MF90",
             "source": "https://huggingface.co/api/datasets/AI4Protein/VenusX_Frag_Evo_MF90?expand=downloadsAllTime&expand=downloads&expand=likes",
             "likes": 0
@@ -1399,7 +1399,7 @@
           {
             "id": "AI4Protein/VenusX_Frag_Evo_MF70",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 306,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_Evo_MF70",
@@ -1409,7 +1409,7 @@
           {
             "id": "AI4Protein/VenusX_Frag_Evo_MF50",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 404,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_Evo_MF50",
@@ -1419,7 +1419,7 @@
           {
             "id": "AI4Protein/VenusX_Frag_BindI_MF90",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 270,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_BindI_MF90",
@@ -1429,7 +1429,7 @@
           {
             "id": "AI4Protein/VenusX_Frag_BindI_MF70",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 283,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_BindI_MF70",
@@ -1439,7 +1439,7 @@
           {
             "id": "AI4Protein/VenusX_Frag_BindI_MF50",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 328,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_BindI_MF50",
@@ -1449,7 +1449,7 @@
           {
             "id": "AI4Protein/VenusX_Frag_Act_MF90",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 271,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_Act_MF90",
@@ -1459,9 +1459,9 @@
           {
             "id": "AI4Protein/VenusX_Frag_Act_MF70",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-            "downloadsAllTime": 317,
+            "downloadsAllTime": 319,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_Act_MF70",
             "source": "https://huggingface.co/api/datasets/AI4Protein/VenusX_Frag_Act_MF70?expand=downloadsAllTime&expand=downloads&expand=likes",
             "likes": 0
@@ -1469,7 +1469,7 @@
           {
             "id": "AI4Protein/VenusX_Frag_Act_MF50",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 441,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_Act_MF50",
@@ -1479,9 +1479,9 @@
           {
             "id": "AI4Protein/VenusX_Res_Dom_X",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-            "downloadsAllTime": 764,
+            "downloadsAllTime": 766,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Dom_X",
             "source": "https://huggingface.co/api/datasets/AI4Protein/VenusX_Res_Dom_X?expand=downloadsAllTime&expand=downloads&expand=likes",
             "likes": 0
@@ -1489,7 +1489,7 @@
           {
             "id": "AI4Protein/VenusX_Res_Dom_MP90",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 327,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Dom_MP90",
@@ -1499,7 +1499,7 @@
           {
             "id": "AI4Protein/VenusX_Res_Dom_MF90",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 385,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Dom_MF90",
@@ -1509,7 +1509,7 @@
           {
             "id": "AI4Protein/VenusX_Res_Dom_MP70",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 330,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Dom_MP70",
@@ -1519,7 +1519,7 @@
           {
             "id": "AI4Protein/VenusX_Res_Dom_MF70",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 304,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Dom_MF70",
@@ -1529,9 +1529,9 @@
           {
             "id": "AI4Protein/VenusX_Res_Epi_MP90",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-            "downloadsAllTime": 334,
+            "downloadsAllTime": 335,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Epi_MP90",
             "source": "https://huggingface.co/api/datasets/AI4Protein/VenusX_Res_Epi_MP90?expand=downloadsAllTime&expand=downloads&expand=likes",
             "likes": 0
@@ -1539,7 +1539,7 @@
           {
             "id": "AI4Protein/VenusX_Res_Epi_MP70",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 335,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Epi_MP70",
@@ -1549,7 +1549,7 @@
           {
             "id": "AI4Protein/VenusX_Res_Epi_MP50",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 456,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Epi_MP50",
@@ -1559,9 +1559,9 @@
           {
             "id": "AI4Protein/VenusX_Res_Dom_MF50",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-            "downloadsAllTime": 419,
+            "downloadsAllTime": 420,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Dom_MF50",
             "source": "https://huggingface.co/api/datasets/AI4Protein/VenusX_Res_Dom_MF50?expand=downloadsAllTime&expand=downloads&expand=likes",
             "likes": 0
@@ -1569,9 +1569,9 @@
           {
             "id": "AI4Protein/VenusX_Res_Evo_MP70",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-            "downloadsAllTime": 277,
+            "downloadsAllTime": 278,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Evo_MP70",
             "source": "https://huggingface.co/api/datasets/AI4Protein/VenusX_Res_Evo_MP70?expand=downloadsAllTime&expand=downloads&expand=likes",
             "likes": 0
@@ -1579,7 +1579,7 @@
           {
             "id": "AI4Protein/VenusX_Res_Evo_MP90",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 309,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Evo_MP90",
@@ -1589,7 +1589,7 @@
           {
             "id": "AI4Protein/VenusX_Res_Dom_MP50",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 456,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Dom_MP50",
@@ -1599,9 +1599,9 @@
           {
             "id": "AI4Protein/VenusX_Res_Motif_X",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-            "downloadsAllTime": 529,
+            "downloadsAllTime": 530,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Motif_X",
             "source": "https://huggingface.co/api/datasets/AI4Protein/VenusX_Res_Motif_X?expand=downloadsAllTime&expand=downloads&expand=likes",
             "likes": 0
@@ -1609,7 +1609,7 @@
           {
             "id": "AI4Protein/VenusX_Res_Motif_MF90",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 321,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Motif_MF90",
@@ -1619,9 +1619,9 @@
           {
             "id": "AI4Protein/VenusX_Res_Motif_MF70",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-            "downloadsAllTime": 305,
+            "downloadsAllTime": 306,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Motif_MF70",
             "source": "https://huggingface.co/api/datasets/AI4Protein/VenusX_Res_Motif_MF70?expand=downloadsAllTime&expand=downloads&expand=likes",
             "likes": 0
@@ -1629,7 +1629,7 @@
           {
             "id": "AI4Protein/VenusX_Res_Motif_MF50",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 449,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Motif_MF50",
@@ -1639,7 +1639,7 @@
           {
             "id": "AI4Protein/VenusX_Res_Motif_MP90",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 333,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Motif_MP90",
@@ -1649,7 +1649,7 @@
           {
             "id": "AI4Protein/VenusX_Res_Motif_MP70",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 294,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Motif_MP70",
@@ -1659,9 +1659,9 @@
           {
             "id": "AI4Protein/VenusX_Res_Evo_X",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-            "downloadsAllTime": 491,
+            "downloadsAllTime": 492,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Evo_X",
             "source": "https://huggingface.co/api/datasets/AI4Protein/VenusX_Res_Evo_X?expand=downloadsAllTime&expand=downloads&expand=likes",
             "likes": 0
@@ -1669,9 +1669,9 @@
           {
             "id": "AI4Protein/VenusX_Res_Motif_MP50",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-            "downloadsAllTime": 510,
+            "downloadsAllTime": 511,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Motif_MP50",
             "source": "https://huggingface.co/api/datasets/AI4Protein/VenusX_Res_Motif_MP50?expand=downloadsAllTime&expand=downloads&expand=likes",
             "likes": 0
@@ -1679,7 +1679,7 @@
           {
             "id": "AI4Protein/VenusX_Res_Evo_MF90",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 291,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Evo_MF90",
@@ -1689,7 +1689,7 @@
           {
             "id": "AI4Protein/VenusX_Res_Evo_MF70",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 296,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Evo_MF70",
@@ -1699,7 +1699,7 @@
           {
             "id": "AI4Protein/VenusX_Res_Evo_MF50",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 412,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Evo_MF50",
@@ -1709,7 +1709,7 @@
           {
             "id": "AI4Protein/VenusX_Res_Evo_MP50",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 397,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Evo_MP50",
@@ -1719,7 +1719,7 @@
           {
             "id": "AI4Protein/VenusX_Res_BindB_MP90",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 328,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_BindB_MP90",
@@ -1729,9 +1729,9 @@
           {
             "id": "AI4Protein/VenusX_Res_BindB_MP70",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-            "downloadsAllTime": 345,
+            "downloadsAllTime": 347,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_BindB_MP70",
             "source": "https://huggingface.co/api/datasets/AI4Protein/VenusX_Res_BindB_MP70?expand=downloadsAllTime&expand=downloads&expand=likes",
             "likes": 0
@@ -1739,7 +1739,7 @@
           {
             "id": "AI4Protein/VenusX_Res_BindB_MP50",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 496,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_BindB_MP50",
@@ -1749,7 +1749,7 @@
           {
             "id": "AI4Protein/VenusX_Res_BindI_MF90",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 338,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_BindI_MF90",
@@ -1759,9 +1759,9 @@
           {
             "id": "AI4Protein/VenusX_Res_BindI_MF70",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-            "downloadsAllTime": 305,
+            "downloadsAllTime": 306,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_BindI_MF70",
             "source": "https://huggingface.co/api/datasets/AI4Protein/VenusX_Res_BindI_MF70?expand=downloadsAllTime&expand=downloads&expand=likes",
             "likes": 0
@@ -1769,9 +1769,9 @@
           {
             "id": "AI4Protein/VenusX_Res_BindI_MF50",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-            "downloadsAllTime": 476,
+            "downloadsAllTime": 478,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_BindI_MF50",
             "source": "https://huggingface.co/api/datasets/AI4Protein/VenusX_Res_BindI_MF50?expand=downloadsAllTime&expand=downloads&expand=likes",
             "likes": 0
@@ -1779,7 +1779,7 @@
           {
             "id": "AI4Protein/VenusX_Res_BindI_MP90",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 350,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_BindI_MP90",
@@ -1789,7 +1789,7 @@
           {
             "id": "AI4Protein/VenusX_Res_BindI_MP70",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 329,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_BindI_MP70",
@@ -1799,9 +1799,9 @@
           {
             "id": "AI4Protein/VenusX_Res_BindI_MP50",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-            "downloadsAllTime": 450,
+            "downloadsAllTime": 452,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_BindI_MP50",
             "source": "https://huggingface.co/api/datasets/AI4Protein/VenusX_Res_BindI_MP50?expand=downloadsAllTime&expand=downloads&expand=likes",
             "likes": 0
@@ -1809,9 +1809,9 @@
           {
             "id": "AI4Protein/VenusX_Res_BindI_X",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-            "downloadsAllTime": 603,
+            "downloadsAllTime": 604,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_BindI_X",
             "source": "https://huggingface.co/api/datasets/AI4Protein/VenusX_Res_BindI_X?expand=downloadsAllTime&expand=downloads&expand=likes",
             "likes": 0
@@ -1819,7 +1819,7 @@
           {
             "id": "AI4Protein/VenusX_Res_Act_MF90",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 330,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Act_MF90",
@@ -1829,7 +1829,7 @@
           {
             "id": "AI4Protein/VenusX_Res_Act_MF70",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 365,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Act_MF70",
@@ -1839,7 +1839,7 @@
           {
             "id": "AI4Protein/VenusX_Res_Act_MF50",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 916,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Act_MF50",
@@ -1849,7 +1849,7 @@
           {
             "id": "AI4Protein/VenusX_Res_Act_MP90",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 389,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Act_MP90",
@@ -1859,9 +1859,9 @@
           {
             "id": "AI4Protein/VenusX_Res_Act_MP70",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-            "downloadsAllTime": 366,
+            "downloadsAllTime": 368,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Act_MP70",
             "source": "https://huggingface.co/api/datasets/AI4Protein/VenusX_Res_Act_MP70?expand=downloadsAllTime&expand=downloads&expand=likes",
             "likes": 0
@@ -1869,7 +1869,7 @@
           {
             "id": "AI4Protein/VenusX_Res_Act_MP50",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 533,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Act_MP50",
@@ -1879,9 +1879,9 @@
           {
             "id": "AI4Protein/VenusX_Res_Act_X",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-            "downloadsAllTime": 760,
+            "downloadsAllTime": 762,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Act_X",
             "source": "https://huggingface.co/api/datasets/AI4Protein/VenusX_Res_Act_X?expand=downloadsAllTime&expand=downloads&expand=likes",
             "likes": 0
@@ -1889,7 +1889,7 @@
           {
             "id": "AI4Protein/VenusX_Act_AlphaFold2_PDB",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 328,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Act_AlphaFold2_PDB",
@@ -1899,7 +1899,7 @@
           {
             "id": "AI4Protein/VenusX_Motif_AlphaFold2_PDB",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 278,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Motif_AlphaFold2_PDB",
@@ -1909,7 +1909,7 @@
           {
             "id": "AI4Protein/VenusX_BindI_AlphaFold2_PDB",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 245,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_BindI_AlphaFold2_PDB",
@@ -1919,7 +1919,7 @@
           {
             "id": "AI4Protein/VenusX_Dom_AlphaFold2_PDB",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
             "downloadsAllTime": 283,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Dom_AlphaFold2_PDB",
@@ -1929,9 +1929,9 @@
           {
             "id": "AI4Protein/VenusX_Evo_AlphaFold2_PDB",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-            "downloadsAllTime": 190,
+            "downloadsAllTime": 191,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Evo_AlphaFold2_PDB",
             "source": "https://huggingface.co/api/datasets/AI4Protein/VenusX_Evo_AlphaFold2_PDB?expand=downloadsAllTime&expand=downloads&expand=likes",
             "likes": 0
@@ -1944,9 +1944,9 @@
         "kind": "collection",
         "url": "https://huggingface.co/datasets?author=AI4Protein&other=arxiv:2503.15438",
         "source": "https://huggingface.co/api/datasets?author=AI4Protein&filter=arxiv:2503.15438&expand=downloadsAllTime&expand=tags&expand=likes",
-        "asOf": "2026-12-28",
+        "asOf": "2026-12-29",
         "itemCount": 67,
-        "downloadsAllTime": 109200,
+        "downloadsAllTime": 109577,
         "likes": null,
         "paperTag": "arxiv:2503.15438",
         "scope": "Hugging Face datasets by AI4Protein explicitly tagged with the VenusFactory paper by the Hub. Sum of cumulative downloads per unique dataset ID, no model downloads. Some repositories may also be associated with other papers or projects.",
@@ -1955,9 +1955,9 @@
             "id": "AI4Protein/GO_BP_AlphaFold2",
             "url": "https://huggingface.co/datasets/AI4Protein/GO_BP_AlphaFold2",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/GO_BP_AlphaFold2?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 2742,
+            "downloadsAllTime": 2749,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -1965,9 +1965,9 @@
             "id": "AI4Protein/GO_BP_ESMFold",
             "url": "https://huggingface.co/datasets/AI4Protein/GO_BP_ESMFold",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/GO_BP_ESMFold?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 2953,
+            "downloadsAllTime": 2961,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -1975,9 +1975,9 @@
             "id": "AI4Protein/GO_CC_AlphaFold2",
             "url": "https://huggingface.co/datasets/AI4Protein/GO_CC_AlphaFold2",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/GO_CC_AlphaFold2?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 2839,
+            "downloadsAllTime": 2847,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -1985,9 +1985,9 @@
             "id": "AI4Protein/GO_CC_ESMFold",
             "url": "https://huggingface.co/datasets/AI4Protein/GO_CC_ESMFold",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/GO_CC_ESMFold?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 3029,
+            "downloadsAllTime": 3043,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -1995,9 +1995,9 @@
             "id": "AI4Protein/GO_MF_AlphaFold2",
             "url": "https://huggingface.co/datasets/AI4Protein/GO_MF_AlphaFold2",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/GO_MF_AlphaFold2?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 3193,
+            "downloadsAllTime": 3201,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2005,9 +2005,9 @@
             "id": "AI4Protein/GO_MF_ESMFold",
             "url": "https://huggingface.co/datasets/AI4Protein/GO_MF_ESMFold",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/GO_MF_ESMFold?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 3954,
+            "downloadsAllTime": 3963,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2015,9 +2015,9 @@
             "id": "AI4Protein/EC_AlphaFold2",
             "url": "https://huggingface.co/datasets/AI4Protein/EC_AlphaFold2",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/EC_AlphaFold2?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 3034,
+            "downloadsAllTime": 3043,
             "likes": 2,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2025,9 +2025,9 @@
             "id": "AI4Protein/EC_ESMFold",
             "url": "https://huggingface.co/datasets/AI4Protein/EC_ESMFold",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/EC_ESMFold?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 2448,
+            "downloadsAllTime": 2457,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2035,9 +2035,9 @@
             "id": "AI4Protein/DeepLocBinary_AlphaFold2",
             "url": "https://huggingface.co/datasets/AI4Protein/DeepLocBinary_AlphaFold2",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/DeepLocBinary_AlphaFold2?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 3779,
+            "downloadsAllTime": 3789,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2045,9 +2045,9 @@
             "id": "AI4Protein/DeepLocBinary_ESMFold",
             "url": "https://huggingface.co/datasets/AI4Protein/DeepLocBinary_ESMFold",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/DeepLocBinary_ESMFold?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 3166,
+            "downloadsAllTime": 3173,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2055,9 +2055,9 @@
             "id": "AI4Protein/DeepLocMulti_AlphaFold2",
             "url": "https://huggingface.co/datasets/AI4Protein/DeepLocMulti_AlphaFold2",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/DeepLocMulti_AlphaFold2?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 2523,
+            "downloadsAllTime": 2530,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2065,9 +2065,9 @@
             "id": "AI4Protein/DeepLocMulti_ESMFold",
             "url": "https://huggingface.co/datasets/AI4Protein/DeepLocMulti_ESMFold",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/DeepLocMulti_ESMFold?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 3398,
+            "downloadsAllTime": 3406,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2075,9 +2075,9 @@
             "id": "AI4Protein/DeepSol_ESMFold",
             "url": "https://huggingface.co/datasets/AI4Protein/DeepSol_ESMFold",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/DeepSol_ESMFold?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 3613,
+            "downloadsAllTime": 3623,
             "likes": 1,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2085,9 +2085,9 @@
             "id": "AI4Protein/DeepSoluE_ESMFold",
             "url": "https://huggingface.co/datasets/AI4Protein/DeepSoluE_ESMFold",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/DeepSoluE_ESMFold?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 3879,
+            "downloadsAllTime": 3892,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2095,9 +2095,9 @@
             "id": "AI4Protein/MetalIonBinding_AlphaFold2",
             "url": "https://huggingface.co/datasets/AI4Protein/MetalIonBinding_AlphaFold2",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/MetalIonBinding_AlphaFold2?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 2760,
+            "downloadsAllTime": 2768,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2105,9 +2105,9 @@
             "id": "AI4Protein/MetalIonBinding_ESMFold",
             "url": "https://huggingface.co/datasets/AI4Protein/MetalIonBinding_ESMFold",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/MetalIonBinding_ESMFold?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 3080,
+            "downloadsAllTime": 3089,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2115,9 +2115,9 @@
             "id": "AI4Protein/Thermostability_AlphaFold2",
             "url": "https://huggingface.co/datasets/AI4Protein/Thermostability_AlphaFold2",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/Thermostability_AlphaFold2?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 2844,
+            "downloadsAllTime": 2847,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2125,9 +2125,9 @@
             "id": "AI4Protein/Thermostability_ESMFold",
             "url": "https://huggingface.co/datasets/AI4Protein/Thermostability_ESMFold",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/Thermostability_ESMFold?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 3071,
+            "downloadsAllTime": 3072,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2135,9 +2135,9 @@
             "id": "AI4Protein/ProtSolM_ESMFold_PDB",
             "url": "https://huggingface.co/datasets/AI4Protein/ProtSolM_ESMFold_PDB",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/ProtSolM_ESMFold_PDB?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 4467,
+            "downloadsAllTime": 4468,
             "likes": 1,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2145,7 +2145,7 @@
             "id": "AI4Protein/DeepSoluE_ESMFold_PDB",
             "url": "https://huggingface.co/datasets/AI4Protein/DeepSoluE_ESMFold_PDB",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/DeepSoluE_ESMFold_PDB?expand=downloadsAllTime&expand=tags&expand=likes",
             "downloadsAllTime": 586,
             "likes": 0,
@@ -2155,7 +2155,7 @@
             "id": "AI4Protein/DeepSol_ESMFold_PDB",
             "url": "https://huggingface.co/datasets/AI4Protein/DeepSol_ESMFold_PDB",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/DeepSol_ESMFold_PDB?expand=downloadsAllTime&expand=tags&expand=likes",
             "downloadsAllTime": 668,
             "likes": 0,
@@ -2165,7 +2165,7 @@
             "id": "AI4Protein/MetalIonBinding_PDB",
             "url": "https://huggingface.co/datasets/AI4Protein/MetalIonBinding_PDB",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/MetalIonBinding_PDB?expand=downloadsAllTime&expand=tags&expand=likes",
             "downloadsAllTime": 591,
             "likes": 0,
@@ -2175,7 +2175,7 @@
             "id": "AI4Protein/GO_PDB",
             "url": "https://huggingface.co/datasets/AI4Protein/GO_PDB",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/GO_PDB?expand=downloadsAllTime&expand=tags&expand=likes",
             "downloadsAllTime": 738,
             "likes": 0,
@@ -2185,7 +2185,7 @@
             "id": "AI4Protein/DeepLocMulti_PDB",
             "url": "https://huggingface.co/datasets/AI4Protein/DeepLocMulti_PDB",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/DeepLocMulti_PDB?expand=downloadsAllTime&expand=tags&expand=likes",
             "downloadsAllTime": 716,
             "likes": 0,
@@ -2195,9 +2195,9 @@
             "id": "AI4Protein/DeepLocBinary_PDB",
             "url": "https://huggingface.co/datasets/AI4Protein/DeepLocBinary_PDB",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/DeepLocBinary_PDB?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 793,
+            "downloadsAllTime": 794,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2205,9 +2205,9 @@
             "id": "AI4Protein/ProtSolM_ESMFold",
             "url": "https://huggingface.co/datasets/AI4Protein/ProtSolM_ESMFold",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/ProtSolM_ESMFold?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 2365,
+            "downloadsAllTime": 2376,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2215,9 +2215,9 @@
             "id": "AI4Protein/Thermostability_PDB",
             "url": "https://huggingface.co/datasets/AI4Protein/Thermostability_PDB",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/Thermostability_PDB?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 632,
+            "downloadsAllTime": 633,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2225,7 +2225,7 @@
             "id": "AI4Protein/DeepLocMulti_AlphaFold2_PDB",
             "url": "https://huggingface.co/datasets/AI4Protein/DeepLocMulti_AlphaFold2_PDB",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/DeepLocMulti_AlphaFold2_PDB?expand=downloadsAllTime&expand=tags&expand=likes",
             "downloadsAllTime": 442,
             "likes": 0,
@@ -2235,7 +2235,7 @@
             "id": "AI4Protein/DeepLocMulti_ESMFold_PDB",
             "url": "https://huggingface.co/datasets/AI4Protein/DeepLocMulti_ESMFold_PDB",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/DeepLocMulti_ESMFold_PDB?expand=downloadsAllTime&expand=tags&expand=likes",
             "downloadsAllTime": 407,
             "likes": 0,
@@ -2245,7 +2245,7 @@
             "id": "AI4Protein/MetalIonBinding_AlphaFold2_PDB",
             "url": "https://huggingface.co/datasets/AI4Protein/MetalIonBinding_AlphaFold2_PDB",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/MetalIonBinding_AlphaFold2_PDB?expand=downloadsAllTime&expand=tags&expand=likes",
             "downloadsAllTime": 359,
             "likes": 0,
@@ -2255,7 +2255,7 @@
             "id": "AI4Protein/MetalIonBinding_ESMFold_PDB",
             "url": "https://huggingface.co/datasets/AI4Protein/MetalIonBinding_ESMFold_PDB",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/MetalIonBinding_ESMFold_PDB?expand=downloadsAllTime&expand=tags&expand=likes",
             "downloadsAllTime": 386,
             "likes": 0,
@@ -2265,9 +2265,9 @@
             "id": "AI4Protein/EC_AlphaFold2_PDB",
             "url": "https://huggingface.co/datasets/AI4Protein/EC_AlphaFold2_PDB",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/EC_AlphaFold2_PDB?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 352,
+            "downloadsAllTime": 354,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2275,7 +2275,7 @@
             "id": "AI4Protein/EC_ESMFold_PDB",
             "url": "https://huggingface.co/datasets/AI4Protein/EC_ESMFold_PDB",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/EC_ESMFold_PDB?expand=downloadsAllTime&expand=tags&expand=likes",
             "downloadsAllTime": 338,
             "likes": 0,
@@ -2285,7 +2285,7 @@
             "id": "AI4Protein/GO_AlphaFold2_PDB",
             "url": "https://huggingface.co/datasets/AI4Protein/GO_AlphaFold2_PDB",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/GO_AlphaFold2_PDB?expand=downloadsAllTime&expand=tags&expand=likes",
             "downloadsAllTime": 416,
             "likes": 0,
@@ -2295,7 +2295,7 @@
             "id": "AI4Protein/GO_ESMFold_PDB",
             "url": "https://huggingface.co/datasets/AI4Protein/GO_ESMFold_PDB",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/GO_ESMFold_PDB?expand=downloadsAllTime&expand=tags&expand=likes",
             "downloadsAllTime": 423,
             "likes": 0,
@@ -2305,7 +2305,7 @@
             "id": "AI4Protein/DeepLocBinary_AlphaFold2_PDB",
             "url": "https://huggingface.co/datasets/AI4Protein/DeepLocBinary_AlphaFold2_PDB",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/DeepLocBinary_AlphaFold2_PDB?expand=downloadsAllTime&expand=tags&expand=likes",
             "downloadsAllTime": 374,
             "likes": 0,
@@ -2315,7 +2315,7 @@
             "id": "AI4Protein/Thermostability_AlphaFold2_PDB",
             "url": "https://huggingface.co/datasets/AI4Protein/Thermostability_AlphaFold2_PDB",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/Thermostability_AlphaFold2_PDB?expand=downloadsAllTime&expand=tags&expand=likes",
             "downloadsAllTime": 449,
             "likes": 1,
@@ -2325,7 +2325,7 @@
             "id": "AI4Protein/Thermostability_ESMFold_PDB",
             "url": "https://huggingface.co/datasets/AI4Protein/Thermostability_ESMFold_PDB",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/Thermostability_ESMFold_PDB?expand=downloadsAllTime&expand=tags&expand=likes",
             "downloadsAllTime": 368,
             "likes": 0,
@@ -2335,9 +2335,9 @@
             "id": "AI4Protein/DeepET_Topt_ESMFold",
             "url": "https://huggingface.co/datasets/AI4Protein/DeepET_Topt_ESMFold",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/DeepET_Topt_ESMFold?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 748,
+            "downloadsAllTime": 755,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2345,9 +2345,9 @@
             "id": "AI4Protein/DeepET_Topt_AlphaFold2",
             "url": "https://huggingface.co/datasets/AI4Protein/DeepET_Topt_AlphaFold2",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/DeepET_Topt_AlphaFold2?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 811,
+            "downloadsAllTime": 818,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2355,7 +2355,7 @@
             "id": "AI4Protein/DeepET_Topt_AlphaFold2_PDB",
             "url": "https://huggingface.co/datasets/AI4Protein/DeepET_Topt_AlphaFold2_PDB",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/DeepET_Topt_AlphaFold2_PDB?expand=downloadsAllTime&expand=tags&expand=likes",
             "downloadsAllTime": 222,
             "likes": 0,
@@ -2365,7 +2365,7 @@
             "id": "AI4Protein/DeepET_Topt_ESMFold_PDB",
             "url": "https://huggingface.co/datasets/AI4Protein/DeepET_Topt_ESMFold_PDB",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/DeepET_Topt_ESMFold_PDB?expand=downloadsAllTime&expand=tags&expand=likes",
             "downloadsAllTime": 228,
             "likes": 0,
@@ -2375,9 +2375,9 @@
             "id": "AI4Protein/eSOL_ESMFold",
             "url": "https://huggingface.co/datasets/AI4Protein/eSOL_ESMFold",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/eSOL_ESMFold?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 653,
+            "downloadsAllTime": 662,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2385,9 +2385,9 @@
             "id": "AI4Protein/eSOL_AlphaFold2",
             "url": "https://huggingface.co/datasets/AI4Protein/eSOL_AlphaFold2",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/eSOL_AlphaFold2?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 716,
+            "downloadsAllTime": 725,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2395,9 +2395,9 @@
             "id": "AI4Protein/eSOL_ESMFold_PDB",
             "url": "https://huggingface.co/datasets/AI4Protein/eSOL_ESMFold_PDB",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/eSOL_ESMFold_PDB?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 223,
+            "downloadsAllTime": 224,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2405,7 +2405,7 @@
             "id": "AI4Protein/eSOL_AlphaFold2_PDB",
             "url": "https://huggingface.co/datasets/AI4Protein/eSOL_AlphaFold2_PDB",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/eSOL_AlphaFold2_PDB?expand=downloadsAllTime&expand=tags&expand=likes",
             "downloadsAllTime": 213,
             "likes": 0,
@@ -2415,9 +2415,9 @@
             "id": "AI4Protein/TAPE_Stability",
             "url": "https://huggingface.co/datasets/AI4Protein/TAPE_Stability",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/TAPE_Stability?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 2782,
+            "downloadsAllTime": 2792,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2425,9 +2425,9 @@
             "id": "AI4Protein/DeepET_Topt",
             "url": "https://huggingface.co/datasets/AI4Protein/DeepET_Topt",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/DeepET_Topt?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 2834,
+            "downloadsAllTime": 2835,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2435,9 +2435,9 @@
             "id": "AI4Protein/DeepLocBinary",
             "url": "https://huggingface.co/datasets/AI4Protein/DeepLocBinary",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/DeepLocBinary?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 1105,
+            "downloadsAllTime": 1113,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2445,9 +2445,9 @@
             "id": "AI4Protein/DeepLocMulti",
             "url": "https://huggingface.co/datasets/AI4Protein/DeepLocMulti",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/DeepLocMulti?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 1333,
+            "downloadsAllTime": 1341,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2455,9 +2455,9 @@
             "id": "AI4Protein/DeepSol",
             "url": "https://huggingface.co/datasets/AI4Protein/DeepSol",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/DeepSol?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 2753,
+            "downloadsAllTime": 2764,
             "likes": 1,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2465,9 +2465,9 @@
             "id": "AI4Protein/DeepSoluE",
             "url": "https://huggingface.co/datasets/AI4Protein/DeepSoluE",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/DeepSoluE?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 924,
+            "downloadsAllTime": 931,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2475,9 +2475,9 @@
             "id": "AI4Protein/EC",
             "url": "https://huggingface.co/datasets/AI4Protein/EC",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/EC?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 2966,
+            "downloadsAllTime": 2973,
             "likes": 1,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2485,9 +2485,9 @@
             "id": "AI4Protein/eSOL",
             "url": "https://huggingface.co/datasets/AI4Protein/eSOL",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/eSOL?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 2294,
+            "downloadsAllTime": 2341,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2495,9 +2495,9 @@
             "id": "AI4Protein/MetalIonBinding",
             "url": "https://huggingface.co/datasets/AI4Protein/MetalIonBinding",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/MetalIonBinding?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 780,
+            "downloadsAllTime": 788,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2505,9 +2505,9 @@
             "id": "AI4Protein/ProtSolM",
             "url": "https://huggingface.co/datasets/AI4Protein/ProtSolM",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/ProtSolM?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 1788,
+            "downloadsAllTime": 1796,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2515,9 +2515,9 @@
             "id": "AI4Protein/Thermostability",
             "url": "https://huggingface.co/datasets/AI4Protein/Thermostability",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/Thermostability?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 2334,
+            "downloadsAllTime": 2337,
             "likes": 1,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2525,9 +2525,9 @@
             "id": "AI4Protein/GO_BP",
             "url": "https://huggingface.co/datasets/AI4Protein/GO_BP",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/GO_BP?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 934,
+            "downloadsAllTime": 941,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2535,9 +2535,9 @@
             "id": "AI4Protein/GO_CC",
             "url": "https://huggingface.co/datasets/AI4Protein/GO_CC",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/GO_CC?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 867,
+            "downloadsAllTime": 874,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2545,9 +2545,9 @@
             "id": "AI4Protein/GO_MF",
             "url": "https://huggingface.co/datasets/AI4Protein/GO_MF",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/GO_MF?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 2137,
+            "downloadsAllTime": 2144,
             "likes": 1,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2555,9 +2555,9 @@
             "id": "AI4Protein/DeepLoc2Multi",
             "url": "https://huggingface.co/datasets/AI4Protein/DeepLoc2Multi",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/DeepLoc2Multi?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 1194,
+            "downloadsAllTime": 1201,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2565,9 +2565,9 @@
             "id": "AI4Protein/SortingSignal",
             "url": "https://huggingface.co/datasets/AI4Protein/SortingSignal",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/SortingSignal?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 1203,
+            "downloadsAllTime": 1210,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2575,9 +2575,9 @@
             "id": "AI4Protein/SortingSignal_AlphaFold2",
             "url": "https://huggingface.co/datasets/AI4Protein/SortingSignal_AlphaFold2",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/SortingSignal_AlphaFold2?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 719,
+            "downloadsAllTime": 727,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2585,7 +2585,7 @@
             "id": "AI4Protein/SortingSignal_AlphaFold2_PDB",
             "url": "https://huggingface.co/datasets/AI4Protein/SortingSignal_AlphaFold2_PDB",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/SortingSignal_AlphaFold2_PDB?expand=downloadsAllTime&expand=tags&expand=likes",
             "downloadsAllTime": 244,
             "likes": 0,
@@ -2595,9 +2595,9 @@
             "id": "AI4Protein/DeepLoc2Multi_AlphaFold2",
             "url": "https://huggingface.co/datasets/AI4Protein/DeepLoc2Multi_AlphaFold2",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/DeepLoc2Multi_AlphaFold2?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 916,
+            "downloadsAllTime": 926,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           },
@@ -2605,7 +2605,7 @@
             "id": "AI4Protein/DeepLoc2Multi_AlphaFold2_PDB",
             "url": "https://huggingface.co/datasets/AI4Protein/DeepLoc2Multi_AlphaFold2_PDB",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/DeepLoc2Multi_AlphaFold2_PDB?expand=downloadsAllTime&expand=tags&expand=likes",
             "downloadsAllTime": 265,
             "likes": 0,
@@ -2615,9 +2615,9 @@
             "id": "AI4Protein/PETA_LGK_Sol",
             "url": "https://huggingface.co/datasets/AI4Protein/PETA_LGK_Sol",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "source": "https://huggingface.co/api/datasets/AI4Protein/PETA_LGK_Sol?expand=downloadsAllTime&expand=tags&expand=likes",
-            "downloadsAllTime": 2839,
+            "downloadsAllTime": 2848,
             "likes": 0,
             "paperTag": "arxiv:2503.15438"
           }
@@ -2628,7 +2628,7 @@
       {
         "id": "AI4Protein/VenusREM",
         "kind": "dataset",
-        "asOf": "2026-12-28",
+        "asOf": "2026-12-29",
         "url": "https://huggingface.co/datasets/AI4Protein/VenusREM",
         "source": "https://huggingface.co/api/datasets/AI4Protein/VenusREM?expand=downloadsAllTime&expand=downloads&expand=likes",
         "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
@@ -2640,9 +2640,9 @@
       {
         "url": "https://huggingface.co/collections/AI4Protein/venusvaccine-dataset",
         "kind": "collection",
-        "asOf": "2026-12-28",
+        "asOf": "2026-12-29",
         "source": "https://huggingface.co/api/collections/AI4Protein/venusvaccine-dataset",
-        "downloadsAllTime": 2743,
+        "downloadsAllTime": 2801,
         "likes": null,
         "upvotes": 1,
         "itemCount": 9,
@@ -2650,9 +2650,9 @@
           {
             "id": "AI4Protein/VenusVaccine_VirusBinary_ESMFold",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-            "downloadsAllTime": 341,
+            "downloadsAllTime": 349,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusVaccine_VirusBinary_ESMFold",
             "source": "https://huggingface.co/api/datasets/AI4Protein/VenusVaccine_VirusBinary_ESMFold?expand=downloadsAllTime&expand=downloads&expand=likes",
             "likes": 0
@@ -2660,9 +2660,9 @@
           {
             "id": "AI4Protein/VenusVaccine_VirusBinary_AlphaFold2",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-            "downloadsAllTime": 261,
+            "downloadsAllTime": 268,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusVaccine_VirusBinary_AlphaFold2",
             "source": "https://huggingface.co/api/datasets/AI4Protein/VenusVaccine_VirusBinary_AlphaFold2?expand=downloadsAllTime&expand=downloads&expand=likes",
             "likes": 0
@@ -2670,9 +2670,9 @@
           {
             "id": "AI4Protein/VenusVaccine_VirusBinary",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-            "downloadsAllTime": 427,
+            "downloadsAllTime": 435,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusVaccine_VirusBinary",
             "source": "https://huggingface.co/api/datasets/AI4Protein/VenusVaccine_VirusBinary?expand=downloadsAllTime&expand=downloads&expand=likes",
             "likes": 0
@@ -2680,9 +2680,9 @@
           {
             "id": "AI4Protein/VenusVaccine_TumorBinary_ESMFold",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-            "downloadsAllTime": 307,
+            "downloadsAllTime": 316,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusVaccine_TumorBinary_ESMFold",
             "source": "https://huggingface.co/api/datasets/AI4Protein/VenusVaccine_TumorBinary_ESMFold?expand=downloadsAllTime&expand=downloads&expand=likes",
             "likes": 0
@@ -2690,9 +2690,9 @@
           {
             "id": "AI4Protein/VenusVaccine_TumorBinary_AlphaFold2",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-            "downloadsAllTime": 246,
+            "downloadsAllTime": 254,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusVaccine_TumorBinary_AlphaFold2",
             "source": "https://huggingface.co/api/datasets/AI4Protein/VenusVaccine_TumorBinary_AlphaFold2?expand=downloadsAllTime&expand=downloads&expand=likes",
             "likes": 0
@@ -2700,9 +2700,9 @@
           {
             "id": "AI4Protein/VenusVaccine_TumorBinary",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-            "downloadsAllTime": 346,
+            "downloadsAllTime": 348,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusVaccine_TumorBinary",
             "source": "https://huggingface.co/api/datasets/AI4Protein/VenusVaccine_TumorBinary?expand=downloadsAllTime&expand=downloads&expand=likes",
             "likes": 0
@@ -2710,9 +2710,9 @@
           {
             "id": "AI4Protein/VenusVaccine_BacteriaBinary_ESMFold",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-            "downloadsAllTime": 241,
+            "downloadsAllTime": 248,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusVaccine_BacteriaBinary_ESMFold",
             "source": "https://huggingface.co/api/datasets/AI4Protein/VenusVaccine_BacteriaBinary_ESMFold?expand=downloadsAllTime&expand=downloads&expand=likes",
             "likes": 0
@@ -2720,9 +2720,9 @@
           {
             "id": "AI4Protein/VenusVaccine_BacteriaBinary_AlphaFold2",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-            "downloadsAllTime": 232,
+            "downloadsAllTime": 240,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusVaccine_BacteriaBinary_AlphaFold2",
             "source": "https://huggingface.co/api/datasets/AI4Protein/VenusVaccine_BacteriaBinary_AlphaFold2?expand=downloadsAllTime&expand=downloads&expand=likes",
             "likes": 0
@@ -2730,9 +2730,9 @@
           {
             "id": "AI4Protein/VenusVaccine_BacteriaBinary",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-            "downloadsAllTime": 342,
+            "downloadsAllTime": 343,
             "url": "https://huggingface.co/datasets/AI4Protein/VenusVaccine_BacteriaBinary",
             "source": "https://huggingface.co/api/datasets/AI4Protein/VenusVaccine_BacteriaBinary?expand=downloadsAllTime&expand=downloads&expand=likes",
             "likes": 0
@@ -2744,11 +2744,11 @@
       {
         "id": "AI4Protein/ProSST-2048",
         "kind": "model",
-        "asOf": "2026-12-28",
+        "asOf": "2026-12-29",
         "url": "https://huggingface.co/AI4Protein/ProSST-2048",
         "source": "https://huggingface.co/api/models/AI4Protein/ProSST-2048?expand=downloadsAllTime&expand=downloads&expand=likes",
         "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-        "downloadsAllTime": 244758,
+        "downloadsAllTime": 244791,
         "likes": 1
       }
     ],
@@ -2756,7 +2756,7 @@
       {
         "id": "tyang816/ProtSSN",
         "kind": "model",
-        "asOf": "2026-12-28",
+        "asOf": "2026-12-29",
         "url": "https://huggingface.co/tyang816/ProtSSN",
         "source": "https://huggingface.co/api/models/tyang816/ProtSSN?expand=downloadsAllTime&expand=downloads&expand=likes",
         "listing": "https://huggingface.co/api/models?author=tyang816&expand=downloadsAllTime&expand=downloads&expand=likes",
@@ -2768,21 +2768,21 @@
       {
         "id": "tyang816/MedChatZH",
         "kind": "dataset",
-        "asOf": "2026-12-28",
+        "asOf": "2026-12-29",
         "url": "https://huggingface.co/datasets/tyang816/MedChatZH",
         "source": "https://huggingface.co/api/datasets/tyang816/MedChatZH?expand=downloadsAllTime&expand=downloads&expand=likes",
         "listing": "https://huggingface.co/api/datasets?author=tyang816&expand=downloadsAllTime&expand=downloads&expand=likes",
-        "downloadsAllTime": 4135,
+        "downloadsAllTime": 4146,
         "likes": 38
       },
       {
         "id": "tyang816/MedChatZH",
         "kind": "model",
-        "asOf": "2026-12-28",
+        "asOf": "2026-12-29",
         "url": "https://huggingface.co/tyang816/medchatzh",
         "source": "https://huggingface.co/api/models/tyang816/MedChatZH?expand=downloadsAllTime&expand=downloads&expand=likes",
         "listing": "https://huggingface.co/api/models?author=tyang816&expand=downloadsAllTime&expand=downloads&expand=likes",
-        "downloadsAllTime": 2289,
+        "downloadsAllTime": 2290,
         "likes": 9
       }
     ],
@@ -2790,9 +2790,9 @@
       {
         "url": "https://huggingface.co/collections/AI4Protein/peta-dataset",
         "kind": "collection",
-        "asOf": "2026-12-28",
+        "asOf": "2026-12-29",
         "source": "https://huggingface.co/api/collections/AI4Protein/peta-dataset",
-        "downloadsAllTime": 8632,
+        "downloadsAllTime": 8660,
         "likes": null,
         "upvotes": 1,
         "itemCount": 3,
@@ -2800,9 +2800,9 @@
           {
             "id": "AI4Protein/PETA_LGK_Sol",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-            "downloadsAllTime": 2839,
+            "downloadsAllTime": 2848,
             "url": "https://huggingface.co/datasets/AI4Protein/PETA_LGK_Sol",
             "source": "https://huggingface.co/api/datasets/AI4Protein/PETA_LGK_Sol?expand=downloadsAllTime&expand=downloads&expand=likes",
             "likes": 0
@@ -2810,9 +2810,9 @@
           {
             "id": "AI4Protein/PETA_CHS_Sol",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-            "downloadsAllTime": 2764,
+            "downloadsAllTime": 2772,
             "url": "https://huggingface.co/datasets/AI4Protein/PETA_CHS_Sol",
             "source": "https://huggingface.co/api/datasets/AI4Protein/PETA_CHS_Sol?expand=downloadsAllTime&expand=downloads&expand=likes",
             "likes": 0
@@ -2820,9 +2820,9 @@
           {
             "id": "AI4Protein/PETA_TEM_Sol",
             "kind": "dataset",
-            "asOf": "2026-12-28",
+            "asOf": "2026-12-29",
             "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-            "downloadsAllTime": 3029,
+            "downloadsAllTime": 3040,
             "url": "https://huggingface.co/datasets/AI4Protein/PETA_TEM_Sol",
             "source": "https://huggingface.co/api/datasets/AI4Protein/PETA_TEM_Sol?expand=downloadsAllTime&expand=downloads&expand=likes",
             "likes": 0
@@ -2833,10 +2833,10 @@
     "protsolm": [
       {
         "id": "AI4Protein/ProtSolM_ESMFold_PDB",
-        "downloadsAllTime": 4467,
+        "downloadsAllTime": 4468,
         "likes": 1,
         "kind": "dataset",
-        "asOf": "2026-12-28",
+        "asOf": "2026-12-29",
         "url": "https://huggingface.co/datasets/AI4Protein/ProtSolM_ESMFold_PDB",
         "source": "https://huggingface.co/api/datasets/AI4Protein/ProtSolM_ESMFold_PDB?expand=downloadsAllTime&expand=downloads&expand=likes",
         "redirectedFrom": "https://huggingface.co/datasets/tyang816/ProtSolM_ESMFold_PDB"
