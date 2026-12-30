@@ -83,10 +83,87 @@ class MetricsTest(unittest.TestCase):
         raw = json.dumps({"scholar": {"citations": 32, "url": "test"}}).encode()
         with patch.object(m.Path, "read_bytes", return_value=raw), \
                 patch.object(m, "get", side_effect=TimeoutError), \
-                patch.object(m.Path, "write_text") as write:
+                patch.object(m.Path, "write_bytes") as write:
             with self.assertRaises(TimeoutError):
                 m.refresh(m.Path("."), "scholar", "today")
             write.assert_not_called()
+
+    def test_hf_full_series_and_distinct_profile(self):
+        stats = {"profile": {k: {"ownedCount": 1, "count": 1} for k in ("models", "datasets")},
+                 "projects": {"prosst": [{"kind": "model", "url": m.HF + "models"}],
+                              "venusx": [{"kind": "collection", "url": m.HF + "datasets",
+                                          "source": "collection"}]}}
+
+        def listing(url):
+            if "author=tyang816" in url:
+                # Same ID, two namespaces.
+                rows = [("tyang816/VenusX_demo", 7)]
+            elif "/models?" in url:
+                rows = [("AI4Protein/ProSST-2048", 10), ("AI4Protein/ProSSTX-2048-1", 20),
+                        ("AI4Protein/ProSST-NO_R2S", 30), ("AI4Protein/ProSSTother", 100)]
+            else:
+                rows = [("AI4Protein/VenusX_1", 3), ("AI4Protein/VenusX_2", 5)]
+            return [dict(id=repo, downloadsAllTime=value, downloads=1, likes=0)
+                    for repo, value in rows]
+
+        collection = {"upvotes": 0, "items": [{"type": "dataset", "id": "AI4Protein/VenusX_1"}]}
+        with patch.object(m, "listing", side_effect=listing), \
+                patch.object(m, "names", side_effect=lambda path: [
+                    "AI4Protein/PROSST-2048" if "models" in path else "AI4Protein/VenusX_1"]), \
+                patch.object(m, "get", return_value=(json.dumps(collection), "")):
+            m.hf(stats, "today")
+            m.hf(stats, "tomorrow")
+        self.assertEqual(stats["profile"]["models"]["downloadsAllTime"], 67)
+        self.assertEqual(stats["profile"]["datasets"]["downloadsAllTime"], 15)
+        self.assertEqual(stats["projects"]["prosst"][0]["downloadsAllTime"], 60)
+        self.assertEqual(stats["projects"]["venusx"][0]["itemCount"], 3)
+        self.assertEqual(stats["coverage"]["AI4Protein"]["downloadsAllTime"], 168)
+        self.assertFalse(stats["coverage"]["AI4Protein"]["unassigned"][0]["included"])
+
+    def test_hf_rejects_missing_member_even_when_count_stays_level(self):
+        row = {"kind": "model", "url": m.HF, "items": [{"id": "AI4Protein/ProSST-2048"}]}
+        catalog = {("model", "ai4protein/prosst-128"):
+                   {"id": "AI4Protein/ProSST-128", "downloadsAllTime": 2}}
+        with self.assertRaisesRegex(ValueError, "Incomplete Hub group"):
+            m.hf_project("prosst", row, catalog, "today")
+
+    def test_published_hf_snapshot_is_consistent(self):
+        root = m.Path(__file__).resolve().parents[1] / "_data" / "metrics"
+
+        def load(name):
+            return json.loads((root / (name + ".json")).read_bytes())
+
+        stats = load("hf-stats")
+        shown = m.display(load("profile"), load("git-stats"), stats)
+        profile = {}
+        for kind in ("model", "dataset"):
+            part = stats["profile"][kind + "s"]
+            values = {(kind, x["id"].casefold()): x["downloadsAllTime"] for x in part["items"]}
+            self.assertEqual(len(values), part["count"])
+            self.assertEqual(sum(values.values()), part["downloadsAllTime"])
+            profile.update(values)
+        self.assertEqual(shown["downloads"], f"{sum(profile.values()):,}")
+        for owner, data in stats["coverage"].items():
+            public = {k: v for k, v in profile.items() if k[1].startswith(owner.casefold() + "/")}
+            for item in data["unassigned"]:
+                key = (item["kind"], item["id"].casefold())
+                self.assertEqual(item["included"], key in public)
+                public[key] = item["downloadsAllTime"]
+            self.assertEqual(len(public), data["models"] + data["datasets"])
+            self.assertEqual(sum(public.values()), data["downloadsAllTime"])
+        for slug, records in stats["projects"].items():
+            for row, key in zip(records, shown["hf_projects"][slug], strict=True):
+                items = row.get("items", [row])
+                ids = {(x["kind"], x["id"].casefold()) for x in items}
+                self.assertEqual(len(ids), row.get("itemCount", 1), key)
+                total = sum(profile[k] for k in ids)
+                self.assertEqual(total, shown[key]["raw"], key)
+                self.assertEqual(shown[key]["visible"], total > 0, key)
+        prosst = stats["projects"]["prosst"][0]
+        self.assertTrue(any("ProSSTX-" in x["id"] for x in prosst["items"]))
+        self.assertGreaterEqual(prosst["itemCount"], 15)
+        self.assertTrue(shown["dataset_venusfactory2"]["shared"])
+        self.assertEqual(shown, load("display"))
 
 
 if __name__ == "__main__":

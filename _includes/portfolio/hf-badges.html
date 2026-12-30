@@ -1,0 +1,21 @@
+{%- assign hf_display = site.data.metrics.display -%}
+{%- for hf_key in hf_display.hf_projects[include.project] -%}
+  {%- assign hf_stat = hf_display[hf_key] -%}
+  {%- if hf_stat.visible -%}
+    {%- capture hf_label -%}
+      {%- if include.lang == "zh" -%}
+        {%- if hf_stat.members -%}{{ hf_stat.size_label }} 个{% endif -%}
+        {%- if hf_stat.model -%}模型{%- elsif hf_stat.shared and hf_stat.members == nil -%}共享数据{%- elsif include.project == "venusfactory2" or include.project == "venusfactory" -%}关联数据集{%- else -%}数据集{%- endif -%}
+      {%- elsif hf_stat.members -%}
+        {{ hf_stat.size_label }} {% if hf_stat.model %}models{% elsif include.project == "venusfactory2" or include.project == "venusfactory" %}linked datasets{% else %}datasets{% endif %}
+      {%- elsif hf_stat.model -%}Model
+      {%- elsif hf_stat.shared -%}Shared data
+      {%- else -%}Dataset
+      {%- endif -%}
+    {%- endcapture -%}
+    {%- capture hf_title -%}
+      Hugging Face · {{ hf_stat.label }} · {{ hf_label }} · {% if include.lang == "zh" %}累计下载 {{ hf_stat.value }} 次{% if hf_stat.shared %}（含共享仓库）{% endif %}{% else %}{{ hf_stat.value }} all-time downloads{% if hf_stat.shared %} (includes shared repositories){% endif %}{% endif %} · {{ hf_stat.date }}
+    {%- endcapture -%}
+    <a class="resource repo" target="_blank" rel="noopener noreferrer" href="{{ hf_stat.url | escape }}" title="{{ hf_title | escape }}" aria-label="{{ hf_title | escape }}" data-stat="download" data-project="{{ include.project | escape }}" data-kind="{% if hf_stat.model %}model{% else %}dataset{% endif %}" data-value="{{ hf_stat.raw | escape }}"><svg class="ic hf" aria-hidden="true"><use href="#ico-hf"></use></svg>{{ hf_label | escape }}<span class="repoCount"><svg class="ic download" aria-hidden="true"><use href="#ico-download"></use></svg>{{ hf_stat.value | escape }}</span></a>
+  {%- endif -%}
+{%- endfor -%}

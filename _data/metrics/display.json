@@ -2,352 +2,209 @@
   "scholar": "933",
   "stars": "1,327",
   "repos": "29",
-  "models": "31",
-  "datasets": "95",
-  "vf_overlap": "65",
-  "model_downloads": "401,999",
-  "dataset_downloads": "153,038",
-  "downloads": "555,037",
+  "models": "39",
+  "datasets": "175",
+  "model_downloads": "404,140",
+  "dataset_downloads": "189,138",
+  "downloads": "593,278",
   "scholar_date": "2026-12-30",
   "gh_date": "2026-12-30",
   "hf_date": "2026-12-30",
-  "vf_items": [
-    {
-      "name": "ProtSolM_ESMFold_PDB",
-      "url": "https://huggingface.co/datasets/AI4Protein/ProtSolM_ESMFold_PDB",
-      "value": "4,472"
-    },
-    {
-      "name": "GO_MF_ESMFold",
-      "url": "https://huggingface.co/datasets/AI4Protein/GO_MF_ESMFold",
-      "value": "3,964"
-    },
-    {
-      "name": "DeepSoluE_ESMFold",
-      "url": "https://huggingface.co/datasets/AI4Protein/DeepSoluE_ESMFold",
-      "value": "3,896"
-    },
-    {
-      "name": "DeepLocBinary_AlphaFold2",
-      "url": "https://huggingface.co/datasets/AI4Protein/DeepLocBinary_AlphaFold2",
-      "value": "3,795"
-    },
-    {
-      "name": "DeepSol_ESMFold",
-      "url": "https://huggingface.co/datasets/AI4Protein/DeepSol_ESMFold",
-      "value": "3,626"
-    },
-    {
-      "name": "DeepLocMulti_ESMFold",
-      "url": "https://huggingface.co/datasets/AI4Protein/DeepLocMulti_ESMFold",
-      "value": "3,410"
-    },
-    {
-      "name": "GO_MF_AlphaFold2",
-      "url": "https://huggingface.co/datasets/AI4Protein/GO_MF_AlphaFold2",
-      "value": "3,208"
-    },
-    {
-      "name": "DeepLocBinary_ESMFold",
-      "url": "https://huggingface.co/datasets/AI4Protein/DeepLocBinary_ESMFold",
-      "value": "3,178"
-    },
-    {
-      "name": "MetalIonBinding_ESMFold",
-      "url": "https://huggingface.co/datasets/AI4Protein/MetalIonBinding_ESMFold",
-      "value": "3,090"
-    },
-    {
-      "name": "Thermostability_ESMFold",
-      "url": "https://huggingface.co/datasets/AI4Protein/Thermostability_ESMFold",
-      "value": "3,078"
-    },
-    {
-      "name": "GO_CC_ESMFold",
-      "url": "https://huggingface.co/datasets/AI4Protein/GO_CC_ESMFold",
-      "value": "3,047"
-    },
-    {
-      "name": "EC_AlphaFold2",
-      "url": "https://huggingface.co/datasets/AI4Protein/EC_AlphaFold2",
-      "value": "3,045"
-    },
-    {
-      "name": "EC",
-      "url": "https://huggingface.co/datasets/AI4Protein/EC",
-      "value": "2,980"
-    },
-    {
-      "name": "GO_BP_ESMFold",
-      "url": "https://huggingface.co/datasets/AI4Protein/GO_BP_ESMFold",
-      "value": "2,964"
-    },
-    {
-      "name": "GO_CC_AlphaFold2",
-      "url": "https://huggingface.co/datasets/AI4Protein/GO_CC_AlphaFold2",
-      "value": "2,863"
-    },
-    {
-      "name": "Thermostability_AlphaFold2",
-      "url": "https://huggingface.co/datasets/AI4Protein/Thermostability_AlphaFold2",
-      "value": "2,851"
-    },
-    {
-      "name": "PETA_LGK_Sol",
-      "url": "https://huggingface.co/datasets/AI4Protein/PETA_LGK_Sol",
-      "value": "2,849"
-    },
-    {
-      "name": "DeepET_Topt",
-      "url": "https://huggingface.co/datasets/AI4Protein/DeepET_Topt",
-      "value": "2,835"
-    },
-    {
-      "name": "TAPE_Stability",
-      "url": "https://huggingface.co/datasets/AI4Protein/TAPE_Stability",
-      "value": "2,799"
-    },
-    {
-      "name": "DeepSol",
-      "url": "https://huggingface.co/datasets/AI4Protein/DeepSol",
-      "value": "2,775"
-    },
-    {
-      "name": "MetalIonBinding_AlphaFold2",
-      "url": "https://huggingface.co/datasets/AI4Protein/MetalIonBinding_AlphaFold2",
-      "value": "2,772"
-    },
-    {
-      "name": "GO_BP_AlphaFold2",
-      "url": "https://huggingface.co/datasets/AI4Protein/GO_BP_AlphaFold2",
-      "value": "2,769"
-    },
-    {
-      "name": "DeepLocMulti_AlphaFold2",
-      "url": "https://huggingface.co/datasets/AI4Protein/DeepLocMulti_AlphaFold2",
-      "value": "2,537"
-    },
-    {
-      "name": "EC_ESMFold",
-      "url": "https://huggingface.co/datasets/AI4Protein/EC_ESMFold",
-      "value": "2,463"
-    },
-    {
-      "name": "ProtSolM_ESMFold",
-      "url": "https://huggingface.co/datasets/AI4Protein/ProtSolM_ESMFold",
-      "value": "2,381"
-    },
-    {
-      "name": "eSOL",
-      "url": "https://huggingface.co/datasets/AI4Protein/eSOL",
-      "value": "2,376"
-    },
-    {
-      "name": "Thermostability",
-      "url": "https://huggingface.co/datasets/AI4Protein/Thermostability",
-      "value": "2,342"
-    },
-    {
-      "name": "GO_MF",
-      "url": "https://huggingface.co/datasets/AI4Protein/GO_MF",
-      "value": "2,147"
-    },
-    {
-      "name": "ProtSolM",
-      "url": "https://huggingface.co/datasets/AI4Protein/ProtSolM",
-      "value": "1,798"
-    },
-    {
-      "name": "DeepLocMulti",
-      "url": "https://huggingface.co/datasets/AI4Protein/DeepLocMulti",
-      "value": "1,346"
-    },
-    {
-      "name": "SortingSignal",
-      "url": "https://huggingface.co/datasets/AI4Protein/SortingSignal",
-      "value": "1,213"
-    },
-    {
-      "name": "DeepLoc2Multi",
-      "url": "https://huggingface.co/datasets/AI4Protein/DeepLoc2Multi",
-      "value": "1,204"
-    },
-    {
-      "name": "DeepLocBinary",
-      "url": "https://huggingface.co/datasets/AI4Protein/DeepLocBinary",
-      "value": "1,123"
-    },
-    {
-      "name": "GO_BP",
-      "url": "https://huggingface.co/datasets/AI4Protein/GO_BP",
-      "value": "943"
-    },
-    {
-      "name": "DeepSoluE",
-      "url": "https://huggingface.co/datasets/AI4Protein/DeepSoluE",
-      "value": "934"
-    },
-    {
-      "name": "DeepLoc2Multi_AlphaFold2",
-      "url": "https://huggingface.co/datasets/AI4Protein/DeepLoc2Multi_AlphaFold2",
-      "value": "929"
-    },
-    {
-      "name": "GO_CC",
-      "url": "https://huggingface.co/datasets/AI4Protein/GO_CC",
-      "value": "877"
-    },
-    {
-      "name": "DeepET_Topt_AlphaFold2",
-      "url": "https://huggingface.co/datasets/AI4Protein/DeepET_Topt_AlphaFold2",
-      "value": "819"
-    },
-    {
-      "name": "DeepLocBinary_PDB",
-      "url": "https://huggingface.co/datasets/AI4Protein/DeepLocBinary_PDB",
-      "value": "794"
-    },
-    {
-      "name": "MetalIonBinding",
-      "url": "https://huggingface.co/datasets/AI4Protein/MetalIonBinding",
-      "value": "793"
-    },
-    {
-      "name": "DeepET_Topt_ESMFold",
-      "url": "https://huggingface.co/datasets/AI4Protein/DeepET_Topt_ESMFold",
-      "value": "756"
-    },
-    {
-      "name": "GO_PDB",
-      "url": "https://huggingface.co/datasets/AI4Protein/GO_PDB",
-      "value": "739"
-    },
-    {
-      "name": "SortingSignal_AlphaFold2",
-      "url": "https://huggingface.co/datasets/AI4Protein/SortingSignal_AlphaFold2",
-      "value": "728"
-    },
-    {
-      "name": "eSOL_AlphaFold2",
-      "url": "https://huggingface.co/datasets/AI4Protein/eSOL_AlphaFold2",
-      "value": "727"
-    },
-    {
-      "name": "DeepLocMulti_PDB",
-      "url": "https://huggingface.co/datasets/AI4Protein/DeepLocMulti_PDB",
-      "value": "717"
-    },
-    {
-      "name": "eSOL_ESMFold",
-      "url": "https://huggingface.co/datasets/AI4Protein/eSOL_ESMFold",
-      "value": "670"
-    },
-    {
-      "name": "DeepSol_ESMFold_PDB",
-      "url": "https://huggingface.co/datasets/AI4Protein/DeepSol_ESMFold_PDB",
-      "value": "668"
-    },
-    {
-      "name": "Thermostability_PDB",
-      "url": "https://huggingface.co/datasets/AI4Protein/Thermostability_PDB",
-      "value": "637"
-    },
-    {
-      "name": "MetalIonBinding_PDB",
-      "url": "https://huggingface.co/datasets/AI4Protein/MetalIonBinding_PDB",
-      "value": "591"
-    },
-    {
-      "name": "DeepSoluE_ESMFold_PDB",
-      "url": "https://huggingface.co/datasets/AI4Protein/DeepSoluE_ESMFold_PDB",
-      "value": "588"
-    },
-    {
-      "name": "Thermostability_AlphaFold2_PDB",
-      "url": "https://huggingface.co/datasets/AI4Protein/Thermostability_AlphaFold2_PDB",
-      "value": "449"
-    },
-    {
-      "name": "DeepLocMulti_AlphaFold2_PDB",
-      "url": "https://huggingface.co/datasets/AI4Protein/DeepLocMulti_AlphaFold2_PDB",
-      "value": "442"
-    },
-    {
-      "name": "GO_ESMFold_PDB",
-      "url": "https://huggingface.co/datasets/AI4Protein/GO_ESMFold_PDB",
-      "value": "425"
-    },
-    {
-      "name": "GO_AlphaFold2_PDB",
-      "url": "https://huggingface.co/datasets/AI4Protein/GO_AlphaFold2_PDB",
-      "value": "417"
-    },
-    {
-      "name": "DeepLocMulti_ESMFold_PDB",
-      "url": "https://huggingface.co/datasets/AI4Protein/DeepLocMulti_ESMFold_PDB",
-      "value": "412"
-    },
-    {
-      "name": "MetalIonBinding_ESMFold_PDB",
-      "url": "https://huggingface.co/datasets/AI4Protein/MetalIonBinding_ESMFold_PDB",
-      "value": "387"
-    },
-    {
-      "name": "DeepLocBinary_AlphaFold2_PDB",
-      "url": "https://huggingface.co/datasets/AI4Protein/DeepLocBinary_AlphaFold2_PDB",
-      "value": "374"
-    },
-    {
-      "name": "Thermostability_ESMFold_PDB",
-      "url": "https://huggingface.co/datasets/AI4Protein/Thermostability_ESMFold_PDB",
-      "value": "369"
-    },
-    {
-      "name": "MetalIonBinding_AlphaFold2_PDB",
-      "url": "https://huggingface.co/datasets/AI4Protein/MetalIonBinding_AlphaFold2_PDB",
-      "value": "359"
-    },
-    {
-      "name": "EC_AlphaFold2_PDB",
-      "url": "https://huggingface.co/datasets/AI4Protein/EC_AlphaFold2_PDB",
-      "value": "355"
-    },
-    {
-      "name": "EC_ESMFold_PDB",
-      "url": "https://huggingface.co/datasets/AI4Protein/EC_ESMFold_PDB",
-      "value": "339"
-    },
-    {
-      "name": "DeepLoc2Multi_AlphaFold2_PDB",
-      "url": "https://huggingface.co/datasets/AI4Protein/DeepLoc2Multi_AlphaFold2_PDB",
-      "value": "266"
-    },
-    {
-      "name": "SortingSignal_AlphaFold2_PDB",
-      "url": "https://huggingface.co/datasets/AI4Protein/SortingSignal_AlphaFold2_PDB",
-      "value": "244"
-    },
-    {
-      "name": "DeepET_Topt_ESMFold_PDB",
-      "url": "https://huggingface.co/datasets/AI4Protein/DeepET_Topt_ESMFold_PDB",
-      "value": "229"
-    },
-    {
-      "name": "eSOL_ESMFold_PDB",
-      "url": "https://huggingface.co/datasets/AI4Protein/eSOL_ESMFold_PDB",
-      "value": "224"
-    },
-    {
-      "name": "DeepET_Topt_AlphaFold2_PDB",
-      "url": "https://huggingface.co/datasets/AI4Protein/DeepET_Topt_AlphaFold2_PDB",
-      "value": "222"
-    },
-    {
-      "name": "eSOL_AlphaFold2_PDB",
-      "url": "https://huggingface.co/datasets/AI4Protein/eSOL_AlphaFold2_PDB",
-      "value": "213"
+  "hf_projects": {
+    "venusrem-harness": [
+      "dataset_venusrem_harness"
+    ],
+    "venusfactory2": [
+      "model_venusfactory2",
+      "dataset_venusfactory2"
+    ],
+    "venusx": [
+      "collection_venusx"
+    ],
+    "venusfactory": [
+      "collection_venusfactory",
+      "model_venusfactory"
+    ],
+    "venusrem": [
+      "dataset_venusrem"
+    ],
+    "venusvaccine": [
+      "collection_venusvaccine"
+    ],
+    "prosst": [
+      "model_prosst",
+      "dataset_prosst"
+    ],
+    "protssn": [
+      "model_protssn",
+      "dataset_protssn"
+    ],
+    "medchatzh": [
+      "dataset_medchatzh",
+      "model_medchatzh"
+    ],
+    "peta": [
+      "collection_peta",
+      "model_peta"
+    ],
+    "protsolm": [
+      "dataset_protsolm"
+    ],
+    "prime": [
+      "model_prime"
+    ],
+    "ses-adapter": [
+      "dataset_ses_adapter"
+    ],
+    "venusmuthub": [
+      "dataset_venusmuthub"
+    ],
+    "cpdiffusion": [
+      "dataset_cpdiffusion",
+      "model_cpdiffusion"
+    ],
+    "protlgn": [
+      "dataset_protlgn"
+    ]
+  },
+  "hf_groups": [
+    "model_prosst",
+    "dataset_venusfactory2",
+    "collection_venusfactory",
+    "model_prime",
+    "dataset_ses_adapter",
+    "collection_venusx",
+    "model_peta",
+    "collection_peta",
+    "dataset_protsolm",
+    "model_venusfactory",
+    "dataset_protssn",
+    "collection_venusvaccine",
+    "dataset_cpdiffusion"
+  ],
+  "hf_singles": [
+    "dataset_venusrem_harness",
+    "dataset_venusrem",
+    "dataset_prosst",
+    "dataset_medchatzh",
+    "model_medchatzh",
+    "dataset_venusmuthub",
+    "dataset_protlgn"
+  ],
+  "hf_accounts": [
+    {
+      "owner": "tyang816",
+      "models": "5",
+      "datasets": "10",
+      "value": "12,077"
+    },
+    {
+      "owner": "AI4Protein",
+      "models": "42",
+      "datasets": "174",
+      "value": "594,588"
     }
   ],
+  "hf_other": [
+    {
+      "name": "tyang816/UniProt_Human90",
+      "url": "https://huggingface.co/datasets/tyang816/UniProt_Human90",
+      "value": "598"
+    },
+    {
+      "name": "tyang816/UniProt_Virus90",
+      "url": "https://huggingface.co/datasets/tyang816/UniProt_Virus90",
+      "value": "489"
+    }
+  ],
+  "hf_excluded": [
+    {
+      "name": "AI4Protein/esm2_t33_650M_UR50D_IM",
+      "url": "https://huggingface.co/AI4Protein/esm2_t33_650M_UR50D_IM",
+      "value": "73"
+    },
+    {
+      "name": "AI4Protein/esm2_for_thermal_db",
+      "url": "https://huggingface.co/AI4Protein/esm2_for_thermal_db",
+      "value": "87"
+    },
+    {
+      "name": "AI4Protein/esm2_for_protein_gym",
+      "url": "https://huggingface.co/AI4Protein/esm2_for_protein_gym",
+      "value": "363"
+    },
+    {
+      "name": "AI4Protein/esm2_cas12a",
+      "url": "https://huggingface.co/AI4Protein/esm2_cas12a",
+      "value": "300"
+    },
+    {
+      "name": "AI4Protein/Deprot-Self",
+      "url": "https://huggingface.co/AI4Protein/Deprot-Self",
+      "value": "128"
+    },
+    {
+      "name": "AI4Protein/prodmm_encoder_antismash_tuned",
+      "url": "https://huggingface.co/AI4Protein/prodmm_encoder_antismash_tuned",
+      "value": "10"
+    },
+    {
+      "name": "AI4Protein/VenusPLM-300M",
+      "url": "https://huggingface.co/AI4Protein/VenusPLM-300M",
+      "value": "6,361"
+    },
+    {
+      "name": "AI4Protein/VenusFold",
+      "url": "https://huggingface.co/AI4Protein/VenusFold",
+      "value": "120"
+    },
+    {
+      "name": "AI4Protein/proteingym_87",
+      "url": "https://huggingface.co/datasets/AI4Protein/proteingym_87",
+      "value": "1,820"
+    },
+    {
+      "name": "AI4Protein/material_production",
+      "url": "https://huggingface.co/datasets/AI4Protein/material_production",
+      "value": "459"
+    },
+    {
+      "name": "AI4Protein/temperature_stability",
+      "url": "https://huggingface.co/datasets/AI4Protein/temperature_stability",
+      "value": "674"
+    },
+    {
+      "name": "AI4Protein/tcr_pmhc_affinity",
+      "url": "https://huggingface.co/datasets/AI4Protein/tcr_pmhc_affinity",
+      "value": "1,101"
+    },
+    {
+      "name": "AI4Protein/peptide_HLA_MHC_affinity",
+      "url": "https://huggingface.co/datasets/AI4Protein/peptide_HLA_MHC_affinity",
+      "value": "307"
+    },
+    {
+      "name": "AI4Protein/contact_prediction_binary",
+      "url": "https://huggingface.co/datasets/AI4Protein/contact_prediction_binary",
+      "value": "498"
+    },
+    {
+      "name": "AI4Protein/cloning_clf",
+      "url": "https://huggingface.co/datasets/AI4Protein/cloning_clf",
+      "value": "352"
+    },
+    {
+      "name": "AI4Protein/ssp_q3",
+      "url": "https://huggingface.co/datasets/AI4Protein/ssp_q3",
+      "value": "453"
+    },
+    {
+      "name": "AI4Protein/ssp_q8",
+      "url": "https://huggingface.co/datasets/AI4Protein/ssp_q8",
+      "value": "281"
+    }
+  ],
+  "hf_all": "606,665",
   "star_baground": {
     "raw": 7,
     "value": "7",
@@ -522,7 +379,11 @@
     "date": "2026-12-30",
     "visible": true,
     "likes": "1",
-    "size_label": "0"
+    "size_label": "0",
+    "label": "VenusREM-Harness",
+    "url": "https://huggingface.co/datasets/AI4Protein/VenusREM-Harness",
+    "model": false,
+    "shared": false
   },
   "model_venusfactory2": {
     "raw": 0,
@@ -530,23 +391,1765 @@
     "date": "2026-12-30",
     "visible": false,
     "likes": "0",
-    "size_label": "0"
+    "size_label": "0",
+    "label": "VenusFactory2",
+    "url": "https://huggingface.co/AI4Protein/VenusFactory2-ckpts",
+    "model": true,
+    "shared": false
+  },
+  "dataset_venusfactory2": {
+    "raw": 146959,
+    "value": "146,959",
+    "date": "2026-12-30",
+    "visible": true,
+    "likes": "0",
+    "size_label": "123",
+    "label": "VenusFactory2",
+    "url": "https://huggingface.co/datasets?author=AI4Protein",
+    "model": false,
+    "shared": true,
+    "members": [
+      {
+        "name": "AI4Protein/GO_MF_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/GO_MF_ESMFold",
+        "value": "3,964",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepSoluE_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepSoluE_ESMFold",
+        "value": "3,896",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepLocBinary_AlphaFold2",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepLocBinary_AlphaFold2",
+        "value": "3,795",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepSol_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepSol_ESMFold",
+        "value": "3,626",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/FLIP_GB1_sampled",
+        "url": "https://huggingface.co/datasets/AI4Protein/FLIP_GB1_sampled",
+        "value": "3,439",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepLocMulti_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepLocMulti_ESMFold",
+        "value": "3,410",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/GO_MF_AlphaFold2",
+        "url": "https://huggingface.co/datasets/AI4Protein/GO_MF_AlphaFold2",
+        "value": "3,208",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepLocBinary_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepLocBinary_ESMFold",
+        "value": "3,178",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/MetalIonBinding_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/MetalIonBinding_ESMFold",
+        "value": "3,090",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/Thermostability_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/Thermostability_ESMFold",
+        "value": "3,078",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/GO_CC_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/GO_CC_ESMFold",
+        "value": "3,047",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/EC_AlphaFold2",
+        "url": "https://huggingface.co/datasets/AI4Protein/EC_AlphaFold2",
+        "value": "3,045",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/PETA_TEM_Sol",
+        "url": "https://huggingface.co/datasets/AI4Protein/PETA_TEM_Sol",
+        "value": "3,042",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/EC",
+        "url": "https://huggingface.co/datasets/AI4Protein/EC",
+        "value": "2,980",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/GO_BP_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/GO_BP_ESMFold",
+        "value": "2,964",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/GO_CC_AlphaFold2",
+        "url": "https://huggingface.co/datasets/AI4Protein/GO_CC_AlphaFold2",
+        "value": "2,863",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/Thermostability_AlphaFold2",
+        "url": "https://huggingface.co/datasets/AI4Protein/Thermostability_AlphaFold2",
+        "value": "2,851",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/PETA_LGK_Sol",
+        "url": "https://huggingface.co/datasets/AI4Protein/PETA_LGK_Sol",
+        "value": "2,849",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepET_Topt",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepET_Topt",
+        "value": "2,835",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/TAPE_Stability",
+        "url": "https://huggingface.co/datasets/AI4Protein/TAPE_Stability",
+        "value": "2,799",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepSol",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepSol",
+        "value": "2,775",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/PETA_CHS_Sol",
+        "url": "https://huggingface.co/datasets/AI4Protein/PETA_CHS_Sol",
+        "value": "2,775",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/MetalIonBinding_AlphaFold2",
+        "url": "https://huggingface.co/datasets/AI4Protein/MetalIonBinding_AlphaFold2",
+        "value": "2,772",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/GO_BP_AlphaFold2",
+        "url": "https://huggingface.co/datasets/AI4Protein/GO_BP_AlphaFold2",
+        "value": "2,769",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepLocMulti_AlphaFold2",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepLocMulti_AlphaFold2",
+        "value": "2,537",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/EC_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/EC_ESMFold",
+        "value": "2,463",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/ProtSolM_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/ProtSolM_ESMFold",
+        "value": "2,381",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/eSOL",
+        "url": "https://huggingface.co/datasets/AI4Protein/eSOL",
+        "value": "2,376",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/TAPE_Fluorescence",
+        "url": "https://huggingface.co/datasets/AI4Protein/TAPE_Fluorescence",
+        "value": "2,373",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/Thermostability",
+        "url": "https://huggingface.co/datasets/AI4Protein/Thermostability",
+        "value": "2,342",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/GO_MF",
+        "url": "https://huggingface.co/datasets/AI4Protein/GO_MF",
+        "value": "2,147",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/Demo_Solubility",
+        "url": "https://huggingface.co/datasets/AI4Protein/Demo_Solubility",
+        "value": "2,073",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/FLIP_GB1_low-vs-high",
+        "url": "https://huggingface.co/datasets/AI4Protein/FLIP_GB1_low-vs-high",
+        "value": "1,899",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/ProtSolM",
+        "url": "https://huggingface.co/datasets/AI4Protein/ProtSolM",
+        "value": "1,798",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/FLIP_AAV_sampled",
+        "url": "https://huggingface.co/datasets/AI4Protein/FLIP_AAV_sampled",
+        "value": "1,683",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/FLIP_GB1_two-vs-rest",
+        "url": "https://huggingface.co/datasets/AI4Protein/FLIP_GB1_two-vs-rest",
+        "value": "1,410",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepLocMulti",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepLocMulti",
+        "value": "1,346",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/SortingSignal",
+        "url": "https://huggingface.co/datasets/AI4Protein/SortingSignal",
+        "value": "1,213",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepLoc2Multi",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepLoc2Multi",
+        "value": "1,204",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/FLIP_GB1_one-vs-rest",
+        "url": "https://huggingface.co/datasets/AI4Protein/FLIP_GB1_one-vs-rest",
+        "value": "1,199",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/FLIP_GB1_three-vs-rest",
+        "url": "https://huggingface.co/datasets/AI4Protein/FLIP_GB1_three-vs-rest",
+        "value": "1,165",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepLocBinary",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepLocBinary",
+        "value": "1,123",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/FLIP_AAV_one-vs-rest",
+        "url": "https://huggingface.co/datasets/AI4Protein/FLIP_AAV_one-vs-rest",
+        "value": "962",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/GO_BP",
+        "url": "https://huggingface.co/datasets/AI4Protein/GO_BP",
+        "value": "943",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepSoluE",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepSoluE",
+        "value": "934",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepLoc2Multi_AlphaFold2",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepLoc2Multi_AlphaFold2",
+        "value": "929",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Act_MF50",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Act_MF50",
+        "value": "918",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/GO_CC",
+        "url": "https://huggingface.co/datasets/AI4Protein/GO_CC",
+        "value": "877",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepET_Topt_AlphaFold2",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepET_Topt_AlphaFold2",
+        "value": "819",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/FLIP_AAV_mut-des",
+        "url": "https://huggingface.co/datasets/AI4Protein/FLIP_AAV_mut-des",
+        "value": "805",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/FLIP_AAV_low-vs-high",
+        "url": "https://huggingface.co/datasets/AI4Protein/FLIP_AAV_low-vs-high",
+        "value": "783",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Dom_X",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Dom_X",
+        "value": "775",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Act_X",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Act_X",
+        "value": "771",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/FLIP_AAV_des-mut",
+        "url": "https://huggingface.co/datasets/AI4Protein/FLIP_AAV_des-mut",
+        "value": "767",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepET_Topt_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepET_Topt_ESMFold",
+        "value": "756",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/SortingSignal_AlphaFold2",
+        "url": "https://huggingface.co/datasets/AI4Protein/SortingSignal_AlphaFold2",
+        "value": "728",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/eSOL_AlphaFold2",
+        "url": "https://huggingface.co/datasets/AI4Protein/eSOL_AlphaFold2",
+        "value": "727",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/FLIP_AAV_two-vs-rest",
+        "url": "https://huggingface.co/datasets/AI4Protein/FLIP_AAV_two-vs-rest",
+        "value": "692",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/FLIP_AAV_seven-vs-rest",
+        "url": "https://huggingface.co/datasets/AI4Protein/FLIP_AAV_seven-vs-rest",
+        "value": "674",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/eSOL_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/eSOL_ESMFold",
+        "value": "670",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_BindI_X",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_BindI_X",
+        "value": "612",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Act_MP30",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Act_MP30",
+        "value": "599",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DLKcat",
+        "url": "https://huggingface.co/datasets/AI4Protein/DLKcat",
+        "value": "561",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_BindI_MP30",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_BindI_MP30",
+        "value": "551",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Motif_X",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Motif_X",
+        "value": "538",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Act_MP50",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Act_MP50",
+        "value": "535",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Dom_MP30",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Dom_MP30",
+        "value": "519",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Motif_MP50",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Motif_MP50",
+        "value": "512",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Evo_X",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Evo_X",
+        "value": "501",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_BindB_MP50",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_BindB_MP50",
+        "value": "497",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Frag_Dom_MF50",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_Dom_MF50",
+        "value": "488",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_BindI_MF50",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_BindI_MF50",
+        "value": "480",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Motif_MP30",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Motif_MP30",
+        "value": "469",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Dom_MP50",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Dom_MP50",
+        "value": "459",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Epi_MP50",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Epi_MP50",
+        "value": "457",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_BindI_MP50",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_BindI_MP50",
+        "value": "455",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Evo_MP30",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Evo_MP30",
+        "value": "454",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Motif_MF50",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Motif_MF50",
+        "value": "452",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Frag_Act_MF50",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_Act_MF50",
+        "value": "442",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusVaccine_VirusBinary",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusVaccine_VirusBinary",
+        "value": "437",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Dom_MF50",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Dom_MF50",
+        "value": "424",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Evo_MF50",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Evo_MF50",
+        "value": "414",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Frag_Evo_MF50",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_Evo_MF50",
+        "value": "406",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/EpHod",
+        "url": "https://huggingface.co/datasets/AI4Protein/EpHod",
+        "value": "403",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/VenusX_Frag_Dom_MF70",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_Dom_MF70",
+        "value": "401",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Evo_MP50",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Evo_MP50",
+        "value": "398",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Act_MP90",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Act_MP90",
+        "value": "391",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Dom_MF90",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Dom_MF90",
+        "value": "387",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Act_MP70",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Act_MP70",
+        "value": "371",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Frag_Dom_MF90",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_Dom_MF90",
+        "value": "369",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Act_MF70",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Act_MF70",
+        "value": "366",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Frag_Motif_MF50",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_Motif_MF50",
+        "value": "358",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Frag_Motif_MF90",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_Motif_MF90",
+        "value": "352",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_BindI_MP90",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_BindI_MP90",
+        "value": "352",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Frag_Evo_MF90",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_Evo_MF90",
+        "value": "350",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusVaccine_TumorBinary",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusVaccine_TumorBinary",
+        "value": "349",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_BindB_MP70",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_BindB_MP70",
+        "value": "348",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusVaccine_BacteriaBinary",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusVaccine_BacteriaBinary",
+        "value": "345",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Epi_MP90",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Epi_MP90",
+        "value": "345",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_BindI_MF90",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_BindI_MF90",
+        "value": "339",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_BindB_MP90",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_BindB_MP90",
+        "value": "336",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Epi_MP70",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Epi_MP70",
+        "value": "336",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Motif_MP90",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Motif_MP90",
+        "value": "334",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Act_MF90",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Act_MF90",
+        "value": "331",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Dom_MP70",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Dom_MP70",
+        "value": "331",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Frag_BindI_MF50",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_BindI_MF50",
+        "value": "330",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_BindI_MP70",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_BindI_MP70",
+        "value": "330",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Dom_MP90",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Dom_MP90",
+        "value": "330",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Motif_MF90",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Motif_MF90",
+        "value": "323",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Frag_Act_MF70",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_Act_MF70",
+        "value": "321",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Frag_Motif_MF70",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_Motif_MF70",
+        "value": "319",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Frag_Evo_MF70",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_Evo_MF70",
+        "value": "310",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Evo_MP90",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Evo_MP90",
+        "value": "310",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_BindI_MF70",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_BindI_MF70",
+        "value": "308",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Dom_MF70",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Dom_MF70",
+        "value": "307",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Motif_MF70",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Motif_MF70",
+        "value": "307",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Evo_MF70",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Evo_MF70",
+        "value": "299",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Motif_MP70",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Motif_MP70",
+        "value": "296",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Evo_MF90",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Evo_MF90",
+        "value": "293",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Frag_BindI_MF70",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_BindI_MF70",
+        "value": "286",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Evo_MP70",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Evo_MP70",
+        "value": "279",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Frag_Act_MF90",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_Act_MF90",
+        "value": "274",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Frag_BindI_MF90",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_BindI_MF90",
+        "value": "271",
+        "shared": true
+      }
+    ]
   },
   "collection_venusx": {
-    "raw": 23756,
-    "value": "23,756",
+    "raw": 27181,
+    "value": "27,181",
     "date": "2026-12-30",
     "visible": true,
     "likes": "0",
-    "size_label": "61"
+    "size_label": "69",
+    "label": "VenusX",
+    "url": "https://huggingface.co/datasets?search=VenusX_",
+    "model": false,
+    "shared": true,
+    "members": [
+      {
+        "name": "AI4Protein/VenusX_Res_Act_MF50",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Act_MF50",
+        "value": "918",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Dom_X",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Dom_X",
+        "value": "775",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Act_X",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Act_X",
+        "value": "771",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_BindI_X",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_BindI_X",
+        "value": "612",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Act_MP30",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Act_MP30",
+        "value": "599",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_BindI_MP30",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_BindI_MP30",
+        "value": "551",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Motif_X",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Motif_X",
+        "value": "538",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Act_MP50",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Act_MP50",
+        "value": "535",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Dom_MP30",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Dom_MP30",
+        "value": "519",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Motif_MP50",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Motif_MP50",
+        "value": "512",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Evo_X",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Evo_X",
+        "value": "501",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_BindB_MP50",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_BindB_MP50",
+        "value": "497",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Frag_Dom_MF50",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_Dom_MF50",
+        "value": "488",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_BindI_MF50",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_BindI_MF50",
+        "value": "480",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Motif_MP30",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Motif_MP30",
+        "value": "469",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Dom_MP50",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Dom_MP50",
+        "value": "459",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Epi_MP50",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Epi_MP50",
+        "value": "457",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_BindI_MP50",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_BindI_MP50",
+        "value": "455",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Evo_MP30",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Evo_MP30",
+        "value": "454",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Motif_MF50",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Motif_MF50",
+        "value": "452",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Frag_Act_MF50",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_Act_MF50",
+        "value": "442",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Dom_MF50",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Dom_MF50",
+        "value": "424",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Evo_MF50",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Evo_MF50",
+        "value": "414",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Frag_Evo_MF50",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_Evo_MF50",
+        "value": "406",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Frag_Dom_MF70",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_Dom_MF70",
+        "value": "401",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Evo_MP50",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Evo_MP50",
+        "value": "398",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Act_MP90",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Act_MP90",
+        "value": "391",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Dom_MF90",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Dom_MF90",
+        "value": "387",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Act_MP70",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Act_MP70",
+        "value": "371",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Frag_Dom_MF90",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_Dom_MF90",
+        "value": "369",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Act_MF70",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Act_MF70",
+        "value": "366",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Frag_Motif_MF50",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_Motif_MF50",
+        "value": "358",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Frag_Motif_MF90",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_Motif_MF90",
+        "value": "352",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_BindI_MP90",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_BindI_MP90",
+        "value": "352",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Frag_Evo_MF90",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_Evo_MF90",
+        "value": "350",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_BindB_MP70",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_BindB_MP70",
+        "value": "348",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Epi_MP90",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Epi_MP90",
+        "value": "345",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_BindI_MF90",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_BindI_MF90",
+        "value": "339",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_BindB_MP90",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_BindB_MP90",
+        "value": "336",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Epi_MP70",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Epi_MP70",
+        "value": "336",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Motif_MP90",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Motif_MP90",
+        "value": "334",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Act_MF90",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Act_MF90",
+        "value": "331",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Dom_MP70",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Dom_MP70",
+        "value": "331",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Frag_BindI_MF50",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_BindI_MF50",
+        "value": "330",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_BindI_MP70",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_BindI_MP70",
+        "value": "330",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Dom_MP90",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Dom_MP90",
+        "value": "330",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Act_AlphaFold2_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Act_AlphaFold2_PDB",
+        "value": "329",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Motif_MF90",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Motif_MF90",
+        "value": "323",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Frag_Act_MF70",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_Act_MF70",
+        "value": "321",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Frag_Motif_MF70",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_Motif_MF70",
+        "value": "319",
+        "shared": true
+      },
+      {
+        "name": "tyang816/VenusX_Res_Epi_MP_Merged",
+        "url": "https://huggingface.co/datasets/tyang816/VenusX_Res_Epi_MP_Merged",
+        "value": "319",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/VenusX_Frag_Evo_MF70",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_Evo_MF70",
+        "value": "310",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Evo_MP90",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Evo_MP90",
+        "value": "310",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_BindI_MF70",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_BindI_MF70",
+        "value": "308",
+        "shared": true
+      },
+      {
+        "name": "tyang816/VenusX_Res_BindI_X",
+        "url": "https://huggingface.co/datasets/tyang816/VenusX_Res_BindI_X",
+        "value": "308",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Dom_MF70",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Dom_MF70",
+        "value": "307",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Motif_MF70",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Motif_MF70",
+        "value": "307",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Evo_MF70",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Evo_MF70",
+        "value": "299",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Motif_MP70",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Motif_MP70",
+        "value": "296",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Evo_MF90",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Evo_MF90",
+        "value": "293",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Frag_BindI_MF70",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_BindI_MF70",
+        "value": "286",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Motif_AlphaFold2_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Motif_AlphaFold2_PDB",
+        "value": "284",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/VenusX_Dom_AlphaFold2_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Dom_AlphaFold2_PDB",
+        "value": "283",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/VenusX_Res_Evo_MP70",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Evo_MP70",
+        "value": "279",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Frag_Act_MF90",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_Act_MF90",
+        "value": "274",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_Frag_BindI_MF90",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_BindI_MF90",
+        "value": "271",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusX_BindI_AlphaFold2_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_BindI_AlphaFold2_PDB",
+        "value": "245",
+        "shared": false
+      },
+      {
+        "name": "tyang816/VenusX_Res_Epi_MP_Merged_Subseq",
+        "url": "https://huggingface.co/datasets/tyang816/VenusX_Res_Epi_MP_Merged_Subseq",
+        "value": "206",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/VenusX_Evo_AlphaFold2_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Evo_AlphaFold2_PDB",
+        "value": "191",
+        "shared": false
+      }
+    ]
   },
   "collection_venusfactory": {
-    "raw": 109832,
-    "value": "109,832",
+    "raw": 135573,
+    "value": "135,573",
     "date": "2026-12-30",
     "visible": true,
     "likes": "0",
-    "size_label": "67"
+    "size_label": "83",
+    "label": "VenusFactory",
+    "url": "https://huggingface.co/datasets?author=AI4Protein&other=arxiv:2503.15438",
+    "model": false,
+    "shared": true,
+    "members": [
+      {
+        "name": "AI4Protein/ProtSolM_ESMFold_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/ProtSolM_ESMFold_PDB",
+        "value": "4,472",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/GO_MF_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/GO_MF_ESMFold",
+        "value": "3,964",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepSoluE_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepSoluE_ESMFold",
+        "value": "3,896",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepLocBinary_AlphaFold2",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepLocBinary_AlphaFold2",
+        "value": "3,795",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepSol_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepSol_ESMFold",
+        "value": "3,626",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/FLIP_GB1_sampled",
+        "url": "https://huggingface.co/datasets/AI4Protein/FLIP_GB1_sampled",
+        "value": "3,439",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepLocMulti_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepLocMulti_ESMFold",
+        "value": "3,410",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/GO_MF_AlphaFold2",
+        "url": "https://huggingface.co/datasets/AI4Protein/GO_MF_AlphaFold2",
+        "value": "3,208",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepLocBinary_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepLocBinary_ESMFold",
+        "value": "3,178",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/MetalIonBinding_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/MetalIonBinding_ESMFold",
+        "value": "3,090",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/Thermostability_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/Thermostability_ESMFold",
+        "value": "3,078",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/GO_CC_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/GO_CC_ESMFold",
+        "value": "3,047",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/EC_AlphaFold2",
+        "url": "https://huggingface.co/datasets/AI4Protein/EC_AlphaFold2",
+        "value": "3,045",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/PETA_TEM_Sol",
+        "url": "https://huggingface.co/datasets/AI4Protein/PETA_TEM_Sol",
+        "value": "3,042",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/EC",
+        "url": "https://huggingface.co/datasets/AI4Protein/EC",
+        "value": "2,980",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/GO_BP_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/GO_BP_ESMFold",
+        "value": "2,964",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/GO_CC_AlphaFold2",
+        "url": "https://huggingface.co/datasets/AI4Protein/GO_CC_AlphaFold2",
+        "value": "2,863",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/Thermostability_AlphaFold2",
+        "url": "https://huggingface.co/datasets/AI4Protein/Thermostability_AlphaFold2",
+        "value": "2,851",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/PETA_LGK_Sol",
+        "url": "https://huggingface.co/datasets/AI4Protein/PETA_LGK_Sol",
+        "value": "2,849",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepET_Topt",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepET_Topt",
+        "value": "2,835",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/TAPE_Stability",
+        "url": "https://huggingface.co/datasets/AI4Protein/TAPE_Stability",
+        "value": "2,799",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepSol",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepSol",
+        "value": "2,775",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/PETA_CHS_Sol",
+        "url": "https://huggingface.co/datasets/AI4Protein/PETA_CHS_Sol",
+        "value": "2,775",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/MetalIonBinding_AlphaFold2",
+        "url": "https://huggingface.co/datasets/AI4Protein/MetalIonBinding_AlphaFold2",
+        "value": "2,772",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/GO_BP_AlphaFold2",
+        "url": "https://huggingface.co/datasets/AI4Protein/GO_BP_AlphaFold2",
+        "value": "2,769",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepLocMulti_AlphaFold2",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepLocMulti_AlphaFold2",
+        "value": "2,537",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/EC_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/EC_ESMFold",
+        "value": "2,463",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/ProtSolM_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/ProtSolM_ESMFold",
+        "value": "2,381",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/eSOL",
+        "url": "https://huggingface.co/datasets/AI4Protein/eSOL",
+        "value": "2,376",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/TAPE_Fluorescence",
+        "url": "https://huggingface.co/datasets/AI4Protein/TAPE_Fluorescence",
+        "value": "2,373",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/Thermostability",
+        "url": "https://huggingface.co/datasets/AI4Protein/Thermostability",
+        "value": "2,342",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/GO_MF",
+        "url": "https://huggingface.co/datasets/AI4Protein/GO_MF",
+        "value": "2,147",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/Demo_Solubility",
+        "url": "https://huggingface.co/datasets/AI4Protein/Demo_Solubility",
+        "value": "2,073",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/FLIP_GB1_low-vs-high",
+        "url": "https://huggingface.co/datasets/AI4Protein/FLIP_GB1_low-vs-high",
+        "value": "1,899",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/ProtSolM",
+        "url": "https://huggingface.co/datasets/AI4Protein/ProtSolM",
+        "value": "1,798",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/FLIP_AAV_sampled",
+        "url": "https://huggingface.co/datasets/AI4Protein/FLIP_AAV_sampled",
+        "value": "1,683",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/FLIP_GB1_two-vs-rest",
+        "url": "https://huggingface.co/datasets/AI4Protein/FLIP_GB1_two-vs-rest",
+        "value": "1,410",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepLocMulti",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepLocMulti",
+        "value": "1,346",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/SortingSignal",
+        "url": "https://huggingface.co/datasets/AI4Protein/SortingSignal",
+        "value": "1,213",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepLoc2Multi",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepLoc2Multi",
+        "value": "1,204",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/FLIP_GB1_one-vs-rest",
+        "url": "https://huggingface.co/datasets/AI4Protein/FLIP_GB1_one-vs-rest",
+        "value": "1,199",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/FLIP_GB1_three-vs-rest",
+        "url": "https://huggingface.co/datasets/AI4Protein/FLIP_GB1_three-vs-rest",
+        "value": "1,165",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepLocBinary",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepLocBinary",
+        "value": "1,123",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/FLIP_AAV_one-vs-rest",
+        "url": "https://huggingface.co/datasets/AI4Protein/FLIP_AAV_one-vs-rest",
+        "value": "962",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/GO_BP",
+        "url": "https://huggingface.co/datasets/AI4Protein/GO_BP",
+        "value": "943",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepSoluE",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepSoluE",
+        "value": "934",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepLoc2Multi_AlphaFold2",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepLoc2Multi_AlphaFold2",
+        "value": "929",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/GO_CC",
+        "url": "https://huggingface.co/datasets/AI4Protein/GO_CC",
+        "value": "877",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepET_Topt_AlphaFold2",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepET_Topt_AlphaFold2",
+        "value": "819",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/FLIP_AAV_mut-des",
+        "url": "https://huggingface.co/datasets/AI4Protein/FLIP_AAV_mut-des",
+        "value": "805",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepLocBinary_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepLocBinary_PDB",
+        "value": "794",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/MetalIonBinding",
+        "url": "https://huggingface.co/datasets/AI4Protein/MetalIonBinding",
+        "value": "793",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/FLIP_AAV_low-vs-high",
+        "url": "https://huggingface.co/datasets/AI4Protein/FLIP_AAV_low-vs-high",
+        "value": "783",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/FLIP_AAV_des-mut",
+        "url": "https://huggingface.co/datasets/AI4Protein/FLIP_AAV_des-mut",
+        "value": "767",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepET_Topt_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepET_Topt_ESMFold",
+        "value": "756",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/GO_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/GO_PDB",
+        "value": "739",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/SortingSignal_AlphaFold2",
+        "url": "https://huggingface.co/datasets/AI4Protein/SortingSignal_AlphaFold2",
+        "value": "728",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/eSOL_AlphaFold2",
+        "url": "https://huggingface.co/datasets/AI4Protein/eSOL_AlphaFold2",
+        "value": "727",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepLocMulti_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepLocMulti_PDB",
+        "value": "717",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/FLIP_AAV_two-vs-rest",
+        "url": "https://huggingface.co/datasets/AI4Protein/FLIP_AAV_two-vs-rest",
+        "value": "692",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/FLIP_AAV_seven-vs-rest",
+        "url": "https://huggingface.co/datasets/AI4Protein/FLIP_AAV_seven-vs-rest",
+        "value": "674",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/eSOL_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/eSOL_ESMFold",
+        "value": "670",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepSol_ESMFold_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepSol_ESMFold_PDB",
+        "value": "668",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/Thermostability_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/Thermostability_PDB",
+        "value": "637",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/MetalIonBinding_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/MetalIonBinding_PDB",
+        "value": "591",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepSoluE_ESMFold_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepSoluE_ESMFold_PDB",
+        "value": "588",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/Thermostability_AlphaFold2_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/Thermostability_AlphaFold2_PDB",
+        "value": "449",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepLocMulti_AlphaFold2_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepLocMulti_AlphaFold2_PDB",
+        "value": "442",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/GO_ESMFold_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/GO_ESMFold_PDB",
+        "value": "425",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/GO_AlphaFold2_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/GO_AlphaFold2_PDB",
+        "value": "417",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepLocMulti_ESMFold_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepLocMulti_ESMFold_PDB",
+        "value": "412",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/MetalIonBinding_ESMFold_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/MetalIonBinding_ESMFold_PDB",
+        "value": "387",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepLocBinary_AlphaFold2_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepLocBinary_AlphaFold2_PDB",
+        "value": "374",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/Thermostability_ESMFold_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/Thermostability_ESMFold_PDB",
+        "value": "369",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/MetalIonBinding_AlphaFold2_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/MetalIonBinding_AlphaFold2_PDB",
+        "value": "359",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/EC_AlphaFold2_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/EC_AlphaFold2_PDB",
+        "value": "355",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/EC_ESMFold_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/EC_ESMFold_PDB",
+        "value": "339",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepLoc2Multi_AlphaFold2_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepLoc2Multi_AlphaFold2_PDB",
+        "value": "266",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/SortingSignal_AlphaFold2_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/SortingSignal_AlphaFold2_PDB",
+        "value": "244",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/DeepET_Topt_ESMFold_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepET_Topt_ESMFold_PDB",
+        "value": "229",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/eSOL_ESMFold_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/eSOL_ESMFold_PDB",
+        "value": "224",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/DeepET_Topt_AlphaFold2_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepET_Topt_AlphaFold2_PDB",
+        "value": "222",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/eSOL_AlphaFold2_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/eSOL_AlphaFold2_PDB",
+        "value": "213",
+        "shared": false
+      }
+    ]
+  },
+  "model_venusfactory": {
+    "raw": 7818,
+    "value": "7,818",
+    "date": "2026-12-30",
+    "visible": true,
+    "likes": "0",
+    "size_label": "8",
+    "label": "VenusFactory",
+    "url": "https://huggingface.co/models?author=AI4Protein&other=arxiv:2503.15438",
+    "model": true,
+    "shared": true,
+    "members": [
+      {
+        "name": "AI4Protein/deep_base",
+        "url": "https://huggingface.co/AI4Protein/deep_base",
+        "value": "2,217",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/deep_bpe_1600",
+        "url": "https://huggingface.co/AI4Protein/deep_bpe_1600",
+        "value": "1,173",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/deep_bpe_400",
+        "url": "https://huggingface.co/AI4Protein/deep_bpe_400",
+        "value": "882",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/deep_bpe_50",
+        "url": "https://huggingface.co/AI4Protein/deep_bpe_50",
+        "value": "829",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/deep_unigram_50",
+        "url": "https://huggingface.co/AI4Protein/deep_unigram_50",
+        "value": "742",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/deep_bpe_200",
+        "url": "https://huggingface.co/AI4Protein/deep_bpe_200",
+        "value": "695",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/deep_bpe_800",
+        "url": "https://huggingface.co/AI4Protein/deep_bpe_800",
+        "value": "667",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/deep_bpe_3200",
+        "url": "https://huggingface.co/AI4Protein/deep_bpe_3200",
+        "value": "613",
+        "shared": true
+      }
+    ]
   },
   "dataset_venusrem": {
     "raw": 2743,
@@ -554,7 +2157,11 @@
     "date": "2026-12-30",
     "visible": true,
     "likes": "0",
-    "size_label": "0"
+    "size_label": "0",
+    "label": "VenusREM",
+    "url": "https://huggingface.co/datasets/AI4Protein/VenusREM",
+    "model": false,
+    "shared": false
   },
   "collection_venusvaccine": {
     "raw": 2822,
@@ -562,15 +2169,183 @@
     "date": "2026-12-30",
     "visible": true,
     "likes": "0",
-    "size_label": "9"
+    "size_label": "9",
+    "label": "VenusVaccine",
+    "url": "https://huggingface.co/collections/AI4Protein/venusvaccine-dataset",
+    "model": false,
+    "shared": true,
+    "members": [
+      {
+        "name": "AI4Protein/VenusVaccine_VirusBinary",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusVaccine_VirusBinary",
+        "value": "437",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusVaccine_VirusBinary_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusVaccine_VirusBinary_ESMFold",
+        "value": "351",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/VenusVaccine_TumorBinary",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusVaccine_TumorBinary",
+        "value": "349",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusVaccine_BacteriaBinary",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusVaccine_BacteriaBinary",
+        "value": "345",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/VenusVaccine_TumorBinary_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusVaccine_TumorBinary_ESMFold",
+        "value": "318",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/VenusVaccine_VirusBinary_AlphaFold2",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusVaccine_VirusBinary_AlphaFold2",
+        "value": "270",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/VenusVaccine_TumorBinary_AlphaFold2",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusVaccine_TumorBinary_AlphaFold2",
+        "value": "258",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/VenusVaccine_BacteriaBinary_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusVaccine_BacteriaBinary_ESMFold",
+        "value": "251",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/VenusVaccine_BacteriaBinary_AlphaFold2",
+        "url": "https://huggingface.co/datasets/AI4Protein/VenusVaccine_BacteriaBinary_AlphaFold2",
+        "value": "243",
+        "shared": false
+      }
+    ]
   },
   "model_prosst": {
-    "raw": 244837,
-    "value": "244,837",
+    "raw": 278135,
+    "value": "278,135",
     "date": "2026-12-30",
     "visible": true,
-    "likes": "1",
-    "size_label": "0"
+    "likes": "0",
+    "size_label": "15",
+    "label": "ProSST / ProSSTX",
+    "url": "https://huggingface.co/models?author=AI4Protein&search=ProSST",
+    "model": true,
+    "shared": false,
+    "members": [
+      {
+        "name": "AI4Protein/ProSST-2048",
+        "url": "https://huggingface.co/AI4Protein/ProSST-2048",
+        "value": "244,837",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/ProSST-4096",
+        "url": "https://huggingface.co/AI4Protein/ProSST-4096",
+        "value": "14,814",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/ProSST-1024",
+        "url": "https://huggingface.co/AI4Protein/ProSST-1024",
+        "value": "10,567",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/ProSST-512",
+        "url": "https://huggingface.co/AI4Protein/ProSST-512",
+        "value": "2,715",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/ProSST-20",
+        "url": "https://huggingface.co/AI4Protein/ProSST-20",
+        "value": "1,278",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/ProSST-128",
+        "url": "https://huggingface.co/AI4Protein/ProSST-128",
+        "value": "1,123",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/ProSSTX-2048-2",
+        "url": "https://huggingface.co/AI4Protein/ProSSTX-2048-2",
+        "value": "400",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/ProSST-DSSP",
+        "url": "https://huggingface.co/AI4Protein/ProSST-DSSP",
+        "value": "388",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/ProSST-NO_R2P",
+        "url": "https://huggingface.co/AI4Protein/ProSST-NO_R2P",
+        "value": "381",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/ProSST-NO_S2R",
+        "url": "https://huggingface.co/AI4Protein/ProSST-NO_S2R",
+        "value": "379",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/ProSST-NO_R2S",
+        "url": "https://huggingface.co/AI4Protein/ProSST-NO_R2S",
+        "value": "375",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/ProSST-NO_P2R",
+        "url": "https://huggingface.co/AI4Protein/ProSST-NO_P2R",
+        "value": "329",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/ProSST-Foldseek",
+        "url": "https://huggingface.co/AI4Protein/ProSST-Foldseek",
+        "value": "272",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/ProSSTX-2048",
+        "url": "https://huggingface.co/AI4Protein/ProSSTX-2048",
+        "value": "152",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/ProSSTX-2048-1",
+        "url": "https://huggingface.co/AI4Protein/ProSSTX-2048-1",
+        "value": "125",
+        "shared": false
+      }
+    ]
+  },
+  "dataset_prosst": {
+    "raw": 1151,
+    "value": "1,151",
+    "date": "2026-12-30",
+    "visible": true,
+    "likes": "0",
+    "size_label": "0",
+    "label": "ProSST / ProSSTX",
+    "url": "https://huggingface.co/datasets/tyang816/ProteinGym_v1",
+    "model": false,
+    "shared": true
   },
   "model_protssn": {
     "raw": 0,
@@ -578,7 +2353,43 @@
     "date": "2026-12-30",
     "visible": false,
     "likes": "1",
-    "size_label": "0"
+    "size_label": "0",
+    "label": "ProtSSN",
+    "url": "https://huggingface.co/tyang816/ProtSSN",
+    "model": true,
+    "shared": false
+  },
+  "dataset_protssn": {
+    "raw": 3030,
+    "value": "3,030",
+    "date": "2026-12-30",
+    "visible": true,
+    "likes": "0",
+    "size_label": "3",
+    "label": "ProtSSN",
+    "url": "https://huggingface.co/datasets?author=tyang816",
+    "model": false,
+    "shared": true,
+    "members": [
+      {
+        "name": "tyang816/cath",
+        "url": "https://huggingface.co/datasets/tyang816/cath",
+        "value": "1,411",
+        "shared": true
+      },
+      {
+        "name": "tyang816/ProteinGym_v1",
+        "url": "https://huggingface.co/datasets/tyang816/ProteinGym_v1",
+        "value": "1,151",
+        "shared": true
+      },
+      {
+        "name": "tyang816/ClinVar_PDB",
+        "url": "https://huggingface.co/datasets/tyang816/ClinVar_PDB",
+        "value": "468",
+        "shared": false
+      }
+    ]
   },
   "dataset_medchatzh": {
     "raw": 4153,
@@ -586,7 +2397,11 @@
     "date": "2026-12-30",
     "visible": true,
     "likes": "38",
-    "size_label": "0"
+    "size_label": "0",
+    "label": "MedChatZH",
+    "url": "https://huggingface.co/datasets/tyang816/MedChatZH",
+    "model": false,
+    "shared": false
   },
   "model_medchatzh": {
     "raw": 2290,
@@ -594,7 +2409,11 @@
     "date": "2026-12-30",
     "visible": true,
     "likes": "9",
-    "size_label": "0"
+    "size_label": "0",
+    "label": "MedChatZH",
+    "url": "https://huggingface.co/tyang816/MedChatZH",
+    "model": true,
+    "shared": false
   },
   "collection_peta": {
     "raw": 8666,
@@ -602,14 +2421,562 @@
     "date": "2026-12-30",
     "visible": true,
     "likes": "0",
-    "size_label": "3"
+    "size_label": "3",
+    "label": "PETA",
+    "url": "https://huggingface.co/collections/AI4Protein/peta-dataset",
+    "model": false,
+    "shared": true,
+    "members": [
+      {
+        "name": "AI4Protein/PETA_TEM_Sol",
+        "url": "https://huggingface.co/datasets/AI4Protein/PETA_TEM_Sol",
+        "value": "3,042",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/PETA_LGK_Sol",
+        "url": "https://huggingface.co/datasets/AI4Protein/PETA_LGK_Sol",
+        "value": "2,849",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/PETA_CHS_Sol",
+        "url": "https://huggingface.co/datasets/AI4Protein/PETA_CHS_Sol",
+        "value": "2,775",
+        "shared": true
+      }
+    ]
+  },
+  "model_peta": {
+    "raw": 15008,
+    "value": "15,008",
+    "date": "2026-12-30",
+    "visible": true,
+    "likes": "0",
+    "size_label": "15",
+    "label": "PETA",
+    "url": "https://huggingface.co/models?author=AI4Protein&search=deep_",
+    "model": true,
+    "shared": true,
+    "members": [
+      {
+        "name": "AI4Protein/deep_unigram_3200",
+        "url": "https://huggingface.co/AI4Protein/deep_unigram_3200",
+        "value": "3,285",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/deep_base",
+        "url": "https://huggingface.co/AI4Protein/deep_base",
+        "value": "2,217",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/deep_bpe_1600",
+        "url": "https://huggingface.co/AI4Protein/deep_bpe_1600",
+        "value": "1,173",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/deep_bpe_400",
+        "url": "https://huggingface.co/AI4Protein/deep_bpe_400",
+        "value": "882",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/deep_bpe_50",
+        "url": "https://huggingface.co/AI4Protein/deep_bpe_50",
+        "value": "829",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/deep_unigram_400",
+        "url": "https://huggingface.co/AI4Protein/deep_unigram_400",
+        "value": "766",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/deep_unigram_50",
+        "url": "https://huggingface.co/AI4Protein/deep_unigram_50",
+        "value": "742",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/deep_bpe_200",
+        "url": "https://huggingface.co/AI4Protein/deep_bpe_200",
+        "value": "695",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/deep_bpe_800",
+        "url": "https://huggingface.co/AI4Protein/deep_bpe_800",
+        "value": "667",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/deep_unigram_200",
+        "url": "https://huggingface.co/AI4Protein/deep_unigram_200",
+        "value": "655",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/deep_unigram_100",
+        "url": "https://huggingface.co/AI4Protein/deep_unigram_100",
+        "value": "651",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/deep_unigram_1600",
+        "url": "https://huggingface.co/AI4Protein/deep_unigram_1600",
+        "value": "644",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/deep_unigram_800",
+        "url": "https://huggingface.co/AI4Protein/deep_unigram_800",
+        "value": "627",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/deep_bpe_3200",
+        "url": "https://huggingface.co/AI4Protein/deep_bpe_3200",
+        "value": "613",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/deep_bpe_100",
+        "url": "https://huggingface.co/AI4Protein/deep_bpe_100",
+        "value": "562",
+        "shared": false
+      }
+    ]
   },
   "dataset_protsolm": {
-    "raw": 4472,
-    "value": "4,472",
+    "raw": 8651,
+    "value": "8,651",
+    "date": "2026-12-30",
+    "visible": true,
+    "likes": "0",
+    "size_label": "3",
+    "label": "ProtSolM",
+    "url": "https://huggingface.co/datasets?author=AI4Protein&search=ProtSolM",
+    "model": false,
+    "shared": true,
+    "members": [
+      {
+        "name": "AI4Protein/ProtSolM_ESMFold_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/ProtSolM_ESMFold_PDB",
+        "value": "4,472",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/ProtSolM_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/ProtSolM_ESMFold",
+        "value": "2,381",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/ProtSolM",
+        "url": "https://huggingface.co/datasets/AI4Protein/ProtSolM",
+        "value": "1,798",
+        "shared": true
+      }
+    ]
+  },
+  "model_prime": {
+    "raw": 108707,
+    "value": "108,707",
+    "date": "2026-12-30",
+    "visible": true,
+    "likes": "0",
+    "size_label": "3",
+    "label": "Prime / ProPrime",
+    "url": "https://huggingface.co/models?author=AI4Protein&search=prime",
+    "model": true,
+    "shared": false,
+    "members": [
+      {
+        "name": "AI4Protein/Prime_690M",
+        "url": "https://huggingface.co/AI4Protein/Prime_690M",
+        "value": "106,556",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/ProPrime_650M_OGT_Prediction",
+        "url": "https://huggingface.co/AI4Protein/ProPrime_650M_OGT_Prediction",
+        "value": "1,430",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/ProPrime_650M",
+        "url": "https://huggingface.co/AI4Protein/ProPrime_650M",
+        "value": "721",
+        "shared": false
+      }
+    ]
+  },
+  "dataset_ses_adapter": {
+    "raw": 83000,
+    "value": "83,000",
+    "date": "2026-12-30",
+    "visible": true,
+    "likes": "0",
+    "size_label": "48",
+    "label": "SES-Adapter",
+    "url": "https://huggingface.co/datasets?author=AI4Protein",
+    "model": false,
+    "shared": true,
+    "members": [
+      {
+        "name": "AI4Protein/GO_MF_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/GO_MF_ESMFold",
+        "value": "3,964",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepSoluE_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepSoluE_ESMFold",
+        "value": "3,896",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepLocBinary_AlphaFold2",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepLocBinary_AlphaFold2",
+        "value": "3,795",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepSol_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepSol_ESMFold",
+        "value": "3,626",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepLocMulti_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepLocMulti_ESMFold",
+        "value": "3,410",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/GO_MF_AlphaFold2",
+        "url": "https://huggingface.co/datasets/AI4Protein/GO_MF_AlphaFold2",
+        "value": "3,208",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepLocBinary_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepLocBinary_ESMFold",
+        "value": "3,178",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/MetalIonBinding_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/MetalIonBinding_ESMFold",
+        "value": "3,090",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/Thermostability_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/Thermostability_ESMFold",
+        "value": "3,078",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/GO_CC_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/GO_CC_ESMFold",
+        "value": "3,047",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/EC_AlphaFold2",
+        "url": "https://huggingface.co/datasets/AI4Protein/EC_AlphaFold2",
+        "value": "3,045",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/EC",
+        "url": "https://huggingface.co/datasets/AI4Protein/EC",
+        "value": "2,980",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/GO_BP_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/GO_BP_ESMFold",
+        "value": "2,964",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/GO_CC_AlphaFold2",
+        "url": "https://huggingface.co/datasets/AI4Protein/GO_CC_AlphaFold2",
+        "value": "2,863",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/Thermostability_AlphaFold2",
+        "url": "https://huggingface.co/datasets/AI4Protein/Thermostability_AlphaFold2",
+        "value": "2,851",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepSol",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepSol",
+        "value": "2,775",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/MetalIonBinding_AlphaFold2",
+        "url": "https://huggingface.co/datasets/AI4Protein/MetalIonBinding_AlphaFold2",
+        "value": "2,772",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/GO_BP_AlphaFold2",
+        "url": "https://huggingface.co/datasets/AI4Protein/GO_BP_AlphaFold2",
+        "value": "2,769",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepLocMulti_AlphaFold2",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepLocMulti_AlphaFold2",
+        "value": "2,537",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/EC_ESMFold",
+        "url": "https://huggingface.co/datasets/AI4Protein/EC_ESMFold",
+        "value": "2,463",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/Thermostability",
+        "url": "https://huggingface.co/datasets/AI4Protein/Thermostability",
+        "value": "2,342",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/GO_MF",
+        "url": "https://huggingface.co/datasets/AI4Protein/GO_MF",
+        "value": "2,147",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepLocMulti",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepLocMulti",
+        "value": "1,346",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepLocBinary",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepLocBinary",
+        "value": "1,123",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/GO_BP",
+        "url": "https://huggingface.co/datasets/AI4Protein/GO_BP",
+        "value": "943",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepSoluE",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepSoluE",
+        "value": "934",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/GO_CC",
+        "url": "https://huggingface.co/datasets/AI4Protein/GO_CC",
+        "value": "877",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepLocBinary_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepLocBinary_PDB",
+        "value": "794",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/MetalIonBinding",
+        "url": "https://huggingface.co/datasets/AI4Protein/MetalIonBinding",
+        "value": "793",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/GO_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/GO_PDB",
+        "value": "739",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepLocMulti_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepLocMulti_PDB",
+        "value": "717",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/EC_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/EC_PDB",
+        "value": "692",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/DeepSol_ESMFold_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepSol_ESMFold_PDB",
+        "value": "668",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/Thermostability_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/Thermostability_PDB",
+        "value": "637",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/MetalIonBinding_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/MetalIonBinding_PDB",
+        "value": "591",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepSoluE_ESMFold_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepSoluE_ESMFold_PDB",
+        "value": "588",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/Thermostability_AlphaFold2_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/Thermostability_AlphaFold2_PDB",
+        "value": "449",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepLocMulti_AlphaFold2_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepLocMulti_AlphaFold2_PDB",
+        "value": "442",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepLocBinary_ESMFold_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepLocBinary_ESMFold_PDB",
+        "value": "430",
+        "shared": false
+      },
+      {
+        "name": "AI4Protein/GO_ESMFold_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/GO_ESMFold_PDB",
+        "value": "425",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/GO_AlphaFold2_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/GO_AlphaFold2_PDB",
+        "value": "417",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepLocMulti_ESMFold_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepLocMulti_ESMFold_PDB",
+        "value": "412",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/MetalIonBinding_ESMFold_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/MetalIonBinding_ESMFold_PDB",
+        "value": "387",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/DeepLocBinary_AlphaFold2_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/DeepLocBinary_AlphaFold2_PDB",
+        "value": "374",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/Thermostability_ESMFold_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/Thermostability_ESMFold_PDB",
+        "value": "369",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/MetalIonBinding_AlphaFold2_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/MetalIonBinding_AlphaFold2_PDB",
+        "value": "359",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/EC_AlphaFold2_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/EC_AlphaFold2_PDB",
+        "value": "355",
+        "shared": true
+      },
+      {
+        "name": "AI4Protein/EC_ESMFold_PDB",
+        "url": "https://huggingface.co/datasets/AI4Protein/EC_ESMFold_PDB",
+        "value": "339",
+        "shared": true
+      }
+    ]
+  },
+  "dataset_venusmuthub": {
+    "raw": 9488,
+    "value": "9,488",
+    "date": "2026-12-30",
+    "visible": true,
+    "likes": "4",
+    "size_label": "0",
+    "label": "VenusMutHub",
+    "url": "https://huggingface.co/datasets/AI4Protein/VenusMutHub",
+    "model": false,
+    "shared": false
+  },
+  "dataset_cpdiffusion": {
+    "raw": 2095,
+    "value": "2,095",
+    "date": "2026-12-30",
+    "visible": true,
+    "likes": "0",
+    "size_label": "2",
+    "label": "CPDiffusion",
+    "url": "https://huggingface.co/datasets?author=tyang816",
+    "model": false,
+    "shared": true,
+    "members": [
+      {
+        "name": "tyang816/cath",
+        "url": "https://huggingface.co/datasets/tyang816/cath",
+        "value": "1,411",
+        "shared": true
+      },
+      {
+        "name": "tyang816/Ago_database_PDB",
+        "url": "https://huggingface.co/datasets/tyang816/Ago_database_PDB",
+        "value": "684",
+        "shared": false
+      }
+    ]
+  },
+  "model_cpdiffusion": {
+    "raw": 0,
+    "value": "0",
+    "date": "2026-12-30",
+    "visible": false,
+    "likes": "0",
+    "size_label": "0",
+    "label": "CPDiffusion",
+    "url": "https://huggingface.co/tyang816/CPDiffusion",
+    "model": true,
+    "shared": false
+  },
+  "dataset_protlgn": {
+    "raw": 1411,
+    "value": "1,411",
     "date": "2026-12-30",
     "visible": true,
     "likes": "1",
-    "size_label": "0"
+    "size_label": "0",
+    "label": "ProtLGN",
+    "url": "https://huggingface.co/datasets/tyang816/cath",
+    "model": false,
+    "shared": true
   }
 }

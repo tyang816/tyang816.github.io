@@ -21,6 +21,30 @@ RAW = "https://raw.githubusercontent.com/tyang816/tyang816/main/"
 EXPAND = "?expand=downloadsAllTime&expand=downloads&expand=likes"
 USER, ORG = "tyang816", "SpiriteinTech"
 
+# Match whole repository names inside the verified accounts. For Hub collections
+# these are additional members, since releases can precede collection updates.
+HF_SERIES = {
+    ("prosst", "model"): r"AI4Protein/ProSSTX?-.+",
+    ("prime", "model"): r"AI4Protein/(?:Pro)?Prime_\d+M(?:_.+)?",
+    ("peta", "model"): r"AI4Protein/deep_(?:base|(?:bpe|unigram)_\d+)",
+    ("protsolm", "dataset"): r"AI4Protein/ProtSolM(?:_.+)?",
+    ("protssn", "dataset"): r"tyang816/(?:cath|ClinVar_PDB|ProteinGym_v1)",
+    ("cpdiffusion", "dataset"): r"tyang816/(?:cath|Ago_database_PDB)",
+    ("venusx", "collection"): r"(?:AI4Protein|tyang816)/VenusX_.+",
+    ("venusvaccine", "collection"): r"AI4Protein/VenusVaccine_.+",
+    ("peta", "collection"): r"AI4Protein/PETA_.+",
+    # Supported datasets in the VenusFactory release, in addition to HF paper tags.
+    # https://github.com/ai4protein/VenusFactory2/blob/eb78cce5227a6eed8fce740473f0335e9851c9cd/README.md#L268-L330
+    ("venusfactory", "collection"): (
+        r"AI4Protein/(?:FLIP_(?:AAV|GB1)_.+|Demo_Solubility|TAPE_Fluorescence|PETA_(?:CHS|TEM)_Sol)"
+    ),
+    # Dataset cards crediting SES-Adapter. Several also credit VenusFactory.
+    ("ses-adapter", "dataset"): (
+        r"AI4Protein/(?:GO(?:_MF|_CC|_BP)?|DeepSol|DeepSoluE|EC|DeepLocBinary|"
+        r"DeepLocMulti|MetalIonBinding|Thermostability)(?:_(?:AlphaFold2|ESMFold))?(?:_PDB)?"
+    ),
+}
+
 
 def require(condition, message):
     if not condition:
@@ -168,10 +192,51 @@ def github(profile, projects, date):
     stats.update(stars=total, count=len(items), asOf=date, items=list(items.values()))
 
 
+def hf_project(slug, row, catalog, date):
+    """Resolve a single repo, a family, or the union of a collection and a family."""
+    kind = row["kind"]
+    pattern = HF_SERIES.get((slug, kind))
+    if kind != "collection" and not pattern and "paperTag" not in row and "repoIds" not in row:
+        item = catalog[kind, row["id"].casefold()]
+        row.update(item)
+        return [item]
+
+    member_kind = "dataset" if kind == "collection" else kind
+    # Explicit manifests cover projects with heterogeneous release names.
+    members = {repo.casefold(): catalog[member_kind, repo.casefold()]
+               for repo in row.get("repoIds", [])}
+    if pattern:
+        for (category, key), item in catalog.items():
+            if category == member_kind and re.fullmatch(pattern, item["id"], re.I):
+                members[key] = item
+    if "paperTag" in row:
+        for raw in listing(row["source"]):
+            repo = raw["id"]
+            require(repo.startswith("AI4Protein/") and row["paperTag"] in raw["tags"],
+                    "Unexpected paper-tagged repository")
+            # Use the same count everywhere even if the Hub refreshes mid-run.
+            members[repo.casefold()] = catalog[member_kind, repo.casefold()]
+    elif kind == "collection":
+        collection = json.loads(get(row["source"])[0])
+        row["upvotes"] = count(collection["upvotes"])
+        for item in collection["items"]:
+            key = item["id"].casefold()
+            require(item["type"] == "dataset" and key.startswith("ai4protein/"),
+                    "Unexpected Hub collection member")
+            members[key] = catalog["dataset", key]
+
+    previous = {x["id"].casefold() for x in row.get("items", [])}
+    total = sum(item["downloadsAllTime"] for item in members.values())
+    require(previous.issubset(members) and len(members) >= row.get("itemCount", 1)
+            and (total or not row.get("downloadsAllTime")), "Incomplete Hub group: " + row["url"])
+    row.update(items=list(members.values()), itemCount=len(members), asOf=date,
+               downloadsAllTime=total)
+    return row["items"]
+
+
 def hf(stats, date):
-    catalog = {}
+    catalog, profile_ids, owned_counts = {}, {}, {}
     for kind in ("model", "dataset"):
-        part = stats["profile"][kind + "s"]
         extra = names("extra_hf_" + kind + "s.txt")
         owned = []
         authors = dict.fromkeys([USER, "AI4Protein"] + [r.split("/")[0] for r in extra])
@@ -179,7 +244,8 @@ def hf(stats, date):
             url = HF + "api/" + kind + "s?author=" + author + "&" + EXPAND[1:]
             for raw in listing(url):
                 repo = raw["id"]
-                require(repo.split("/")[0].lower() == author.lower(), "Unexpected Hub owner")
+                require(re.fullmatch(r"[\w.-]+/[\w.-]+", repo) and
+                        repo.split("/")[0].lower() == author.lower(), "Unexpected Hub owner")
                 value = count(raw["downloadsAllTime"])
                 require(value >= count(raw["downloads"]), "Hub count below 30-day count")
                 catalog[kind, repo.casefold()] = dict(
@@ -188,46 +254,48 @@ def hf(stats, date):
                     source=HF + "api/" + kind + "s/" + repo + EXPAND, likes=count(raw["likes"]))
                 if author == USER:
                     owned.append(repo)
-        ids = dict.fromkeys(name.casefold() for name in owned + extra)
+        profile_ids[kind] = dict.fromkeys(name.casefold() for name in owned + extra)
+        owned_counts[kind] = len(set(name.casefold() for name in owned))
+
+    # A repository may appear on the profile, in multiple paper lists, and in a
+    # Hub collection. Keep model and dataset namespaces separate even for equal IDs.
+    base_counts = {kind: len(ids) for kind, ids in profile_ids.items()}
+    assigned = set()
+    for slug, records in stats["projects"].items():
+        for row in records:
+            for item in hf_project(slug, row, catalog, date):
+                profile_ids[item["kind"]][item["id"].casefold()] = None
+                assigned.add((item["kind"], item["id"].casefold()))
+
+    for kind, ids in profile_ids.items():
+        part = stats["profile"][kind + "s"]
         rows = [catalog[kind, name] for name in ids]
         total = sum(i["downloadsAllTime"] for i in rows)
-        n_owned = len(set(name.casefold() for name in owned))
-        require(n_owned >= part["ownedCount"] and len(rows) >= part["count"] and total > 0,
+        n_owned = owned_counts[kind]
+        previous = {i["id"].casefold() for i in part.get("items", [])}
+        require(previous.issubset(ids) and n_owned >= part["ownedCount"]
+                and len(rows) >= part["count"] and total > 0,
                 "Hub " + kind + " scope shrank, verify the repository list")
         part.update(items=rows, downloadsAllTime=total, count=len(rows), ownedCount=n_owned,
-                    extraCount=len(rows) - n_owned, unresolved=[])
-
-    for records in stats["projects"].values():
-        for row in records:
-            if row["kind"] != "collection":
-                item = catalog[row["kind"], row["id"].casefold()]
-                row.update(asOf=date, downloadsAllTime=item["downloadsAllTime"], likes=item["likes"])
-                continue
-            members = {}
-            if "paperTag" in row:
-                # VenusFactory is limited to datasets tagged with its own paper.
-                for raw in listing(row["source"]):
-                    repo = raw["id"]
-                    require(repo.startswith("AI4Protein/") and row["paperTag"] in raw["tags"],
-                            "Unexpected paper-tagged dataset")
-                    members[repo.casefold()] = dict(
-                        id=repo, url=HF + "datasets/" + repo, kind="dataset", asOf=date,
-                        source=HF + "api/datasets/" + repo + "?expand=downloadsAllTime&expand=tags&expand=likes",
-                        downloadsAllTime=count(raw["downloadsAllTime"]), likes=count(raw["likes"]),
-                        paperTag=row["paperTag"])
-            else:
-                collection = json.loads(get(row["source"])[0])
-                row["upvotes"] = count(collection["upvotes"])
-                for item in collection["items"]:
-                    key = item["id"].casefold()
-                    require(item["type"] == "dataset" and key.startswith("ai4protein/"),
-                            "Unexpected Hub collection member")
-                    members[key] = catalog["dataset", key]
-            total = sum(item["downloadsAllTime"] for item in members.values())
-            require(len(members) >= row["itemCount"] and total > 0,
-                    "Incomplete collection: " + row["url"])
-            row.update(items=list(members.values()), itemCount=len(members), asOf=date,
-                       downloadsAllTime=total)
+                    extraCount=base_counts[kind] - n_owned,
+                    projectOnlyCount=len(rows) - base_counts[kind], unresolved=[])
+    stats["profile"]["scope"] = (
+        "Public tyang816 repositories, GitHub profile lists and project releases. "
+        "Each Hub type and case-insensitive repository ID counts once.")
+    # Scan both accounts in full. Keep uncredited organization releases visible
+    # for review without silently claiming them as personal work.
+    coverage = {}
+    for owner in (USER, "AI4Protein"):
+        repos = {k: v for k, v in catalog.items() if k[1].startswith(owner.casefold() + "/")}
+        require(repos, "Empty Hub account: " + owner)
+        coverage[owner] = dict(
+            models=sum(k[0] == "model" for k in repos),
+            datasets=sum(k[0] == "dataset" for k in repos),
+            downloadsAllTime=sum(v["downloadsAllTime"] for v in repos.values()),
+            unassigned=[dict(id=v["id"], kind=kind, downloadsAllTime=v["downloadsAllTime"],
+                             included=key in profile_ids[kind])
+                        for (kind, key), v in repos.items() if (kind, key) not in assigned])
+    stats["coverage"] = coverage
     stats["asOf"] = date
 
 
@@ -256,7 +324,7 @@ def refresh(root, source, date):
     for name, data in output.items():
         target = root / name
         temp = target.with_suffix(".tmp")
-        temp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        temp.write_bytes((json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
         temp.replace(target)
 
 
@@ -280,7 +348,7 @@ def main():
            for name in ("profile.json", "git-stats.json", "hf-stats.json")]
     target = args.data_dir / 'display.json'
     payload = json.dumps(display(*raw), ensure_ascii=False, indent=2)
-    target.write_text(payload + chr(10), encoding='utf-8')
+    target.write_bytes((payload + "\n").encode("utf-8"))
     return int(failed)
 
 

@@ -1,0 +1,54 @@
+{%- assign counts = site.data.metrics.display -%}
+{%- assign zh_stats = false -%}
+{%- if include.lang == "zh" -%}{%- assign zh_stats = true -%}{%- endif -%}
+{% if zh_stats %}
+<p>Hugging Face 累计下载 <b>{{ counts.downloads }}</b> 次。其中 {{ counts.models }} 个模型共 {{ counts.model_downloads }} 次，{{ counts.datasets }} 个数据集共 {{ counts.dataset_downloads }} 次。</p>
+<p>个人总数包含我的公开仓库、GitHub 主页清单和下列论文关联的仓库。模型和数据集分开统计，同一仓库只算一次。共享数据的下载量来自整个仓库，无法按论文拆分。</p>
+{% else %}
+<p>Hugging Face reports <b>{{ counts.downloads }}</b> all-time downloads across {{ counts.models }} models ({{ counts.model_downloads }}) and {{ counts.datasets }} datasets ({{ counts.dataset_downloads }}).</p>
+<p>The total covers my public repositories, the lists on my GitHub profile and the repositories linked to these papers. Each model or dataset counts once. Downloads of a shared repository cannot be attributed to any one paper.</p>
+{% endif %}
+{% unless include.compact %}
+{% for metric_key in counts.hf_groups %}
+  {% assign group = counts[metric_key] %}
+  <details class="vfLedger">
+    <summary>{{ group.label | escape }} · {{ group.size_label }} {% if zh_stats %}个{% if group.model %}模型{% else %}数据集{% endif %}{% elsif group.model %}models{% else %}datasets{% endif %} · {{ group.value }}</summary>
+    {% if metric_key == "dataset_venusfactory2" %}
+      <p>{% if zh_stats %}统计<a href="https://github.com/ai4protein/VenusFactory2/tree/main/data">官方配置</a>列出的数据集在整个 Hugging Face 上的累计下载。无法分辨多少次下载通过 VenusFactory2 发起。{% else %}These are Hub-wide downloads for datasets in the <a href="https://github.com/ai4protein/VenusFactory2/tree/main/data">project configurations</a>. The Hub does not report how many came through VenusFactory2.{% endif %}</p>
+    {% elsif metric_key == "collection_venusfactory" %}
+      <p>{% if zh_stats %}合并<a href="{{ group.url | escape }}">论文标签</a>和<a href="https://github.com/ai4protein/VenusFactory2/blob/eb78cce5227a6eed8fce740473f0335e9851c9cd/README.md#L268-L330">官方任务清单</a>中的数据集后去重。{% else %}Includes datasets listed under the <a href="{{ group.url | escape }}">paper tag</a> or in the <a href="https://github.com/ai4protein/VenusFactory2/blob/eb78cce5227a6eed8fce740473f0335e9851c9cd/README.md#L268-L330">official task list</a>, counting each once.{% endif %}</p>
+    {% endif %}
+    <ol>{% for repo in group.members %}
+      <li><a href="{{ repo.url | escape }}" target="_blank" rel="noopener noreferrer">{{ repo.name | escape }}{% if repo.shared %} <small>({% if zh_stats %}共享{% else %}shared{% endif %})</small>{% endif %}</a><b>{{ repo.value }}</b></li>
+    {% endfor %}</ol>
+  </details>
+{% endfor %}
+<details class="vfLedger">
+  <summary>{% if zh_stats %}单独列出的模型与数据集{% else %}Individual models and datasets{% endif %}</summary>
+  <ol>{% for metric_key in counts.hf_singles %}
+    {% assign single = counts[metric_key] %}
+    <li><a href="{{ single.url | escape }}" target="_blank" rel="noopener noreferrer">{{ single.label | escape }} · {% if single.model %}{% if zh_stats %}模型{% else %}Model{% endif %}{% elsif single.shared %}{% if zh_stats %}共享数据{% else %}Shared data{% endif %}{% else %}{% if zh_stats %}数据集{% else %}Dataset{% endif %}{% endif %}</a><b>{{ single.value }}</b></li>
+  {% endfor %}</ol>
+</details>
+<details class="vfLedger">
+  <summary>{% if zh_stats %}两个账号的全部公开仓库{% else %}All public repositories on both accounts{% endif %} · {{ counts.hf_all }}</summary>
+  {% for account in counts.hf_accounts %}
+    <p><a href="https://huggingface.co/{{ account.owner | escape }}" target="_blank" rel="noopener noreferrer">{{ account.owner | escape }}</a> · {% if zh_stats %}{{ account.models }} 个模型，{{ account.datasets }} 个数据集，累计下载 {{ account.value }} 次{% else %}{{ account.models }} models, {{ account.datasets }} datasets, {{ account.value }} downloads{% endif %}</p>
+  {% endfor %}
+  {% if counts.hf_other.size > 0 %}
+    <p>{% if zh_stats %}已计入个人总数，未归到具体论文{% else %}Included in my total without a specific paper{% endif %}</p>
+    <ol>{% for repo in counts.hf_other %}<li><a href="{{ repo.url | escape }}" target="_blank" rel="noopener noreferrer">{{ repo.name | escape }}</a><b>{{ repo.value }}</b></li>{% endfor %}</ol>
+  {% endif %}
+  {% if counts.hf_excluded.size > 0 %}
+    <p>{% if zh_stats %}以下团队仓库未确认与我的工作相关，未计入个人总数。{% else %}These team repositories have no confirmed link to my work and are excluded from my total.{% endif %}</p>
+    <ol>{% for repo in counts.hf_excluded %}<li><a href="{{ repo.url | escape }}" target="_blank" rel="noopener noreferrer">{{ repo.name | escape }}</a><b>{{ repo.value }}</b></li>{% endfor %}</ol>
+  {% endif %}
+</details>
+{% endunless %}
+{% if zh_stats %}
+<p>Google Scholar 全部引用 {{ counts.scholar }} 次。GitHub 的 {{ counts.stars }} 颗星来自个人账号、SpiriteinTech 和主页清单中的 {{ counts.repos }} 个不同仓库。VenusFactory 和 VenusFactory2 共用一个仓库。下载量为零或暂时不可用时，页面隐藏对应徽章。</p>
+{% else %}
+<p>Google Scholar lists {{ counts.scholar }} citations. GitHub stars total {{ counts.stars }} across {{ counts.repos }} distinct repositories from my account, SpiriteinTech and my profile lists. VenusFactory and VenusFactory2 share a repository. Badges with zero or unavailable downloads are hidden.</p>
+{% endif %}
+<div class="statLink"><a href="https://github.com/tyang816/tyang816.github.io/blob/main/scripts/update_metrics.py" target="_blank" rel="noopener noreferrer">{% if zh_stats %}本站统计脚本{% else %}Site counting method{% endif %}<svg class="ic out" aria-hidden="true"><use href="#ico-out"></use></svg></a></div>
+<a class="more" href="https://huggingface.co/docs/huggingface_hub/package_reference/hf_api" target="_blank" rel="noopener noreferrer">{% if zh_stats %}Hugging Face 统计口径{% else %}Hugging Face API reference{% endif %}<svg class="ic out" aria-hidden="true"><use href="#ico-out"></use></svg></a>
