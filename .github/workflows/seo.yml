@@ -29,14 +29,31 @@ jobs:
         run: python3 -m pip install 'lxml>=5,<7'
       - name: Wait for the pushed revision to reach the public homepage
         if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
           # The homepage already versions links.js with site.github.build_revision.
           for attempt in $(seq 1 24); do
             if curl --fail --silent --show-error --max-time 12 \
-              "https://tanyang.me/?build=$GITHUB_SHA&probe=$attempt" -o "$RUNNER_TEMP/home.html" &&
-              grep -Fq "/portfolio/links.js?v=$GITHUB_SHA" "$RUNNER_TEMP/home.html"; then
-              exit 0
+              "https://tanyang.me/?build=$GITHUB_SHA&probe=$attempt" -o "$RUNNER_TEMP/home.html"; then
+              live=$(grep -oE '/portfolio/links[.]js[?]v=[0-9a-f]{40}' "$RUNNER_TEMP/home.html" | head -n 1 | cut -d= -f2 || true)
+              if [ "$live" = "$GITHUB_SHA" ]; then
+                exit 0
+              fi
+              # The metrics job can deploy its own snapshot before Pages builds
+              # the triggering push. Only accept a direct, metrics-only child.
+              if [ -n "$live" ] && gh api "repos/$GITHUB_REPOSITORY/commits/$live" |
+                jq -e --arg parent "$GITHUB_SHA" '
+                  [.parents[].sha] == [$parent] and
+                  .author.login == "github-actions[bot]" and
+                  (.files | length > 0 and length <= 4) and
+                  all(.files[]; .status == "modified" and
+                    (.filename | test("^_data/metrics/(display|profile|hf-stats|git-stats)[.]json$")))
+                ' >/dev/null; then
+                echo "Verified the published metrics refresh $live for $GITHUB_SHA."
+                exit 0
+              fi
             fi
             sleep 12
           done
