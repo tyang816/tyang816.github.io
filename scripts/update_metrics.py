@@ -270,6 +270,10 @@ def hf(stats, date):
     for kind, ids in profile_ids.items():
         part = stats["profile"][kind + "s"]
         rows = [catalog[kind, name] for name in ids]
+        project_only = rows[base_counts[kind]:]
+        if project_only:
+            print(f"::notice::Project releases absent from extra_hf_{kind}s.txt: "
+                  + ", ".join(item["id"] for item in project_only))
         total = sum(i["downloadsAllTime"] for i in rows)
         n_owned = owned_counts[kind]
         previous = {i["id"].casefold() for i in part.get("items", [])}
@@ -278,7 +282,9 @@ def hf(stats, date):
                 "Hub " + kind + " scope shrank, verify the repository list")
         part.update(items=rows, downloadsAllTime=total, count=len(rows), ownedCount=n_owned,
                     extraCount=base_counts[kind] - n_owned,
-                    projectOnlyCount=len(rows) - base_counts[kind], unresolved=[])
+                    projectOnlyCount=len(project_only), unresolved=[])
+    stats["profile"]["source"] = "https://github.com/tyang816/tyang816/blob/main/hf_stats.py"
+    stats["profile"].pop("badgeAsOf", None)  # The Hub API is independent of README rendering.
     stats["profile"]["scope"] = (
         "Public tyang816 repositories, GitHub profile lists and project releases. "
         "Each Hub type and case-insensitive repository ID counts once.")

@@ -110,11 +110,15 @@ class MetricsTest(unittest.TestCase):
         with patch.object(m, "listing", side_effect=listing), \
                 patch.object(m, "names", side_effect=lambda path: [
                     "AI4Protein/PROSST-2048" if "models" in path else "AI4Protein/VenusX_1"]), \
-                patch.object(m, "get", return_value=(json.dumps(collection), "")):
+                patch.object(m, "get", return_value=(json.dumps(collection), "")), \
+                patch("builtins.print") as notices:
             m.hf(stats, "today")
             m.hf(stats, "tomorrow")
+        self.assertIn("AI4Protein/ProSSTX-2048-1", str(notices.call_args_list))
         self.assertEqual(stats["profile"]["models"]["downloadsAllTime"], 67)
         self.assertEqual(stats["profile"]["datasets"]["downloadsAllTime"], 15)
+        self.assertEqual(stats["profile"]["models"]["projectOnlyCount"], 2)
+        self.assertEqual(stats["profile"]["datasets"]["projectOnlyCount"], 1)
         self.assertEqual(stats["projects"]["prosst"][0]["downloadsAllTime"], 60)
         self.assertEqual(stats["projects"]["venusx"][0]["itemCount"], 3)
         self.assertEqual(stats["coverage"]["AI4Protein"]["downloadsAllTime"], 168)
