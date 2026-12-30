@@ -6,9 +6,9 @@
     "asOf": "2026-12-30"
   },
   "github": {
-    "stars": 1327,
+    "stars": 1340,
     "asOf": "2026-12-30",
-    "count": 29,
+    "count": 33,
     "url": "https://github.com/tyang816",
     "source": "https://github.com/tyang816/tyang816/blob/main/update_stats.py",
     "extraSource": "https://github.com/tyang816/tyang816/blob/main/extra_github_repos.txt",
@@ -154,7 +154,7 @@
       },
       {
         "group": "extra",
-        "listed": "ai4protein/VenusFactory",
+        "listed": "ai4protein/VenusFactory2",
         "repo": "ai4protein/VenusFactory2",
         "stars": 258,
         "url": "https://github.com/ai4protein/VenusFactory2",
@@ -210,7 +210,7 @@
       },
       {
         "group": "extra",
-        "listed": "ginnm/ProteinPretraining",
+        "listed": "mingchen-li/ProteinPretraining",
         "repo": "mingchen-li/ProteinPretraining",
         "stars": 33,
         "url": "https://github.com/mingchen-li/ProteinPretraining",
@@ -230,6 +230,38 @@
         "repo": "bzho3923/CPDiffusion",
         "stars": 26,
         "url": "https://github.com/bzho3923/CPDiffusion",
+        "asOf": "2026-12-30"
+      },
+      {
+        "group": "extra",
+        "listed": "wr1102/GwR",
+        "repo": "wr1102/GwR",
+        "stars": 6,
+        "url": "https://github.com/wr1102/GwR",
+        "asOf": "2026-12-30"
+      },
+      {
+        "group": "extra",
+        "listed": "wr1102/CPE-Pro",
+        "repo": "wr1102/CPE-Pro",
+        "stars": 3,
+        "url": "https://github.com/wr1102/CPE-Pro",
+        "asOf": "2026-12-30"
+      },
+      {
+        "group": "extra",
+        "listed": "winnebeauty/SRPM-SOL",
+        "repo": "winnebeauty/SRPM-SOL",
+        "stars": 2,
+        "url": "https://github.com/winnebeauty/SRPM-SOL",
+        "asOf": "2026-12-30"
+      },
+      {
+        "group": "extra",
+        "listed": "SkyTai-W/ProteinMiningEvaluator",
+        "repo": "SkyTai-W/ProteinMiningEvaluator",
+        "stars": 2,
+        "url": "https://github.com/SkyTai-W/ProteinMiningEvaluator",
         "asOf": "2026-12-30"
       }
     ]

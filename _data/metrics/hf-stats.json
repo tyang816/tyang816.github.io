@@ -4,17 +4,16 @@
   "scope": "Cumulative Hub downloads. Sum per distinct repository, not distinct people.",
   "reference": "https://huggingface.co/docs/huggingface_hub/package_reference/hf_api",
   "profile": {
-    "source": "https://github.com/tyang816/tyang816/blob/main/update_stats.py",
+    "source": "https://github.com/tyang816/tyang816/blob/main/hf_stats.py",
     "url": "https://github.com/tyang816",
     "badgeSource": "https://github.com/tyang816/tyang816/blob/main/README.md",
-    "badgeAsOf": "2026-12-26",
     "scope": "Public tyang816 repositories, GitHub profile lists and project releases. Each Hub type and case-insensitive repository ID counts once.",
     "models": {
       "count": 39,
       "downloadsAllTime": 404140,
       "extraSource": "https://github.com/tyang816/tyang816/blob/main/extra_hf_models.txt",
       "ownedCount": 5,
-      "extraCount": 26,
+      "extraCount": 34,
       "unresolved": [],
       "items": [
         {
@@ -146,6 +145,76 @@
           "url": "https://huggingface.co/AI4Protein/ProSST-DSSP",
           "source": "https://huggingface.co/api/models/AI4Protein/ProSST-DSSP?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
+        },
+        {
+          "id": "AI4Protein/ProSST-NO_P2R",
+          "kind": "model",
+          "asOf": "2026-12-30",
+          "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
+          "downloadsAllTime": 329,
+          "url": "https://huggingface.co/AI4Protein/ProSST-NO_P2R",
+          "source": "https://huggingface.co/api/models/AI4Protein/ProSST-NO_P2R?expand=downloadsAllTime&expand=downloads&expand=likes",
+          "likes": 0
+        },
+        {
+          "id": "AI4Protein/ProSST-NO_R2P",
+          "kind": "model",
+          "asOf": "2026-12-30",
+          "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
+          "downloadsAllTime": 381,
+          "url": "https://huggingface.co/AI4Protein/ProSST-NO_R2P",
+          "source": "https://huggingface.co/api/models/AI4Protein/ProSST-NO_R2P?expand=downloadsAllTime&expand=downloads&expand=likes",
+          "likes": 0
+        },
+        {
+          "id": "AI4Protein/ProSST-NO_R2S",
+          "kind": "model",
+          "asOf": "2026-12-30",
+          "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
+          "downloadsAllTime": 375,
+          "url": "https://huggingface.co/AI4Protein/ProSST-NO_R2S",
+          "source": "https://huggingface.co/api/models/AI4Protein/ProSST-NO_R2S?expand=downloadsAllTime&expand=downloads&expand=likes",
+          "likes": 0
+        },
+        {
+          "id": "AI4Protein/ProSST-NO_S2R",
+          "kind": "model",
+          "asOf": "2026-12-30",
+          "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
+          "downloadsAllTime": 379,
+          "url": "https://huggingface.co/AI4Protein/ProSST-NO_S2R",
+          "source": "https://huggingface.co/api/models/AI4Protein/ProSST-NO_S2R?expand=downloadsAllTime&expand=downloads&expand=likes",
+          "likes": 0
+        },
+        {
+          "id": "AI4Protein/ProSSTX-2048",
+          "kind": "model",
+          "asOf": "2026-12-30",
+          "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
+          "downloadsAllTime": 152,
+          "url": "https://huggingface.co/AI4Protein/ProSSTX-2048",
+          "source": "https://huggingface.co/api/models/AI4Protein/ProSSTX-2048?expand=downloadsAllTime&expand=downloads&expand=likes",
+          "likes": 0
+        },
+        {
+          "id": "AI4Protein/ProSSTX-2048-1",
+          "kind": "model",
+          "asOf": "2026-12-30",
+          "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
+          "downloadsAllTime": 125,
+          "url": "https://huggingface.co/AI4Protein/ProSSTX-2048-1",
+          "source": "https://huggingface.co/api/models/AI4Protein/ProSSTX-2048-1?expand=downloadsAllTime&expand=downloads&expand=likes",
+          "likes": 0
+        },
+        {
+          "id": "AI4Protein/ProSSTX-2048-2",
+          "kind": "model",
+          "asOf": "2026-12-30",
+          "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
+          "downloadsAllTime": 400,
+          "url": "https://huggingface.co/AI4Protein/ProSSTX-2048-2",
+          "source": "https://huggingface.co/api/models/AI4Protein/ProSSTX-2048-2?expand=downloadsAllTime&expand=downloads&expand=likes",
+          "likes": 1
         },
         {
           "id": "AI4Protein/deep_unigram_50",
@@ -336,86 +405,16 @@
           "url": "https://huggingface.co/AI4Protein/VenusFactory2-ckpts",
           "source": "https://huggingface.co/api/models/AI4Protein/VenusFactory2-ckpts?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
-        },
-        {
-          "id": "AI4Protein/ProSST-NO_P2R",
-          "kind": "model",
-          "asOf": "2026-12-30",
-          "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 329,
-          "url": "https://huggingface.co/AI4Protein/ProSST-NO_P2R",
-          "source": "https://huggingface.co/api/models/AI4Protein/ProSST-NO_P2R?expand=downloadsAllTime&expand=downloads&expand=likes",
-          "likes": 0
-        },
-        {
-          "id": "AI4Protein/ProSST-NO_R2P",
-          "kind": "model",
-          "asOf": "2026-12-30",
-          "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 381,
-          "url": "https://huggingface.co/AI4Protein/ProSST-NO_R2P",
-          "source": "https://huggingface.co/api/models/AI4Protein/ProSST-NO_R2P?expand=downloadsAllTime&expand=downloads&expand=likes",
-          "likes": 0
-        },
-        {
-          "id": "AI4Protein/ProSST-NO_R2S",
-          "kind": "model",
-          "asOf": "2026-12-30",
-          "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 375,
-          "url": "https://huggingface.co/AI4Protein/ProSST-NO_R2S",
-          "source": "https://huggingface.co/api/models/AI4Protein/ProSST-NO_R2S?expand=downloadsAllTime&expand=downloads&expand=likes",
-          "likes": 0
-        },
-        {
-          "id": "AI4Protein/ProSST-NO_S2R",
-          "kind": "model",
-          "asOf": "2026-12-30",
-          "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 379,
-          "url": "https://huggingface.co/AI4Protein/ProSST-NO_S2R",
-          "source": "https://huggingface.co/api/models/AI4Protein/ProSST-NO_S2R?expand=downloadsAllTime&expand=downloads&expand=likes",
-          "likes": 0
-        },
-        {
-          "id": "AI4Protein/ProSSTX-2048",
-          "kind": "model",
-          "asOf": "2026-12-30",
-          "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 152,
-          "url": "https://huggingface.co/AI4Protein/ProSSTX-2048",
-          "source": "https://huggingface.co/api/models/AI4Protein/ProSSTX-2048?expand=downloadsAllTime&expand=downloads&expand=likes",
-          "likes": 0
-        },
-        {
-          "id": "AI4Protein/ProSSTX-2048-1",
-          "kind": "model",
-          "asOf": "2026-12-30",
-          "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 125,
-          "url": "https://huggingface.co/AI4Protein/ProSSTX-2048-1",
-          "source": "https://huggingface.co/api/models/AI4Protein/ProSSTX-2048-1?expand=downloadsAllTime&expand=downloads&expand=likes",
-          "likes": 0
-        },
-        {
-          "id": "AI4Protein/ProSSTX-2048-2",
-          "kind": "model",
-          "asOf": "2026-12-30",
-          "listing": "https://huggingface.co/api/models?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 400,
-          "url": "https://huggingface.co/AI4Protein/ProSSTX-2048-2",
-          "source": "https://huggingface.co/api/models/AI4Protein/ProSSTX-2048-2?expand=downloadsAllTime&expand=downloads&expand=likes",
-          "likes": 1
         }
       ],
-      "projectOnlyCount": 8
+      "projectOnlyCount": 0
     },
     "datasets": {
       "count": 175,
       "downloadsAllTime": 189138,
       "extraSource": "https://github.com/tyang816/tyang816/blob/main/extra_hf_datasets.txt",
       "ownedCount": 10,
-      "extraCount": 85,
+      "extraCount": 165,
       "unresolved": [],
       "items": [
         {
@@ -1369,6 +1368,16 @@
           "likes": 1
         },
         {
+          "id": "AI4Protein/DeepLocBinary_PDB",
+          "kind": "dataset",
+          "asOf": "2026-12-30",
+          "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
+          "downloadsAllTime": 794,
+          "url": "https://huggingface.co/datasets/AI4Protein/DeepLocBinary_PDB",
+          "source": "https://huggingface.co/api/datasets/AI4Protein/DeepLocBinary_PDB?expand=downloadsAllTime&expand=downloads&expand=likes",
+          "likes": 0
+        },
+        {
           "id": "AI4Protein/DLKcat",
           "kind": "dataset",
           "asOf": "2026-12-30",
@@ -1419,6 +1428,26 @@
           "likes": 0
         },
         {
+          "id": "AI4Protein/VenusVaccine_BacteriaBinary_AlphaFold2",
+          "kind": "dataset",
+          "asOf": "2026-12-30",
+          "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
+          "downloadsAllTime": 243,
+          "url": "https://huggingface.co/datasets/AI4Protein/VenusVaccine_BacteriaBinary_AlphaFold2",
+          "source": "https://huggingface.co/api/datasets/AI4Protein/VenusVaccine_BacteriaBinary_AlphaFold2?expand=downloadsAllTime&expand=downloads&expand=likes",
+          "likes": 0
+        },
+        {
+          "id": "AI4Protein/VenusVaccine_BacteriaBinary_ESMFold",
+          "kind": "dataset",
+          "asOf": "2026-12-30",
+          "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
+          "downloadsAllTime": 251,
+          "url": "https://huggingface.co/datasets/AI4Protein/VenusVaccine_BacteriaBinary_ESMFold",
+          "source": "https://huggingface.co/api/datasets/AI4Protein/VenusVaccine_BacteriaBinary_ESMFold?expand=downloadsAllTime&expand=downloads&expand=likes",
+          "likes": 0
+        },
+        {
           "id": "AI4Protein/VenusVaccine_TumorBinary",
           "kind": "dataset",
           "asOf": "2026-12-30",
@@ -1429,6 +1458,26 @@
           "likes": 0
         },
         {
+          "id": "AI4Protein/VenusVaccine_TumorBinary_AlphaFold2",
+          "kind": "dataset",
+          "asOf": "2026-12-30",
+          "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
+          "downloadsAllTime": 258,
+          "url": "https://huggingface.co/datasets/AI4Protein/VenusVaccine_TumorBinary_AlphaFold2",
+          "source": "https://huggingface.co/api/datasets/AI4Protein/VenusVaccine_TumorBinary_AlphaFold2?expand=downloadsAllTime&expand=downloads&expand=likes",
+          "likes": 0
+        },
+        {
+          "id": "AI4Protein/VenusVaccine_TumorBinary_ESMFold",
+          "kind": "dataset",
+          "asOf": "2026-12-30",
+          "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
+          "downloadsAllTime": 318,
+          "url": "https://huggingface.co/datasets/AI4Protein/VenusVaccine_TumorBinary_ESMFold",
+          "source": "https://huggingface.co/api/datasets/AI4Protein/VenusVaccine_TumorBinary_ESMFold?expand=downloadsAllTime&expand=downloads&expand=likes",
+          "likes": 0
+        },
+        {
           "id": "AI4Protein/VenusVaccine_VirusBinary",
           "kind": "dataset",
           "asOf": "2026-12-30",
@@ -1436,6 +1485,66 @@
           "downloadsAllTime": 437,
           "url": "https://huggingface.co/datasets/AI4Protein/VenusVaccine_VirusBinary",
           "source": "https://huggingface.co/api/datasets/AI4Protein/VenusVaccine_VirusBinary?expand=downloadsAllTime&expand=downloads&expand=likes",
+          "likes": 0
+        },
+        {
+          "id": "AI4Protein/VenusVaccine_VirusBinary_AlphaFold2",
+          "kind": "dataset",
+          "asOf": "2026-12-30",
+          "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
+          "downloadsAllTime": 270,
+          "url": "https://huggingface.co/datasets/AI4Protein/VenusVaccine_VirusBinary_AlphaFold2",
+          "source": "https://huggingface.co/api/datasets/AI4Protein/VenusVaccine_VirusBinary_AlphaFold2?expand=downloadsAllTime&expand=downloads&expand=likes",
+          "likes": 0
+        },
+        {
+          "id": "AI4Protein/VenusVaccine_VirusBinary_ESMFold",
+          "kind": "dataset",
+          "asOf": "2026-12-30",
+          "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
+          "downloadsAllTime": 351,
+          "url": "https://huggingface.co/datasets/AI4Protein/VenusVaccine_VirusBinary_ESMFold",
+          "source": "https://huggingface.co/api/datasets/AI4Protein/VenusVaccine_VirusBinary_ESMFold?expand=downloadsAllTime&expand=downloads&expand=likes",
+          "likes": 0
+        },
+        {
+          "id": "AI4Protein/VenusX_Act_AlphaFold2_PDB",
+          "kind": "dataset",
+          "asOf": "2026-12-30",
+          "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
+          "downloadsAllTime": 329,
+          "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Act_AlphaFold2_PDB",
+          "source": "https://huggingface.co/api/datasets/AI4Protein/VenusX_Act_AlphaFold2_PDB?expand=downloadsAllTime&expand=downloads&expand=likes",
+          "likes": 0
+        },
+        {
+          "id": "AI4Protein/VenusX_BindI_AlphaFold2_PDB",
+          "kind": "dataset",
+          "asOf": "2026-12-30",
+          "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
+          "downloadsAllTime": 245,
+          "url": "https://huggingface.co/datasets/AI4Protein/VenusX_BindI_AlphaFold2_PDB",
+          "source": "https://huggingface.co/api/datasets/AI4Protein/VenusX_BindI_AlphaFold2_PDB?expand=downloadsAllTime&expand=downloads&expand=likes",
+          "likes": 0
+        },
+        {
+          "id": "AI4Protein/VenusX_Dom_AlphaFold2_PDB",
+          "kind": "dataset",
+          "asOf": "2026-12-30",
+          "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
+          "downloadsAllTime": 283,
+          "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Dom_AlphaFold2_PDB",
+          "source": "https://huggingface.co/api/datasets/AI4Protein/VenusX_Dom_AlphaFold2_PDB?expand=downloadsAllTime&expand=downloads&expand=likes",
+          "likes": 0
+        },
+        {
+          "id": "AI4Protein/VenusX_Evo_AlphaFold2_PDB",
+          "kind": "dataset",
+          "asOf": "2026-12-30",
+          "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
+          "downloadsAllTime": 191,
+          "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Evo_AlphaFold2_PDB",
+          "source": "https://huggingface.co/api/datasets/AI4Protein/VenusX_Evo_AlphaFold2_PDB?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
         },
         {
@@ -1586,6 +1695,16 @@
           "downloadsAllTime": 352,
           "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Frag_Motif_MF90",
           "source": "https://huggingface.co/api/datasets/AI4Protein/VenusX_Frag_Motif_MF90?expand=downloadsAllTime&expand=downloads&expand=likes",
+          "likes": 0
+        },
+        {
+          "id": "AI4Protein/VenusX_Motif_AlphaFold2_PDB",
+          "kind": "dataset",
+          "asOf": "2026-12-30",
+          "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
+          "downloadsAllTime": 284,
+          "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Motif_AlphaFold2_PDB",
+          "source": "https://huggingface.co/api/datasets/AI4Protein/VenusX_Motif_AlphaFold2_PDB?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
         },
         {
@@ -2047,129 +2166,9 @@
           "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Res_Motif_X",
           "source": "https://huggingface.co/api/datasets/AI4Protein/VenusX_Res_Motif_X?expand=downloadsAllTime&expand=downloads&expand=likes",
           "likes": 0
-        },
-        {
-          "id": "AI4Protein/VenusX_Act_AlphaFold2_PDB",
-          "kind": "dataset",
-          "asOf": "2026-12-30",
-          "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 329,
-          "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Act_AlphaFold2_PDB",
-          "source": "https://huggingface.co/api/datasets/AI4Protein/VenusX_Act_AlphaFold2_PDB?expand=downloadsAllTime&expand=downloads&expand=likes",
-          "likes": 0
-        },
-        {
-          "id": "AI4Protein/VenusX_BindI_AlphaFold2_PDB",
-          "kind": "dataset",
-          "asOf": "2026-12-30",
-          "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 245,
-          "url": "https://huggingface.co/datasets/AI4Protein/VenusX_BindI_AlphaFold2_PDB",
-          "source": "https://huggingface.co/api/datasets/AI4Protein/VenusX_BindI_AlphaFold2_PDB?expand=downloadsAllTime&expand=downloads&expand=likes",
-          "likes": 0
-        },
-        {
-          "id": "AI4Protein/VenusX_Motif_AlphaFold2_PDB",
-          "kind": "dataset",
-          "asOf": "2026-12-30",
-          "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 284,
-          "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Motif_AlphaFold2_PDB",
-          "source": "https://huggingface.co/api/datasets/AI4Protein/VenusX_Motif_AlphaFold2_PDB?expand=downloadsAllTime&expand=downloads&expand=likes",
-          "likes": 0
-        },
-        {
-          "id": "AI4Protein/VenusX_Evo_AlphaFold2_PDB",
-          "kind": "dataset",
-          "asOf": "2026-12-30",
-          "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 191,
-          "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Evo_AlphaFold2_PDB",
-          "source": "https://huggingface.co/api/datasets/AI4Protein/VenusX_Evo_AlphaFold2_PDB?expand=downloadsAllTime&expand=downloads&expand=likes",
-          "likes": 0
-        },
-        {
-          "id": "AI4Protein/VenusX_Dom_AlphaFold2_PDB",
-          "kind": "dataset",
-          "asOf": "2026-12-30",
-          "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 283,
-          "url": "https://huggingface.co/datasets/AI4Protein/VenusX_Dom_AlphaFold2_PDB",
-          "source": "https://huggingface.co/api/datasets/AI4Protein/VenusX_Dom_AlphaFold2_PDB?expand=downloadsAllTime&expand=downloads&expand=likes",
-          "likes": 0
-        },
-        {
-          "id": "AI4Protein/DeepLocBinary_PDB",
-          "kind": "dataset",
-          "asOf": "2026-12-30",
-          "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 794,
-          "url": "https://huggingface.co/datasets/AI4Protein/DeepLocBinary_PDB",
-          "source": "https://huggingface.co/api/datasets/AI4Protein/DeepLocBinary_PDB?expand=downloadsAllTime&expand=downloads&expand=likes",
-          "likes": 0
-        },
-        {
-          "id": "AI4Protein/VenusVaccine_BacteriaBinary_AlphaFold2",
-          "kind": "dataset",
-          "asOf": "2026-12-30",
-          "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 243,
-          "url": "https://huggingface.co/datasets/AI4Protein/VenusVaccine_BacteriaBinary_AlphaFold2",
-          "source": "https://huggingface.co/api/datasets/AI4Protein/VenusVaccine_BacteriaBinary_AlphaFold2?expand=downloadsAllTime&expand=downloads&expand=likes",
-          "likes": 0
-        },
-        {
-          "id": "AI4Protein/VenusVaccine_BacteriaBinary_ESMFold",
-          "kind": "dataset",
-          "asOf": "2026-12-30",
-          "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 251,
-          "url": "https://huggingface.co/datasets/AI4Protein/VenusVaccine_BacteriaBinary_ESMFold",
-          "source": "https://huggingface.co/api/datasets/AI4Protein/VenusVaccine_BacteriaBinary_ESMFold?expand=downloadsAllTime&expand=downloads&expand=likes",
-          "likes": 0
-        },
-        {
-          "id": "AI4Protein/VenusVaccine_TumorBinary_AlphaFold2",
-          "kind": "dataset",
-          "asOf": "2026-12-30",
-          "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 258,
-          "url": "https://huggingface.co/datasets/AI4Protein/VenusVaccine_TumorBinary_AlphaFold2",
-          "source": "https://huggingface.co/api/datasets/AI4Protein/VenusVaccine_TumorBinary_AlphaFold2?expand=downloadsAllTime&expand=downloads&expand=likes",
-          "likes": 0
-        },
-        {
-          "id": "AI4Protein/VenusVaccine_TumorBinary_ESMFold",
-          "kind": "dataset",
-          "asOf": "2026-12-30",
-          "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 318,
-          "url": "https://huggingface.co/datasets/AI4Protein/VenusVaccine_TumorBinary_ESMFold",
-          "source": "https://huggingface.co/api/datasets/AI4Protein/VenusVaccine_TumorBinary_ESMFold?expand=downloadsAllTime&expand=downloads&expand=likes",
-          "likes": 0
-        },
-        {
-          "id": "AI4Protein/VenusVaccine_VirusBinary_AlphaFold2",
-          "kind": "dataset",
-          "asOf": "2026-12-30",
-          "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 270,
-          "url": "https://huggingface.co/datasets/AI4Protein/VenusVaccine_VirusBinary_AlphaFold2",
-          "source": "https://huggingface.co/api/datasets/AI4Protein/VenusVaccine_VirusBinary_AlphaFold2?expand=downloadsAllTime&expand=downloads&expand=likes",
-          "likes": 0
-        },
-        {
-          "id": "AI4Protein/VenusVaccine_VirusBinary_ESMFold",
-          "kind": "dataset",
-          "asOf": "2026-12-30",
-          "listing": "https://huggingface.co/api/datasets?author=AI4Protein&expand=downloadsAllTime&expand=downloads&expand=likes",
-          "downloadsAllTime": 351,
-          "url": "https://huggingface.co/datasets/AI4Protein/VenusVaccine_VirusBinary_ESMFold",
-          "source": "https://huggingface.co/api/datasets/AI4Protein/VenusVaccine_VirusBinary_ESMFold?expand=downloadsAllTime&expand=downloads&expand=likes",
-          "likes": 0
         }
       ],
-      "projectOnlyCount": 80
+      "projectOnlyCount": 0
     }
   },
   "projects": {
