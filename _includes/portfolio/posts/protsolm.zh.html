@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=23"><script defer src="/portfolio/reader/reader12.js?v=23"></script><script defer src="/portfolio/reader/assets/js/project-tabs.js"></script>{% include portfolio/style.html reader=true %}
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=24"><script defer src="/portfolio/reader/reader12.js?v=23"></script><script defer src="/portfolio/reader/assets/js/project-tabs.js"></script>{% include portfolio/style.html reader=true %}
 </head>
 <body class="reading12 prose12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=3">博客</a>
@@ -79,6 +79,7 @@
 <section class="project-section">
 <h2 id="limits">模型把预测结构用在了哪里？</h2>
 <p>第一路信息来自序列。ESM2 把每个残基放回整条链的上下文里理解。第二路信息来自空间结构，折叠后靠在一起的残基可以在图上交换信息。这部分使用了预训练的 <a href="/zh/blogs/protssn/">ProtSSN</a> 编码器。两套数据所用的预测结构也随<a href="https://huggingface.co/datasets/tyang816/ProtSolM_ESMFold_PDB">数据集</a>公开了。</p>
+<figure class="paperOriginal" id="architecture"><div class="originalGrid"><a href="/portfolio/reader/figures/protsolm-architecture.webp" class="seeOriginal" target="_blank" rel="noopener" aria-label="放大查看 · 图 1 · 上方分支在每个残基上融合序列和结构信息，下方分支描述整条蛋白质的性质。两路信息在右侧汇合，一起用于分类。"><img src="/portfolio/reader/figures/protsolm-architecture.webp" alt="上方分支在每个残基上融合序列和结构信息，下方分支描述整条蛋白质的性质。两路信息在右侧汇合，一起用于分类。" width="3878" height="1414" loading="lazy" decoding="async"><span aria-hidden="true">⤢ 放大查看</span></a></div><figcaption><strong>图 1</strong> 上方分支在每个残基上融合序列和结构信息，下方分支描述整条蛋白质的性质。两路信息在右侧汇合，一起用于分类。<a class="figureCredit" target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2406.19744v1#page=2">arXiv v1 ↗</a></figcaption></figure>
 <p>结构置信度在模型里出现了两次。对单个残基来说，来自 ESMFold 的置信度影响了结构表示叠加到序列表示上的分量。到了整条蛋白质的尺度，平均置信度又成了四十二个描述量之一，和表面暴露程度、氢键等统计量放到一起。即使一个蛋白质的折叠形状预测得很可靠，模型也完全可能猜错它的溶解度。坐标的可信程度与最后标签的可信程度需要分开看。</p>
 <p>把一串残基表示汇总成整条蛋白的表示时，还有一个选择。直接平均，每个位置就占同样的分量。用注意力汇总，模型可以让一些位置占更大的分量。<a href="https://arxiv.org/pdf/2406.19744#page=7">表六</a>里，把注意力换成平均，准确率从 0.794 降到 0.779。单独拿掉置信度加权，或者单独拿掉描述量这一支，都降到 0.791。三项一起拿掉，还剩 0.773。</p>
 <p><a href="https://arxiv.org/pdf/2406.19744#page=9">附录</a>还提醒我们，光看验证曲线选模型，容易产生误判。验证集上表现最好的语言模型是一个 ProtT5 版本，到了两套测试集上，它和其他语言模型的距离就很近了。在论文所用的硬件上，这个版本的微调耗时接近 125 小时，ProtSolM k20 则是 27 小时 28 分钟。这里比较的是微调耗时，事先计算预测结构所花的时间还得另外考虑。</p>

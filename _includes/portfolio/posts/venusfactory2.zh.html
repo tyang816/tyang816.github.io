@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusrem-harness/style.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/venus-study.css"><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=23"><script defer src="/portfolio/reader/reader12.js?v=23"></script><script defer src="/portfolio/reader/assets/js/venus-study.js"></script>{% include portfolio/style.html reader=true %}
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusrem-harness/style.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/venus-study.css"><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=24"><script defer src="/portfolio/reader/reader12.js?v=23"></script><script defer src="/portfolio/reader/assets/js/venus-study.js"></script>{% include portfolio/style.html reader=true %}
 </head>
 <body class="reading12 board12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=2">博客</a>
@@ -91,6 +91,7 @@
 <section class="post-section" id="tools">
   <h2>题目里的“自我进化”，到底变了什么？</h2>
   <p>在 <a href="/zh/blogs/venusfactory/">第一版 VenusFactory</a> 里，研究者知道要做什么分析，再去选相应的工具。第二版遇到的问题往往更早一步。研究者描述了想弄清的事，现有工具能回答的却只是其中一部分。剩下的怎么办？</p>
+<figure class="paperOriginal" id="architecture"><div class="originalGrid"><a href="/portfolio/reader/figures/venusfactory2-architecture.webp" class="seeOriginal" target="_blank" rel="noopener" aria-label="放大查看 · 图 1a–c · VenusFactory 2 的交互方式、研究角色和从执行回到研究计划的反馈路径。"><img src="/portfolio/reader/figures/venusfactory2-architecture.webp" alt="VenusFactory 2 的交互方式、研究角色和从执行回到研究计划的反馈路径。" width="2337" height="1156" loading="lazy" decoding="async"><span aria-hidden="true">⤢ 放大查看</span></a></div><figcaption><strong>图 1a–c</strong> b 图列出了分工。再沿 c 图底部的虚线往回看，执行中发现的问题可以送回研究阶段，让团队重新考虑原先的计划。<a class="figureCredit" target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2603.27303v1#page=2">arXiv v1 ↗</a></figcaption></figure>
   <p>论文里有个很直观的例子。系统收到一项致敏性预测需求，检查工具库时发现缺了这个功能。机器学习智能体为此写了程序，把得到的预测模型封装成可重复调用的工具。下一个人再问同类问题，工具库里就多了一个选项。这是标题里 <em>self-evolving</em> 的具体含义。负责对话的语言模型本身没有因此更新权重。</p>
   <p>另外三个角色也各有分工。负责项目的智能体要找研究者问清楚限制条件，计算生物学智能体要核对现有工具能回答哪些问题。最后，负责审阅的智能体拿着运行日志和结果，一项项检查报告里的说法。对我来说，最值得保留的是这份记录。有了它，读者能查到报告里的一句话究竟来自哪一次计算。</p>
   <p>读到<a href="https://arxiv.org/pdf/2603.27303v1#page=48">补充表 C10</a>时，有个很小的例子让我印象特别深。用户问一个蛋白质上某个位置的情况，问题里写的残基身份和原始记录对不上。几份回答都读起来头头是道，却悄悄接受了提问中的前提。VenusFactory2 指出了这处矛盾。读者只要回到原始记录就能检查这一点，用不着先相信任何一个模型对生物学机制的解释。</p>

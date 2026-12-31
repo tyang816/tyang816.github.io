@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=23"><script defer src="/portfolio/reader/reader12.js?v=23"></script><script defer src="/portfolio/reader/assets/js/project-tabs.js"></script>{% include portfolio/style.html reader=true %}
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=24"><script defer src="/portfolio/reader/reader12.js?v=23"></script><script defer src="/portfolio/reader/assets/js/project-tabs.js"></script>{% include portfolio/style.html reader=true %}
 </head>
 <body class="reading12 prose12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=4">博客</a>
@@ -68,6 +68,7 @@
 <h2 id="part-3">两百万条指令里，医疗问答占多少</h2>
 <p>做这项工作时，我们其实处理了两种中文之间的距离。第一种横跨年代。继续预训练的材料有一千多部书，既有古代医籍，也有近现代的手册。论文修订稿交代了把文言文转换为现代汉语、再修订不通顺译文的过程。一个古词有几种可能的解释，译者选了其中一种，模型读到的就成了一句看起来毫无歧义的现代汉语。这个选择会跟着文本一起进入训练。</p>
 <p>另一种距离在书和对话之间。读一段论述时，顺着上下文再讲一个例子很自然。面对一位只交代了半件事的提问者，一句追问可能更合适。我们从百川七十亿参数的底座出发，先继续学习领域文本，再用带有明确请求和回答的指令做全参数微调。两个阶段让模型接触到的语言用途不同。</p>
+<figure class="paperOriginal" id="architecture"><div class="originalGrid"><a href="/portfolio/reader/figures/medchatzh-architecture.png" class="seeOriginal" target="_blank" rel="noopener" aria-label="放大查看 · 图 1 · 左图把书籍上的继续预训练与对话上的微调分开。奖励模型先筛选对话，筛过的样本才交给右图所示的语言模型。"><img src="/portfolio/reader/figures/medchatzh-architecture.png" alt="左图把书籍上的继续预训练与对话上的微调分开。奖励模型先筛选对话，筛过的样本才交给右图所示的语言模型。" width="4000" height="2250" loading="lazy" decoding="async"><span aria-hidden="true">⤢ 放大查看</span></a></div><figcaption><strong>图 1</strong> 左图把书籍上的继续预训练与对话上的微调分开。奖励模型先筛选对话，筛过的样本才交给右图所示的语言模型。<a class="figureCredit" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/j.compbiomed.2024.108290">MedChatZH · 作者稿 ↗</a></figcaption></figure>
 <p>把数据清单里的两个数相加，763,629 条医疗指令和 1,305,194 条通用指令合起来是 2,068,823 条。按条数算，医疗部分约占百分之三十七。有时读者看到了开源的七十多万条医疗对话，又在论文里看到约两百万的混合数据，容易顺手把两者相加。这样会把同一批医疗对话算两遍。通用指令承担了大量练习组织回答、遵循要求的工作。不同样本的长短也有差异，条数比例还不能直接换算为训练时读过的文字比例。</p>
 
 <h2 id="part-4">谁来决定什么算一条好回答</h2>

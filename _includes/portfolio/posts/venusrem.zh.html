@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusrem-harness/style.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/venus-study.css"><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=23"><script defer src="/portfolio/reader/reader12.js?v=23"></script><script defer src="/portfolio/reader/assets/js/venus-study.js"></script>{% include portfolio/style.html reader=true %}
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusrem-harness/style.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/venus-study.css"><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=24"><script defer src="/portfolio/reader/reader12.js?v=23"></script><script defer src="/portfolio/reader/assets/js/venus-study.js"></script>{% include portfolio/style.html reader=true %}
 </head>
 <body class="reading12 board12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=2">博客</a>
@@ -11,6 +11,7 @@
       <a href="#ranking">排名</a>
       
       <a href="#retrieval">检索</a>
+      <a href="#architecture">模型架构</a>
       
       <a href="#limits">证据边界</a>
       
@@ -112,8 +113,9 @@
   <h2>检索到底补了什么？</h2>
   <p>想象两个在结构里看起来很相似的位置。只看附近的形状，它们没什么分别。再去看同一家族已有的序列，一个位置在不同成员中几乎没变过，另一个位置却出现过好几种氨基酸。后一份信息来自这个家族的历史。</p>
   <p>ProSST 在预训练中学过序列和结构的关系。VenusREM 还会在预测时查阅当前蛋白质的同源序列比对。这也解释了为什么我们称它为零样本预测。家族序列提供了额外信息，但模型没有拿目标实验的活性标签来微调。</p>
-  <p>要单独看检索的影响，<a href="https://academic.oup.com/bioinformatics/article/41/Supplement_1/i401/8199374">图 2b</a> 比总榜更合适。作者在随机抽出的 10% 验证子集上比较了不同的检索设置。几条曲线中有相当一段靠得很近。表 1 里的 0.011 是两套系统在完整基准上的差距，两张图回答的问题不同。</p>
-  <p>看图一时，可以把两路信息理解成两种不同的记忆。第一种保存在预训练模型的参数里，汇集了许多蛋白家族里反复出现的规律。第二种是针对刚刚拿到的这条蛋白质临时整理出来的。把一批亲缘相关的序列对应起来，看看同一个位置上各种残基分别出现过多少次。即使模型的每个参数都原封不动，数据库扩充以后，第二种记忆也可能改变。</p>
+<figure class="paperOriginal" id="architecture"><div class="originalGrid"><a href="/portfolio/reader/figures/venusrem-architecture.webp" class="seeOriginal" target="_blank" rel="noopener" aria-label="放大查看 · 图 1 · VenusREM 模型架构。序列和结构通过注意力层得到一组分数，另一组来自同源序列比对，两组分数在右侧合并。"><img src="/portfolio/reader/figures/venusrem-architecture.webp" alt="VenusREM 模型架构。序列和结构通过注意力层得到一组分数，另一组来自同源序列比对，两组分数在右侧合并。" width="2396" height="1322" loading="lazy" decoding="async"><span aria-hidden="true">⤢ 放大查看</span></a></div><figcaption><strong>图 1</strong> 从 a 图右侧的加号沿两条箭头往回看。上面的分数来自序列和结构，下面的分数来自同源序列中各种氨基酸在这个位置出现的频率。<a class="figureCredit" target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12261477/#btaf189-F1">Bioinformatics 2025 ↗</a></figcaption></figure>
+  <p>看图 1 时，可以把两路信息理解成两种不同的记忆。第一种保存在预训练模型的参数里，汇集了许多蛋白家族里反复出现的规律。第二种是针对刚刚拿到的这条蛋白质临时整理出来的。把一批亲缘相关的序列对应起来，看看同一个位置上各种残基分别出现过多少次。即使模型的每个参数都原封不动，数据库扩充以后，第二种记忆也可能改变。</p>
+  <p>要单独看检索的影响，<a href="https://academic.oup.com/bioinformatics/article/41/Supplement_1/i401/8199374"><a href="#paper-figure">图 2b</a></a> 比总榜更合适。作者在随机抽出的 10% 验证子集上比较了不同的检索设置。几条曲线中有相当一段靠得很近。表 1 里的 0.011 是两套系统在完整基准上的差距，两张图回答的问题不同。</p>
   <p>这就给比较不同论文的读者多留了一件需要核对的事。两项研究写着同一个冻结模型的名字，实际查阅的亲缘序列却可能来自不同的集合。甚至单看比对里有多少条序列，也很难知道信息究竟有多丰富。一千条几乎一模一样的记录，和分散在家族不同分支上的一千条记录，对同一个位置能提供的独立线索相差很大。</p>
   <p>还有一个更根本的限制。自然界里保留下来的亲缘序列经历过多种选择压力，我们在一次实验里测量的性质，可能只占这段演化历史中很小的一部分。模型可以很准确地抓住一个家族共有的限制，却未必擅长判断偏离这些限制时某一个读数会怎么变。这个可能性值得记住，但我们还没有证据把每一次排名反转都归到它头上。</p>
 </section>

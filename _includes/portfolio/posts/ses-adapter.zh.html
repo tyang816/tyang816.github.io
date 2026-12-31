@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=23"><script defer src="/portfolio/reader/reader12.js?v=23"></script><script defer src="/portfolio/reader/assets/js/project-tabs.js"></script>{% include portfolio/style.html reader=true %}
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=24"><script defer src="/portfolio/reader/reader12.js?v=23"></script><script defer src="/portfolio/reader/assets/js/project-tabs.js"></script>{% include portfolio/style.html reader=true %}
 </head>
 <body class="reading12 prose12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=4">博客</a>
@@ -50,10 +50,7 @@
 <section class="project-section"><h2 id="part-1">适配器究竟改动了什么？</h2>
   <p>先想一想，分类器做出预测前，手里还剩下哪些信息。语言模型可以为每个残基给出一个向量。可一旦把这些向量平均成整条蛋白质的描述，每个位置原来各自的地址也就丢了。我们把适配器放在平均之前，此时某个结构特征依然能和序列中的具体位置对应起来。</p>
   <p>结构以两种形式进入模型。Foldseek 用离散的字母描述局部空间相互作用，DSSP 则描述二级结构。于是，同一个残基除了序列向量，又多了两份周围环境的描述。一份对空间上邻近的残基比较敏感，另一份能告诉我们这个位置处在怎样的二级结构中。两份描述可以分别交给模型，也可以同时使用。</p>
-<figure class="project-figure">
-    <img src="/portfolio/reader/ses-adapter.png" alt="SES-Adapter 总览" loading="lazy" decoding="async">
-    <figcaption>SES-Adapter 总览。SES-Adapter 通过跨模态注意力，把序列化的结构词注入蛋白质语言模型，而不必重新设计骨架。</figcaption>
-  </figure>
+<figure class="paperOriginal" id="architecture"><div class="originalGrid"><a href="/portfolio/reader/figures/ses-adapter-architecture.webp" class="seeOriginal" target="_blank" rel="noopener" aria-label="放大查看 · 图 1 · 蛋白质语言模型的参数保持不变。两个注意力模块把 Foldseek 和 DSSP 提供的结构信息融入序列表示。"><img src="/portfolio/reader/figures/ses-adapter-architecture.webp" alt="蛋白质语言模型的参数保持不变。两个注意力模块把 Foldseek 和 DSSP 提供的结构信息融入序列表示。" width="2274" height="791" loading="lazy" decoding="async"><span aria-hidden="true">⤢ 放大查看</span></a></div><figcaption><strong>图 1</strong> 蛋白质语言模型的参数保持不变。两个注意力模块把 Foldseek 和 DSSP 提供的结构信息融入序列表示。<a class="figureCredit" target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2404.14850v1#page=8">arXiv v1 ↗</a></figcaption></figure>
   <p>论文图 1 里，注意力的方向很重要。结构表示负责提供查询，语言模型提供键和值。换成直观的说法，每个位置借助自己的结构描述，决定应该从序列表征里读取哪些信息。两种结构描述同时启用时，第二层注意力接着处理第一层的结果。旋转位置编码让模型在计算注意力时还能考虑两个位置在序列上相隔多远。</p>
   <p>这种分工也限定了适用范围。假如上游模型只能给整条蛋白质输出一个向量，那些需要逐一寻址的位置已经被合并了。如果结构分词器输出的字符串比原序列短，适配器所依赖的一一对应关系也可能丢失。论文结尾讨论的正是这两类兼容性问题。判断一个新编码器能否直接接进来，只核对隐藏向量有多少维还远远不够。</p>
   <p>这里还有几格留白。论文没有在三个基因本体注释任务上跑完参数量达到三十亿的那些基线，原因是训练和等待收敛的成本太高。两套溶解性数据也只有一种结构来源。把九种语言模型与九个数据集简单相乘，再把得到的数字当作完整配对的次数，会把这些空格也算进去。</p>

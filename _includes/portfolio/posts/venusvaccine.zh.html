@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=23"><script defer src="/portfolio/reader/reader12.js?v=23"></script><script defer src="/portfolio/reader/assets/js/project-tabs.js"></script>{% include portfolio/style.html reader=true %}
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=24"><script defer src="/portfolio/reader/reader12.js?v=23"></script><script defer src="/portfolio/reader/assets/js/project-tabs.js"></script>{% include portfolio/style.html reader=true %}
 </head>
 <body class="reading12 prose12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=3">博客</a>
@@ -72,6 +72,7 @@
 <h2 id="part-4">为什么要给同一个蛋白写两份结构描述</h2>
 <p>读一句话，可以标出每个词的语法作用，也可以把属于同一个短语的词圈起来。两份标注都落在同一句话上，却强调了不同的关系。我们也希望模型能从不同尺度理解结构信息。一份表示着眼于比较局部的几何关系，另一份则概括较大范围的结构片段。它们和序列表示一起进入模型。</p>
 <p>图一画出了两路信息相遇的位置。每一路注意力都从结构描述出发，去查询同一组序列特征。这样一来，面对同一份序列信息，两种结构上下文可以赋予它不同的权重。模型还会结合描述理化性质的特征。到了最后，注意力汇聚层才把分散在许多位置的信息合成一份表示，用来和整条记录的标签比较。</p>
+<figure class="paperOriginal" id="architecture"><div class="originalGrid"><a href="/portfolio/reader/figures/venusvaccine-architecture.webp" class="seeOriginal" target="_blank" rel="noopener" aria-label="放大查看 · 图 1 · 中间两个注意力模块分别读取不同尺度的结构信息。底部分支提供整条蛋白质的理化性质。"><img src="/portfolio/reader/figures/venusvaccine-architecture.webp" alt="中间两个注意力模块分别读取不同尺度的结构信息。底部分支提供整条蛋白质的理化性质。" width="5168" height="2054" loading="lazy" decoding="async"><span aria-hidden="true">⤢ 放大查看</span></a></div><figcaption><strong>图 1</strong> 中间两个注意力模块分别读取不同尺度的结构信息。底部分支提供整条蛋白质的理化性质。<a class="figureCredit" target="_blank" rel="noopener noreferrer" href="https://proceedings.iclr.cc/paper_files/paper/2025/file/a9e8e05221b60d4161a26a00a8fd6c78-Paper-Conference.pdf#page=2">ICLR 2025 ↗</a></figcaption></figure>
 <p>这里有一个很容易被漂亮图片遮住的细节。模型学习时拿到的是整条记录的标签，论文后来把颜色画在一个个位置上。深色区域告诉我们模型在汇总时给了哪里较大权重。它与已有标注重叠，说明两种观察之间有值得讨论的联系。要进一步说明某个局部导致了观察到的反应，需要在相应尺度上另找证据。</p>
 
 <h2 id="part-5">六个跨来源的比较</h2>

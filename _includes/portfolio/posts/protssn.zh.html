@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusrem-harness/style.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/venus-study.css"><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=23"><script defer src="/portfolio/reader/reader12.js?v=23"></script><script defer src="/portfolio/reader/assets/js/venus-study.js"></script>{% include portfolio/style.html reader=true %}
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusrem-harness/style.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/venus-study.css"><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=24"><script defer src="/portfolio/reader/reader12.js?v=23"></script><script defer src="/portfolio/reader/assets/js/venus-study.js"></script>{% include portfolio/style.html reader=true %}
 </head>
 <body class="reading12 board12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=3">博客</a>
@@ -9,6 +9,7 @@
 <div class="progress12"><i></i></div><div class="jump12"><nav aria-label="文章目录"><a href="#stability">稳定性</a>
       
       <a href="#geometry">几何</a>
+      <a href="#architecture">模型架构</a>
       
       <a href="#structures">结构来源</a>
       
@@ -77,10 +78,12 @@
   <h2>一个残基有两群邻居</h2>
   <p>把一条氨基酸序列写在纸上，某个位置的左右邻居一目了然。等它折叠起来，原本相隔很远的位置也可能挨到一起。序列中的上下文和空间里的邻居都在描述同一个残基，只是从不同的角度看它。</p>
   <p>我们先用 ESM2 表示序列上下文，再把空间相邻的残基连成图。图网络处理相对几何关系。把整个蛋白质转一个角度，相对位置向量会跟着转，模型对同一个变体的判断应该保持一致。这是等变性在这里的意义。</p>
+<figure class="paperOriginal" id="architecture"><div class="originalGrid"><a href="/portfolio/reader/figures/protssn-architecture.webp" class="seeOriginal" target="_blank" rel="noopener" aria-label="放大查看 · 图 1 · ProtSSN 模型架构。残基带着各自的序列表示进入空间图，通过图网络与相邻节点交换信息。"><img src="/portfolio/reader/figures/protssn-architecture.webp" alt="ProtSSN 模型架构。残基带着各自的序列表示进入空间图，通过图网络与相邻节点交换信息。" width="2212" height="650" loading="lazy" decoding="async"><span aria-hidden="true">⤢ 放大查看</span></a></div><figcaption><strong>图 1</strong> 看中间那颗绿点。上方的序列和下方的图指向同一个残基。ESM2 描述它在序列里的上下文，图上的连线标出了蛋白质折叠后与它相邻的残基。<a class="figureCredit" target="_blank" rel="noopener noreferrer" href="https://elifesciences.org/articles/98033/figures#fig1">eLife ↗</a></figcaption></figure>
   <p>ProtSSN 在给新蛋白质打分时不需要另做多序列比对。模型在预训练时已经从大量序列学到了规律。“不用比对”描述的是预测时需要提供什么信息。</p>
   <p>为什么两类信息都需要？想象同一条链上有两个种类相同的氨基酸。只把种类编码成向量，它们最初拿到的描述完全相同。语言模型读过两侧的序列，已经有机会把它们区分开。再把折叠后的图放进来，另一个区别就出现了。某一段序列折回来时，可能恰好靠近第一个位置，离第二个位置却很远。每多走一步，能传递到这个残基身边的证据都在变化。</p>
   <p>预训练时，模型试着从带有干扰的观察里认回原来的氨基酸。这样一来，大量已经有结构的蛋白质都能给它提供一道知道答案的练习题。可是到了评测环节，我们关心的问题换了，答案来自实验测量。第一种能力能迁移多少，必须拿数据检验。秩相关系数让我们知道顺序能排对多少，却无法据此读出具体变化了几度，或多少个能量单位。</p>
   <p>论文图 3 用较早的 ProteinGym v0 拆开看模型的几个组成部分。我们比较了几何性质不同的图网络，比较了只给残基种类和给语言模型表征的差别，还换过几种尺寸的 ESM2。这组实验里，6.5 亿参数的编码器表现好于 30 亿参数的版本。读箱线图时还要注意，有的箱子收集了其他部件采用不同设置时的多组结果。它告诉我们一批配置大体表现如何，不能把箱子之间的距离直接解释成一次严格配对实验里某个变量的独立贡献。</p>
+<figure class="paperOriginal" id="ablation"><div class="originalGrid"><a href="/portfolio/reader/figures/protssn-ablation.webp" class="seeOriginal" target="_blank" rel="noopener" aria-label="放大查看 · 图 3 · ProtSSN 在 ProteinGym v0 上对几何、残基特征、图网络深度、编码器大小及扰动方式的消融比较。"><img src="/portfolio/reader/figures/protssn-ablation.webp" alt="ProtSSN 在 ProteinGym v0 上对几何、残基特征、图网络深度、编码器大小及扰动方式的消融比较。" width="2461" height="564" loading="lazy" decoding="async"><span aria-hidden="true">⤢ 放大查看</span></a></div><figcaption><strong>图 3</strong> b 图比较只给残基种类和提供 ESM2 表征的结果。d 图中，每个箱子汇总了同一尺寸编码器搭配不同设置的结果，箱子的宽度反映这组结果的分散程度。<a class="figureCredit" target="_blank" rel="noopener noreferrer" href="https://elifesciences.org/articles/98033/figures#fig3">eLife ↗</a></figcaption></figure>
 </section>
 
 <section class="post-section" id="structures">

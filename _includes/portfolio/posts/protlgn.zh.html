@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=23"><script defer src="/portfolio/reader/reader12.js?v=23"></script>{% include portfolio/style.html reader=true %}
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=24"><script defer src="/portfolio/reader/reader12.js?v=23"></script>{% include portfolio/style.html reader=true %}
 </head>
 <body class="reading12 prose12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=4">博客</a>
@@ -22,6 +22,7 @@
 
 <h2 id="part-2">一张小图要记住什么</h2>
 <p>把一条长蛋白序列印在纸上，两个相隔好几页的位置，在链条折叠起来以后可能恰好碰在一起。如果只读纸面上一小段连续的文字，很容易漏掉这种关系。图的好处在于可以在两者之间直接连一条边。ProtLGN 把残基当作节点，用周围的连接关系描述它在折叠结构里的局部环境。把屏幕上的整个蛋白旋转一下，这些有意义的几何关系仍然成立。</p>
+<figure class="paperOriginal" id="architecture"><div class="originalGrid"><a href="/portfolio/reader/figures/protlgn-architecture.webp" class="seeOriginal" target="_blank" rel="noopener" aria-label="放大查看 · 图 1 · 图 b 拆解了图 a 里的蛋白质图。每个节点代表一个残基，每条边记录两个残基在三维空间和序列中的相对位置。"><img src="/portfolio/reader/figures/protlgn-architecture.webp" alt="图 b 拆解了图 a 里的蛋白质图。每个节点代表一个残基，每条边记录两个残基在三维空间和序列中的相对位置。" width="1906" height="1696" loading="lazy" decoding="async"><span aria-hidden="true">⤢ 放大查看</span></a></div><figcaption><strong>图 1</strong> 图 b 拆解了图 a 里的蛋白质图。每个节点代表一个残基，每条边记录两个残基在三维空间和序列中的相对位置。<a class="figureCredit" target="_blank" rel="noopener noreferrer" href="https://www.biorxiv.org/content/10.1101/2023.11.05.565665v1">bioRxiv v1 ↗</a></figcaption></figure>
 <p>模型在训练时要做的事，和替一页破损的手稿补字有些相似。上下文可以把答案缩小到很少的几个词，但其中好几个放进去都读得通。蛋白质版本的这个问题尤其有意思。一条已经观察到的序列在某个位置只写了一个氨基酸，和周围环境相容的选择却可能有好几个。</p>
 <p>这也是方法部分讨论标签平滑的背景。如果把训练目标的全部权重都压在观察到的那一个身份上，其他选项无论适不适合，都要承受同样明确的否定。把目标分布放宽一些，可以给重建序列时的不确定性留一点余地。至于重建时觉得合理的变化，能否在实验里带来研究者关心的读数变化，还要拿另一批证据来检验。</p>
 <p>拿亮度来说，一个局部环境在读过许多折叠结构的模型眼中可能完全正常，分子究竟有多亮，却取决于预训练标签从未直接描述过的细节。因此，读这篇论文时，我会把模型从结构里学到了什么，和它把一种测过的性质迁移到另一个蛋白上有多成功，分成两个问题。</p>

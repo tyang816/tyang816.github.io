@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=23"><script defer src="/portfolio/reader/reader12.js?v=23"></script><script defer src="/portfolio/reader/assets/js/project-tabs.js"></script>{% include portfolio/style.html reader=true %}
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=24"><script defer src="/portfolio/reader/reader12.js?v=23"></script><script defer src="/portfolio/reader/assets/js/project-tabs.js"></script>{% include portfolio/style.html reader=true %}
 </head>
 <body class="reading12 prose12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=4">博客</a>
@@ -51,10 +51,7 @@
 <section class="project-section"><h2 id="part-1">一段蛋白质序列，读到哪里算一个词？</h2>
   <p>想象有一本移除了所有空格的英文书。经常连在一起的几个字母，可能刚好构成一个单词，也可能跨过前一个词的结尾和后一个词的开头。即使还读不懂内容，靠统计规律也能把整本书压短。蛋白质序列面临类似的问题，好在它一开始就有一个自然的计量单位，单个氨基酸。</p>
   <p>我们试了两种扩充词典的办法。字节对编码从很小的词表起步，把经常挨在一起出现的相邻单位合起来。Unigram 从更大的一批候选片段出发，估计每个片段对解释整批数据有多大帮助，再决定保留哪些。同一条序列往往有不止一种切法。一个分词器一眼认出的熟词，交给另一个分词器，可能就被拆成了好几道单独的选择题。</p>
-<figure class="project-figure">
-    <img src="/portfolio/reader/peta.webp" alt="PETA 总览" loading="lazy" decoding="async">
-    <figcaption>PETA 总览。PETA 在对齐的预训练和微调协议下，比较逐残基和子词蛋白质分词器。</figcaption>
-  </figure>
+<figure class="paperOriginal" id="architecture"><div class="originalGrid"><a href="/portfolio/reader/figures/peta-architecture.jpg" class="seeOriginal" target="_blank" rel="noopener" aria-label="放大查看 · 图 2 · 左下角展示了两种汇总序列信息的方式，平均池化和注意力池化。右边的五类任务用来检验这个选择对结果有多大影响。"><img src="/portfolio/reader/figures/peta-architecture.jpg" alt="左下角展示了两种汇总序列信息的方式，平均池化和注意力池化。右边的五类任务用来检验这个选择对结果有多大影响。" width="1772" height="1256" loading="lazy" decoding="async"><span aria-hidden="true">⤢ 放大查看</span></a></div><figcaption><strong>图 2</strong> 左下角展示了两种汇总序列信息的方式，平均池化和注意力池化。右边的五类任务用来检验这个选择对结果有多大影响。<a class="figureCredit" target="_blank" rel="noopener noreferrer" href="https://link.springer.com/article/10.1186/s13321-024-00884-3#Fig2">Journal of Cheminformatics ↗</a></figcaption></figure>
   <p>这件事会产生两次影响。第一次发生在输入端。我们给编码器留了 1,024 个位置，这里数的是词。一个词能容纳多个残基，读长序列时就有机会看到更大一段上下文。第二次发生在预测端。遮住一个长词，相当于同时拿走几个残基的信息，模型还得从更大的候选集合中猜出一个出现频率更低的组合。输入变短了，猜词的难度却可能上升。</p>
   <p>比较时，各组都使用十二层的 RoFormer 架构，预训练语料来自 UniRef90。到了下游任务，我们把预训练编码器的参数固定下来，允许分类头根据标签学习。这样做有一个明确的后果。如果一开始的切词方式遗漏了某些有用的细节，编码器已经不能靠下游标签再把它们补回来。换成全参数微调，模型多了一次适应任务的机会，结果也可能随之改变。</p>
   <p>另一个容易混淆的数字是候选类别的数目。论文里写的 20 只数构成蛋白质的标准氨基酸，软件中的词表还可能包含掩码、填充和序列边界等专用符号。两份记录的数字看起来不同，完全可能仍在使用同一种逐残基切词办法。先确认数的是哪类符号，再比较两个词表的大小，能少走不少弯路。</p>

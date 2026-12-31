@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=23"><script defer src="/portfolio/reader/reader12.js?v=23"></script>{% include portfolio/style.html reader=true %}
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=24"><script defer src="/portfolio/reader/reader12.js?v=23"></script>{% include portfolio/style.html reader=true %}
 </head>
 <body class="reading12 prose12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=2">博客</a>
@@ -15,6 +15,7 @@
 <h2 id="part-2">目前最好的那批答案，能教会模型什么？</h2>
 <p>一种常见思路是先给昂贵的目标函数找个便宜的替身。把一组候选变量交给这个近似模型，它估计真正的模拟器会返回多少分。即使预测得不完全准确，只要大致趋势可靠，仍然有机会帮上忙。问题在于，手上只有少数观察结果，究竟能还原出多少输入变量和分数之间的关系？如果每个任务的关系还各有不同，这道题就更难了。</p>
 <p>MFEA-SSG 把预测的方向调转过来。算法从搜索过程中表现较好的答案里取出一批样本，学习这些答案通常长什么样。模型交出来的是另一组候选变量。它到底好不好，还要由原来的目标函数评估。即使模型没有能力为庞大搜索空间里的每一个位置都报出可靠分数，也有可能提出值得一试的新答案。</p>
+<figure class="paperOriginal" id="architecture"><div class="originalGrid"><a href="/portfolio/reader/figures/mfea-ssg-architecture.webp" class="seeOriginal" target="_blank" rel="noopener" aria-label="放大查看 · 图 1 · 沿底部箭头往左看。学生模型从教师模型学习，再把自己生成的候选解送回搜索过程。"><img src="/portfolio/reader/figures/mfea-ssg-architecture.webp" alt="沿底部箭头往左看。学生模型从教师模型学习，再把自己生成的候选解送回搜索过程。" width="2160" height="848" loading="lazy" decoding="async"><span aria-hidden="true">⤢ 放大查看</span></a></div><figcaption><strong>图 1</strong> 沿底部箭头往左看。学生模型从教师模型学习，再把自己生成的候选解送回搜索过程。<a class="figureCredit" target="_blank" rel="noopener noreferrer" href="https://openrepository.aut.ac.nz/items/0679e5f1-60cb-4b88-976c-4649369ed803">IEEE TEVC · 录用稿 ↗</a></figcaption></figure>
 <p>向最早取得成功的一小批样本学习，也有风险。这些答案可能碰巧都来自搜索起点附近的同一个角落，因此看起来很有共性。生成器如果不断重复这种模式，算法很快就会对一个不够好的答案表现出极大的信心。除了最后的成绩单，我还会想看一看，搜索前后候选的分布究竟发生了怎样的变化。</p>
 <p>论文里有一个反复去噪的扩散模型，另有一个跟着它学习的小模型，分别称为教师和学生。标题里的“单步”指学生模型做一次前向计算就能给出一个候选。外围的优化算法依然要评估候选、更新种群，训练教师和学生也各有各的成本。能很快提出一个答案，只解决了开头那道时间预算题的一部分。</p>
 <h2 id="part-3">表格里挨在一起的两个数字，真的有关系吗？</h2>

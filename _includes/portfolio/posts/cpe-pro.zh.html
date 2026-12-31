@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=23"><script defer src="/portfolio/reader/reader12.js?v=23"></script>{% include portfolio/style.html reader=true %}
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=24"><script defer src="/portfolio/reader/reader12.js?v=23"></script>{% include portfolio/style.html reader=true %}
 </head>
 <body class="reading12 prose12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=2">博客</a>
@@ -19,6 +19,7 @@
 <h2 id="part-3">同一份坐标，为什么要读两遍？</h2>
 <p>一种读法是把结构画成图。图中的每个点代表一个残基，边把空间上靠得近的位置连起来。几何向量感知机 GVP 能同时处理距离这样的标量和方向这样的向量。两个局部环境里，周围几个点离中心一样远，朝向却可以差很多。保留方向，再让相邻节点彼此交换信息，模型就能逐步汇总散布在结构里的细节。</p>
 <p>另一种读法见图 1。Foldseek 用 3Di 字母记录残基和空间邻居之间的几何关系。沿着蛋白质链依次读下来，就得到了一串结构字母。我们让结构序列语言模型 SSLM 在 109,334 份结构上学习根据上下文补全被遮住的字母。回到来源识别任务时，模型把同一个位置的语言表示和图特征放到一起，学习两者各占多少权重。</p>
+<figure class="paperOriginal" id="architecture"><div class="originalGrid"><a href="/portfolio/reader/figures/cpe-pro-architecture.webp" class="seeOriginal" target="_blank" rel="noopener" aria-label="放大查看 · 图 1 · 看图 c 中两条路径交汇的地方。图网络处理空间关系，语言模型读取结构符号序列，两路信息最终进入同一个分类器。"><img src="/portfolio/reader/figures/cpe-pro-architecture.webp" alt="看图 c 中两条路径交汇的地方。图网络处理空间关系，语言模型读取结构符号序列，两路信息最终进入同一个分类器。" width="2160" height="1584" loading="lazy" decoding="async"><span aria-hidden="true">⤢ 放大查看</span></a></div><figcaption><strong>图 1</strong> 看图 c 中两条路径交汇的地方。图网络处理空间关系，语言模型读取结构符号序列，两路信息最终进入同一个分类器。<a class="figureCredit" target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2410.15592v2#page=4">arXiv v2 ↗</a></figcaption></figure>
 <p>把连续的几何关系压成有限的字母，当然要丢掉一些细节。两个稍有不同的局部构象，仍有可能落在同一个字母里。图 3 和对应正文给出的测试集结构序列相似度为 69.60%。再往后翻到图 4 和图 5，SSLM 表示投到二维平面上，能把以螺旋为主和以折叠片为主的两类结构域分得相当清楚。可要分辨同一种折叠的四个版本，恰恰需要寻找这些大类内部的细小差异。</p>
 <h2 id="part-4">单独考得差的模块，组合起来能帮多大忙？</h2>
 <p>表 3 中，CPE-Pro 的二分类和四分类准确率分别是 98.5% 和 97.2%。同样用图网络，配上 33 层的 ESM2，结果是 94.4% 和 91.9%。这组对比让人想知道，语言模型究竟该读哪种字母。我更想先知道图网络自己已经能认出多少，于是翻到<a href="https://arxiv.org/pdf/2410.15592v2#page=15">表 5</a>。</p>

@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=23"><script defer src="/portfolio/reader/reader12.js?v=23"></script>{% include portfolio/style.html reader=true %}
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=24"><script defer src="/portfolio/reader/reader12.js?v=23"></script>{% include portfolio/style.html reader=true %}
 </head>
 <body class="reading12 prose12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/">博客</a>
@@ -15,6 +15,7 @@
 <p>这就是用最终答案训练推理模型时遇到的一个麻烦。常用的 GRPO 会让模型对同一道题答好几次，比较每份回答的表现。一份回答在同组里表现有多好，这个信号会传给回答中的每个位置。可我们想保留的也许是读表方式，想修正的只是后面的某个数字。</p>
 <h2 id="part-2">把回答停在同一个字前面</h2>
 <p>先让模型看原图，把回答写完。现在回放这段文字，停在即将写出某个词的地方。请另一个模型接着往下猜两次。第一次让它看完整的表格，第二次把其中一小块打上马赛克。在篮球题里，第一列的两个数字都看不清了。两次看到的题目和前面已经写下的文字完全一样。</p>
+<figure class="paperOriginal" id="architecture"><div class="originalGrid"><a href="/portfolio/reader/figures/ravec-architecture.webp" class="seeOriginal" target="_blank" rel="noopener" aria-label="放大查看 · 图 1 · 左下角两张图只有框里的内容不同。PVEC 比较模型对下一个词元的预测，CRA 再判断哪些变化值得采纳。"><img src="/portfolio/reader/figures/ravec-architecture.webp" alt="左下角两张图只有框里的内容不同。PVEC 比较模型对下一个词元的预测，CRA 再判断哪些变化值得采纳。" width="2160" height="939" loading="lazy" decoding="async"><span aria-hidden="true">⤢ 放大查看</span></a></div><figcaption><strong>图 1</strong> 左下角两张图只有框里的内容不同。PVEC 比较模型对下一个词元的预测，CRA 再判断哪些变化值得采纳。<a class="figureCredit" target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2611.29142v1#page=4">arXiv v1 ↗</a></figcaption></figure>
 <p>这里负责回放的是训练中模型参数的滑动平均版本。固定前文这一步特别重要。假如让两个模型各写一份解答，一个先算总人数，另一个先列出所有进球数，写到第三行时，两边接下来要填的词当然不同。很难再说其中有多少差异来自那一小块被遮住的图。</p>
 <p>固定前文也限定了结论的范围。看不清表格的模型如果从头作答，可能根本写不到眼前这句话。我们能回答的是，已经写到这里了，再给它看清这一列数字，接下来它倾向于写什么。</p>
 <p>论文图 2 给了另一道回归直线题。看清原图时，模型更倾向于选 C，遮住局部之后更倾向于选 B。两次预测相减，C 和 B 得到一正一负两个信号。只说模型对图很敏感，就丢掉了这个方向信息。至于加强 C、压低 B 能不能让模型学得更好，还需要另外的证据。</p>

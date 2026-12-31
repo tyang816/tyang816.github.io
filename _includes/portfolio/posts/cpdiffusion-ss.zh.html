@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=23"><script defer src="/portfolio/reader/reader12.js?v=23"></script>{% include portfolio/style.html reader=true %}
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=24"><script defer src="/portfolio/reader/reader12.js?v=23"></script>{% include portfolio/style.html reader=true %}
 </head>
 <body class="reading12 prose12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=3">博客</a>
@@ -14,6 +14,7 @@
 <p>如果承认一道题有很多合理答案，评分时却只数有多少个字母和原序列一样，就会亏待那些同样符合题意的答案。我们关心的是同一个模型能否给出好几种不同的答案，同时还遵守输入的结构描述。这里至少牵涉三次比较。跟题目比，才能看出有没有遵守条件。把答案彼此比较，才能看出变化有多大。想说答案新颖，还得交代拿什么旧例子做了参照。</p>
 <h2 id="part-2">一整段螺旋只占一个点</h2>
 <p>图 1 特意标出了一段螺旋。原来的蛋白质里，这一段占了七个氨基酸。到了二级结构图上，它只占一个节点。这个节点还记得自己属于哪类结构，大致位于什么地方，边则记录它和周围其他结构单元的空间关系。这样一来，即使两份结构中螺旋和折叠片的数量完全一样，也可以按排布分开。至于那七个位置分别怎么走，图里已经看不到了。</p>
+<figure class="paperOriginal" id="architecture"><div class="originalGrid"><a href="/portfolio/reader/figures/cpdiffusion-ss-architecture.webp" class="seeOriginal" target="_blank" rel="noopener" aria-label="放大查看 · 图 1 · CPDiffusion-SS 的序列编码器、以二级结构片段为节点的去噪图网络和序列解码器。"><img src="/portfolio/reader/figures/cpdiffusion-ss-architecture.webp" alt="CPDiffusion-SS 的序列编码器、以二级结构片段为节点的去噪图网络和序列解码器。" width="2469" height="784" loading="lazy" decoding="async"><span aria-hidden="true">⤢ 放大查看</span></a></div><figcaption><strong>图 1</strong> 左侧一段色条跨过多个残基，到了中间的图网络，整段二级结构只占一个节点。右边的解码器又回到逐个氨基酸的尺度。<a class="figureCredit" target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2407.07443v1#page=2">arXiv v1 ↗</a></figcaption></figure>
 <p>模型的几部分对应着这两种尺度。语言模型先描述每个残基，再由注意力机制汇总同一结构单元里的信息。扩散模型处理的是挂在这张粗粒度图上的连续向量。解码器把这些表示重新读成一条链。图里有多少个结构单元，和链上最终有多少个氨基酸，可以是两个独立变化的量。这就解释了为什么长度不同的输出还能回答同一道题。</p>
 <p>表 2 第一行有一个很有意思的参照。只用基础解码器时，同一模板下不同输出之间的平均氨基酸一致性只有 6.31%。CPDiffusion-SS 得到 7.08%，按这个标准看，多样性还稍微吃了点亏。可拿它们的二级结构去跟题目比，平均一致性却从 66.28% 升到了 81.57%。让两份答案的字母看起来不一样，基础解码器已经很擅长了。难就难在让它们都还切题。</p>
 <h2 id="part-3">一万份答卷，题目只有五十道</h2>

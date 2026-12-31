@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusrem-harness/style.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/venus-study.css"><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=23"><script defer src="/portfolio/reader/reader12.js?v=23"></script><script defer src="/portfolio/reader/assets/js/venus-study.js"></script>{% include portfolio/style.html reader=true %}
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/blogs/venusrem-harness/style.css"><link rel="stylesheet" href="/portfolio/reader/assets/css/venus-study.css"><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=24"><script defer src="/portfolio/reader/reader12.js?v=23"></script><script defer src="/portfolio/reader/assets/js/venus-study.js"></script>{% include portfolio/style.html reader=true %}
 </head>
 <body class="reading12 board12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=2">博客</a>
@@ -40,6 +40,7 @@
 <section class="post-section" id="evidence">
   <h2>Agent 选出的 30 个候选，实测表现如何？</h2>
   <p>平时做模型评测，别人已经把实验做完了，我们拿着预测结果去对答案。这次顺序倒了过来。实验结果还没出来，VenusRAR 的几个智能体就得先交出一份名单。第一轮 Rank 把六个蛋白质模型的意见汇总成一张排名表。第二轮 Reason 里，三个智能体分别检查模型之间的分歧、结构证据和实验可行性，复核哪些候选值得占用这 30 个名额。</p>
+<figure class="paperOriginal" id="architecture"><div class="originalGrid"><a href="/portfolio/reader/figures/venusrar-architecture.webp" class="seeOriginal" target="_blank" rel="noopener" aria-label="放大查看 · 图 1 · VenusRAR 架构与评估。模型排序和智能体复核分成两步，左下角展示入选候选的实验结果。"><img src="/portfolio/reader/figures/venusrar-architecture.webp" alt="VenusRAR 架构与评估。模型排序和智能体复核分成两步，左下角展示入选候选的实验结果。" width="1964" height="1108" loading="lazy" decoding="async"><span aria-hidden="true">⤢ 放大查看</span></a></div><figcaption><strong>图 1</strong> 顺时针看这张图。b 图的 Rank 汇总多个模型的打分，c 图的 Reason 逐个复核候选。d 图的实验结果只覆盖最后入选的那份名单。<a class="figureCredit" target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2602.00197v2#page=3">arXiv v2 ↗</a></figcaption></figure>
   <p>看 <a href="https://arxiv.org/pdf/2602.00197v2#page=8">论文图 4b</a> 里的虚线。我们把野生型的活性记为 1，30 个候选中有 14 个在虚线上方，16 个在下方。野生型本身是对照，不占这 30 个名额。</p>
   
 

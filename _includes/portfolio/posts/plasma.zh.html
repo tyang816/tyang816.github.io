@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=23"><script defer src="/portfolio/reader/reader12.js?v=23"></script>{% include portfolio/style.html reader=true %}
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=24"><script defer src="/portfolio/reader/reader12.js?v=23"></script>{% include portfolio/style.html reader=true %}
 </head>
 <body class="reading12 prose12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/">博客</a>
@@ -16,6 +16,7 @@
 <h2 id="part-2">看一行不够，还要看同一列挤了多少人</h2>
 <p>设想第一个蛋白质有三个位置，各自在第二个蛋白质中挑一个最像自己的位置。三个位置都挑中了同一个伙伴。也许其中一处匹配真的特别好，也许对面刚好是一个非常常见的螺旋，谁看它都觉得有点眼熟。逐行取最大值，分不清这两种情况。把同一列里其他行的选择也考虑进来，局面就变了。</p>
 <p>论文第 2、3 节把这个问题写成最优传输。预训练模型先给每个残基一份带着周围环境信息的向量表示。把两边的表示逐一比较，可以写出一张代价表，记录每一对位置匹配起来有多勉强。接着用 Sinkhorn 算法交替调整列和行的权重。一个位置吸引了很多潜在伙伴，就需要在它们之间分配权重。等到下一轮调整时，其他位置的相对吸引力也跟着变了。</p>
+<figure class="paperOriginal" id="architecture"><div class="originalGrid"><a href="/portfolio/reader/figures/plasma-architecture.webp" class="seeOriginal" target="_blank" rel="noopener" aria-label="放大查看 · 图 1 · 矩阵里的绿点标出两条链上相互对齐的残基。右边的模块按匹配的可信度给局部相似度加权，得到这对蛋白的总分。"><img src="/portfolio/reader/figures/plasma-architecture.webp" alt="矩阵里的绿点标出两条链上相互对齐的残基。右边的模块按匹配的可信度给局部相似度加权，得到这对蛋白的总分。" width="2160" height="1128" loading="lazy" decoding="async"><span aria-hidden="true">⤢ 放大查看</span></a></div><figcaption><strong>图 1</strong> 矩阵里的绿点标出两条链上相互对齐的残基。右边的模块按匹配的可信度给局部相似度加权，得到这对蛋白的总分。<a class="figureCredit" target="_blank" rel="noopener noreferrer" href="https://proceedings.iclr.cc/paper_files/paper/2026/file/3eafe85662f3d5aa4cd2d12f63eca529-Paper-Conference.pdf#page=2">ICLR 2026 ↗</a></figcaption></figure>
 <p>局部比对还有一个特殊之处。两个蛋白质也许只共享一小块形状，其余部分各长各的。硬要给每个位置都找一个唯一的伙伴，矩阵里就会塞满没有多少意义的对应关系。PLASMA 通过控制权重集中程度并提前结束迭代，让局部强匹配浮现出来。这种软对应允许一个残基同时有几个候选伙伴，零星的亮点也就需要谨慎解释。</p>
 <p>这里有个特别有用的对照叫 PLASMA-PF。它把预训练表示直接用来计算匹配代价，跳过了为当前任务额外训练的那层网络。所谓不用训练，指的是比对模块。之前训练蛋白质表示时学到的知识，依然留在每个残基的向量里。比较两个版本，才能追问额外的标注到底带来了什么。</p>
 <h2 id="part-3">只靠几个亮点，能给整对蛋白质打高分吗</h2>

@@ -169,6 +169,7 @@ def check(root, html_only=False, source=None):
     descriptions = set()
     listed = set()
     links = {}
+    article_figures = {}
     counts = Counter()
     for loc, alternates in entries.items():
         path = urlsplit(loc).path
@@ -250,7 +251,18 @@ def check(root, html_only=False, source=None):
             for img in preview:
                 if not html_only and urlsplit(img).netloc == urlsplit(loc).netloc:
                     local(root, img)
-            for figure in xp('//figure[@id="paper-figure"]'):
+            # A results plot and a model diagram often share a post. Check both
+            # editions against the same set of full-size originals.
+            figures = xp('//figure[contains(concat(" ", normalize-space(@class), " "), " paperOriginal ")]')
+            originals = {f.get('id'): f.xpath('.//img/@src') for f in figures}
+            paired = article_figures.setdefault(match[1], originals)
+            assert all(originals) and originals == paired, (loc, 'Figure mismatch')
+            if match[1] in ('prosst', 'venusrem', 'protssn'):
+                assert {'architecture', 'paper-figure'} <= originals.keys(), (loc, 'Missing architecture or results')
+                assert xp('//div[@class="jump12"]//a[@href="#architecture"]'), loc
+            if match[1] == 'prosst':
+                assert 'structure-tokenization' in originals, loc
+            for figure in figures:
                 images = figure.xpath('.//img')
                 assert images and figure.xpath('./figcaption/a[starts-with(@href,"https://")]'), loc
                 for image in images:

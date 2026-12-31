@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=23"><script defer src="/portfolio/reader/reader12.js?v=23"></script>{% include portfolio/style.html reader=true %}
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=24"><script defer src="/portfolio/reader/reader12.js?v=23"></script>{% include portfolio/style.html reader=true %}
 </head>
 <body class="reading12 prose12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/">博客</a>
@@ -15,6 +15,7 @@
 <p>基因组文件还有件容易忽略的小事。换个方向记录同一段序列，原来标着正链的基因可以变成负链。但两个原本同链的基因，翻过来之后依旧同链。图 1b 把这层关系画进了注意力矩阵。除了每个基因在片段里的位置，模型还会看一对基因是同链还是异链。</p>
 <h2 id="part-2">预训练时，四分之三的基因去了哪里？</h2>
 <p>输入模型前，每个蛋白已经由一个固定参数的 ESM2 编码成了 480 个数。每个基因还带着自己的位置、链方向和片段编号。同一片段上的基因可以直接交换信息，不同片段之间则通过一组全局标记传递信息。这样，模型有机会知道整份基因组大致包含什么，也保留了片段断点处原有的不确定性。</p>
+<figure class="paperOriginal" id="architecture"><div class="originalGrid"><a href="/portfolio/reader/figures/venusgenome-architecture.webp" class="seeOriginal" target="_blank" rel="noopener" aria-label="放大查看 · 图 1 · VenusGenome 的编码器、解码器，以及按组装片段和链方向处理基因关系的注意力层。"><img src="/portfolio/reader/figures/venusgenome-architecture.webp" alt="VenusGenome 的编码器、解码器，以及按组装片段和链方向处理基因关系的注意力层。" width="2161" height="2242" loading="lazy" decoding="async"><span aria-hidden="true">⤢ 放大查看</span></a></div><figcaption><strong>图 1</strong> a 图里一个蓝色方块代表一个基因。b 图左下角沿对角线分开的两块说明，即使输入时把两个组装片段接在一起，模型也不会把交界处的两个基因当作邻居。<a class="figureCredit" target="_blank" rel="noopener noreferrer" href="https://www.biorxiv.org/content/10.64898/2026.10.24.761516v1">bioRxiv v1 ↗</a></figcaption></figure>
 <p>附录 A 里有两组看着很不对称的数字。宏基因组数据组装出的基因组有 167 万多份，高质量分离株的组装结果有 75390 份。若按资料库里的份数想象训练时的情景，分离株大概很少露面。实际抽样时，这部分占到了四成，另外六成由两个宏基因组来源平分。</p>
 <p>预训练时，四分之三的基因从编码器输入里消失。剩下的基因保留原来的位置，中间空了几格仍然看得出来。一个较小的解码器负责把缺失的蛋白特征补回来。等到模型学完，要拿它去做别的评测，全部基因都在场，解码器反倒可以退场了。论文里的 75% 说的是学习阶段。</p>
 <p>至于究竟要补回什么，第 3.2 节有个让我意外的数字。从一千份基因组中跨基因组随机抽蛋白配对，向量的平均余弦相似度竟然有 0.830。许多向量本来就指向相近的方向。减去蛋白向量的总体均值后，这个数降到了 0.012。论文用减过均值的特征做重建目标，减少了靠猜一个公共方向就能拿到的分数。</p>

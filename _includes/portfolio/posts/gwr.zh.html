@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=23"><script defer src="/portfolio/reader/reader12.js?v=23"></script>{% include portfolio/style.html reader=true %}
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=24"><script defer src="/portfolio/reader/reader12.js?v=23"></script>{% include portfolio/style.html reader=true %}
 </head>
 <body class="reading12 prose12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=2">博客</a>
@@ -11,6 +11,7 @@
 <h2 id="part-1">两个残基之间的一条边，到底是什么意思？</h2>
 <p>想象一条蛋白序列上相隔很远的两个残基。语言模型读到其中一个位置时，可能会给另一个位置很高的注意力权重。换到折叠好的蛋白上看，这两个残基可能恰好挨在一起，也可能依然隔着很远。前一种联系告诉我们，模型理解当前位置时参考了哪些上下文。后一种联系告诉我们，这些位置在空间里怎么排列。</p>
 <p>GwR 是 Graph with Residues 的缩写。它把这两种关系分别留在两张图里。本文依据<a href="https://pubmed.ncbi.nlm.nih.gov/40609014/">期刊摘要</a>、<a href="https://github.com/wr1102/GwR">作者公开仓库</a>和六页 <a href="https://doi.org/10.1021/acs.jcim.5c00856.s001">ACS 补充材料</a>展开，范围不包括期刊正文。这篇论文的补充材料恰好保留了最能回答开头问题的一组实验。语言模型和图网络层数都固定下来以后，分别拿掉一张图，看看剩下的模型还能做对多少。</p>
+<figure class="paperOriginal" id="architecture"><div class="originalGrid"><a href="/portfolio/reader/figures/gwr-architecture.png" class="seeOriginal" target="_blank" rel="noopener" aria-label="放大查看 · 模型架构图 · 上路根据语言模型的注意力连接残基，下路按残基在空间里的位置建图。两张图的信息在右侧的预测头汇合。"><img src="/portfolio/reader/figures/gwr-architecture.png" alt="上路根据语言模型的注意力连接残基，下路按残基在空间里的位置建图。两张图的信息在右侧的预测头汇合。" width="1502" height="764" loading="lazy" decoding="async"><span aria-hidden="true">⤢ 放大查看</span></a></div><figcaption><strong>模型架构图</strong> 上路根据语言模型的注意力连接残基，下路按残基在空间里的位置建图。两张图的信息在右侧的预测头汇合。<a class="figureCredit" target="_blank" rel="noopener noreferrer" href="https://github.com/wr1102/GwR/blob/1b4809875e115dea40ab00345445cc08e3a91c81/img/framework.PNG">GwR · GitHub ↗</a></figcaption></figure>
 <p>序列这一侧，层聚合图卷积网络接收蛋白语言模型给出的特征和残基间的关联。这些关联可以随上下文而变化。结构这一侧，几何向量感知机图网络把残基的结构编码和空间关系放在一起。两个分支可以通过同一个残基对齐，又保留了各自对关系的定义。这样一来，注意力权重很高的两个位置，即使在空间里并不相邻，它们之间的联系也有地方可放。</p>
 <p>预训练语言模型已经有机会从大量序列中学到一些折叠规律。这个前提让问题变得更具体了。在语言模型已经提供这些线索的条件下，再单独给一张空间关系图，还能多解释多少原本判错的样本？把完整模型的一条分支去掉，比直接换一个完全不同的预训练模型来比较，更接近这个问题。</p>
 <h2 id="part-2">四个生物学问题，为什么表里有六个成绩？</h2>

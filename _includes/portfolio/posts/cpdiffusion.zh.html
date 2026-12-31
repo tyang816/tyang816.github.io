@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=23"><script defer src="/portfolio/reader/reader12.js?v=23"></script>{% include portfolio/style.html reader=true %}
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=24"><script defer src="/portfolio/reader/reader12.js?v=23"></script>{% include portfolio/style.html reader=true %}
 </head>
 <body class="reading12 prose12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=4">博客</a>
@@ -16,6 +16,7 @@
 <p>现在拿这二十个深蓝色方格，先除以全部二十七格，再除以有蓝色的二十四格，结果分别是 74.1% 和 83.3%。前者回答的是这批拿去做实验的蛋白质里，有多大比例超过了参照。后者先加了一个条件，只看已经测到活性的蛋白质。如果要概括这批实验的结果，我会用前一个数字。换成后一个数字，就相当于看过结果以后，把三格灰色从分母里拿掉了。</p>
 <h2 id="part-2">生成模型交出的答卷有什么不同</h2>
 <p>读常规的预测论文，我们常从一批已经存在的蛋白质出发，看模型给出的分数和实验测量有多一致。CPDiffusion 还要面对另一层检验。交到评测者手里的对象，包含模型新提出的序列。读者自然想问，这些提议和我们原来见过的例子差多少？它们实际表现出来的性质，又有多少符合期待？</p>
+<figure class="paperOriginal" id="architecture"><div class="originalGrid"><a href="/portfolio/reader/figures/cpdiffusion-architecture.webp" class="seeOriginal" target="_blank" rel="noopener" aria-label="放大查看 · 图 1 · CPDiffusion 框架中的前向扩散、反向去噪和结构条件。"><img src="/portfolio/reader/figures/cpdiffusion-architecture.webp" alt="CPDiffusion 框架中的前向扩散、反向去噪和结构条件。" width="2000" height="942" loading="lazy" decoding="async"><span aria-hidden="true">⤢ 放大查看</span></a></div><figcaption><strong>图 1</strong> 先看 b、c 两幅图中方向相反的箭头，它们对应前向扩散和反向去噪。右边 d 图的蓝色栏列出了模型能看到的结构信息。<a class="figureCredit" target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11385924/#Fig1">Cell Discovery 2024 ↗</a></figcaption></figure>
 <p>这两个问题的答案可能相距甚远。序列可以变化很大，预测出来的整体形状却依旧眼熟。反过来，一个看起来很熟悉的形状，也可能藏着性质上的明显差异。图 2 把序列层面和结构层面的相似性分布放在一起，还把最初生成的那批对象和后来进入深入研究的那批对象区分开。看图时，两批对象之间的差别值得保留在视野里。</p>
 <p>即使只关心最后那个百分比，这一步也绕不过去。论文里与 KmAgo 对应的初始提议有一百个，与 PfAgo 对应的有五十个。后面给出实验结果的分别是二十七个和十五个。其余那些没有实测数据的提议，结果仍然未知。把它们全部当成失败，会凭空多出一批观测。反过来，直接把受测样本的成功比例套到未测对象上，也得先说明为什么这两个群体的表现应该相同。</p>
 <h2 id="part-3">第二组十五个样本，用了两个参照</h2>

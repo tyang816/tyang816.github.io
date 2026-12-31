@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include seo.html %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Yang Tan">
 <link rel="icon" href="/favicon.ico">
-<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=23"><script defer src="/portfolio/reader/reader12.js?v=23"></script>{% include portfolio/style.html reader=true %}
+<script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script><link rel="stylesheet" href="/portfolio/reader/reader12.css?v=24"><script defer src="/portfolio/reader/reader12.js?v=23"></script>{% include portfolio/style.html reader=true %}
 </head>
 <body class="reading12 prose12"><a class="skip12" href="#reading">跳到正文</a>
 <header class="topbar readerBar"><div class="readerLine"><a href="/zh/" class="home12"><svg width="28" height="25" aria-hidden="true" viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="var(--blue)" d="M0 0h3v2h2v2h2v2h2V4h2V2h3v3h-2v2h-2v2H8v3H5V8H3V6H1V4H0Z"/><path fill="#21b59c" d="M8 9h5v2H8Z"/></svg>Yang Tan</a><a class="archive12" href="/zh/blogs/?page=3">博客</a>
@@ -14,6 +14,7 @@
 <p>PRIME 的训练资料里，有九千六百万条带着最适生长温度标签的蛋白质序列。这是一个很大的数，也很容易被读错。背后没有九千六百万次独立的蛋白质熔解测量，连彼此独立的生长环境都远没有这么多。同一来源的许多序列共享了一部分信息。判断这么做有没有用，最终得回到更细尺度的独立测量上。</p>
 <h2 id="part-2">让两个量一起变化，和让它们数值相等有什么差别</h2>
 <p>常规的掩码语言模型，会根据序列上下文猜出被遮住的内容。做这道题，需要学会什么样的特征经常一起出现。可一种组合为什么常见，训练数据里通常没有写明原因。共同祖先、进化压力、数据收集的偏好和功能上的约束，都可能在序列里留下痕迹。</p>
+<figure class="paperOriginal" id="architecture"><div class="originalGrid"><a href="/portfolio/reader/figures/prime-architecture.webp" class="seeOriginal" target="_blank" rel="noopener" aria-label="放大查看 · 图 1A–C · PRIME 模型架构。掩码语言建模和最适生长温度预测共用一个 Transformer 编码器。"><img src="/portfolio/reader/figures/prime-architecture.webp" alt="PRIME 模型架构。掩码语言建模和最适生长温度预测共用一个 Transformer 编码器。" width="2151" height="1215" loading="lazy" decoding="async"><span aria-hidden="true">⤢ 放大查看</span></a></div><figcaption><strong>图 1A–C</strong> A 图里的两项预训练任务共用一个编码器。B 图预测温度时走生长温度分支，C 图给突变打分时则读取掩码语言模型的输出。<a class="figureCredit" target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11601203/#F1">Science Advances 2024 ↗</a></figcaption></figure>
 <p>PRIME 加了另一个问题，要求模型从序列里推断来源生物的最适生长温度。图 1 里，这两道题共用一个编码器。论文还引入了一项约束，让两边输出的变化保持相关。这里有个容易忽略的细节。语言模型的分数和温度连单位都不同，两个走势完全一致的量，数值上也可能相差很远。</p>
 <p>举个简单的例子。第一列写一、二、三，第二列写二十、四十、六十。两列的皮尔逊相关系数恰好等于一。如果逐行相减再算平方误差，得到的数字却相当大。补充表 S1 把这两种理解一致性的方式直接放在一起做了对照。读到后面的消融结果，再回头想这个例子，会发现一个损失函数的选择其实对应了一个很具体的问题。</p>
 <h2 id="part-3">论文摘要里的 283 组测量是怎么来的</h2>
