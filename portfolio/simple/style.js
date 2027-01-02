@@ -23,7 +23,8 @@
     label()
   }
 
-  apply(new URLSearchParams(location.search).get('style') === 'pixel')
+  const applyFromURL = () => apply(new URLSearchParams(location.search).get('style') === 'pixel')
+  applyFromURL()
 
   function preferences(url) {
     const params = url.searchParams
@@ -79,6 +80,8 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     label()
+    // Register after the archives, which replace the header on history navigation.
+    if (document.querySelector('.archivePager')) addEventListener('popstate', applyFromURL)
     if (document.querySelector('.readerBar .jump12 nav:empty')) {
       document.querySelector('.readerBar .jump12').hidden = true
     }

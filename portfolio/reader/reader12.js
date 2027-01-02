@@ -4,6 +4,10 @@ const cn=document.documentElement.lang==='zh-CN'
 const night=()=>document.documentElement.classList.contains('night')
 const label=()=>{q('#night12').textContent=night()?'☀':'☾';q('#night12').setAttribute('aria-pressed',night())}
 label()
+if(q('[data-note-list]'))addEventListener('popstate',()=>{
+ document.documentElement.classList.toggle('night',new URLSearchParams(location.search).get('theme')==='dark')
+ label()
+})
 function carry(a){
  if(!a||a.hash&&a.getAttribute('href').startsWith('#')||!a.href||!a.href.startsWith('file:')&&a.origin!==location.origin)return
  const u=new URL(a.href)

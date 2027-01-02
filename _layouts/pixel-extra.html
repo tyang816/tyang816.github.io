@@ -15,9 +15,13 @@ layout: null
   <link rel="alternate" type="application/atom+xml" title="Yang Tan" href="{{ '/feed.xml' | relative_url }}">
   <link rel="icon" href="{{ '/favicon.ico' | relative_url }}">
   <link rel="stylesheet" href="{{ '/portfolio/reader/reader12.css' | relative_url }}">
-  <script defer src="{{ '/portfolio/reader/reader12.js' | relative_url }}"></script>
+  <script defer src="{{ '/portfolio/reader/reader12.js' | relative_url }}?v={{ site.github.build_revision | default: site.time | url_encode }}"></script>
   <script>if(new URLSearchParams(location.search).get("theme")==="dark")document.documentElement.classList.add("night")</script>
   {% include portfolio/style.html reader=true %}
+  {% if page.note_cat %}
+    <link rel="stylesheet" href="/portfolio/archive-pagination.css?v={{ site.github.build_revision | default: site.time | url_encode }}">
+    <script defer src="/portfolio/archive-pagination.js?v={{ site.github.build_revision | default: site.time | url_encode }}"></script>
+  {% endif %}
   {% if page.site_index %}<link rel="stylesheet" href="{{ '/portfolio/reader/site-index.css' | relative_url }}?v={{ layout_rev }}">{% endif %}
 </head>
 <body class="reading12 prose12 extra19">

@@ -1,0 +1,87 @@
+/* Shared by the notes archive, its topic lists and community cases. */
+.archivePager {
+  --pager-text: var(--ui, var(--sans, var(--ff)));
+  --pager-muted: var(--sub, var(--muted));
+  --pager-soft: var(--soft, var(--accent-soft));
+  display: flex;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4px 0 16px;
+  scroll-margin-block-start: 14px;
+  color: var(--pager-muted);
+  font: 500 13px/1.4 var(--pager-text);
+  font-variant-numeric: tabular-nums;
+}
+.archivePager[hidden], [data-note-list] > li[hidden] { display: none !important }
+.archivePager ~ .archivePager {
+  margin: 10px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.archivePager .pageLinks {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.archivePager .pageLinks > :is(a, .pageStep) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 36px;
+  min-width: 36px;
+  padding-inline: 8px;
+  font-weight: 560;
+  text-decoration: none;
+  border: 0;
+  border-radius: 7px;
+  color: var(--ink);
+  background: transparent;
+}
+.archivePager .pageStep.prev::before, .archivePager .pageStep.next::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-inline-end: 1.6px solid;
+  border-top: 1.6px solid;
+  transform: rotate(45deg);
+}
+.archivePager .pageStep.prev::before { transform: rotate(-135deg) }
+.archivePager .pageGap { min-width: 17px; text-align: center }
+.archivePager .pageLinks > a:is(:hover, [aria-current]) {
+  color: var(--accent);
+  background: var(--pager-soft);
+  text-decoration: none;
+}
+.archivePager .pageLinks > a[aria-current] { font-weight: 700 }
+.archivePager .pageLinks > a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.archivePager .pageLinks > .pageStep[aria-disabled] { color: var(--pager-muted); opacity: .65 }
+[data-layout="pixel"] .archivePager .pageRange { font: 400 21px/1 var(--display) }
+[data-layout="pixel"] .archivePager .pageLinks > :is(a, .pageStep) {
+  border: 1.5px solid var(--edge);
+  box-shadow: 2px 2px var(--rim);
+  background: var(--panel, var(--surface));
+  border-radius: 0;
+}
+[data-layout="pixel"] .archivePager .pageLinks > a:not(.pageStep) {
+  font: 400 22px/1 var(--display);
+}
+[data-layout="pixel"] .archivePager .pageLinks > a[aria-current] {
+  color: var(--ink);
+  background: var(--mint);
+}
+[data-layout="pixel"] .archivePager .pageLinks > a:hover { color: var(--ink); background: var(--sun) }
+
+@media (max-width: 690px) {
+  .archivePager .pageLinks > .pageStep > span { display: none }
+  .archivePager .pageLinks { gap: 4px }
+  .archivePager .pageLinks > :is(a, .pageStep) { min-width: 34px; padding-inline: 5px }
+}
+@media (max-width: 510px) {
+  .archivePager { flex-direction: column; justify-content: center; margin-block: 6px 18px }
+  .archivePager .pageLinks { justify-content: space-between; width: min(100%, 360px); gap: 2px }
+  .archivePager .pageLinks > :is(a, .pageStep) { min-width: min(9.2vw, 38px); padding-inline: 2px; height: 38px }
+  .archivePager .pageGap { min-width: 12px }
+}

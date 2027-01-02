@@ -2,8 +2,7 @@ const ARCH="notes",SEARCH=[{"slug": "BiomniBench-Process-level-Evaluation-of-LLM
 const svg=id=>'<svg class="ic" aria-hidden="true"><use href="#ico-'+id+'"></use></svg>'
 const content=pixelZh?[$('cn').innerHTML,$('site').innerHTML]:[$('site').innerHTML,$('cn').innerHTML], dlg=$('details')
 $('cn').remove()
-const params=new URLSearchParams(location.search)
-let lang=Number(pixelZh),dark=params.get('theme')==='dark',frames=0
+let lang=Number(pixelZh),dark=false,frames=0,pager
 
 function routeLinks(){
  document.querySelectorAll('a[data-route]').forEach(link=>{
@@ -71,60 +70,44 @@ function paint(){
  one('.arcTop').hidden=scrollY<350
  frames=0
 }
-const isBlog=ARCH==='blogs',perPage=10
-let page=isBlog?Math.max(1,Math.trunc(Number(params.get('page')))||1):1
-if(isBlog){
- kind=['preprint','published'].includes(params.get('status'))?params.get('status'):''
- if([...$('year').options].some(o=>o.value===params.get('year')))year=params.get('year')
- if(all('[data-topic]').some(o=>o.dataset.topic===params.get('topic')))topic=params.get('topic')
+function restoreNotes(){
+ const url=new URL(location.href), params=url.searchParams
+ const next=Number(url.pathname.startsWith('/zh/'))
+ if(next!==lang){lang=next;pixelLanguage(lang)}
+ // Rebuild from the original list so restoring an ascending sort cannot reverse it twice.
+ $('site').innerHTML=content[lang]
+ const choice=id=>[...$(id).options].some(o=>o.value===params.get(id))?params.get(id):''
+ const category=(params.get('topic')||'').toUpperCase()
+ topic=all('[data-topic]').some(b=>b.dataset.topic===category)?category:''
+ year=choice('year')
+ kind=choice('kind')
+ q=params.get('q')||''
+ savedOnly=params.get('saved')==='1'
  ascending=params.get('order')==='oldest'
-}
-function pageLinks(n){
- const matches=all('#entries>.entry:not([hidden])')
- const pages=Math.max(1,Math.ceil(n/perPage))
- page=Math.min(pages,Math.max(1,page))
- const start=perPage*(page-1),end=Math.min(start+perPage,n)
- matches.forEach((x,i)=>x.hidden=i<start||i>=end)
- const item=(k,label,current=false,disabled=false)=>'<button type="button" data-to="'+k+'"'+(current?' aria-current="page"':'')+(disabled?' disabled':'')+'>'+label+'</button>'
- for(const nav of all('.blogPager')){
-  nav.hidden=pages<2
-  nav.innerHTML='<span class="blogRange">'+(start+1)+'–'+end+' / '+n+'</span>'+item(page-1,svg('left')+t('Prev','上一页'),false,page===1)+Array.from({length:pages},(_,j)=>item(j+1,j+1,j+1===page)).join('')+item(page+1,t('Next','下一页')+svg('next'),false,page===pages)
-  nav.onclick=ev=>{
-   const el=ev.target.closest('[data-to]')
-   if(!el||el.disabled||+el.dataset.to===page)return
-   page=+el.dataset.to
-   filter(true)
-   const first=document.querySelector('.blogPager')
-   first.scrollIntoView({block:'start',behavior:'instant'})
-   first.querySelector('[aria-current]').focus({preventScroll:true})
-  }
- }
- const u=new URL(location.href)
- for(const [key,value] of Object.entries({page:page>1?page:'',order:ascending?'oldest':'',lang:'',theme:dark?'dark':'',year,topic,status:kind})){
-  if(value)u.searchParams.set(key,value);else u.searchParams.delete(key)
- }
- try{history.replaceState(null,'',u)}catch{}
+ dark=params.get('theme')==='dark'
+ bind()
 }
 function filter(preservePage=false){
- if(!preservePage)page=1
  const words=normal(q.trim()).split(/\s+/).filter(Boolean)
- let n=0
- items.forEach(r=>{
+ const matches=items.filter(r=>{
   const tag=r.dataset, s=SEARCH[tag.i],has=saved.has(s.slug)
-  r.hidden=!!((topic&&tag.cat!==topic)||(year&&tag.y!==year)||(kind&&tag.kind!==kind)||(savedOnly&&!has)||!words.every(w=>s.terms.includes(w)))
-  if(!r.hidden)n++
-  const pin=r.querySelector('.bookmark')
-  if(pin)pin.setAttribute('aria-pressed',has)
+  r.querySelector('.bookmark')?.setAttribute('aria-pressed',has)
+  return (!topic||tag.cat===topic)&&(!year||tag.y===year)&&(!kind||tag.kind===kind)&&
+   (!savedOnly||has)&&words.every(w=>s.terms.includes(w))
  })
+ const n=matches.length
  all('[data-topic]').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.topic===topic))
  all('[data-year]').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.year===year))
  $('year').value=year
  if($('kind'))$('kind').value=kind
  if($('saved'))$('saved').setAttribute('aria-pressed',savedOnly)
  $('resetArc').hidden=!(words.length||topic||kind||year||savedOnly||ascending)
+ $('count').hidden=n===items.length
  $('count').textContent=n+' / '+items.length
  one('.emptyArc').hidden=!!n
- if(isBlog)pageLinks(n)
+ pager.show(ascending?matches.reverse():matches,{
+  year,topic,kind,q,saved:savedOnly?'1':'',order:ascending?'oldest':'',theme:dark?'dark':''
+ },preservePage)
  paint()
 }
 function sort(){
@@ -139,7 +122,7 @@ function clearAll(){
 function bind(){
  document.documentElement.lang=lang?'zh-CN':'en'
  theme()
- $('theme').onclick=()=>{dark=!dark;theme();if(isBlog)filter(true)}
+ $('theme').onclick=()=>{dark=!dark;theme();filter(true)}
  $('language').onclick=event=>{
   if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return
   event.preventDefault()
@@ -156,12 +139,13 @@ function bind(){
  all('.arcPreview[data-id]').forEach(b=>b.onclick=()=>pop(b.dataset.id))
  all('[data-gallery]').forEach(b=>b.onclick=()=>showAlbum(+b.dataset.gallery))
  all('img[data-photo]').forEach(img=>img.src=PHOTOS[+img.dataset.photo][0])
- items=all('.entry')
+ items=all('#entries>.entry')
+ pager=new ArchivePager({rows:items,before:$('entries'),onPage:()=>filter(true)})
  all('.bookmark').forEach(b=>b.onclick=()=>{
   const slug=SEARCH[b.closest('.entry').dataset.i].slug
   if(saved.has(slug))saved.delete(slug);else saved.add(slug)
   try{localStorage.setItem(mem,JSON.stringify([...saved]))}catch{}
-  filter()
+  filter(true)
  })
  if($('saved'))$('saved').onclick=()=>{savedOnly=!savedOnly;filter()}
  all('.tagSearch').forEach(b=>b.onclick=()=>{
@@ -183,8 +167,8 @@ document.addEventListener('click',e=>{
 })
 addEventListener('scroll',()=>{if(!frames)frames=requestAnimationFrame(paint)},{passive:true})
 addEventListener('resize',paint)
-if(lang)$('site').innerHTML=content[lang]
-bind()
+addEventListener('popstate',restoreNotes)
+restoreNotes()
 
 ;document.addEventListener('click',e=>{
  const link=e.target.closest('a[href]')

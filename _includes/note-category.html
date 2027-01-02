@@ -33,7 +33,7 @@
     {% if nc_blurb %}<p>{{ nc_blurb }}</p>{% endif %}
   </header>
 
-  <ul class="blog-list">
+  <ul class="blog-list" data-note-list>
     {% for post in nc_posts %}
       {% include note-card.html post=post primary_cat=nc_id cat_label=nc_name %}
     {% endfor %}

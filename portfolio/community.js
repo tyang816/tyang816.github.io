@@ -1,25 +1,21 @@
 'use strict'
 const byId=id=>document.getElementById(id)
 const root=byId('site'), templates=pixelZh?[byId('cn').innerHTML,root.innerHTML]:[root.innerHTML,byId('cn').innerHTML]
-const q=new URLSearchParams(location.search)
-const readOption=(name,values)=>values.includes(q.get(name))?q.get(name):'all'
-let zh=pixelZh,dark=q.get('theme')==='dark'
-let mode=readOption('lab',['wet','dry'])
-let model=readOption('model',[...document.querySelectorAll('[data-use-filter]')].map(el=>el.dataset.useFilter))
-let kind=readOption('kind',['quoted','rerun','analysis','wet']),terms=q.get('q')||''
+let zh=pixelZh,dark=false,mode,model,kind,terms
 const t=(a,b)=>zh?b:a
 const opened=new Set()
 let scopeOpen=false
-function address(){
- const q=new URLSearchParams()
- if(document.documentElement.dataset.layout==='pixel')q.set('style','pixel')
- 
- if(dark)q.set('theme','dark')
- if(mode!=='all')q.set('lab',mode)
- if(model!=='all')q.set('model',model)
- if(kind!=='all')q.set('kind',kind)
- if(terms)q.set('q',terms)
- try{history.replaceState(null,'',location.pathname+(q.size?'?'+q:'')+location.hash)}catch{}
+function restoreCases(){
+ const url=new URL(location.href),q=url.searchParams
+ const next=url.pathname.startsWith('/zh/')
+ if(next!==zh){zh=next;pixelLanguage(zh)}
+ const option=(name,values)=>values.includes(q.get(name))?q.get(name):'all'
+ dark=q.get('theme')==='dark'
+ mode=option('lab',['wet','dry'])
+ model=option('model',[...root.querySelectorAll('[data-use-filter]')].map(el=>el.dataset.useFilter))
+ kind=option('kind',['quoted','rerun','analysis','wet'])
+ terms=q.get('q')||''
+ init()
 }
 function theme(){
  document.documentElement.classList.toggle('dark',dark)
@@ -57,7 +53,8 @@ function init(){
   d.open=opened.has(id)
   d.ontoggle=()=>{if(d.isConnected){if(d.open)opened.add(id);else opened.delete(id)}}
  }
- function filter(){
+ const pager=new ArchivePager({rows,before:blocks[0],after:blocks[blocks.length-1],onPage:()=>filter(true)})
+ function filter(preservePage=false){
   const words=canonical(terms.trim()).split(/\s+/).filter(Boolean)
   const inGroup=row=>mode==='all'||row.dataset.lab===mode
   const eligible=rows.filter(row=>inGroup(row)&&(kind==='all'||row.dataset.kind===kind))
@@ -73,20 +70,19 @@ function init(){
    btn.querySelector('span').textContent=n
    btn.setAttribute('aria-pressed',String(code===model))
   }
-  let n=0
-  for(const row of rows){
-   const show=eligible.includes(row)&&includesModel(row,model)&&words.every(w=>both.get(row.dataset.case).includes(w))
-   row.hidden=!show
-   if(show)n++
-  }
+  const matches=eligible.filter(row=>includesModel(row,model)&&words.every(w=>both.get(row.dataset.case).includes(w)))
+  const n=matches.length
+  pager.show(matches,{
+   lab:mode==='all'?'':mode,model:model==='all'?'':model,kind:kind==='all'?'':kind,
+   q:terms,theme:dark?'dark':''
+  },preservePage)
   for(const g of blocks){
-   const count=g.querySelectorAll('[data-case]:not([hidden])').length
-   g.querySelector('[data-lab-number]').textContent=count
-   g.hidden=count===0
+   // The badge counts every matching study in this group, even across pages.
+   g.querySelector('[data-lab-number]').textContent=matches.filter(r=>r.dataset.lab===g.dataset.labGroup).length
+   g.hidden=!g.querySelector('[data-case]:not([hidden])')
   }
-  byId('matches17').textContent=t(n+' of '+rows.length+' cases', '显示 '+n+' / '+rows.length+' 项')
+  byId('matches17').textContent=t(n+' of '+rows.length+' cases', '匹配 '+n+' / '+rows.length+' 项')
   byId('empty17').hidden=n>0
-  address()
  }
  const reset=()=>{terms=search.value='';kind=model=mode='all';filter()}
  byId('clear17').onclick=reset;byId('empty17').querySelector('button').onclick=reset
@@ -94,7 +90,7 @@ function init(){
  for(const btn of keys)btn.onclick=()=>{model=btn.dataset.useFilter;filter()}
  menu.onchange=()=>{kind=menu.value;filter()}
  search.oninput=()=>{terms=search.value;filter()}
- byId('theme').onclick=()=>{dark=!dark;theme();address()}
+ byId('theme').onclick=()=>{dark=!dark;theme();filter(true)}
  byId('language').onclick=event=>{
   if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return
   event.preventDefault()
@@ -105,6 +101,7 @@ function init(){
   byId('language').focus({preventScroll:true})
  }
  if(mode!=='all'&&kind!=='all'&&!rows.some(row=>row.dataset.lab===mode&&row.dataset.kind===kind))kind='all'
- filter()
+ filter(true)
 }
-init()
+addEventListener('popstate',restoreCases)
+restoreCases()
