@@ -1,0 +1,30 @@
+[
+  {
+    "en": "Journals",
+    "zh": "期刊",
+    "unit": "本",
+    "venues": [
+      { "short": "NMI", "name": "Nature Machine Intelligence", "url": "https://www.nature.com/natmachintell/" },
+      { "short": "JCTC", "name": "Journal of Chemical Theory and Computation", "url": "https://pubs.acs.org/journal/jctcce" },
+      { "short": "JCIM", "name": "Journal of Chemical Information and Modeling", "url": "https://pubs.acs.org/journal/jcisd8" },
+      { "short": "CCLET", "name": "Chinese Chemical Letters", "url": "https://www.sciencedirect.com/journal/chinese-chemical-letters" },
+      { "name": "Bioinformatics", "url": "https://academic.oup.com/bioinformatics" },
+      { "short": "KBS", "name": "Knowledge-Based Systems", "url": "https://www.sciencedirect.com/journal/knowledge-based-systems" },
+      { "name": "PLOS Computational Biology", "url": "https://journals.plos.org/ploscompbiol/" },
+      { "name": "Scientific Reports", "url": "https://www.nature.com/srep/" },
+      { "name": "Frontiers of Computer Science", "url": "https://link.springer.com/journal/11704" }
+    ]
+  },
+  {
+    "en": "Conferences",
+    "zh": "会议",
+    "unit": "个",
+    "venues": [
+      { "short": "ICLR", "name": "International Conference on Learning Representations", "url": "https://iclr.cc/" },
+      { "short": "ICML", "name": "International Conference on Machine Learning", "url": "https://icml.cc/" },
+      { "short": "NeurIPS", "name": "Conference on Neural Information Processing Systems", "url": "https://neurips.cc/" },
+      { "short": "CVPR", "name": "IEEE/CVF Conference on Computer Vision and Pattern Recognition", "url": "https://cvpr.thecvf.com/" },
+      { "short": "KDD", "name": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining", "url": "https://www.kdd.org/conferences" }
+    ]
+  }
+]

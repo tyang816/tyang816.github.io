@@ -1895,23 +1895,83 @@ body dialog,body dialog#details,body dialog#research,body dialog#studies,body di
  #site #nav a.mainLink{font-size:clamp(14px,4.14vw,18px)}
  #site #nav:lang(zh) a.mainLink{font-size:clamp(12px,3.6vw,16px)}
 }
-#site #about-me .impactRow{grid-template-columns:1.03fr 1fr 1.15fr 1.22fr 22px}
-#site #about-me .impact+.impact{padding-left:clamp(20px,3vw,54px)}
+/* The disclosure shares the metric grid. Its list takes the full next row. */
+#site #about-me .impactRow{grid-template-columns:1fr .91fr 1.02fr 1.51fr 1.18fr 22px;--impact-pad:clamp(14px,1.6vw,26px)}
+#site #about-me .impact+.impact{padding-left:var(--impact-pad)}
 #site #about-me .validationFigures{max-width:236px}
 #site #about-me .impact em{font-size:13px}
-@media(max-width:1120px){#site #about-me .impact+.impact{padding-left:15px}}
-@media(max-width:980px){
- #site #about-me .impactRow{grid-template-columns:1fr 1fr}
- #site #about-me .impact.hf{padding-left:0}
+.reviewDuty{display:contents}
+.reviewDuty::details-content{display:contents}
+#site #about-me .reviewDuty+.validation16{border-left:1px solid var(--line);padding-left:var(--impact-pad)}
+#site #about-me .reviewSummary{
+  display:block;list-style:none;cursor:pointer;
+  border-left:1px solid var(--line);padding-left:var(--impact-pad);
+}
+.reviewSummary::-webkit-details-marker{display:none}
+#site #about-me .reviewSummary small{display:flex;align-items:center;gap:6px}
+#site #about-me .reviewSummary small .ic{display:block;width:15px;height:15px;stroke-width:2.2;color:var(--accent)}
+.reviewDuty[open] .reviewSummary small .ic{transform:rotate(180deg)}
+#site #about-me .reviewSummary:is(:hover,:focus-visible) :is(small,strong){color:var(--accent)}
+.reviewSummary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.reviewFigures{display:grid;grid-template-columns:1fr 1.1fr;gap:8px;max-width:290px}
+.reviewCount{display:flex;align-items:center;gap:6px;color:var(--txt);font-weight:550;font-size:13px;line-height:1.25}
+.reviewGroup em{white-space:nowrap}
+#site #about-me .reviewVenues{
+  grid-column:1/-1;order:1;display:grid;grid-template-columns:1fr 1fr;gap:16px 4%;
+  margin-top:16px;padding-block:16px 4px;border-top:1px solid var(--line);
+}
+#site #about-me .reviewDuty:not([open]) .reviewVenues{display:none}
+#about-me .reviewVenues h3{font-weight:650;font-size:15px;line-height:1.4;margin:0 0 6px;color:var(--ink)}
+[data-layout="pixel"] #about-me .reviewVenues h3{font:400 23px/1.1 var(--display)}
+#about-me .reviewVenues ul{margin:0;padding:0;list-style:none}
+#about-me .reviewVenues li{margin:0;padding:0;font-size:14px;line-height:1.5}
+#about-me .reviewVenues a{display:inline-block;padding-block:5px;color:var(--txt);text-decoration:none}
+.reviewVenues a span{color:var(--sub);white-space:nowrap}
+#about-me .reviewVenues a .ic{color:var(--sub);width:12px;height:12px;margin-left:5px;stroke-width:2;vertical-align:baseline}
+#about-me .reviewVenues a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:3px}
+#about-me .reviewVenues a:is(:hover,:focus-visible),#about-me .reviewVenues a:is(:hover,:focus-visible) :is(.ic,span){color:var(--accent)}
+@media(max-width:1170px){
+  #site #about-me .impactRow{--impact-pad:12px}
+  .reviewCount,#site #about-me .reviewGroup em{font-size:12px}
+}
+@media(max-width:1020px){
+  #site #about-me .impactRow{
+    grid-template-columns:repeat(6,minmax(0,1fr));gap:24px 0;
+    --impact-pad:clamp(10px,2vw,18px);
+  }
+  #site #about-me .impactRow::before{content:'';position:absolute;grid-row:2;top:-12px;left:0;right:0;border-top:1px solid var(--line)}
+  #site #about-me .impactRow .impact{grid-column:span 2}
+  #site #about-me .impactRow .impact.hf{padding-block:0;border-top:0;border-left:1px solid var(--line)}
+  #site #about-me .impactRow :is(.reviewSummary,.validation16){grid-column:span 3}
+  #site #about-me .impactRow .reviewSummary{border:0;padding-left:0}
+  #site #about-me .impactInfo{position:absolute;top:4px;right:5px;height:30px}
+  #site #about-me .reviewVenues{margin-top:-10px}
+  .reviewFigures{width:94%}
 }
 @media(max-width:680px){
- #site #about-me .impact em{font-size:11px}
- #site #about-me .impact+.impact:not(.hf){padding-left:10px}
+  #site #about-me .impactRow{--impact-pad:10px}
+  #site #about-me .impactRow .impact>.ic{display:none}
+  #site #about-me .impact em,.reviewCount{font-size:11px}
+  #site #about-me .reviewVenues{grid-template-columns:minmax(0,1fr)}
+  .reviewCount{gap:4px}
+ #site #about-me .reviewVenues a{scroll-margin-block:80px}
+  .reviewFigures{gap:5px}
+}
+@media(max-width:510px){
+  #site #about-me .impactRow{grid-template-columns:1.05fr 1.05fr 1.1fr .6fr 1.1fr 1.1fr}
+  #site #about-me .impactRow .impact.hf{padding-inline-start:var(--impact-pad)}
+  #site #about-me .impactRow .impact.hf small{margin-right:0}
+  #site #about-me .impactInfo{grid-row:2;top:-24px;bottom:auto;right:0;width:24px;height:24px;background:var(--panel)}
+  #site #about-me .reviewDuty .reviewGroup em span{display:none}
 }
 @media(max-width:380px){
- #site #about-me .validationLink .ic{display:none}
- #site #about-me .validationValue{gap:3px}
- #site #about-me .validationValue .labSprite{width:18px;height:18px}
+  #site #about-me .impactRow{--impact-pad:7px}
+  .reviewCount{font-size:10px;gap:3px}
+  .reviewFigures{gap:7px;width:calc(100% - 5px)}
+  [data-layout="pixel"] #site #about-me .impactRow .impact strong{font-size:27px}
+  #site #about-me .validationLink .ic{display:none}
+  #site #about-me .validationValue{gap:3px}
+  #site #about-me .validationValue .labSprite{width:18px;height:18px}
 }
 #site #-educations .cvRole .robot17{display:inline-flex;align-items:center;gap:2px;white-space:nowrap;font:inherit;color:var(--accent);vertical-align:baseline}
 #site #-educations .robot17 .ic{width:12px;height:12px;margin:0}

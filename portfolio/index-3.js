@@ -210,6 +210,7 @@ function bindCases(){
 
 function bind(){
  bindCases()
+ document.querySelector('.reviewDuty').ontoggle=paint
  const meta=$('repoInfo')
  document.querySelectorAll('.openStats').forEach(b=>b.onclick=()=>meta.showModal())
  meta.querySelector('button').onclick=()=>meta.close()
@@ -244,9 +245,11 @@ function bind(){
   const id=current(),offset=$(id).getBoundingClientRect().top,stage=$('sceneAnchor')
   const near=Array.from(document.querySelectorAll('.paper-box:not([hidden])')).find(b=>b.getBoundingClientRect().bottom>135&&b.getBoundingClientRect().top<160)
   const paperY=near?.getBoundingClientRect().top
+  const reviewsOpen=document.querySelector('.reviewDuty').open
   lang=1-lang;pixelLanguage(lang)
   document.documentElement.lang=lang?'zh-CN':'en'
   $('site').innerHTML=content[lang]
+  document.querySelector('.reviewDuty').open=reviewsOpen
   $('sceneAnchor').replaceWith(stage)
 
   bind();modelLabels();viewer?.resize()

@@ -1,0 +1,31 @@
+<details class="reviewDuty">
+  <summary class="impact reviewSummary">
+    <small>{% if include.lang == 'zh' %}学术审稿{% else %}Reviewer Duty{% endif %}<svg class="ic" aria-hidden="true"><use href="#ico-chevron"></use></svg></small>
+    <span class="reviewFigures">
+      {% for group in site.data.reviewer_duty %}
+        <span class="reviewGroup">
+          <span class="reviewCount"><strong>{{ group.venues.size }}</strong> {% if include.lang == 'zh' %}{{ group.unit }}{% endif %}{{ group[include.lang] }}</span>
+          <em>
+            {{- group.venues[0].short | default: group.venues[0].name | escape -}}
+            {%- if group.venues.size > 1 -%}
+              <span>{% if include.lang == 'zh' %}、{% else %}, {% endif %}{{ group.venues[1].short | default: group.venues[1].name | escape }}</span>
+            {%- endif -%}
+            {%- if group.venues.size > 2 -%}{% if include.lang == 'zh' %} 等{% else %}, etc.{% endif %}{%- endif -%}
+          </em>
+        </span>
+      {% endfor %}
+    </span>
+  </summary>
+  <div class="reviewVenues">
+    {% for group in site.data.reviewer_duty %}
+      <div>
+        <h3>{{ group[include.lang] }}</h3>
+        <ul lang="en">
+          {% for venue in group.venues %}
+            <li><a href="{{ venue.url | escape }}" target="_blank" rel="noopener noreferrer">{{ venue.name | escape }}{% if venue.short %} <span>({{ venue.short | escape }})</span>{% endif %}<svg class="ic" aria-hidden="true"><use href="#ico-out"></use></svg></a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endfor %}
+  </div>
+</details>
